@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ENIAC, an early computer, relied on some 18,000 valves, and the processor of the later Datapoint 2200 took a board of logic chips. Denser MOS manufacturing put a processor on one chip, on general sale from 1971.">
 
 <meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="The evolution of the microprocessor"><meta property="og:description" content="ENIAC, an early computer, relied on some 18,000 valves, and the processor of the later Datapoint 2200 took a board of logic chips. Denser MOS manufacturing put a processor on one chip, on general sale from 1971."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-1.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="microprocessors-read-1.html">Back to the short read</a><a href="index.html">Home page</a></nav><h1>The evolution of the microprocessor</h1><p class="facts">Full notes, about 18 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked its claims, but only against short extracts of the sources, not the full pages. <a href="index.html#checks">How the research is checked</a></p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-1-before-one-chip-could-hold-it">Before one chip could hold it</a></li><li><a href="#microprocessors-notes-1-who-wanted-a-programmable-chip">Who wanted a programmable chip</a></li><li><a href="#microprocessors-notes-1-which-chip-was-first">Which chip was first</a></li><li><a href="#microprocessors-notes-1-the-8-bit-generation">The 8-bit generation</a></li><li><a href="#microprocessors-notes-1-16-and-32-bits-and-the-pc">16 and 32 bits, and the PC</a></li><li><a href="#microprocessors-notes-1-protection-floating-point-and-cache-move-on-chip">Protection, floating point and cache move on chip</a></li><li><a href="#microprocessors-notes-1-risc-and-the-case-against-it">RISC, and the case against it</a></li><li><a href="#microprocessors-notes-1-more-than-one-instruction-per-clock">More than one instruction per clock</a></li><li><a href="#microprocessors-notes-1-64-bit-addresses-and-vector-instructions">64-bit addresses and vector instructions</a></li><li><a href="#microprocessors-notes-1-why-cores-multiplied">Why cores multiplied</a></li><li><a href="#microprocessors-notes-1-what-phones-contributed">What phones contributed</a></li><li><a href="#microprocessors-notes-1-chiplets-stacks-and-accelerators">Chiplets, stacks and accelerators</a></li><li><a href="#microprocessors-notes-1-2018-speed-turns-out-to-have-a-price">2018: speed turns out to have a price</a></li><li><a href="#microprocessors-notes-1-risc-v-an-instruction-set-nobody-has-to-buy">RISC-V: an instruction set nobody has to buy</a></li><li><a href="#microprocessors-notes-1-what-is-on-sale-now">What is on sale now</a></li><li><a href="#microprocessors-notes-1-what-kept-growing-and-what-levelled-off">What kept growing and what levelled off</a></li></ol></details></aside><article><p class="see"><a class="btn" href="microprocessors-lesson-1.html" aria-label="Open the visual lesson: How the microprocessor evolved">Open the visual lesson</a> <span><b>How the microprocessor evolved.</b> From 18,000 glass valves to a reported 203 billion transistors. Every step removed one limit and sent the bill somewhere else, often to software.</span></p><p><strong>In short:</strong> ENIAC, an early computer, relied on some 18,000 valves, and the processor
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="microprocessors-read-1.html">Back to the short read</a><a href="index.html">Home page</a></nav><h1>The evolution of the microprocessor</h1><p class="facts">Full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked its claims, but only against short extracts of the sources, not the full pages. <a href="index.html#checks">How the research is checked</a></p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-1-before-one-chip-could-hold-it">Before one chip could hold it</a></li><li><a href="#microprocessors-notes-1-who-wanted-a-programmable-chip">Who wanted a programmable chip</a></li><li><a href="#microprocessors-notes-1-which-chip-was-first">Which chip was first</a></li><li><a href="#microprocessors-notes-1-the-8-bit-generation">The 8-bit generation</a></li><li><a href="#microprocessors-notes-1-16-and-32-bits-and-the-pc">16 and 32 bits, and the PC</a></li><li><a href="#microprocessors-notes-1-protection-floating-point-and-cache-move-on-chip">Protection, floating point and cache move on chip</a></li><li><a href="#microprocessors-notes-1-risc-and-the-case-against-it">RISC, and the case against it</a></li><li><a href="#microprocessors-notes-1-more-than-one-instruction-per-clock">More than one instruction per clock</a></li><li><a href="#microprocessors-notes-1-64-bit-addresses-and-vector-instructions">64-bit addresses and vector instructions</a></li><li><a href="#microprocessors-notes-1-why-cores-multiplied">Why cores multiplied</a></li><li><a href="#microprocessors-notes-1-what-phones-contributed">What phones contributed</a></li><li><a href="#microprocessors-notes-1-chiplets-stacks-and-accelerators">Chiplets, stacks and accelerators</a></li><li><a href="#microprocessors-notes-1-2018-speed-turns-out-to-have-a-price">2018: speed turns out to have a price</a></li><li><a href="#microprocessors-notes-1-risc-v-an-instruction-set-nobody-has-to-buy">RISC-V: an instruction set nobody has to buy</a></li><li><a href="#microprocessors-notes-1-what-is-on-sale-now">What is on sale now</a></li><li><a href="#microprocessors-notes-1-what-kept-growing-and-what-levelled-off">What kept growing and what levelled off</a></li></ol></details></aside><article><p class="see"><a class="btn" href="microprocessors-lesson-1.html" aria-label="Open the visual lesson: How the microprocessor evolved">Open the visual lesson</a> <span><b>How the microprocessor evolved.</b> From 18,000 glass valves to a reported 203 billion transistors. Most steps removed one limit and sent the bill somewhere else, often to software.</span></p><p><strong>In short:</strong> ENIAC, an early computer, relied on some 18,000 valves, and the processor
 of the later Datapoint 2200 took a board of logic chips. Denser MOS manufacturing put a processor on one chip, on general sale from 1971. Each later
 step removed the limit that hurt most at the time: pins and price in the 1970s,
 address space and protection in the 1980s, work per clock in the 1990s, and heat
@@ -92,9 +92,9 @@ address range from
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">16 KB to 64 KB</a>.
 Its 40-pin package, the company says, was
 <a href="https://www.intel.com/content/www/us/en/newsroom/news/50-years-ago-the-influential-intel-8080.html">easier to wire to the rest of a system</a>.
-Motorola's 6800, <a href="https://en.wikipedia.org/wiki/Motorola_6800">announced in March 1974</a>,
-simplified the power supply. Three rails were usual then, and it
-<a href="https://en.wikipedia.org/wiki/Motorola_6800">managed with 5 V</a>.</p>
+Motorola's 6800, <a href="https://thechipletter.substack.com/p/motorolas-pioneering-8-bit-6800-origins?open=false">announced in March 1974</a>,
+simplified the power supply. Its rivals wanted three voltages, and it
+<a href="https://thechipletter.substack.com/p/motorolas-pioneering-8-bit-6800-origins?open=false">managed with 5 V</a>.</p>
 <p>Then price fell. MOS Technology's 6502 arrived in 1975 at
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-mos-technology-6502-microprocessor">$25, against almost $200 for the 8080 or 6800</a>.
 Bill Mensch, of its design team, credits a very small instruction set and
@@ -126,13 +126,13 @@ with <a href="https://spectrum.ieee.org/chip-hall-of-fame-motorola-mc68000-micro
 outside to limit cost. It powered early
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-motorola-mc68000-microprocessor">Macintosh and Amiga</a>
 computers, but not the IBM PC.</p>
-<p><strong>The technical reasons.</strong> IBM engineer David Bradley wrote that the team's main aim
+<p><strong>The technical reasons.</strong> IBM engineer David Bradley wrote in 1990 that the team's main aim
 was <a href="https://ardent-tool.com/5150/PC_origins.html">more address space, which ruled out an 8-bit part</a>.
 It took the 8088, a version of the 8086 with an 8-bit data bus, because the narrower
 bus <a href="https://ardent-tool.com/5150/PC_origins.html">cut the cost of memory and logic</a>.
 Guess: the penalty was bandwidth, since a 16-bit word needs two transfers on an 8-bit
 bus.</p>
-<p><strong>The business reasons.</strong> Leibson argues that
+<p><strong>The business reasons.</strong> Leibson argued in 2022 that
 <a href="https://eejournal.com/article/how-the-intel-8088-got-its-bus">price outweighed everything else</a>,
 and that IBM had no real alternative to the 8086 family because
 <a href="https://eejournal.com/article/how-the-intel-8088-got-its-bus">the 68000 was still at the sample stage</a>.
@@ -147,12 +147,12 @@ The architecture fared better: Shirriff argues that Intel's 386
 <a href="https://www.righto.com/2023/10/intel-386-die-versions.html">secured x86's place across the industry</a>.</p>
 <h2 id="microprocessors-notes-1-protection-floating-point-and-cache-move-on-chip">Protection, floating point and cache move on chip</h2>
 <p><strong>The limit</strong> was isolation: running several programs safely needs hardware that keeps
-their memory apart. The 80286 of
+their memory apart. By Intel's manual, the 80286 of
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">February 1982</a> put
-<a href="https://en.wikipedia.org/wiki/Intel_80286">memory management on the processor chip</a>
-and brought <a href="https://en.wikipedia.org/wiki/Intel_80286">protected mode</a> to x86. It had
-a serious flaw. Once in that mode, the chip
-<a href="https://en.wikipedia.org/wiki/Intel_80286">needed a reset to run old real-mode code again</a>.</p>
+<a href="https://archive.org/download/bitsavers_intel80286287ProgrammersReferenceManual1987_27939701/210498-005_80286_and_80287_Programmers_Reference_Manual_1987_djvu.txt">memory management on the processor chip</a>
+and added <a href="https://archive.org/download/bitsavers_intel80286287ProgrammersReferenceManual1987_27939701/210498-005_80286_and_80287_Programmers_Reference_Manual_1987_djvu.txt">protected mode</a> beside a mode that copied the 8086. The same
+manual sets out a limit. Once in protected mode, the chip
+<a href="https://archive.org/download/bitsavers_intel80286287ProgrammersReferenceManual1987_27939701/210498-005_80286_and_80287_Programmers_Reference_Manual_1987_djvu.txt">needed a reset to get back to the older real mode</a>.</p>
 <p>The 386 of <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">October 1985</a> took
 <a href="https://www.righto.com/2023/10/intel-386-die-versions.html">x86 to 32 bits</a>. It added
 <a href="https://www.righto.com/2023/10/intel-386-die-versions.html">paging</a>, which maps small
@@ -161,39 +161,47 @@ blocks of a program's addresses to any physical memory, and it allowed
 It still had
 <a href="https://www.righto.com/2023/10/intel-386-die-versions.html">no cache of its own for code or data</a>.</p>
 <p>The 486 of <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">April 1989</a> supplied
-one, <a href="https://en.wikipedia.org/wiki/I486">8 KB of fast memory on the die</a>, and absorbed
-<a href="https://en.wikipedia.org/wiki/I486">the floating-point unit</a>, until then a separate
+one, <a href="https://www.custompc.com/retro-tech-the-intel-486">8 KB of fast memory on the die</a>, and absorbed
+<a href="https://www.custompc.com/retro-tech-the-intel-486">the floating-point unit</a>, until then a separate
 chip. Guess: both moves had one reason in common, that crossing between chips cost time.
 The bill was paid in transistors: by Intel's count,
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">1.2 million, against 275,000 in the 386</a>.</p>
 <h2 id="microprocessors-notes-1-risc-and-the-case-against-it">RISC, and the case against it</h2>
-<p><strong>The problem.</strong> Instruction sets had grown, yet studies of real code found
-<a href="https://en.wikipedia.org/wiki/Berkeley_RISC">much of the repertoire almost unused</a>.
+<p><strong>The problem.</strong> By IBM's account, John Cocke's research team there found
+<a href="https://www.ibm.com/history/risc">instructions that went unused, and dropped them</a>.
 Reduced instruction set computing (RISC) proposed a few simple instructions, whose
 <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/1982/5449.html">small control logic allows a short clock cycle</a>,
 and <a href="https://cs.stanford.edu/people/eroberts/courses/soco/projects/risc/risccisc/">moved effort from hardware into compilation</a>.</p>
-<p><strong>The evidence.</strong> IBM's 801 prototype was
-<a href="https://en.wikipedia.org/wiki/IBM_801">running in 1980</a>. By IBM's account, its
+<p><strong>The evidence.</strong> IBM dates its 801 prototype to
+<a href="https://www.ibm.com/history/risc">1980</a>. By IBM's account, its
 instructions were simple enough to
 <a href="https://www.ibm.com/history/risc">complete in a single cycle</a>. The company
 <a href="https://homes.cs.washington.edu/~lazowska/cra/risc.html">did not market the 801 itself</a>.
 Berkeley's RISC I needed only
-<a href="https://en.wikipedia.org/wiki/Berkeley_RISC">about 44,500 transistors</a>. Simulation
-put it at <a href="https://en.wikipedia.org/wiki/Berkeley_RISC">twice the speed of a VAX-11/780 minicomputer</a>,
-but the first silicon was
-<a href="https://en.wikipedia.org/wiki/Berkeley_RISC">about five times slower than planned</a>.
-Guess: the early claims therefore rested on models more than on measured chips.</p>
+<a href="https://www.computerhistory.org/revolution/digital-logic/12/286/1591">44,420 transistors</a> by the
+Computer History Museum's count, or <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/1983/6347.html">44,500</a>
+by a Berkeley report of 1983. Its designers, Patterson and Séquin, judged that
+<a href="https://thechipletter.substack.com/p/risc-on-a-chip-david-patterson-and">a one-chip computer could outrun the VAX-11/780 minicomputer</a>.
+The first chips fell short. By one later history, some instructions ran
+<a href="https://thechipletter.substack.com/p/risc-on-a-chip-david-patterson-and">up to five times slower than expected</a>,
+which the team blamed on manufacturing, and a later comparison with the VAX
+<a href="https://thechipletter.substack.com/p/risc-on-a-chip-david-patterson-and">used simulation to allow for that</a>.
+The same history says that the next chip, RISC-II,
+<a href="https://thechipletter.substack.com/p/risc-on-a-chip-david-patterson-and">beat the VAX easily in tests on real hardware</a>.
+Guess: the speed claims for RISC I rested on models more than on measured chips.</p>
 <p><strong>The families.</strong> Stanford's project became
 <a href="https://homes.cs.washington.edu/~lazowska/cra/risc.html">the company MIPS</a>. Berkeley's
 led to SPARC, which
 <a href="https://homes.cs.washington.edu/~lazowska/cra/risc.html">Sun shipped in machines from 1987</a>.
 IBM returned with the
-<a href="https://en.wikipedia.org/wiki/IBM_RS/6000">RISC System/6000 in 1990</a>. Acorn's ARM1 of 1985 did
+<a href="https://www.ibm.com/history/risc">RISC System/6000 in 1990</a>. Acorn's ARM1 of 1985 did
 the job with
 <a href="https://www.righto.com/2015/12/reverse-engineering-arm1-ancestor-of.html">some 25,000 transistors, against 275,000 in the 386</a>,
 and drew
-<a href="https://www.righto.com/2015/12/reverse-engineering-arm1-ancestor-of.html">about 0.1 W where the 386 drew nearly 2 W</a>.</p>
-<p><strong>The other side.</strong> Bill Joy of Sun, hardly neutral, recalls
+<a href="https://www.righto.com/2015/12/reverse-engineering-arm1-ancestor-of.html">about 0.1 W where the 386 drew nearly 2 W</a>.
+Today's Arm grew out of that work. By its own account it became a separate company in
+<a href="https://newsroom.arm.com/blog/arm-official-history">November 1990, owned jointly by Acorn, Apple and VLSI Technology</a>.</p>
+<p><strong>The other side.</strong> Bill Joy of Sun, hardly neutral, recalled in the mid-1990s
 <a href="https://homes.cs.washington.edu/~lazowska/cra/risc.html">no shortage of doubters</a>.
 They had arguments. Complex instructions give
 <a href="https://cs.stanford.edu/people/eroberts/courses/soco/projects/risc/risccisc/">shorter programs that need less memory</a>.
@@ -205,36 +213,37 @@ is that the instruction set mattered less than
 <a href="https://chipsandcheese.com/p/why-x86-doesnt-need-to-die">how much a company could spend on the design</a>.</p>
 <h2 id="microprocessors-notes-1-more-than-one-instruction-per-clock">More than one instruction per clock</h2>
 <p>Four techniques, taken here in order of complexity, raised the work done per clock.
-They were not new to large machines: IBM's System/360 Model 91 had
-<a href="https://en.wikipedia.org/wiki/Tomasulo%27s_algorithm">out-of-order floating-point hardware in 1967</a>.</p>
+They were not all new to large machines: IBM's manual for its System/360 Model 91, with
+copyright dates of 1966 and 1967, describes
+<a href="https://archive.org/download/bitsavers_ibm360funccsA226907236091funcChar_5463652/A22-6907-2_360-91_funcChar_djvu.txt">floating-point hardware that could run independent operations out of order</a>.</p>
 <ol>
 <li><strong>Pipelining</strong> <a href="https://www.lighterra.com/papers/modernmicroprocessors/">starts one instruction before the last has finished</a>,
 so throughput can approach one per clock. The 486 had
-<a href="https://en.wikipedia.org/wiki/I486">five stages</a>.</li>
+<a href="https://www.custompc.com/retro-tech-the-intel-486">five stages</a>.</li>
 <li><strong>Superscalar issue</strong> starts several at once. Writer Jason Patterson names IBM's
 POWER1 as
 <a href="https://www.lighterra.com/papers/modernmicroprocessors/">the first mainstream example</a>.
 Intel's Pentium of
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">March 1993</a> had two
-pipelines, of which
-<a href="https://en.wikipedia.org/wiki/Pentium_(original)">only one accepted every instruction</a>.</li>
+integer pipelines, and
+<a href="https://mark.people.clemson.edu/330/colwell/case_p5.html">complex instructions could use only one of them</a>.</li>
 <li><strong>Branch prediction</strong> guesses which way a jump will go, so the pipelines stay full.
 The Pentium
-<a href="https://en.wikipedia.org/wiki/Pentium_(original)">kept a table of recent branch targets</a>
+<a href="https://mark.people.clemson.edu/330/colwell/case_p5.html">kept a table of branches and their targets</a>
 for this. A <a href="https://www.lighterra.com/papers/modernmicroprocessors/">wrong guess</a>
 wastes the work.</li>
 <li><strong>Out-of-order execution</strong> lets later instructions run while an earlier one waits.
 The Pentium
 <a href="https://www.righto.com/2024/07/pentium-standard-cells.html">still ran strictly in order</a>;
-the <a href="https://en.wikipedia.org/wiki/Pentium_Pro">Pentium Pro of November 1995</a> did not.</li>
+the <a href="https://www.raspberrypi.com/news/90s-retro-tech-intel-pentium-pro-custom-pc-230/">Pentium Pro of November 1995</a> did not.</li>
 </ol>
 <p>The Pentium Pro also answered RISC. It
-<a href="https://en.wikipedia.org/wiki/Pentium_Pro">translated x86 instructions into simpler internal ones</a>,
+<a href="https://www.raspberrypi.com/news/90s-retro-tech-intel-pentium-pro-custom-pc-230/">translated x86 instructions into simpler internal ones</a>,
 called micro-operations, and scheduled those. NexGen
 <a href="https://www.lighterra.com/papers/modernmicroprocessors/">reached the same idea separately</a>.
 Old programs kept working while the core beneath them was replaced.</p>
 <p><strong>The cost:</strong> the new core
-<a href="https://en.wikipedia.org/wiki/Pentium_Pro">handled older 16-bit code poorly</a>. Running
+<a href="https://halfhill.com/byte/1995-9_p6-weakness.html">handled older 16-bit code poorly</a>. Running
 ahead on guesses also left a security problem that became public only in 2018, covered
 below.</p>
 <h2 id="microprocessors-notes-1-64-bit-addresses-and-vector-instructions">64-bit addresses and vector instructions</h2>
@@ -242,43 +251,46 @@ below.</p>
 <a href="https://www.computerworld.com/article/1704794/64-bit-cpus.html">4 GB</a>, too little for
 large servers. Four routes led past it.</p>
 <ul>
-<li><strong>MIPS R4000</strong>, announced on
-<a href="https://en.wikipedia.org/wiki/R4000">1 October 1991</a>,
-<a href="https://en.wikipedia.org/wiki/MIPS_architecture">extended an existing family</a> and
-<a href="https://en.wikipedia.org/wiki/R4000">won a place in servers and workstations</a>.</li>
-<li><strong>DEC Alpha</strong>, from <a href="https://en.wikipedia.org/wiki/DEC_Alpha">November 1992</a>, was
-<a href="https://en.wikipedia.org/wiki/DEC_Alpha">64-bit only</a>. In June 2001
-its later owner, Compaq,
-<a href="https://en.wikipedia.org/wiki/DEC_Alpha">chose Itanium to replace it</a>.</li>
+<li><strong>MIPS R4000</strong>, announced in
+<a href="https://thechipletter.substack.com/p/mips">1991</a>,
+could, its maker said,
+<a href="https://archive.org/download/bitsavers_mipsR4000Pal1992_28498628/R4000_Preliminary_Users_Manual_1992_djvu.txt">run application software written for its earlier processors</a>.
+In January 1992 Silicon Graphics
+<a href="https://techmonitor.ai/?p=258950">launched workstations and servers built on it</a>.</li>
+<li><strong>DEC Alpha</strong>, in computers from
+<a href="https://archive.computerhistory.org/resources/text/DEC/dec.digital_(DEC)_timeline_1957-1997.102630354/64-bit.htm">November 1992</a>,
+was <a href="https://ed-thelen.org/comp-hist/ALPHA-Sites-10.1.1.89.833.htm">64-bit by design, with only a few 32-bit operations</a>.
+By July 2001 its later owner, Compaq,
+<a href="https://www.computerworld.com/article/1338333/compaq-to-kill-off-alpha-line.html">had chosen Itanium to replace it</a>.</li>
 <li><strong>Itanium</strong>, whose first systems
 <a href="https://www.computerworld.com/article/1704794/64-bit-cpus.html">shipped in 2001</a>,
-had <a href="https://en.wikipedia.org/wiki/IA-64">labels in its code telling the hardware what could run side by side</a>.
-Computerworld blamed its slow sales on
+had <a href="https://devblogs.microsoft.com/oldnewthing/20150728-00/?p=90811">labels in its code telling the hardware what could run side by side</a>.
+In 2004 Computerworld blamed its slow sales on
 <a href="https://www.computerworld.com/article/1704794/64-bit-cpus.html">poor support for 32-bit programs</a>.
-Intel set <a href="https://en.wikipedia.org/wiki/Itanium">29 July 2021</a> as the end of shipments.</li>
+Intel set <a href="https://www.techradar.com/news/intel-bids-farewell-to-itanium-processor-family">29 July 2021</a> as the end of shipments.</li>
 <li><strong>AMD64</strong> widened x86 instead of replacing it. It arrived with Opteron in
 <a href="https://www.computerworld.com/article/1704794/64-bit-cpus.html">April 2003</a>,
-<a href="https://en.wikipedia.org/wiki/X86-64">ran 32-bit applications as they were</a>, and
-<a href="https://en.wikipedia.org/wiki/X86-64">doubled the general registers to 16</a>. Intel
-<a href="https://en.wikipedia.org/wiki/X86-64">followed with a Xeon in 2004</a>.</li>
+<a href="https://www.computerworld.com/article/1727179/amd-s-opteron-debuts.html">also ran the 32-bit programs then in use</a>, and
+<a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/x64-architecture">doubled the general registers to 16</a>. Intel
+<a href="https://www.infoworld.com/article/2295244/intel-unwraps-nocona.html">followed with a Xeon in 2004</a>.</li>
 </ul>
 <p>Guess: compatibility decided it. The two routes that carried old software forward
-sold; the one that handled it badly did not.</p>
+were taken up; the one that handled it badly sold slowly.</p>
 <p>Intel's MMX vector instructions of
-<a href="https://pikuma.com/blog/programming-intel-pentium-mmx-simd">1997</a> had a different purpose: speeding up
-<a href="https://pikuma.com/blog/programming-intel-pentium-mmx-simd">multimedia work such as pictures, sound and video</a>.
-They <a href="https://pikuma.com/blog/programming-intel-pentium-mmx-simd">packed several integers into one 64-bit register</a>
+<a href="https://www.intel.com/pressroom/archive/releases/1997/dp010897.htm">1997</a> had a different purpose: speeding up
+<a href="https://archive.org/download/bitsavers_intelMMX24ctureMMXTechnologyDevelopersManualMar199_3007833/243006-001_Intel_Architecture_MMX_Technology_Developers_Manual_Mar1996_djvu.txt">multimedia work such as pictures, sound and video</a>.
+By Intel's manual, they <a href="https://archive.org/download/bitsavers_intelMMX24ctureMMXTechnologyDevelopersManualMar199_3007833/243006-001_Intel_Architecture_MMX_Technology_Developers_Manual_Mar1996_djvu.txt">packed several integers into one 64-bit value</a>
 and worked on them together, a scheme called
-<a href="https://en.wikipedia.org/wiki/MMX_(instruction_set)">single instruction, multiple data (SIMD)</a>.
-MMX <a href="https://pikuma.com/blog/programming-intel-pentium-mmx-simd">saved silicon by borrowing the floating-point unit's registers</a>.
-That also <a href="https://en.wikipedia.org/wiki/MMX_(instruction_set)">kept existing operating systems working</a>,
-but it made <a href="https://en.wikipedia.org/wiki/MMX_(instruction_set)">mixing the two kinds of work awkward</a>.</p>
+<a href="https://archive.org/download/bitsavers_intelMMX24ctureMMXTechnologyDevelopersManualMar199_3007833/243006-001_Intel_Architecture_MMX_Technology_Developers_Manual_Mar1996_djvu.txt">single instruction, multiple data (SIMD)</a>.
+The manual adds that MMX <a href="https://archive.org/download/bitsavers_intelMMX24ctureMMXTechnologyDevelopersManualMar199_3007833/243006-001_Intel_Architecture_MMX_Technology_Developers_Manual_Mar1996_djvu.txt">borrowed the floating-point unit's registers</a>.
+Intel said that <a href="https://archive.org/download/bitsavers_intelMMX24ctureMMXTechnologyDevelopersManualMar199_3007833/243006-001_Intel_Architecture_MMX_Technology_Developers_Manual_Mar1996_djvu.txt">existing operating systems and software would work unchanged</a>,
+but it told programmers <a href="https://archive.org/download/bitsavers_intelMMX24ctureMMXTechnologyDevelopersManualMar199_3007833/243006-001_Intel_Architecture_MMX_Technology_Developers_Manual_Mar1996_djvu.txt">not to interleave the two kinds of instruction</a>.</p>
 <h2 id="microprocessors-notes-1-why-cores-multiplied">Why cores multiplied</h2>
 <p><strong>The limit</strong> was heat. From about 2003, a new process
 <a href="https://spectrum.ieee.org/the-trouble-with-multicore">no longer brought the usual cut in supply voltage</a>,
 so faster clocks meant more power than a package could shed. Intel had expected the
 Pentium 4 design to
-<a href="https://en.wikipedia.org/wiki/Pentium_4">reach 10 GHz</a>. In November 2004 it
+<a href="https://www.internetnews.com/it-management/intel-demos-3-5ghz-pentium-4/">reach 10 GHz</a>. In November 2004 it
 <a href="https://www.computerworld.com/article/1711338/intel-reaches-pentium-4-speed-limit-at-3-8-ghz.html">stopped at 3.8 GHz</a>
 and <a href="https://www.computerworld.com/article/1711338/intel-reaches-pentium-4-speed-limit-at-3-8-ghz.html">dropped the 4 GHz version</a>.</p>
 <p><strong>What changed</strong> was the use of extra transistors. IBM's Power4 had already put
@@ -293,16 +305,16 @@ Pentium D followed in
 gained fully, and their authors had to
 <a href="https://spectrum.ieee.org/the-trouble-with-multicore">share out work and keep the parts in step</a>.</p>
 <h2 id="microprocessors-notes-1-what-phones-contributed">What phones contributed</h2>
-<p>A phone needs <a href="https://en.wikipedia.org/wiki/System_on_a_chip">small parts that use little energy</a>,
+<p>A phone needs <a href="https://technav.ieee.org/topic/system-on-a-chip/">parts that use little energy</a>,
 which favours putting many functions on one chip. An early success, by Arm's own account, was the Arm-based
 <a href="https://newsroom.arm.com/blog/arm-official-history">Nokia 6110</a>. The lasting form is
 the system on a chip (SoC), which joins the processor with
-<a href="https://en.wikipedia.org/wiki/System_on_a_chip">most of a computer's other main parts</a>.</p>
-<p>Phones also spread mixed cores. Arm announced its big.LITTLE scheme in
-<a href="https://en.wikipedia.org/wiki/ARM_big.LITTLE">October 2011</a>. A large core and a small
-one <a href="https://www.cnx-software.com/2011/10/20/arm-unveils-cortex-a7-and-big-little-processing/">share an instruction set</a>,
+<a href="https://technav.ieee.org/topic/system-on-a-chip/">most of a computer's other main parts</a>.</p>
+<p>Cores were mixed as well. Arm announced its big.LITTLE scheme in
+<a href="https://www.electronicdesign.com/microcontrollers/little-core-shares-big-core-architecture">October 2011</a>. A large core and a small
+one <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/combining-large-and-small-compute-engines---arm-cortex-a7">share an instruction set</a>,
 so light work can move to the frugal one. The cost is that an operating system
-<a href="https://en.wikipedia.org/wiki/ARM_big.LITTLE">can no longer treat all cores as equal</a>.</p>
+<a href="https://docs.kernel.org/7.3/scheduler/sched-capacity.html">has to allow for cores of different strength</a>.</p>
 <p>Servers and PCs followed. Amazon announced its Arm-based Graviton server processor on
 <a href="https://aws.amazon.com/about-aws/whats-new/2018/11/introducing-amazon-ec2-a1-instances">26 November 2018</a>.
 Apple's M1, an SoC for Macs announced on
@@ -310,16 +322,16 @@ Apple's M1, an SoC for Macs announced on
 the company's description
 <a href="https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/">four fast and four efficient cores</a>.
 Intel's Alder Lake brought the mix to x86 desktops on
-<a href="https://en.wikipedia.org/wiki/Alder_Lake">4 November 2021</a>, and gave up a feature to
-do it: <a href="https://en.wikipedia.org/wiki/Alder_Lake">512-bit vectors were switched off</a>
+<a href="https://www.intc.com/news-events/press-releases/detail/1506/intel-unveils-12th-gen-intel-core-launches-worlds-best">4 November 2021</a>, and gave up a feature to
+do it: <a href="https://www.agner.org/forum/viewtopic.php?f=1&amp;t=79">512-bit vectors were switched off</a>
 because the small cores lacked them.</p>
 <h2 id="microprocessors-notes-1-chiplets-stacks-and-accelerators">Chiplets, stacks and accelerators</h2>
 <p><strong>Chiplets</strong> are
 <a href="https://technav.ieee.org/topic/chiplets/">dies designed to work together in one package</a>.
 <a href="https://technav.ieee.org/topic/chiplets/">Big dies fail more often than small ones</a>,
 because each extra square millimetre is another place for a flaw. AMD's first Epyc server processor, of
-<a href="https://en.wikipedia.org/wiki/Epyc">June 2017</a>, used
-<a href="https://en.wikipedia.org/wiki/Epyc">four dies of up to eight cores</a>. AMD estimated that
+<a href="https://ir.amd.com/news-events/press-releases/detail/773/amd-epyc-datacenter-processor-launches-with-record-setting-performance-optimized-platforms-and-global-server-ecosystem-support">June 2017</a>, used
+<a href="https://hexus.net/tech/news/cpu/107080-amd-epyc-7000-series-cpus-released-take-fight-intel-xeons/?page=2">four dies of up to eight cores</a>. AMD estimated that
 this was <a href="https://www.pcgameshardware.de/AMD-Zen-Architektur-261795/News/Ryzen-Threadripper-Epyc-Multi-Die-Kosten-1250731/">41% cheaper than one 32-core die</a>.
 The price, again by AMD's estimate, was extra silicon for links and repeated logic:
 <a href="https://www.pcgameshardware.de/AMD-Zen-Architektur-261795/News/Ryzen-Threadripper-Epyc-Multi-Die-Kosten-1250731/">852 mm² in total, where one large die would need about 777 mm²</a>.</p>
@@ -358,7 +370,7 @@ Elsewhere it could be mild: a Kaby Lake Core i7 machine
 <a href="https://fortune.com/2018/03/15/intel-chips-spectre-meltdown-hardware">kept over 90% of its speed in most of the programs tested</a>.
 In March 2018 Intel said it was
 <a href="https://fortune.com/2018/03/15/intel-chips-spectre-meltdown-hardware">building protection into new silicon</a>,
-but <a href="https://en.wikipedia.org/wiki/Meltdown_(security_vulnerability)">one Spectre variant was left to software</a>.
+but <a href="https://www.macrumors.com/2018/03/15/intel-8th-gen-processors-spectre-meltdown-fix">one Spectre variant was left to software</a>.
 Guess: the lasting change is that side effects of speculation now count as part of a
 design's correctness, not only its speed.</p>
 <h2 id="microprocessors-notes-1-risc-v-an-instruction-set-nobody-has-to-buy">RISC-V: an instruction set nobody has to buy</h2>
@@ -374,6 +386,8 @@ answer is a profile, a fixed list of features that software can count on. The RV
 profile was ratified in
 <a href="https://riscv.org/blog/risc-v-announces-ratification-of-the-rva23-profile-standard/">October 2024</a>
 and <a href="https://riscv.org/blog/risc-v-announces-ratification-of-the-rva23-profile-standard/">requires vector and virtual-machine support</a>.</p>
+<p>At least one chip is reported to meet that profile: SpacemiT's K3, by
+<a href="https://linuxgizmos.com/spacemit-k3-integrates-8-core-risc-v-cpu-cluster-and-60-tops-ai-engine/">a trade report of May 2026</a>.</p>
 <h2 id="microprocessors-notes-1-what-is-on-sale-now">What is on sale now</h2>
 <p>As of December 2026. &quot;Process&quot; is the maker's name for it, not a measured size. Cells
 that link to a maker's own page give what that company says. &quot;Not found&quot; means that no
@@ -393,23 +407,23 @@ business customers have begun; &quot;on sale&quot; means that anyone can buy it.
 <tbody>
 <tr>
 <td>Desktop: AMD Ryzen 9 9950X3D2</td>
-<td><a href="https://en.wikipedia.org/wiki/Zen_5">x86-64</a></td>
+<td><a href="https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html">x86-64</a></td>
 <td><a href="https://www.servethehome.com/amd-ryzen-9-9950x3d2-dual-edition-review-going-a-bit-higher/">16</a></td>
-<td><a href="https://en.wikipedia.org/wiki/Zen_5">TSMC N4X; N6 for I/O</a></td>
-<td><a href="https://en.wikipedia.org/wiki/Zen_5">Several: two core dies and an I/O die</a>, with <a href="https://www.storagereview.com/review/amd-ryzen-9-9950x3d2-dual-edition-review-3d-v-cache-on-both-ccds">cache stacked on both core dies</a></td>
+<td><a href="https://www.back2gaming.com/review/amd-ryzen-9-9950x3d2-dual-edition/">TSMC 4 nm; 6 nm for I/O</a></td>
+<td><a href="https://www.servethehome.com/amd-ryzen-9-9950x3d2-dual-edition-review-going-a-bit-higher/">Several: two core dies and an I/O die</a>, with <a href="https://www.storagereview.com/review/amd-ryzen-9-9950x3d2-dual-edition-review-3d-v-cache-on-both-ccds">cache stacked on both core dies</a></td>
 <td>On sale from <a href="https://www.corsair.com/us/en/explorer/gamer/gaming-pcs/amd-ryzen-9-9950x3d2-dual-edition-everything-you-need-to-know/">22 April 2026</a></td>
 </tr>
 <tr>
 <td>Laptop: Intel Core Ultra Series 3</td>
-<td><a href="https://en.wikipedia.org/wiki/Panther_Lake_(microprocessor)">x86-64</a></td>
-<td><a href="https://en.wikipedia.org/wiki/Panther_Lake_(microprocessor)">Up to 16</a></td>
+<td><a href="https://www.servethehome.com/intel-launches-core-ultra-series-3-mobile-processors-panther-lake-roars-to-life/">x86</a>, <a href="https://www.intel.com/content/www/us/en/products/sku/245526/intel-core-ultra-x9-processor-388h-18m-cache-up-to-5-10-ghz/specifications.html">64-bit</a></td>
+<td><a href="https://www.servethehome.com/intel-launches-core-ultra-series-3-mobile-processors-panther-lake-roars-to-life/">Up to 16</a></td>
 <td><a href="https://www.servethehome.com/intel-launches-core-ultra-series-3-mobile-processors-panther-lake-roars-to-life/">Intel 18A for the compute die</a></td>
 <td><a href="https://www.servethehome.com/intel-launches-core-ultra-series-3-mobile-processors-panther-lake-roars-to-life/">Several: three main dies</a></td>
 <td>On sale from <a href="https://www.servethehome.com/intel-launches-core-ultra-series-3-mobile-processors-panther-lake-roars-to-life/">27 January 2026</a></td>
 </tr>
 <tr>
 <td>Laptop: Apple M6</td>
-<td><a href="https://en.wikipedia.org/wiki/Apple_M6">Arm</a></td>
+<td><a href="https://www.notebookcheck.net/Apple-M6-Processor-Benchmarks-and-Specs.1400249.0.html">Arm</a></td>
 <td><a href="https://apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute">12</a></td>
 <td><a href="https://apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute">2 nm</a></td>
 <td><a href="https://www.cultofmac.com/buying-guides/apple-m6-vs-m5-pro">One</a></td>
@@ -417,15 +431,15 @@ business customers have begun; &quot;on sale&quot; means that anyone can buy it.
 </tr>
 <tr>
 <td>Server: AMD EPYC 9006 &quot;Venice&quot;</td>
-<td><a href="https://en.wikipedia.org/wiki/Epyc">x86-64</a></td>
+<td><a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">x86</a></td>
 <td><a href="https://www.storagereview.com/news/amd-6th-gen-epyc-venice-256-cores-1-6tb-s-and-the-first-pcie-gen-6-server-cpu">Up to 256</a></td>
 <td><a href="https://www.servethehome.com/amd-takes-the-lid-off-of-next-gen-epyc-9006-venice-as-zen-6-comes-to-servers/">TSMC 2 nm</a>; <a href="https://www.servethehome.com/amd-takes-the-lid-off-of-next-gen-epyc-9006-venice-as-zen-6-comes-to-servers/">6 nm for I/O</a></td>
 <td><a href="https://www.servethehome.com/amd-takes-the-lid-off-of-next-gen-epyc-9006-venice-as-zen-6-comes-to-servers/">Several: eight core dies and two I/O dies in the example AMD has shown</a></td>
-<td>Shipping since <a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">10 November 2026</a>; <a href="https://www.storagereview.com/news/amd-6th-gen-epyc-venice-256-cores-1-6tb-s-and-the-first-pcie-gen-6-server-cpu">some models due in 2027</a></td>
+<td>Shipping since <a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">10 November 2026</a>, says AMD; <a href="https://www.storagereview.com/news/amd-6th-gen-epyc-venice-256-cores-1-6tb-s-and-the-first-pcie-gen-6-server-cpu">some models due in 2027</a></td>
 </tr>
 <tr>
 <td>Server: Intel Xeon 6+</td>
-<td><a href="https://en.wikipedia.org/wiki/Clearwater_Forest">x86-64</a></td>
+<td><a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">x86</a></td>
 <td><a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">Up to 288</a></td>
 <td><a href="https://wccftech.com/intel-18a-clearwater-forest-xeon-6-cpus-288-cores-launched-beats-top-amd-epyc-in-perf-efficiency/">Intel 18A for the compute dies</a>; <a href="https://wccftech.com/intel-18a-clearwater-forest-xeon-6-cpus-288-cores-launched-beats-top-amd-epyc-in-perf-efficiency/">Intel 3 for the base dies</a>; <a href="https://wccftech.com/intel-18a-clearwater-forest-xeon-6-cpus-288-cores-launched-beats-top-amd-epyc-in-perf-efficiency/">Intel 7 for I/O</a></td>
 <td><a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">Several: 12 compute, three base and two I/O dies</a></td>
@@ -433,19 +447,19 @@ business customers have begun; &quot;on sale&quot; means that anyone can buy it.
 </tr>
 <tr>
 <td>Phone: Apple A20 Pro</td>
-<td><a href="https://en.wikipedia.org/wiki/Apple_A20">Arm</a></td>
+<td><a href="https://www.notebookcheck.net/Apple-A20-Pro-Processor-Benchmarks-and-Specs.1396010.0.html">Arm</a></td>
 <td><a href="https://apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/">6</a></td>
 <td><a href="https://apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/">2 nm</a></td>
 <td>Not found</td>
-<td>On sale in the iPhone 18 Pro since <a href="https://en.wikipedia.org/wiki/Apple_A20">18 September 2026</a></td>
+<td>On sale in the iPhone 18 Pro from <a href="https://apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/">18 September 2026</a></td>
 </tr>
 <tr>
 <td>RISC-V: SpacemiT K3</td>
-<td><a href="https://www.cnx-software.com/2026/05/11/rva23-pico-itx-sbc-spacemit-k3-octa-core-risc-v-ai-soc-up-to-32gb-ram-256gb-ufs/">RISC-V, RVA23</a></td>
+<td><a href="https://linuxgizmos.com/spacemit-k3-integrates-8-core-risc-v-cpu-cluster-and-60-tops-ai-engine/">RISC-V, RVA23</a></td>
 <td><a href="https://linuxgizmos.com/spacemit-k3-integrates-8-core-risc-v-cpu-cluster-and-60-tops-ai-engine/">8, plus 8 for AI</a></td>
 <td>Not found</td>
 <td>Not found</td>
-<td>Sold on small boards since <a href="https://www.cnx-software.com/2026/05/11/rva23-pico-itx-sbc-spacemit-k3-octa-core-risc-v-ai-soc-up-to-32gb-ram-256gb-ufs/">May 2026</a>, <a href="https://linuxgizmos.com/milk-v-jupiter2-brings-spacemit-k3-risc-v-platform-to-pico-itx-form-factor/">partly as pre-orders</a></td>
+<td><a href="https://linuxgizmos.com/milk-v-jupiter2-brings-spacemit-k3-risc-v-platform-to-pico-itx-form-factor/">Open for pre-order on a small board, May 2026</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -472,7 +486,7 @@ processes, sold as 18A or 2 nm, appear in laptops, phones and servers alike.</p>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">November 1971</a></td>
 <td><a href="https://www.guinnessworldrecords.com/world-records/first-microprocessor">4-bit</a></td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">2,300</a></td>
-<td><a href="https://en.wikipedia.org/wiki/Intel_4004">740 kHz</a>, <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">108 kHz</a> or <a href="https://www.intel.com/pressroom/kits/quickrefyr.htm">400 kHz</a>; sources differ</td>
+<td><a href="https://elektormagazine.com/articles/the-birth-of-the-microprocessor-intel-4004">740 kHz</a>, <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">108 kHz</a> or <a href="https://www.intel.com/pressroom/kits/quickrefyr.htm">400 kHz</a>; sources differ</td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">10 µm</a></td>
 </tr>
 <tr>
@@ -480,7 +494,7 @@ processes, sold as 18A or 2 nm, appear in laptops, phones and servers alike.</p>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">June 1978</a></td>
 <td><a href="https://www.righto.com/2020/06/a-look-at-die-of-8086-processor.html">16-bit</a></td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">29,000</a></td>
-<td><a href="https://en.wikipedia.org/wiki/Intel_8086">5 MHz</a></td>
+<td><a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-8086.html">5 MHz</a></td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">3 µm</a></td>
 </tr>
 <tr>
@@ -488,7 +502,7 @@ processes, sold as 18A or 2 nm, appear in laptops, phones and servers alike.</p>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">October 1985</a></td>
 <td><a href="https://www.righto.com/2023/10/intel-386-die-versions.html">32-bit</a></td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">275,000</a></td>
-<td>Intel's 1986 guide gives <a href="https://archive.org/stream/bitsavers_intel80386ontothe80386Apr86_12904120/231746-001_Introduction_to_the_80386_Apr86_djvu.txt">12.5 or 16 MHz for the first versions</a>; Wikipedia gives <a href="https://en.wikipedia.org/wiki/I386">12.5 MHz</a></td>
+<td>Intel's 1986 guide gives <a href="https://archive.org/stream/bitsavers_intel80386ontothe80386Apr86_12904120/231746-001_Introduction_to_the_80386_Apr86_djvu.txt">12.5 or 16 MHz for the first versions</a>; Heise says some early batches managed only <a href="https://heise.de/-10778053">about 12 MHz</a></td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">1.5 µm</a></td>
 </tr>
 <tr>
@@ -502,15 +516,15 @@ processes, sold as 18A or 2 nm, appear in laptops, phones and servers alike.</p>
 <tr>
 <td>Intel Pentium 4</td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">November 2000</a></td>
-<td><a href="https://en.wikipedia.org/wiki/Pentium_4">32-bit</a></td>
+<td><a href="https://www.intel.com/pressroom/archive/releases/2000/dp112000.htm">32-bit</a> at launch</td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">42 million</a></td>
 <td><a href="https://www.intel.com/pressroom/kits/quickrefyr.htm">1.4 and 1.5 GHz</a></td>
 <td><a href="https://www.intel.com/pressroom/kits/quickreffam.htm">0.18 µm</a></td>
 </tr>
 <tr>
 <td>AMD EPYC 9006 family</td>
-<td><a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">November 2026</a> (SP7 socket)</td>
-<td><a href="https://en.wikipedia.org/wiki/Epyc">64-bit</a></td>
+<td><a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">November 2026</a> (SP7 socket), says AMD</td>
+<td><a href="https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html">64-bit</a></td>
 <td><a href="https://wccftech.com/amd-epyc-venice-cpus-256-zen-6-cores-203b-transistors-over-5-ghz-stomp-nvidia-vera/">up to 203 billion, press figure</a></td>
 <td><a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">up to 5.3 GHz boost</a>, fastest model</td>
 <td><a href="https://www.servethehome.com/amd-takes-the-lid-off-of-next-gen-epyc-9006-venice-as-zen-6-comes-to-servers/">2 nm for the core dies</a></td>
@@ -520,7 +534,7 @@ processes, sold as 18A or 2 nm, appear in laptops, phones and servers alike.</p>
 <p>The 4004's clock is disputed. Intel's own two lists disagree, with
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">108 kHz</a> in one and
 <a href="https://www.intel.com/pressroom/kits/quickrefyr.htm">400 kHz</a> in the other, while
-Wikipedia gives <a href="https://en.wikipedia.org/wiki/Intel_4004">740 kHz as the maximum</a>.</p>
+Elektor magazine gives <a href="https://elektormagazine.com/articles/the-birth-of-the-microprocessor-intel-4004">740 kHz as the maximum</a>.</p>
 <p>Guess, worked out from the figures in this section: transistor count rose at every step,
 although the latest total is spread over several dies. Clock speed grew at every step too, but the pace fell off. Clock speed rose
 about 300 times between the 8086 and the first Pentium 4. Desktop chips then went from
@@ -529,7 +543,7 @@ the 3.8 GHz of November 2004 to
 a gain of only about 63% in 19 years. Word size
 settled at 64 bits. Cores, special-purpose blocks and closer memory took over from
 clock speed, and the first two ask more of software than a faster clock did.</p>
-<p>Looked up 23 December 2026.</p>
+<p>Looked up 23 and 24 December 2026.</p>
 <nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="microprocessors-read-1.html">Back to the short read</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
