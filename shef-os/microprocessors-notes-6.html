@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How chips are made | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A chip is often the work of several companies. One designs it, another turns the design into patterned wafers, and a third may package and test it.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="How chips are made"><meta property="og:description" content="A chip is often the work of several companies. One designs it, another turns the design into patterned wafers, and a third may package and test it."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-6.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-6.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><p><a href="index.html#research">Microprocessors and microcontrollers</a></p><h1>How chips are made</h1><p class="facts">Full notes, about 21 minutes. "Guess" marks the researcher's own conclusion.</p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-6-who-does-which-part">Who does which part</a></li><li><a href="#microprocessors-notes-6-step-1-hand-over-the-design-and-make-the-masks">Step 1: Hand over the design and make the masks</a></li><li><a href="#microprocessors-notes-6-step-2-turn-sand-into-a-wafer">Step 2: Turn sand into a wafer</a></li><li><a href="#microprocessors-notes-6-step-3-repeat-a-short-list-of-operations">Step 3: Repeat a short list of operations</a></li><li><a href="#microprocessors-notes-6-step-4-print-features-finer-than-the-wavelength">Step 4: Print features finer than the wavelength</a></li><li><a href="#microprocessors-notes-6-step-5-build-the-transistors">Step 5: Build the transistors</a></li><li><a href="#microprocessors-notes-6-step-6-add-contacts-and-wiring">Step 6: Add contacts and wiring</a></li><li><a href="#microprocessors-notes-6-step-7-watch-defects-yield-and-time">Step 7: Watch defects, yield and time</a></li><li><a href="#microprocessors-notes-6-step-8-test-the-wafer-cut-it-and-sort-the-dies">Step 8: Test the wafer, cut it and sort the dies</a></li><li><a href="#microprocessors-notes-6-step-9-package-the-dies">Step 9: Package the dies</a></li><li><a href="#microprocessors-notes-6-step-10-test-the-finished-part">Step 10: Test the finished part</a></li><li><a href="#microprocessors-notes-6-where-microcontrollers-differ">Where microcontrollers differ</a></li><li><a href="#microprocessors-notes-6-what-it-costs-in-money-energy-and-water">What it costs in money, energy and water</a></li></ol></details></aside><article><p><strong>In short:</strong> A chip is often the work of several companies. One designs it, another turns
+the design into patterned wafers, and a third may package and test it. The factory works
+through a short list of operations again and again: add a film, print a pattern, etch,
+implant, polish, clean and measure. Transistors come first, then contacts and wiring.
+Good dies are cut out, packaged and tested again. An advanced chip can need more than
+1,000 steps, and queues account for much of the time. Microcontrollers follow the same
+route, but flash memory and analogue circuits can hold them on older processes.</p>
+<h2 id="microprocessors-notes-6-who-does-which-part">Who does which part</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Kind of company</th>
+<th>Its role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrated device maker (IDM)</td>
+<td><a href="https://www.everycrsreport.com/reports/R47508.html">Takes its own chips all the way from design to sale</a></td>
+</tr>
+<tr>
+<td>Fabless company</td>
+<td><a href="https://www.everycrsreport.com/reports/R47508.html">Designs chips and hires others to make them</a></td>
+</tr>
+<tr>
+<td>Foundry</td>
+<td><a href="https://www.everycrsreport.com/reports/R47508.html">Makes chips that other companies designed</a></td>
+</tr>
+<tr>
+<td>Pure-play foundry</td>
+<td><a href="https://www.everycrsreport.com/reports/R47508.html">Has no chips of its own to sell</a></td>
+</tr>
+<tr>
+<td>Outsourced assembly and test company (OSAT)</td>
+<td><a href="https://www.everycrsreport.com/reports/R47508.html">Packages and tests chips under contract</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The roles overlap. Suppliers of analogue chips, for example, use
+<a href="https://www.everycrsreport.com/reports/R47508.html">outside foundries as well as their own lines</a>.
+Some designers are not chip companies at all: a 2020 report for the US Congress gives
+<a href="https://www.everycrsreport.com/reports/R46581.html">Apple as an example</a>.</p>
+<p><strong>Newcomers needed another way in.</strong> Some chip companies started
+<a href="https://www.everycrsreport.com/reports/R46581.html">buying in their fabrication in the 1980s</a>.
+IEEE Spectrum described in 2011 how badly small design firms had been placed before there
+were foundries. They depended on big chipmakers, and their orders
+<a href="https://spectrum.ieee.org/morris-chang-foundry-father">waited for idle capacity</a>. The price
+<a href="https://spectrum.ieee.org/morris-chang-foundry-father">often included the design itself</a>, so a
+success could bring <a href="https://spectrum.ieee.org/morris-chang-foundry-father">a rival made by the supplier</a>.
+The alternative was to build. Even later that was dear: for the chip company Marvell, which
+started in 1995, factories would have cost
+<a href="https://spectrum.ieee.org/morris-chang-foundry-father">$100 million</a>, said its head
+of manufacturing, Roawen Chen.</p>
+<p>Taiwan Semiconductor Manufacturing Company (TSMC), founded in 1987, says that it chose to
+<a href="https://www.tsmc.com/english/aboutTSMC">make its customers' products and nothing else</a>.</p>
+<p>The ten steps below run from design hand-over to final test. Steps 3, 4 and 7 are not
+single events. They recur throughout steps 5 and 6.</p>
+<h2 id="microprocessors-notes-6-step-1-hand-over-the-design-and-make-the-masks">Step 1: Hand over the design and make the masks</h2>
+<p><strong>The foundry speaks first.</strong> Its process design kit (PDK) is a set of files that tells
+designers <a href="https://semiengineering.com/a-guide-to-advanced-process-design-kits">what the process can build</a>.
+It includes <a href="https://semiengineering.com/a-guide-to-advanced-process-design-kits">layout rules and circuit models of the transistors</a>.
+Kits are generally not interchangeable, as each is <a href="https://semiengineering.com/a-guide-to-advanced-process-design-kits">written for one foundry's technology</a>.
+Anyone can read the kit that Google and the foundry SkyWater publish for
+<a href="https://www.github.com/google/skywater-pdk">SkyWater's SKY130 process</a>. As of December 2026
+its owners still call it
+<a href="https://www.github.com/google/skywater-pdk">an alpha release that is not meant for production</a>.</p>
+<p><strong>The designer answers with a layout.</strong> In a TSMC patent, mask preparation can start
+when
+<a href="https://patents.google.com/patent/US7571421">a design house supplies a file in the GDSII format</a>.
+The shapes in it are then altered on purpose, which is called optical proximity correction.
+Lines may <a href="https://patents.google.com/patent/US7571421">change in width or at their ends, and extra &quot;scattering bars&quot; may be added</a>.
+Guess: the aim is that the shape on the wafer, and not the one on the mask, matches the
+drawing. Software next
+<a href="https://patents.google.com/patent/US7571421">breaks the result into polygons or similar pieces</a>
+and passes it to <a href="https://patents.google.com/patent/US7571421">the mask writer</a>.</p>
+<p><strong>A mask</strong> works rather like the negative of a photograph:
+<a href="https://semiengineering.com/next-gen-mask-writer-race-begins">chips are copied from it</a>. Each
+finished mask is
+<a href="https://semiengineering.com/next-gen-mask-writer-race-begins">checked for flaws</a>. The pattern is
+<a href="https://semiengineering.com/next-gen-mask-writer-race-begins">drawn by an electron beam</a>. In masks
+for ordinary light it lies in
+<a href="https://semiengineering.com/next-gen-mask-writer-race-begins">a chrome film on glass</a>.
+Writing is slow. An industry survey reported in 2017 found
+<a href="https://semiengineering.com/next-gen-mask-writer-race-begins">6.8 hours for the average mask</a>
+and <a href="https://semiengineering.com/next-gen-mask-writer-race-begins">14 to 60 hours for the slowest of the complex ones</a>.</p>
+<p>Masks for extreme ultraviolet (EUV) light are different. They reflect,
+using a stack of thin molybdenum and silicon films,
+<a href="https://patents.google.com/patent/US7935460">40 pairs in one patent's example</a>.
+Bryan Kasprowicz of the mask maker Photronics said in 2019 that a bump or pit in that stack
+<a href="https://semiengineering.com/inspecting-patterning-euv-masks">escapes any inspection that uses another wavelength</a>.</p>
+<h2 id="microprocessors-notes-6-step-2-turn-sand-into-a-wafer">Step 2: Turn sand into a wafer</h2>
+<p>Quartz sand is <a href="https://www.mks.com/n/silicon-wafer-production">stripped of its oxygen by carbon in an arc furnace</a>.
+What comes out is <a href="https://www.mks.com/n/silicon-wafer-production">about 98% silicon</a>, which is
+<a href="https://www.mks.com/n/silicon-wafer-production">too dirty for electronics</a>. It is
+therefore turned into trichlorosilane, a compound that can be cleaned until its main
+impurities are <a href="https://www.mks.com/n/silicon-wafer-production">a few parts per billion</a>.
+A reactor fed with this and hydrogen
+<a href="https://www.mks.com/n/silicon-wafer-production">gives solid polysilicon</a>.</p>
+<p>In the Czochralski method, polysilicon is melted, which takes
+<a href="https://www.ioffe.ru/SVA/NSM/Semicond/Si/thermal.html">a little over 1,400 °C</a>. A seed crystal,
+<a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">typically about 5 mm across</a>, is
+raised out of the melt by
+<a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">a few centimetres an hour</a>, and
+new crystal grows on it. The <a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">diameter</a>
+is controlled by the speed of the pull. The quartz pot that holds the melt adds oxygen to the
+crystal, <a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">as a rule about 20 parts per million</a>.</p>
+<p>The crystal is then
+<a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">sliced with steel wire or a diamond blade</a>.
+Each slice usually has its <a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">edge rounded</a>.
+Lapping typically makes the faces
+<a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">flat to better than 2.5 µm</a>, and
+<a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">acid takes off the damaged skin</a>.
+Polishing brings <a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">one side to a mirror finish</a>.
+The result is typically
+<a href="https://www.everycrsreport.com/reports/R47508.html">about 8 or 12 inches wide</a>, or roughly
+200 or 300 mm.</p>
+<p>Some wafers get one more layer of silicon, grown so that it
+<a href="https://patents.google.com/patent/US8372298">continues the crystal below it</a>. This is
+epitaxy. A patent of the wafer maker Siltronic lists
+<a href="https://patents.google.com/patent/US8372298">fewer defects and better protection against latch-up</a>
+among its benefits.</p>
+<h2 id="microprocessors-notes-6-step-3-repeat-a-short-list-of-operations">Step 3: Repeat a short list of operations</h2>
+<p>A chip has <a href="https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps">dozens of layers</a>,
+and goes through steps like these
+<a href="https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps">hundreds of times</a>.</p>
+<ul>
+<li><strong>Deposit.</strong> In chemical vapour deposition, the film
+<a href="https://www.mks.com/n/thin-film-deposition-overview">forms by a reaction on the wafer's surface</a>.
+Physical vapour deposition <a href="https://www.mks.com/n/thin-film-deposition-overview">evaporates or sputters the material</a>
+instead. Atomic layer deposition
+<a href="https://www.mks.com/n/thin-film-deposition-overview">splits the reaction into steps</a>, so that
+the film <a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">thickens by single atomic layers</a>.</li>
+<li><strong>Print.</strong> The wafer is coated with
+<a href="https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps">a light-sensitive resist</a>.
+In the general recipe that the equipment maker Newport gives, a mask pattern
+<a href="https://www.newport.com/n/photolithography-overview">four to five times larger</a> than the
+final one is projected onto it, and
+<a href="https://www.newport.com/n/photolithography-overview">a developer brings the pattern out</a>.</li>
+<li><strong>Etch.</strong> Wet chemicals <a href="https://www.mks.com/n/etch-overview">eat sideways as well as down</a>.
+Dry methods can gain direction from
+<a href="https://www.mks.com/n/etch-overview">ions that an electric field drives at the wafer</a>.</li>
+<li><strong>Implant and anneal.</strong> Firing ions into silicon is
+<a href="https://www.mks.com/n/ion-implantation">the main way to dope it</a>. The depth
+<a href="https://www.mks.com/n/ion-implantation">depends on their energy and angle</a>. Heat must then
+<a href="https://www.mks.com/n/thermal-annealing">make the dopants active and heal the crystal</a>, but
+too long at heat <a href="https://www.mks.com/n/thermal-annealing">makes them drift</a>. That is why
+<a href="https://www.mks.com/n/thermal-annealing">20 seconds or less at 1,050 °C</a> can be better than
+<a href="https://www.mks.com/n/thermal-annealing">30 minutes at 900 °C</a>.</li>
+<li><strong>Polish.</strong> Printing tools stay sharp over
+<a href="https://technav.ieee.org/topic/planarization/">only a limited range of heights</a>, so a wafer left
+uneven by earlier steps must be levelled by chemical-mechanical polishing (CMP), with a slurry that holds
+<a href="https://technav.ieee.org/topic/planarization/">an abrasive, typically silica or ceria</a>.</li>
+<li><strong>Clean.</strong> Dirt left on a wafer can <a href="https://www.mks.com/c/wafer-and-chamber-cleaning">upset the finished circuits</a>.
+In the RCA process, <a href="https://technav.ieee.org/topic/surface-cleaning/">published in 1970</a>,
+one bath deals with <a href="https://technav.ieee.org/topic/surface-cleaning/">organic films and particles</a>
+and another with <a href="https://technav.ieee.org/topic/surface-cleaning/">metals</a>.</li>
+<li><strong>Measure.</strong> Overlay is
+<a href="https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning/">how well one layer lines up with the layer beneath</a>.
+Factories check it
+<a href="https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning/">as soon as the resist pattern exists</a>,
+when a bad wafer
+<a href="https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning/">can still be printed again</a>.
+On leading processes, a 2022 report put the tolerance at
+<a href="https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning/">no more than a few nanometres</a>.</li>
+</ul>
+<h2 id="microprocessors-notes-6-step-4-print-features-finer-than-the-wavelength">Step 4: Print features finer than the wavelength</h2>
+<p>Resolution follows <a href="https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion">a short formula: k1 × wavelength ÷ numerical aperture</a>.
+The numerical aperture (NA) says
+<a href="https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion">how much light the optics gather</a>.
+The factor k1 stands for the rest of the process and
+<a href="https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion">cannot fall below 0.25</a>.
+All resolutions and limits in this step are widths of a line. &quot;7 nm&quot; and the like
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">name processes, not sizes</a>. The pitch,
+from one line to the next, is
+<a href="https://www.imec-int.com/en/articles/high-na-euvl-next-major-step-lithography">twice as large</a>
+when lines and gaps are equal.</p>
+<p><strong>More aperture.</strong> Argon-fluoride lasers give
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">193 nm light</a>.
+Immersion tools put
+<a href="https://www.asml.com/en/news/stories/2023/how-immersion-lithography-saved-moores-law">water between the lens and the wafer</a>,
+and ASML, which makes them, reaches an NA of
+<a href="https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors">1.35</a> that
+way. Guess: by the formula, the limit is then about 36 nm. ASML quotes
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">38 nm</a>, a fifth of
+the wavelength.</p>
+<p><strong>More steps.</strong> Beyond that, one exposure is not enough. In self-aligned double patterning,
+a film is deposited over a printed line and etched, so that it survives as
+<a href="https://semiengineering.com/self-aligned-double-patterning-part-deux/">a spacer on each side</a>.
+One line <a href="https://semiengineering.com/self-aligned-double-patterning-part-deux/">has become two</a>.
+By a 2016 account, immersion printing at 7 nm splits a pattern in four,
+<a href="https://semiengineering.com/multi-patterning-problems-grow/">twice as many parts as at 16 and 14 nm</a>.</p>
+<p><strong>A shorter wavelength.</strong> EUV light has a wavelength of
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">13.5 nm</a>. ASML says
+that its source makes it from
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">tin droplets some 25 µm wide</a>.
+One laser pulse <a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">flattens a droplet</a>, and a stronger one
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">turns it into glowing plasma</a>,
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">50,000 times a second</a>.
+Lenses <a href="https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors">would swallow this light</a>,
+so the optics are <a href="https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors">mirrors in a vacuum</a>.
+The gain is that fine layers no longer need
+<a href="https://technav.ieee.org/topic/extreme-ultraviolet-lithography/">a long chain of immersion steps</a>.</p>
+<p><strong>What EUV did not cure.</strong> ASML gives its machines with an NA of 0.33 a resolution of
+<a href="https://www.asml.com/en/products/euv-lithography-systems">13 nm</a>.
+In 2019 the research centre imec put the practical limit of a single exposure higher, at
+<a href="https://imec-int.com/en/imec-magazine/imec-magazine-june-2019/euv-lithography-weighing-the-options-for-future-logic-and-memory-applications">15 to 16 nm</a>,
+and named <a href="https://imec-int.com/en/imec-magazine/imec-magazine-june-2019/euv-lithography-weighing-the-options-for-future-logic-and-memory-applications">random failures as a cause</a>.
+An equal dose of EUV holds
+<a href="https://semiengineering.com/finding-predicting-euv-stochastic-defects">a fourteenth as many photons as 193 nm light</a>,
+so chance matters more. Some lines come out with gaps, and
+<a href="https://www.imec-int.com/en/articles/high-na-euvl-next-major-step-lithography">some contacts do not open</a>.
+A stronger dose helps, but
+<a href="https://semiengineering.com/finding-predicting-euv-stochastic-defects">slows the machine</a>.
+<a href="https://semiengineering.com/finding-predicting-euv-stochastic-defects">Better resists and processes</a>
+have eased the problem too.</p>
+<p><strong>High-NA EUV</strong> machines, by ASML's figures, have an NA of
+<a href="https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors">0.55</a> and a
+resolution of <a href="https://www.asml.com/en/products/euv-lithography-systems">8 nm</a>.
+Their optics shrink the mask
+<a href="https://www.imec-int.com/en/articles/high-na-euvl-next-major-step-lithography">four times in one direction and eight in the other</a>.
+With a standard mask, that
+<a href="https://www.imec-int.com/en/articles/high-na-euvl-next-major-step-lithography">halves the area printed at once</a>,
+so a large die must be
+<a href="https://semiengineering.com/high-na-euv-up-in-stitches/">stitched together from two exposures</a>.
+TSMC and ASML announced a move to larger masks, which avoid this, in
+<a href="https://semiengineering.com/high-na-euv-up-in-stitches/">September 2026</a>.</p>
+<p>In July 2026 ASML said Intel was using High-NA in volume production, for
+<a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips?type=News">certain layers of some Core Ultra Series 3 chips</a>.
+Intel <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html">confirmed this in September</a>.
+ASML says the older EUV machines are
+<a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips?type=News">qualified for the same layers</a>.</p>
+<h2 id="microprocessors-notes-6-step-5-build-the-transistors">Step 5: Build the transistors</h2>
+<p>This part is called the front end of line. The order follows
+<a href="https://patents.google.com/patent/US11862638B2/en">one TSMC patent on a FinFET</a>.</p>
+<ul>
+<li>Trenches are cut so that <a href="https://patents.google.com/patent/US11862638B2/en">fins of silicon stand between them</a>,
+and <a href="https://patents.google.com/patent/US11862638B2/en">insulation goes in between the fins</a>.</li>
+<li>A <a href="https://patents.google.com/patent/US11862638B2/en">stand-in gate</a> is laid across the
+future channels, with <a href="https://patents.google.com/patent/US11862638B2/en">insulating spacers on its walls</a>.</li>
+<li>The source and drain are <a href="https://patents.google.com/patent/US11862638B2/en">grown as crystal in the fins</a>
+and <a href="https://patents.google.com/patent/US11862638B2/en">covered with insulator</a>.</li>
+<li>The stand-in is <a href="https://patents.google.com/patent/US11862638B2/en">etched away</a>. A
+<a href="https://patents.google.com/patent/US11862638B2/en">gate insulator and then the real electrode</a>
+take its place.</li>
+</ul>
+<p>Why build a gate only to remove it? In the order that used to be normal, the gate is
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">already there when source and drain are doped</a>,
+so it must survive the anneal. Polysilicon can, but
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">some metals may not</a>.
+Intel's engineers therefore chose to
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">deposit the gate metal after the heat</a>.</p>
+<p><strong>A gate-all-around transistor adds three things.</strong> In the nanosheet form described here,
+its channels are <a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">stacked silicon sheets</a>.
+<a href="microprocessors-notes-3.html">Why that shape helps</a> is covered in the section on the science.</p>
+<ol>
+<li>The wafer starts with
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">layers of silicon and silicon-germanium</a>
+in turn. Tall stacks bring
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">stress and extra capacitance</a>,
+so the authors of a 2019 IEEE Spectrum article advise against going as far as
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">the 19 layers shown in research</a>.</li>
+<li>After the stand-in gate, the silicon-germanium is
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">cut back</a>
+to make room for an inner spacer. This cut
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">decides the gate length</a>.</li>
+<li>The source and drain
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">come next</a>, and hold
+the sheets at both ends. The stand-in gate is then removed,
+<a href="https://patents.google.com/patent/US10714392">as in one IBM patent</a>. Now
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">the filling between the sheets</a>
+can be dissolved. The chemical has to be choosy, or narrow transistors
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">lose part of their silicon</a>.
+Atomic layer deposition then wraps each one in
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">insulator, followed by metal</a>.</li>
+</ol>
+<h2 id="microprocessors-notes-6-step-6-add-contacts-and-wiring">Step 6: Add contacts and wiring</h2>
+<p><strong>Contacts.</strong> The middle of line
+<a href="https://semiengineering.com/dealing-with-resistance-in-chips/">links the transistors to the wiring above</a>.
+Its contacts land on
+<a href="https://www.imec-int.com/en/articles/view-logic-technology-roadmap">source, drain and gate</a>.
+In a common form, each is a small hole
+<a href="https://semiengineering.com/dealing-with-resistance-in-chips/">filled with tungsten</a> and
+<a href="https://semiengineering.com/dealing-with-resistance-in-chips/">lined with titanium and titanium nitride</a>.
+To lower the resistance of the joint, metal and silicon are usually
+<a href="https://semiengineering.com/the-hidden-cost-of-contact-resistance/">made to form a compound, a silicide</a>.
+Intel <a href="https://semiengineering.com/dealing-with-resistance-in-chips/">turned to cobalt here</a> for its
+10 nm process.</p>
+<p><strong>Wiring.</strong> The back end of line follows. Imec counted in 2020
+<a href="https://www.imec-int.com/en/articles/view-logic-technology-roadmap">up to 15 metal layers</a>, of
+which <a href="https://www.imec-int.com/en/articles/view-logic-technology-roadmap">3 to 6 are typically the fine local ones</a>.
+Copper wiring uses the dual-damascene method, which by imec's account
+<a href="https://www.imec-int.com/en/articles/semi-damascene-metallization-inflection-point-back-end-line-processing">was introduced in chips in 1997</a>.
+It works backwards. The insulator comes first and is
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">cut into the shape of the wires</a>. A barrier,
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">typically based on tantalum</a>, goes in to
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">keep copper out of the insulator</a>. A
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">thin copper seed</a> follows, and electroplating
+then <a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">fills wires and vias together</a>. Vias are
+<a href="https://www.imec-int.com/en/articles/view-logic-technology-roadmap">the vertical links between layers</a>. Finally
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">CMP takes off the surplus</a>.</p>
+<p>For the finest layers imec proposes semi-damascene, which
+<a href="https://www.imec-int.com/en/articles/semi-damascene-metallization-inflection-point-back-end-line-processing">patterns the metal itself</a>.
+It needs a metal that can be etched,
+<a href="https://www.imec-int.com/en/articles/semi-damascene-metallization-inflection-point-back-end-line-processing">such as tungsten, molybdenum or ruthenium</a>.</p>
+<p><strong>Power from the back</strong> adds a second side to the job. In a flow that imec described in 2022,
+power rails are
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">buried early, once the isolation trenches are done</a>.
+The finished front is
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">bonded to a carrier wafer</a>, and
+the back is <a href="https://www.imec-int.com/en/articles/how-power-chips-backside">ground and polished thin</a>.
+Tiny vias are then
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">opened from the back</a> to
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">meet the rails</a>, and
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">metal is added there</a>.
+Alignment is hard, because
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">bonding pulls the wafer out of shape</a>.
+With corrections, imec says, the error can be brought
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">below 10 nm</a>.</p>
+<p>Intel's version
+<a href="https://www.intel.com/content/www/us/en/newsroom/news/powervia-intel-achieves-chipmaking-breakthrough.html">starts with the transistors and signal wiring</a>,
+then turns the wafer over. Ben Sell of Intel claimed in 2023 that relaxed front wiring
+<a href="https://www.intel.com/content/www/us/en/newsroom/news/powervia-intel-achieves-chipmaking-breakthrough.html">saves more than the extra steps cost</a>.</p>
+<h2 id="microprocessors-notes-6-step-7-watch-defects-yield-and-time">Step 7: Watch defects, yield and time</h2>
+<p><strong>Yield</strong> is the share of dies on a wafer that
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">meet their specification</a>. The simplest
+model is <a href="https://technav.ieee.org/topic/integrated-circuit-yield/">exp(−D₀A)</a>, where D₀ is
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">defects per square centimetre</a> and A is
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">the die's area</a>. Guess: with an
+invented D₀ of 0.1, the model gives a 1 cm² die about 90% and an 8 cm² die about 45%.
+Real defects <a href="https://technav.ieee.org/topic/integrated-circuit-yield/">gather in clusters</a>, so
+the model <a href="https://technav.ieee.org/topic/integrated-circuit-yield/">paints too dark a picture</a>.</p>
+<p><strong>Causes have changed.</strong> By a 2022 report, systematic faults, such as those tied to
+<a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">a particular layout pattern</a>,
+are becoming a bigger worry than
+<a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">random ones at the most advanced nodes</a>.
+On one GlobalFoundries 14 nm process, a contact short in a single cell layout
+<a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">caused a die loss of more than 5% at the wafer edge</a>.
+The cure was <a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">a change to the mask correction</a>.
+Memory has another defence: a DRAM chip can carry
+<a href="https://technav.ieee.org/topic/chip-repair/">extra rows and columns that replace faulty ones</a>.</p>
+<p><strong>Time.</strong> Wafers typically travel in
+<a href="https://semiengineering.com/battling-fab-cycle-times">lots of 25</a>. A 2017 article gave
+<a href="https://semiengineering.com/battling-fab-cycle-times">1 to 1.5 days per mask layer</a> as the
+average, and these rough totals for
+<a href="https://semiengineering.com/battling-fab-cycle-times">the printing methods of that time</a>:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Process</th>
+<th>Mask layers</th>
+<th>Days in the factory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28 nm</td>
+<td><a href="https://semiengineering.com/battling-fab-cycle-times">40 to 50</a></td>
+<td><a href="https://semiengineering.com/battling-fab-cycle-times">About 40</a></td>
+</tr>
+<tr>
+<td>14 and 10 nm</td>
+<td><a href="https://semiengineering.com/battling-fab-cycle-times">60</a></td>
+<td><a href="https://semiengineering.com/battling-fab-cycle-times">60</a></td>
+</tr>
+<tr>
+<td>7 nm</td>
+<td><a href="https://semiengineering.com/battling-fab-cycle-times">80 to 85, expected</a></td>
+<td><a href="https://semiengineering.com/battling-fab-cycle-times">80 to 85, expected</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>At the average pace, 40 to 50 layers would take 40 to 75 days, so &quot;about 40&quot; fits only the low
+end. Robert Leachman of UC Berkeley put the best factories at
+<a href="https://semiengineering.com/battling-fab-cycle-times">0.8 days per layer</a>.
+<a href="https://semiengineering.com/battling-fab-cycle-times">Waiting</a> was the largest single part of the
+time. More than
+<a href="https://www.everycrsreport.com/reports/R47508.html">1,000 steps</a> may go into advanced logic, the US
+Congressional Research Service wrote in 2023, and an average chip order takes
+<a href="https://www.everycrsreport.com/reports/R47508.html">over four months</a>.</p>
+<h2 id="microprocessors-notes-6-step-8-test-the-wafer-cut-it-and-sort-the-dies">Step 8: Test the wafer, cut it and sort the dies</h2>
+<p><strong>Two electrical tests come before cutting.</strong> This account follows Averroes, which sells
+<a href="https://averroes.ai/blog/wafer-probe-test">inspection software to chip factories</a>. Wafer
+acceptance test does not touch the products. It measures
+<a href="https://averroes.ai/blog/wafer-probe-test">test structures placed in the lanes that will be cut</a>. Wafer
+probe, or wafer sort, tests
+<a href="https://averroes.ai/blog/wafer-probe-test">the dies themselves</a>. Finding a bad die here saves money,
+because <a href="https://averroes.ai/blog/wafer-probe-test">nobody then pays to package it</a>. Probing has a
+risk: needle marks can <a href="https://averroes.ai/blog/wafer-probe-test">weaken the wire bonds made later</a>.</p>
+<p><strong>Cutting</strong>, or dicing, follows the lanes. This comparison comes from KLA, whose 2022 article
+promotes the plasma method:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Method</th>
+<th>How it cuts</th>
+<th>Drawback or gain, by KLA's account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blade</td>
+<td><a href="https://semiengineering.com/plasma-dicing-101-the-basics/">A spinning abrasive disc</a></td>
+<td><a href="https://semiengineering.com/plasma-dicing-101-the-basics/">The force of cutting may damage dies</a></td>
+</tr>
+<tr>
+<td>Laser</td>
+<td><a href="https://semiengineering.com/plasma-dicing-101-the-basics/">Vaporises the lane</a>, or <a href="https://semiengineering.com/plasma-dicing-101-the-basics/">weakens it inside so that it tears</a></td>
+<td><a href="https://semiengineering.com/plasma-dicing-101-the-basics/">Costs far more than a blade</a></td>
+</tr>
+<tr>
+<td>Plasma</td>
+<td><a href="https://semiengineering.com/plasma-dicing-101-the-basics/">Etches the lanes with fluorine</a></td>
+<td><a href="https://semiengineering.com/plasma-dicing-101-the-basics/">Leaves the dies unhurt</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sorting</strong> comes next. A die that passed on the wafer
+<a href="https://semiengineering.com/quest-for-kgd-drives-singulated-die-screening">may have been cracked by the cutting</a>,
+so some companies
+<a href="https://semiengineering.com/quest-for-kgd-drives-singulated-die-screening">test again after cutting</a>.
+The aim is that only a
+<a href="https://semiengineering.com/quest-for-kgd-drives-singulated-die-screening">&quot;known good die&quot;</a> is
+packaged. Full proof can be too dear: Amy Leong of the probe-card maker
+FormFactor wrote in 2020 that testing every memory die completely before stacking
+<a href="https://semiengineering.com/wafer-test-challenges-for-chiplets/">often does not pay</a>.</p>
+<h2 id="microprocessors-notes-6-step-9-package-the-dies">Step 9: Package the dies</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Connection</th>
+<th>How it joins</th>
+<th>Pitch, early 2022</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wire bond</td>
+<td><a href="https://technav.ieee.org/topic/semiconductor-device-packaging/">Fine metal wires, such as gold or copper</a></td>
+<td>Not compared here</td>
+</tr>
+<tr>
+<td>Flip chip</td>
+<td><a href="https://technav.ieee.org/topic/semiconductor-device-packaging/">Bumps on the chip, which is then turned face down</a></td>
+<td><a href="https://semiengineering.com/next-gen-3d-chip-packaging-race-begins">50 to 300 µm</a></td>
+</tr>
+<tr>
+<td>Microbump</td>
+<td><a href="https://semiengineering.com/scaling-bump-pitches-in-advanced-packaging/">A smaller copper bump</a></td>
+<td><a href="https://semiengineering.com/next-gen-3d-chip-packaging-race-begins">40 µm at its finest</a></td>
+</tr>
+<tr>
+<td>Hybrid bond</td>
+<td><a href="https://semiengineering.com/next-gen-3d-chip-packaging-race-begins">Copper pads joined directly</a></td>
+<td><a href="https://semiengineering.com/next-gen-3d-chip-packaging-race-begins">9 µm at TSMC</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pitch counts one joint and the gap beside it. At a pitch of 40 µm,
+<a href="https://semiengineering.com/next-gen-3d-chip-packaging-race-begins">the gap is about 15 µm</a>.</p>
+<p>Wire bonding <a href="https://semiengineering.com/the-next-advanced-packages">dates from the 1950s</a>, yet a
+2020 article, citing TechSearch, still found it in
+<a href="https://semiengineering.com/the-next-advanced-packages">75 to 80% of packages</a>.</p>
+<p><strong>In a flip chip,</strong> the joints form when
+<a href="https://technav.ieee.org/topic/flip-chip-solder-joints/">the solder is melted</a>. Silicon and
+substrate expand by different amounts, and
+<a href="https://technav.ieee.org/topic/flip-chip-solder-joints/">each change of temperature strains the outer joints</a>.
+A polymer underfill, drawn in below the die, shares out the stress and extends fatigue life
+<a href="https://technav.ieee.org/topic/flip-chip-solder-joints/">about tenfold</a>.</p>
+<p><strong>Chiplets</strong> can sit side by side on an interposer, for example a silicon base with
+<a href="https://technav.ieee.org/topic/through-silicon-vias/">vertical connections running through it</a>.
+This is called <a href="https://semiengineering.com/next-gen-3d-chip-packaging-race-begins">2.5D</a>. Fan-out packages
+<a href="https://semiengineering.com/the-next-advanced-packages">do without the interposer</a>.</p>
+<p><strong>Stacks</strong> go upwards. High-bandwidth memory is
+<a href="https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/">a tower of memory dies</a>.
+As of January 2026 stacks of
+<a href="https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/">12 dies</a> were
+available, according to Hamed Gholami Derami of Brewer Science. Pax Wang of the foundry UMC
+points to a practical merit of microbumps:
+<a href="https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/">bad memory dies can be found before the stack is soldered</a>.
+With hybrid bonding he expects testing to be
+<a href="https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/">much harder</a>.</p>
+<p><strong>Hybrid bonding</strong> uses <a href="https://technav.ieee.org/topic/3d-integration/">no solder</a>. The oxide
+surfaces <a href="https://spectrum.ieee.org/hybrid-bonding">grip each other on contact</a>. The copper pads sit
+slightly lower, and join only when
+<a href="https://spectrum.ieee.org/hybrid-bonding">heat makes them expand</a>. When whole wafers
+are joined with a target of 100 nm, there is
+<a href="https://spectrum.ieee.org/hybrid-bonding">almost no room for bow or warp</a>.
+Chips can also be bonded one at a time. In principle
+<a href="https://spectrum.ieee.org/hybrid-bonding">each can then be tested first, and sizes can be mixed</a>.</p>
+<h2 id="microprocessors-notes-6-step-10-test-the-finished-part">Step 10: Test the finished part</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Check</th>
+<th>What is done</th>
+<th>What it catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burn-in</td>
+<td><a href="https://technav.ieee.org/topic/burn-in/">Stress with raised voltage, heat or both</a>. In 2021 the packaging company Amkor gave typical values of <a href="https://semiengineering.com/the-importance-of-product-burn-in-test/">30% over the working voltage</a> and <a href="https://semiengineering.com/the-importance-of-product-burn-in-test/">95 to 105 °C</a></td>
+<td><a href="https://technav.ieee.org/topic/burn-in/">Parts that would fail early in use</a></td>
+</tr>
+<tr>
+<td>Final test</td>
+<td><a href="https://averroes.ai/blog/wafer-probe-test">Measures the packaged part</a></td>
+<td>Guess: damage from cutting and packaging, which wafer probe came too early to see</td>
+</tr>
+<tr>
+<td>System-level test, <a href="https://semiengineering.com/software-driven-and-system-level-tests-drive-chip-quality/">for some chips where quality is critical</a></td>
+<td>Teradyne, which sells test equipment, says that <a href="https://semiengineering.com/ai-chiplet-architectures-redefining-test-insertions/">the part does its normal job in a set-up like the final product</a></td>
+<td>By Teradyne's account: <a href="https://semiengineering.com/ai-chiplet-architectures-redefining-test-insertions/">failures that the separate tests before it cannot provoke</a></td>
+</tr>
+<tr>
+<td>Qualification</td>
+<td>At Texas Instruments: asks whether a chip, its package and the way it is made <a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">will last as long as the industry demands</a></td>
+<td>Guess: weaknesses of the type, not of one part</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some companies would gladly do without burn-in,
+<a href="https://semiengineering.com/using-analytics-to-reduce-burn-in">because of its price</a>. Complex
+chips have needed it all the same, since
+<a href="https://semiengineering.com/using-analytics-to-reduce-burn-in">their users expect few failures</a>.</p>
+<p><strong>Qualification asks a different question.</strong> Burn-in screens parts on their way to customers.
+Qualification judges
+a type of product. Texas Instruments applies the standard JESD47, from the
+industry body JEDEC, to
+<a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">whole families, new devices and major changes</a>,
+and sometimes <a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">relies on similarity</a>
+instead of a new test. NXP starts from
+<a href="https://www.nxp.com/company/about-nxp/quality/product-qualification:QUALITY__QUALIF">the ways in which parts can fail</a>
+and chooses tests to match. Its list includes these, each with a standard and a
+<a href="https://www.nxp.com/company/about-nxp/quality/product-qualification:QUALITY__QUALIF">doubled, &quot;robust&quot;</a> level:</p>
+<ul>
+<li><a href="https://www.nxp.com/company/about-nxp/quality/product-qualification:QUALITY__QUALIF">1,000 or 2,000 hours of operation</a>
+with the silicon at 150 °C</li>
+<li><a href="https://www.nxp.com/company/about-nxp/quality/product-qualification:QUALITY__QUALIF">500 or 1,000 swings between −65 and 150 °C</a></li>
+<li><a href="https://www.nxp.com/company/about-nxp/quality/product-qualification:QUALITY__QUALIF">96 or 192 hours at 130 °C and 85% relative humidity</a></li>
+</ul>
+<p>Guess: a pass shows that the samples survived. It does not promise that every part will.</p>
+<h2 id="microprocessors-notes-6-where-microcontrollers-differ">Where microcontrollers differ</h2>
+<p><strong>Older processes.</strong> In 2018 Sam Geha of Cypress said that car microcontrollers for body,
+instrument and powertrain jobs, with their flash on the chip, were made at
+<a href="https://semiengineering.com/embedded-flash-scaling-limits">28 nm, 40 nm or larger</a>. Such
+processes are still promoted. Renesas argued in 2024 that its 110 nm process
+<a href="https://www.renesas.com/us/en/blogs/unlocking-unprecedented-power-efficiency-renesas-advanced-110nm-process-technology">weighs cost well against speed and power</a>
+and <a href="https://www.renesas.com/us/en/blogs/unlocking-unprecedented-power-efficiency-renesas-advanced-110nm-process-technology">copes with many supply voltages</a>.</p>
+<p><strong>Flash is an extra process inside the process.</strong> Writing and erasing it takes
+<a href="https://www.synopsys.com/articles/future-nvm-memories.html">more than 5 V</a>, says the design-tool
+company Synopsys. Geha put the added masks at
+<a href="https://semiengineering.com/embedded-flash-scaling-limits">8 to 13 for 40 nm</a> and
+<a href="https://semiengineering.com/embedded-flash-scaling-limits">9 to 18 for 28 nm</a>. Synopsys gives
+<a href="https://www.synopsys.com/articles/future-nvm-memories.html">5 to 13</a> without naming a process. Nor, Geha said,
+<a href="https://semiengineering.com/embedded-flash-scaling-limits">can it be combined with FinFETs</a>,
+although Renesas had
+<a href="https://semiengineering.com/embedded-flash-scaling-limits">described such a version in 2016</a>. That
+was a research paper, with no product expected before 2023.
+Journalist Bryon Moyer wrote in July 2026 that flash built into logic chips had
+<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">come to a halt at 28 nm</a>.</p>
+<p>Two newer memories, MRAM and RRAM, ask
+<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">less extra work of the factory</a>.
+Suhail Zain of UMC gives a reason: they can be made
+<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">mainly in the back end</a>, after
+the transistors.</p>
+<p><strong>Analogue blocks gain less from shrinking.</strong> They
+<a href="https://semiengineering.com/wrestling-with-analog-at-3nm">do not get smaller as logic does</a>,
+says Sathishkumar Balasubramanian of the design-tool company Siemens EDA. Shrinking also
+<a href="https://semiengineering.com/analogs-unfair-disadvantage">often costs them quality</a>.
+Guess: a chip that is largely flash and analogue would pay for the masks of a new process and
+get little back.</p>
+<p><strong>Cars demand more proof.</strong> The automotive standard AEC-Q100
+<a href="https://semiengineering.com/challenges-in-using-sub-7nm-ics-in-automotive">sets grades by temperature</a>. Grade 1
+covers <a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">−40 to 125 °C</a>,
+and grade 3 <a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">−40 to 85 °C</a>.
+Grade 0, the strictest, <a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">reaches 150 °C</a>.
+At Texas Instruments, automotive parts are measured
+<a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">hot as well as at room temperature</a>
+around the stress tests, whereas commercial ones are measured afterwards
+<a href="https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html">at room temperature only</a>.
+Flash brings a further question, how long it keeps its data. For the ATmega8A, Microchip projects
+<a href="https://onlinedocs.microchip.com/g/GUID-80B1922D-872B-40C8-A8A5-0CBE009FD908-en-US-3/GUID-BFD2EFA5-BA6A-4B0F-ADE1-62ABF09D525D.html">far less than one failure per million over 20 years at 85 °C</a>.</p>
+<h2 id="microprocessors-notes-6-what-it-costs-in-money-energy-and-water">What it costs in money, energy and water</h2>
+<p>These figures come from different studies, so each has its own date and limits.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Item</th>
+<th>Estimate</th>
+<th>Whose, and what it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A new factory</td>
+<td><a href="https://bcg.com/publications/2023/navigating-the-semiconductor-manufacturing-costs">$35 to 43 billion over ten years</a></td>
+<td>Boston Consulting Group, 2023. An imagined plant for 2 nm and below, finished in 2026, with building and running costs</td>
+</tr>
+<tr>
+<td>One finished wafer</td>
+<td><a href="https://www.notebookcheck.net/TSMC-3nm-wafer-costs-surge-to-18-000.943017.0.html">About $18,000 at 3 nm and $5,000 at 28 nm</a></td>
+<td>Analyst Ben Bajarin, reported in January 2025, for TSMC. The report calls it both a price and a cost</td>
+</tr>
+<tr>
+<td>One large 5 nm chip</td>
+<td><a href="https://www.eenewseurope.com/en/ai-report-compares-5nm-and-earlier-node-wafer-costs/">$238 paid to the foundry</a>, and <a href="https://www.eenewseurope.com/en/ai-report-compares-5nm-and-earlier-node-wafer-costs/">$80 to package and test</a></td>
+<td>Georgetown University's CSET, for 2020. An imagined 610 mm² graphics chip, with design counted separately. The news report does not say if faulty dies are counted</td>
+</tr>
+<tr>
+<td>Electricity</td>
+<td><a href="https://ideas.repec.org/a/eee/energy/v35y2010i9p3788-3792.html">0.743 kWh per cm² of wafer</a></td>
+<td>Hu and colleagues, published in 2010. Four Taiwanese factories making DRAM, a type of memory, on 300 mm wafers</td>
+</tr>
+<tr>
+<td>Very pure water</td>
+<td><a href="https://www.mks.com/n/semiconductor-ultrapure-water">7 litres per cm² of wafer</a></td>
+<td>The 2011 industry roadmap, as quoted by MKS</td>
+</tr>
+<tr>
+<td>Emissions</td>
+<td><a href="https://www.imec-int.com/en/articles/how-can-we-reduce-environmental-impact-chip-manufacturing">About 1,600 kg CO₂ equivalent per wafer</a></td>
+<td>Imec's model of a 2 nm-class process, 2025. It varies with the source of electricity</td>
+</tr>
+</tbody>
+</table></div>
+<p>Guess: a 300 mm wafer has about 707 cm², so by the two older rows it would take roughly 525 kWh
+and 5,000 litres. In imec's 2020 model newer processes need more, with electricity per
+wafer rising <a href="https://www.imec-int.com/en/articles/environmental-footprint-logic-cmos-technologies">3.46 times from 28 nm to 2 nm</a>,
+and very pure water <a href="https://www.imec-int.com/en/articles/environmental-footprint-logic-cmos-technologies">2.3 times</a>.</p>
+<p>Taking in water is <a href="https://semiengineering.com/how-semiconductor-fabs-use-water/">not the same as losing it</a>.
+By an article of August 2025, the foundry UMC reports recycling
+<a href="https://semiengineering.com/how-semiconductor-fabs-use-water/">84.3% of its process water</a>
+across the company.</p>
+<p>Looked up 24 December 2026.</p>
+</article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Leave the garage</button></dialog><script src="site.js"></script></body></html>
