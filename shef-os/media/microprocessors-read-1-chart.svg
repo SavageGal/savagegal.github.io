@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#1F2933">
+  <title id="title">Transistors kept climbing; clock speed nearly levelled off after 2004</title>
+  <desc id="desc">Two charts, one above the other, share a time axis from 1970 to 2030. Both vertical scales are logarithmic. The upper chart shows transistors per processor: 4004, 2,300 in 1971; 8086, 29,000 in 1978; 386 DX, 275,000 in 1985; Pentium, 3.1 million in 1993; Pentium 4, 42 million in 2000; and, as a separate diamond, the AMD EPYC 9006 server family, up to 203 billion in 2026, a press figure for several dies together. The lower chart shows clock speed: 4004, a bar from 108 to 740 kHz because sources differ; 8086, 5 MHz; 386 DX, 12.5 or 16 MHz, drawn at 16; Pentium, up to 66 MHz; Pentium 4, 1.5 GHz in 2000 and 3.8 GHz in 2004; a desktop chip, 6.2 GHz in 2024; and, as a separate diamond, the EPYC server family, up to 5.3 GHz boost in 2026. A dashed line marks about 2003, when heat became the limit.</desc>
+
+  <rect x="0" y="0" width="1600" height="1200" fill="#FAFAF7"/>
+
+  <text x="50" y="58" font-size="36" font-weight="bold">Transistors kept climbing; clock speed nearly levelled off after 2004</text>
+  <text x="50" y="98" font-size="26">Transistors per processor, and clock speed in hertz (cycles per second), by date</text>
+  <text x="50" y="132">Both vertical scales are logarithmic: equal steps up multiply the value by equal amounts.</text>
+
+  <!-- Gridlines -->
+  <g stroke="#D5D9DE" stroke-width="2">
+    <line x1="170" y1="210" x2="1550" y2="210"/>
+    <line x1="170" y1="330" x2="1550" y2="330"/>
+    <line x1="170" y1="450" x2="1550" y2="450"/>
+    <line x1="170" y1="730" x2="1550" y2="730"/>
+    <line x1="170" y1="870" x2="1550" y2="870"/>
+  </g>
+
+  <!-- Time axes: base line of each panel, with a tick every ten years -->
+  <g stroke="#5B6672" stroke-width="2" fill="none">
+    <path d="M170 570H1550M170 570v8M400 570v8M630 570v8M860 570v8M1090 570v8M1320 570v8M1550 570v8"/>
+    <path d="M170 1010H1550M170 1010v8M400 1010v8M630 1010v8M860 1010v8M1090 1010v8M1320 1010v8M1550 1010v8"/>
+  </g>
+
+  <!-- Vertical scale labels -->
+  <g text-anchor="end">
+    <text x="156" y="218">1 trillion</text>
+    <text x="156" y="338">1 billion</text>
+    <text x="156" y="458">1 million</text>
+    <text x="156" y="578">1 thousand</text>
+    <text x="156" y="738">1 GHz</text>
+    <text x="156" y="878">10 MHz</text>
+    <text x="156" y="1018">100 kHz</text>
+  </g>
+
+  <!-- Year labels -->
+  <g text-anchor="middle">
+    <text x="170" y="1046">1970</text>
+    <text x="400" y="1046">1980</text>
+    <text x="630" y="1046">1990</text>
+    <text x="860" y="1046">2000</text>
+    <text x="1090" y="1046">2010</text>
+    <text x="1320" y="1046">2020</text>
+    <text x="1550" y="1046">2030</text>
+  </g>
+
+  <!-- Upper panel: transistors -->
+  <text x="170" y="186" font-size="28" font-weight="bold" fill="#0B4F8A">Transistors per processor</text>
+  <polyline points="212.2,555.5 363.6,511.5 532.3,472.4 702.8,430.3 879.2,385.1" fill="none" stroke="#0B4F8A" stroke-width="3"/>
+  <g fill="#0B4F8A">
+    <circle cx="212.2" cy="555.5" r="8"/>
+    <circle cx="363.6" cy="511.5" r="8"/>
+    <circle cx="532.3" cy="472.4" r="8"/>
+    <circle cx="702.8" cy="430.3" r="8"/>
+    <circle cx="879.2" cy="385.1" r="8"/>
+    <path d="M1477.2 226.7L1488.2 237.7L1477.2 248.7L1466.2 237.7Z"/>
+  </g>
+  <text x="180" y="506">4004: 2,300</text>
+  <text x="378" y="538">8086: 29,000</text>
+  <text x="546" y="500">386 DX: 275,000</text>
+  <text x="689" y="420" text-anchor="end">Pentium: 3.1 million</text>
+  <text x="893" y="412">Pentium 4: 42 million</text>
+  <text x="1455" y="236" text-anchor="end">AMD EPYC 9006 server family:</text>
+  <text x="1455" y="266" text-anchor="end">up to 203 billion</text>
+
+  <!-- Lower panel: clock speed -->
+  <text x="170" y="636" font-size="28" font-weight="bold" fill="#9A3412">Clock speed</text>
+  <line x1="929" y1="660" x2="929" y2="1010" stroke="#5B6672" stroke-width="2" stroke-dasharray="6 6"/>
+  <polyline points="363.6,891.1 532.3,855.7 702.8,812.6 879.2,717.7 971.2,689.4 1415.8,674.5" fill="none" stroke="#9A3412" stroke-width="3"/>
+  <!-- 4004: a range from 108 to 740 kHz, with a tick at 400 kHz -->
+  <path d="M212.2 949.2V1007.7M202.2 949.2h20M202.2 967.9h20M202.2 1007.7h20" fill="none" stroke="#9A3412" stroke-width="4"/>
+  <g fill="#9A3412">
+    <circle cx="363.6" cy="891.1" r="8"/>
+    <circle cx="532.3" cy="855.7" r="8"/>
+    <circle cx="702.8" cy="812.6" r="8"/>
+    <circle cx="879.2" cy="717.7" r="8"/>
+    <circle cx="971.2" cy="689.4" r="8"/>
+    <circle cx="1415.8" cy="674.5" r="8"/>
+    <path d="M1477.2 668.3L1488.2 679.3L1477.2 690.3L1466.2 679.3Z"/>
+  </g>
+  <text x="236" y="960">4004: 108, 400 or 740 kHz</text>
+  <text x="236" y="990">(sources differ)</text>
+  <text x="378" y="918">8086: 5 MHz</text>
+  <text x="546" y="900">386 DX: 12.5 or 16 MHz</text>
+  <text x="717" y="842">Pentium: 66 MHz</text>
+  <text x="865" y="708" text-anchor="end">Pentium 4: 1.5 GHz</text>
+  <text x="985" y="716">Pentium 4: 3.8 GHz</text>
+  <text x="1424" y="650" text-anchor="end">Desktop chip, 2024: 6.2 GHz</text>
+  <text x="1550" y="716" text-anchor="end">EPYC server: 5.3 GHz</text>
+
+  <g fill="#4A5560">
+    <text x="945" y="770">From about 2003, heat was the limit:</text>
+    <text x="945" y="802">faster clocks meant more power</text>
+    <text x="945" y="834">than a package could shed</text>
+  </g>
+
+  <!-- Notes -->
+  <text x="50" y="1092">Diamonds: a 2026 server family of several dies. 203 billion is a press figure; 5.3 GHz is a boost clock.</text>
+  <text x="50" y="1124">Pentium: up to 66 MHz. 386 DX: drawn at 16 MHz. Pentium 4 in 2000: also 1.4 GHz.</text>
+  <text x="50" y="1166" fill="#4A5560">Data: section 1 of these notes; sources there</text>
+</svg>
