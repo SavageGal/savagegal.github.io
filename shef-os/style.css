@@ -135,7 +135,14 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
 .ready .wait{padding:8px 0;color:#e2bcc4}
 .ready ul{flex-basis:100%;list-style:none;margin:0;padding:0 0 8px}
 .ready li{border:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px;padding:6px 0}
-.ready li span{color:#e2bcc4}
+.ready li .w{font-size:16px}
+.others{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px clamp(24px,4vw,56px)}
+.others a{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:20px;align-items:center;text-decoration:none}
+.others img{display:block;width:100%;border-radius:6px}
+.others span{font-size:16px;line-height:1.45;max-width:36em}
+.others b{display:block;font:600 24px/1.2 var(--head,inherit);margin-bottom:6px}
+.others a:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.others a{grid-template-columns:minmax(0,1fr);gap:14px}}
 .see{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:28px}
 article .see .btn{color:#1a0a10;text-decoration:none}
 .see span{flex:1 1 280px;font-size:16px;line-height:1.45}
