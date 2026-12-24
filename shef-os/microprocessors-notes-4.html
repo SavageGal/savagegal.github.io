@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Microprocessor architecture, from idea to working chip | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A processor starts as a list of limits: which programs matter, how much power and silicon they may use, and when the chip must sell. The team then chooses an instruction set, tries out internal designs on models, writes the best one as code, and spends much of the project trying to prove that code wrong.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Microprocessor architecture, from idea to working chip"><meta property="og:description" content="A processor starts as a list of limits: which programs matter, how much power and silicon they may use, and when the chip must sell. The team then chooses an instruction set, tries out internal designs on models, writes the best one as code, and spends much of the project trying to prove that code wrong."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-4.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><p><a href="index.html#research">Microprocessors and microcontrollers</a></p><h1>Microprocessor architecture, from idea to working chip</h1><p class="facts">Full notes, about 20 minutes. "Guess" marks the researcher's own conclusion.</p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-4-from-a-need-to-a-specification">From a need to a specification</a></li><li><a href="#microprocessors-notes-4-the-instruction-set-what-is-fixed-and-what-is-free">The instruction set: what is fixed and what is free</a></li><li><a href="#microprocessors-notes-4-comparing-ideas-before-hardware-exists">Comparing ideas before hardware exists</a></li><li><a href="#microprocessors-notes-4-one-instruction-from-fetch-to-completion">One instruction, from fetch to completion</a></li><li><a href="#microprocessors-notes-4-keeping-the-core-fed-and-correct">Keeping the core fed and correct</a></li><li><a href="#microprocessors-notes-4-around-the-cores-on-one-die-or-several">Around the cores, on one die or several</a></li><li><a href="#microprocessors-notes-4-writing-the-design-and-trying-to-break-it">Writing the design, and trying to break it</a></li><li><a href="#microprocessors-notes-4-from-code-to-a-layout-that-meets-timing">From code to a layout that meets timing</a></li><li><a href="#microprocessors-notes-4-clock-power-reset-and-test-access">Clock, power, reset and test access</a></li><li><a href="#microprocessors-notes-4-tape-out-first-silicon-and-errata">Tape-out, first silicon and errata</a></li><li><a href="#microprocessors-notes-4-time-people-and-money">Time, people and money</a></li><li><a href="#microprocessors-notes-4-one-open-processor-start-to-finish">One open processor, start to finish</a></li></ol></details></aside><article><p><strong>In short:</strong> a processor starts as a list of limits: which programs matter, how much
+power and silicon they may use, and when the chip must sell. The team then chooses an
+instruction set, tries out internal designs on models, writes the best one as code, and
+spends much of the project trying to prove that code wrong. Software tools turn it into a
+layout, and the first samples show what was missed. The order is not strictly one way,
+because a late step can send the work back to an early one. Here 1 MB means 1,024 × 1,024
+bytes.</p>
+<h2 id="microprocessors-notes-4-from-a-need-to-a-specification">From a need to a specification</h2>
+<p>A specification turns &quot;faster&quot; into numbers. The usual starting point is a program's
+running time, which has
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">three factors: instruction count, clock cycles per instruction and the length of a cycle</a>.
+Most of the first is settled by
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">the choice of compiler and instruction set</a>,
+which leaves the hardware team the other two. These are in tension, since a cycle can be
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">only as short as the work packed into it allows</a>.
+Pipelining, which works on several instructions at once,
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">eases that conflict</a>.</p>
+<p>AMD's first Zen core shows how a target is set. AMD's stated aim was
+<a href="https://ir.amd.com/news-events/press-releases/detail/709/amd-demonstrates-breakthrough-performance-of-next-generation-zen-processor-core">40% more instructions in each clock cycle</a>
+than the generation before,
+<a href="https://www.top500.org/news/optimism-abounds-at-amd-as-zen-flexes-its-performance-muscles/">Excavator</a>.
+By the account of AMD's Mike Clark, power had usually come up late in the company's
+projects, and Zen was to
+<a href="https://www.networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">give it the same rank as speed</a>.
+Work on the design had begun
+<a href="https://www.networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">about four years before that account, published in August 2016</a>.
+Guess: a team therefore has to aim at the programs and rivals of several years ahead,
+not at those of the day it starts.</p>
+<p>Area is the next limit, because it affects the price. A large die is more likely to
+contain a flaw than a small one, so
+<a href="https://technav.ieee.org/topic/chiplets/">a smaller share of large dies work</a>.
+<a href="https://www.intel.com/content/www/us/en/newsroom/news/turning-power-into-intelligence-12th-gen-chips.html">&quot;Area is money&quot;</a>,
+says Arik Gihon, who led power management for Intel's 12th-generation Core chips. He gives
+this as one reason why that family mixes large and small cores: the die
+<a href="https://www.intel.com/content/www/us/en/newsroom/news/turning-power-into-intelligence-12th-gen-chips.html">would have been too big if all the speed had come from large ones</a>.</p>
+<p>The date matters as much. On the newest processes, a product generation can be
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-harder-for-system-companies">lost to one respin</a>,
+warns Harry Foster of Siemens, which sells verification tools. A respin means making the
+chip again with
+<a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">at least some new masks</a>.</p>
+<h2 id="microprocessors-notes-4-the-instruction-set-what-is-fixed-and-what-is-free">The instruction set: what is fixed and what is free</h2>
+<p>The instruction set (ISA) is the contract with software.
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">Many different chips can sit behind one such contract</a>,
+as the RISC-V manual says of its own. It fixes
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">the operations every chip must offer</a>
+and <a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">the rules for memory</a>.
+The internal design, or microarchitecture, is
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">left open wherever it can be</a>.
+A core may
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">run its instructions in order or out of order</a>.
+Guess: this split is why one program can run on both a small core and a large one, with
+only its speed changing.</p>
+<p>A team has three broad choices.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What the team gets</th>
+<th>What it gives up or takes on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>License a finished core</td>
+<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">A ready design, for example from Arm, with settings to choose</a></td>
+<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">The internal design stays as supplied</a></td>
+</tr>
+<tr>
+<td>License the instruction set</td>
+<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">A core entirely of the team's own</a></td>
+<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">A larger engineering bill</a>, <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">tests set by Arm</a> and <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">instructions that stay as Arm defines them</a></td>
+</tr>
+<tr>
+<td>Build on an open one</td>
+<td><a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">A required base, with optional extensions</a> and <a href="https://docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">code space reserved for private instructions</a></td>
+<td>Guess: the team must support its private instructions in software itself</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two rows follow Arm's own description from 2015. Qualcomm shows that
+one company can hold both kinds of Arm licence. Its architecture licence
+<a href="https://futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspension-ruling-to-follow/">lets it build Oryon, a core of its own</a>,
+while Arm's ready-made designs
+<a href="https://futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspension-ruling-to-follow/">come under separate agreements</a>.</p>
+<p>Private instructions need not break everything else. In a passage about research
+prototypes, the RISC-V manual expects that programs which keep to the standard part
+<a href="https://docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">can still be built with the ordinary tools</a>.
+An open instruction set is also not the same as an open core. A commercial product may need
+<a href="https://semiengineering.com/differentiation-and-architecture-licenses-in-risc%e2%80%91v">better quality and easier checking than a free design offers</a>,
+warns Rupert Baines of Codasip, which sells RISC-V cores.</p>
+<h2 id="microprocessors-notes-4-comparing-ideas-before-hardware-exists">Comparing ideas before hardware exists</h2>
+<p>Architects first test ideas on a simulator: a program that imitates the planned
+machine and counts its clock cycles. The price is speed. In one set of tests, the gem5
+simulator ran
+<a href="https://ar5iv.labs.arxiv.org/html/2011.04567">about 29,000 times slower than the real machine</a>.
+Guess: at that rate, one second of real work takes about eight hours, so architects have
+to work from samples of a program.</p>
+<p>Exactness is the other limit. Christopher Celio argued in his 2018 thesis at Berkeley
+that improvements had become so small that
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">software models may misjudge them</a>.
+His answer was
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">to run the design code itself</a>.
+FireSim, an open tool, does this on programmable chips (FPGAs). Its makers give
+<a href="https://docs.fires.im/en/latest/firesim-basics/">speeds of tens to hundreds of megahertz</a>.</p>
+<p>A model needs programs to run. One
+<a href="https://www.servethehome.com/spec-consortium-releases-spec-cpu-2026-benchmark-suite-the-next-decade-of-cpu-benchmarking/">common set</a>
+comes from the Standard Performance Evaluation Corporation (SPEC). Its newest version
+found, as of December 2026, is SPEC CPU 2026. It
+<a href="https://ftp.spec.org/cpu2026/">was released on 5 May 2026</a>
+and holds
+<a href="https://ftp.spec.org/cpu2026/docs/overview.html">52 benchmarks in four suites</a>.
+<a href="https://ftp.spec.org/cpu2026/docs/overview.html">Memory and compiler shape a score too</a>,
+so it does not rate the processor alone. SPEC also tells buyers that their own machines
+and users
+<a href="https://ftp.spec.org/cpu2026/docs/overview.html">will differ in some way from any standard test</a>.</p>
+<h2 id="microprocessors-notes-4-one-instruction-from-fetch-to-completion">One instruction, from fetch to completion</h2>
+<p>In an out-of-order core, an instruction that is still waiting for data
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">does not hold up later ones that have theirs</a>.
+The Berkeley Out-of-Order Machine (BOOM), an
+<a href="https://boom-core.org/">open-source RISC-V core</a>, documents each step in public. The
+steps below describe BOOM, and other cores differ in detail.</p>
+<ol>
+<li><strong>Predict and fetch.</strong> The core must choose the next address before it knows where a
+branch will go. BOOM guesses twice,
+<a href="https://docs.boom-core.org/en/latest/sections/branch-prediction/index.html">the second time with a more complex predictor that needs longer</a>.
+Fetched instructions
+<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">then join a queue</a>.</li>
+<li><strong>Decode.</strong> Each instruction becomes
+<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">one or more internal operations</a>,
+called micro-operations.</li>
+<li><strong>Rename.</strong> Programs reuse a small set of register names, which creates conflicts
+where no data is passed. The core therefore
+<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">maps each name to one of its physical registers</a>,
+and
+<a href="https://docs.boom-core.org/en/latest/sections/rename-stage.html">these false conflicts disappear</a>.</li>
+<li><strong>Dispatch and issue.</strong> An operation that still lacks an input
+<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">stays in an issue queue</a>,
+and a later one
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">can overtake it</a>.
+If several are ready together, BOOM's age-ordered queue
+<a href="https://docs.boom-core.org/en/latest/sections/issue-units.html">goes by their order in the program</a>.</li>
+<li><strong>Execute.</strong> A result can
+<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">skip the register file</a>
+and reach the next operation directly, over a bypass network. For a load or a store,
+this step
+<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">produces the memory address</a>.</li>
+<li><strong>Commit.</strong> Results become final in program order, a sequence that
+<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">the reorder buffer keeps</a>
+for every unfinished instruction. Instructions leave from its oldest end, and
+<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">one with a fault or unfinished work cannot</a>.</li>
+</ol>
+<p>Commit hides the shuffling, so a programmer
+<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">can reason as if each instruction had waited its turn</a>.
+A fault makes BOOM
+<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">throw away the contents of its pipeline</a>,
+though not until
+<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">every earlier instruction has committed</a>.
+After a wrong branch guess, BOOM needs
+<a href="https://docs.boom-core.org/en/latest/sections/rename-stage.html">one cycle to restore its register map</a>,
+because it saved a copy at the branch.</p>
+<p>Size sets how much waiting can be hidden. AMD's Zen 5 has
+<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">a reorder buffer of 448 entries</a>.
+In the three games he tested, analyst Chester Lam
+<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">saw it run full on many occasions</a>.
+Often, though, the first thing to run short was
+<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">the integer registers</a>.
+Writer Jason Patterson puts the gain over a similar in-order core at
+<a href="https://www.lighterra.com/papers/modernmicroprocessors/">roughly 20 to 40%</a>, and names
+<a href="https://www.lighterra.com/papers/modernmicroprocessors/">a harder design job</a> as part of
+the price.</p>
+<h2 id="microprocessors-notes-4-keeping-the-core-fed-and-correct">Keeping the core fed and correct</h2>
+<p><strong>Caches.</strong> Fetching from main memory takes
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">several hundred cycles, against about one for a register</a>.
+Caches hide the gap because of
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">locality</a>: programs
+tend to come back to the same data, and to data stored beside it. The average access time
+is
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">the hit time plus the miss rate multiplied by the miss penalty</a>.
+Guess: chips have several cache levels because no single one can keep all three terms
+low, as a small cache is quick to answer and a large one misses less often. For AMD's
+Zen 4, Patterson lists about
+<a href="https://www.lighterra.com/papers/modernmicroprocessors/">4 cycles for the first level, 14 for the second and 49 for the third</a>.</p>
+<p><strong>Address translation.</strong> Programs use virtual addresses, and
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">hardware converts them to physical ones</a>
+using a page table that
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">the operating system prepares</a>.
+Without help, a single load would need
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">extra trips to memory just to read that table</a>.
+Translations therefore have
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">a cache of their own</a>,
+the translation lookaside buffer (TLB). Ariane, a RISC-V chip described at the end of this
+section, has two, with
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">16 entries each</a>. Even so, lookups in them took
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">up to 27% of the energy of an instruction</a>.</p>
+<p><strong>Coherence.</strong> When cores have private caches, two of them can hold the same line, so a
+write must not leave an old copy in use. In a common scheme, the writing core announces
+its intention and
+<a href="https://archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm">the others mark their copies invalid</a>.
+The MESI protocol adds an &quot;exclusive&quot; state for a line that no other cache holds, so the
+core
+<a href="https://archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm">need not announce a write to it</a>.</p>
+<p><strong>Memory ordering.</strong> Coherence looks at
+<a href="https://cs.rochester.edu/courses/258/spring2026/notes/02-coherence_etc.txt">one location at a time, and consistency at the order between different ones</a>.
+A
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">memory consistency model</a>
+decides what a core is allowed to see when it reads. RISC-V's own
+model is weak. Two hardware threads
+(<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">one core may run several</a>)
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">can disagree about the order in which one of them used memory</a>.
+The thread that made the accesses notices nothing odd. This looseness is
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">meant to buy speed and scale in hardware</a>.
+Guess: software pays for it, because people who write locks and drivers must ask for order
+where they need it, for example with
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">a FENCE instruction</a>.</p>
+<p>Order matters inside one core too. BOOM
+<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">does not make a load wait before going to memory</a>.
+Meanwhile it looks for
+<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">an older store to the same address</a>.
+If there is one, the load
+<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">takes that store's data, or tries again later</a>.
+Wrong values are possible all the same, when
+<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">a load beats the store to memory</a>.
+The store's commit
+<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">brings the mistake to light</a>,
+and BOOM then has to
+<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">flush the pipeline</a>.</p>
+<h2 id="microprocessors-notes-4-around-the-cores-on-one-die-or-several">Around the cores, on one die or several</h2>
+<p>Intel's Xeon 6 shows what surrounds the cores in one server processor. A network called
+<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">a mesh</a> joins them. The
+third-level cache has no single home:
+<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">each core's stop on the mesh holds a slice</a>,
+next to a filter that tracks copies.</p>
+<p>The team then decides where to cut. In the largest Xeon 6 models there are
+<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">three compute dies and two I/O dies</a>.
+The compute dies, made on the process Intel calls Intel 3, carry
+<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">the cores and the memory controllers</a>,
+along with third-level cache:
+<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">160 MB on each die</a> in the
+96-core model that Chips and Cheese tested. Three questions help to place the
+cut.</p>
+<ul>
+<li><strong>What gains from a new process?</strong> AMD's Sam Naffziger said in 2023 that analogue
+circuits
+<a href="https://spectrum.ieee.org/chiplet">had stopped shrinking and cache memory was getting hard to shrink, while logic still could be</a>.
+AMD moved the analogue parts
+<a href="https://spectrum.ieee.org/chiplet">to a central I/O die</a>.</li>
+<li><strong>What can bear the delay?</strong> A Xeon 6 core waits
+<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">about 24 ns longer</a> when
+the data it wants is in the third-level cache of the next die. The circuits that carry
+signals between dies also
+<a href="https://technav.ieee.org/topic/chiplets/">take up silicon, and the crossing costs energy</a>.</li>
+<li><strong>What can be bought or reused?</strong> The UCIe specification for links between dies
+<a href="https://www.synopsys.com/designware-ip/technical-bulletin/ucie-multi-die-socs.html">lets a team keep software written for PCI Express or CXL</a>,
+because it carries both.</li>
+</ul>
+<h2 id="microprocessors-notes-4-writing-the-design-and-trying-to-break-it">Writing the design, and trying to break it</h2>
+<p>The chosen design is written as register-transfer level (RTL) code. It describes the chip
+as
+<a href="https://ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">a set of transfers: what each register will hold next, and the logic that works it out from other registers</a>.
+BOOM is written in
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">Chisel</a>, in which
+one description can generate many versions of a core.</p>
+<p>Checking the RTL can take more people than writing it. A survey by Siemens and Wilson
+Research Group found in 2022 that some processor projects have
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-functional-verification-study/">five verification engineers for each designer</a>.
+Three methods share the work.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulation, which runs the RTL as a program</td>
+<td><a href="https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon">Can take in the whole chip</a></td>
+<td><a href="https://technav.ieee.org/topic/formal-verification/">Shows only the cases that were tried</a></td>
+</tr>
+<tr>
+<td>Formal proof, which uses mathematics in place of test cases</td>
+<td><a href="https://technav.ieee.org/topic/formal-verification/">Leaves no case out, within what it is asked to prove</a></td>
+<td><a href="https://technav.ieee.org/topic/formal-verification/">Large designs can have too many states to handle</a></td>
+</tr>
+<tr>
+<td>Emulation, which runs the RTL on special hardware</td>
+<td><a href="https://technav.ieee.org/topic/hardware-emulation/">1,000 to a million times the speed of simulation</a>, enough to <a href="https://technav.ieee.org/topic/hardware-emulation/">start an embedded Linux</a></td>
+<td><a href="https://technav.ieee.org/topic/hardware-emulation/">Slow to set up: perhaps hours or days for a big chip</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Formal proof in use.</strong> Intel
+<a href="https://archive.cps-vo.org/node/1371">relied chiefly on proof</a> to check the execution
+cluster of its Core i7, its engineers report. Arm's
+engineers turned
+<a href="https://alastairreid.github.io/papers/CAV_16">the official instruction-set text into code</a>
+and compared processors with it. They report that this
+<a href="https://alastairreid.github.io/papers/CAV_16">goes where simulation struggles</a>: it turned
+up bugs in all
+<a href="https://alastairreid.github.io/papers/CAV_16">eight Arm processors tried</a>.
+The method has gaps. One of its authors, Alastair Reid, lists
+<a href="https://alastairreid.github.io/isa-formal-limitations">the memory system</a>,
+<a href="https://alastairreid.github.io/isa-formal-limitations">instruction fetch</a> and
+<a href="https://alastairreid.github.io/isa-formal-limitations">most floating-point results</a>.
+A clean result is no proof either, because a bug may lie
+<a href="https://alastairreid.github.io/finding-bugs">beyond the fixed number of cycles that the usual run explores</a>.</p>
+<p><strong>When is it enough?</strong> Never entirely. Sean Safarpour of Synopsys calls complete
+verification
+<a href="https://semiengineering.com/when-is-verification-done-2">&quot;a myth&quot;</a>. Teams set a bar
+instead. For Pete Hardee of Cadence it is
+<a href="https://semiengineering.com/when-is-verification-done-2">a coverage target that has been met, with no check still failing</a>.
+Coverage comes in two kinds. Code coverage is
+<a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">worked out from the code, while functional coverage counts cases that engineers have written down</a>.
+OpenTitan,
+<a href="https://opentitan.org/book/doc/introduction.html">an open-source project for secure chips</a>,
+publishes its bar. The final verification stage asks for
+<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">100% code coverage</a>
+and
+<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">100% functional coverage</a>,
+<a href="https://opentitan.org/book/doc/project_governance/development_stages.html">apart from agreed exceptions</a>,
+and for
+<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">at least a week without a failure in the nightly tests</a>.</p>
+<p>Coverage cannot reveal a wrong intention. The Pentium's 1994 division bug began, by Ken
+Shirriff's analysis, with
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">a slip in the mathematics</a>
+that left entries out of a lookup table. Intel
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">blamed a faulty script</a>.
+The chip could even test its own table, but not see this fault, because
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">the mistake lay in what the table was meant to hold</a>.</p>
+<h2 id="microprocessors-notes-4-from-code-to-a-layout-that-meets-timing">From code to a layout that meets timing</h2>
+<p>Layout is a chain of steps, each run by software.</p>
+<ol>
+<li><strong>Synthesis</strong> picks logic cells that together do what the RTL says. The result is
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the netlist</a>.
+The tools work to
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">limits that the designers set</a>,
+such as
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the clock period</a>.</li>
+<li><strong>Floorplanning</strong> divides up the die among
+<a href="https://technav.ieee.org/topic/physical-design/">the power wiring, the outside connections, the memories and the other big blocks</a>.</li>
+<li><strong>Placement</strong> finds a spot for every cell. The software
+<a href="https://technav.ieee.org/topic/physical-design/">trades wire length against crowding, and favours the most urgent paths</a>.</li>
+<li><strong>Clock tree synthesis</strong>
+<a href="https://technav.ieee.org/topic/physical-design/">evens out the clock's arrival</a> by
+adding buffers on its way to the registers.</li>
+<li><strong>Routing</strong> draws the wires in the metal layers, after
+<a href="https://technav.ieee.org/topic/physical-design/">a rough plan of where each connection should run</a>.</li>
+<li><strong>Sign-off</strong> is
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the last check before manufacture</a>.</li>
+</ol>
+<p>Static timing analysis
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">looks for paths that break the limits</a>.
+Data that arrives
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">too late breaks the setup limit, and data that changes too early breaks the hold limit</a>.
+The remedies are small ones, such as
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">a cell of another size or an added buffer</a>.
+Guess: a setup failure in finished silicon can be escaped with a slower clock, but a hold
+failure cannot, because it does not depend on the length of the cycle.</p>
+<p>When such repairs are not enough, the internal design has to change, as it did for BOOM's
+second version. Its team worked from
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">trial layouts</a>, and
+names the register file as
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">the chief brake on the clock</a>.
+Measured in standard inverter delays, the cycle after layout fell from
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">65 to 50</a>. The bill
+was
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">up to 20% fewer instructions per clock</a>.
+The same report shows how far an early estimate can be from the layout: after synthesis
+alone, the new design looked like
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">37 delays</a>.</p>
+<p>Sign-off asks several separate questions. Within the chip's stated limits, would
+<a href="https://technav.ieee.org/topic/physical-design/">heat, cold or a low supply</a> make any
+path late? Does any shape
+<a href="https://technav.ieee.org/topic/physical-design/">break a rule of the foundry</a>? Is the
+drawing
+<a href="https://technav.ieee.org/topic/physical-design/">still the circuit in the netlist</a>? Is
+<a href="https://ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design">too much voltage lost on the way to the cells</a>?</p>
+<h2 id="microprocessors-notes-4-clock-power-reset-and-test-access">Clock, power, reset and test access</h2>
+<p><strong>Clock.</strong> The buffers of the clock tree are there to limit
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">skew</a>, the gap
+between the clock's arrival at one register and at another. When a hold limit is broken,
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">skew is usually to blame</a>.</p>
+<p><strong>Power delivery.</strong> The cells are fed by
+<a href="https://openlane2.readthedocs.io/en/latest/usage/pdn.html">crossing straps on the upper metal layers</a>.
+Circuits
+<a href="https://ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design">slow down</a>
+when the resistance of this network
+<a href="https://ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design">takes a share of their voltage</a>.
+Capacitors beside the transistors help, as
+<a href="https://ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design">small reserves of energy</a>.
+Against a brief dip, or droop, one defence is a margin: the supply is
+<a href="https://www.realworldtech.com/steamroller-clocking/">kept higher than needed at all times</a>,
+which wastes power. AMD's Steamroller core, described in 2014,
+cut that margin by
+<a href="https://www.realworldtech.com/steamroller-clocking/">stretching its clock</a>, having sensed
+the droop
+<a href="https://www.realworldtech.com/steamroller-clocking/">within one to three cycles</a>. At 4 GHz
+that allowed
+<a href="https://www.realworldtech.com/steamroller-clocking/">up to 9% less voltage</a>.</p>
+<p><strong>Reset.</strong> Someone can press a reset button at any moment, so the signal
+<a href="https://patents.google.com/patent/US11681324">pays no regard to the clock</a>. If it changes
+at a bad time,
+<a href="https://patents.google.com/patent/US11681324">one block may start while another is still held</a>.
+One remedy is a short chain of registers that
+<a href="https://patents.google.com/patent/US11681324">passes the release on only at a clock edge</a>.</p>
+<p><strong>Test access.</strong> To test the chip,
+<a href="https://semiengineering.com/knowledge_centers/test/scan-test-2/">a pattern is fed in and the answer read out</a>
+through scan chains. These are made of ordinary registers that, in test mode,
+<a href="https://semiengineering.com/knowledge_centers/test/scan-test-2/">pass data from one to the next</a>.
+The extra circuitry typically adds
+<a href="https://semiengineering.com/knowledge_centers/test/scan-test-2/">1 to 5% to the gate count</a>.
+Engineers
+<a href="https://www.embecosm.com/appnotes/ean5/html/ch02s01s02.html">often reach the debug unit</a>
+through a test port called JTAG.</p>
+<h2 id="microprocessors-notes-4-tape-out-first-silicon-and-errata">Tape-out, first silicon and errata</h2>
+<p>Tape-out is the hand-over of the finished design files, from which
+<a href="https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon">the foundry makes its masks</a>.
+Intel said in August 2024 that two processors on its 18A process
+<a href="https://intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones.html">could already start an operating system</a>,
+<a href="https://intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones.html">within six months of tape-out</a>.</p>
+<p>Bring-up is the work of getting those samples to run. Debugging them is hard, because
+<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">little of the inside can be watched</a>. One aid
+is a trace buffer, an on-chip memory whose record of events
+<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">is read out after the run</a>. It
+<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">holds only so much</a>, so engineers need to
+pick
+<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">the events that explain most</a>. Before new
+masks are ordered, a focused ion beam can rewire a sample to
+<a href="https://anysilicon.com/fib-circuit-edit/">show whether a fix works</a>.</p>
+<p>In the 2026 Siemens and Wilson survey,
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">a second attempt or more</a>
+was the normal case. Reported success with first silicon
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">fell from 14.4% of custom-chip projects in 2024 to 5%</a>.
+Faulty logic
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">is behind many of the repeats</a>.
+These figures cover custom chips in general, not processors alone. Siemens sells
+verification tools, and its own Harry Foster says that the first-silicon figure
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">should not be taken at face value</a>.</p>
+<p>A revised version is called a stepping. At Intel, a new stepping code does not always mean
+<a href="https://www.intel.com/content/www/us/en/support/articles/000057218/processors.html">a repaired or dropped feature</a>.
+It can also mark
+<a href="https://www.intel.com/content/www/us/en/support/articles/000057218/processors.html">a better way of making the chip</a>.
+Some repairs leave the transistors as they are and
+<a href="https://blogs.sw.siemens.com/aprisa/2022/04/26/a-cure-for-eco-headaches-aprisa-automates-metal-eco/">change the wiring alone</a>.
+Guess: that is cheaper than a full revision, because the masks for the transistor layers
+can be used again.</p>
+<p>Faults that remain are published as errata. The Linux documentation sorts those in Arm's
+own processors into three classes, which come down to two questions. Would anyone
+<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">meet the fault in ordinary use</a>?
+If so, is there
+<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">a usable way round it</a> or
+<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">none</a>? Software can sometimes be
+the way round, by
+<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">never issuing the instructions in the order that fails</a>.
+A fault can also be left in place.
+<a href="https://xenospectrum.com/en/intel-hyper-threading-erratum/">The BIOS may be able to soften</a>
+one Hyper-Threading fault, but Intel's documents mark it
+<a href="https://xenospectrum.com/en/intel-hyper-threading-erratum/">&quot;No Fix&quot;</a>, as reported on
+5 December 2026, so no corrected version of the affected chips is planned.</p>
+<p>A remedy can cost speed. AMD's quad-core Barcelona chips carried a TLB fault,
+<a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/AMD-TLB-Fehler-Auch-bekannt-als-The-Layoff-Bug-1451316/">erratum 298, in their B2 stepping</a>.
+Estimates of what the firmware remedy cost differ:
+<a href="https://www.legitreviews.com/amd-phenom-tlb-patch-benchmarked-and-explained_618/2">2 to 11.7%</a>
+in one set of tests on the related Phenom, and
+<a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/AMD-TLB-Fehler-Auch-bekannt-als-The-Layoff-Bug-1451316/">roughly 5 to 20%</a>
+in a later account.
+Replacing chips costs money instead: Intel spent
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">$475 million</a>
+on recalling Pentiums with the division bug.</p>
+<h2 id="microprocessors-notes-4-time-people-and-money">Time, people and money</h2>
+<p>No audited figure for a leading design was found, and the estimates disagree widely. Three
+of the four rows below also go back to one firm, International Business Strategies (IBS).</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Who estimates</th>
+<th>Figure</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IBS, 2018</td>
+<td><a href="https://semiengineering.com/what-will-that-chip-cost">$542.2 million for a 5 nm chip</a></td>
+<td>IBS's own chart, reprinted by Semiconductor Engineering</td>
+</tr>
+<tr>
+<td>IBS, 2023</td>
+<td><a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/Chip-Entwicklungskosten-steigen-Milliarde-US-Dollar-1428628/">$449 million at 5 nm</a>; <a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/Chip-Entwicklungskosten-steigen-Milliarde-US-Dollar-1428628/">$725 million at 2 nm</a></td>
+<td>Third-hand: a German news site <a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/Chip-Entwicklungskosten-steigen-Milliarde-US-Dollar-1428628/">quoting a Twitter account that cites IBS</a></td>
+</tr>
+<tr>
+<td>Brian Bailey, Semiconductor Engineering, 2023</td>
+<td><a href="https://semiengineering.com/what-will-that-chip-cost">About $280 million at 5 nm; about $160 million at 7 nm</a></td>
+<td>Not independent: <a href="https://semiengineering.com/what-will-that-chip-cost">the 2018 IBS figures, if they fall as IBS's earlier ones did</a></td>
+</tr>
+<tr>
+<td>Dylan Patel, SemiAnalysis, 2022</td>
+<td><a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">$50 to 75 million at 7 nm</a></td>
+<td>Independent of IBS: his account of start-ups his firm had worked with</td>
+</tr>
+</tbody>
+</table></div>
+<p>The gap is not simply a matter of leaving software out. Software is
+<a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/Chip-Entwicklungskosten-steigen-Milliarde-US-Dollar-1428628/">the largest item in the 2023 IBS figures</a>,
+and Patel says that
+<a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">his figure counts it too</a>.
+He also warns that two kinds of chip
+<a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">can differ hugely in cost</a>.
+Bailey points out that the early figures
+<a href="https://semiengineering.com/what-will-that-chip-cost">were extrapolated, not measured</a>.</p>
+<p>People and time vary as much. Marc Swinnen of Ansys puts a new Apple chip at
+<a href="https://semiengineering.com/what-will-that-chip-cost">hundreds of designers for 18 months</a>.
+BOOM's test chip was taped out by
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">two graduate students</a>,
+who
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">started from open tools and designs</a>.
+Plans also slip. In the 2026 survey, only about
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/10/28/are-we-looking-beyond-the-numbers-in-the-2026-functional-verification-study/">one project in four was keeping to its first schedule</a>,
+counting custom chips and FPGA designs together.</p>
+<h2 id="microprocessors-notes-4-one-open-processor-start-to-finish">One open processor, start to finish</h2>
+<p>Ariane, from ETH Zurich, is a useful case because
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">anyone can read the whole design, down to its RTL</a>.
+Unlike BOOM, it
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">starts one instruction at a time, in order</a>.</p>
+<ul>
+<li><strong>Need.</strong> It had to be able to
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">run Linux</a>. Much of an operating system's
+work
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">cannot be split into parallel parts</a>, so
+the authors put weight on clock speed.</li>
+<li><strong>Internal design.</strong> The pipeline has
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">six stages</a>, a number the authors reached
+by working from synthesis results. A register
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">catches the instruction cache's output</a>, so
+that
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">the slow read</a> does not eat into the time
+for the next step.</li>
+<li><strong>Checking.</strong> An FPGA version
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">comes ready to load</a>, beside support for
+simulating the RTL.</li>
+<li><strong>Layout and tape-out.</strong> Commercial tools did the
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">synthesis</a> and
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">layout</a>. The chip was made on
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">GlobalFoundries' 22 nm process</a>.</li>
+<li><strong>Silicon.</strong> The chip ran from
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">220 MHz at 0.5 V to 1.7 GHz at 1.15 V</a>.
+At lower voltages
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">its caches failed</a>. For power alone, the
+paper also compares estimates from the layout with the silicon. They agree
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">to within 10%, but the authors had calibrated the estimates to the measurements</a>.</li>
+</ul>
+<p>The most telling result is about energy. In simple arithmetic instructions, the
+calculation itself used
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">less than 1% of the energy</a>.
+Guess: the rest is mostly the machinery described in this section, which fetches,
+translates, stores and keeps order. Raising the clock alone, the authors conclude,
+<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">gains less than adding instructions</a>.</p>
+<p>Looked up 23 and 24 December 2026.</p>
+</article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Leave the garage</button></dialog><script src="site.js"></script></body></html>

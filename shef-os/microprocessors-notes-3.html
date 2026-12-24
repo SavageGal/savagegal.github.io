@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The science inside a chip | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A chip is a very large number of switches, and each switch is a strip of silicon whose conductivity a nearby electrode controls. Making the switches smaller once made them faster and cheaper to run at the same time.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="The science inside a chip"><meta property="og:description" content="A chip is a very large number of switches, and each switch is a strip of silicon whose conductivity a nearby electrode controls. Making the switches smaller once made them faster and cheaper to run at the same time."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-3.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-3.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><p><a href="index.html#research">Microprocessors and microcontrollers</a></p><h1>The science inside a chip</h1><p class="facts">Full notes, about 20 minutes. "Guess" marks the researcher's own conclusion.</p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-3-bands-doping-and-junctions">Bands, doping and junctions</a></li><li><a href="#microprocessors-notes-3-how-a-mosfet-switches">How a MOSFET switches</a></li><li><a href="#microprocessors-notes-3-why-complementary-logic-won">Why complementary logic won</a></li><li><a href="#microprocessors-notes-3-from-gates-to-a-clocked-machine">From gates to a clocked machine</a></li><li><a href="#microprocessors-notes-3-three-ways-to-hold-a-bit">Three ways to hold a bit</a></li><li><a href="#microprocessors-notes-3-what-sets-speed-gates-then-wires">What sets speed: gates, then wires</a></li><li><a href="#microprocessors-notes-3-where-the-power-goes">Where the power goes</a></li><li><a href="#microprocessors-notes-3-moore-dennard-and-what-ended">Moore, Dennard and what ended</a></li><li><a href="#microprocessors-notes-3-new-gate-materials-then-new-shapes">New gate materials, then new shapes</a></li><li><a href="#microprocessors-notes-3-what-stops-further-shrinking">What stops further shrinking</a></li><li><a href="#microprocessors-notes-3-what-a-node-name-means">What a node name means</a></li><li><a href="#microprocessors-notes-3-what-comes-next-and-how-real-it-is">What comes next, and how real it is</a></li></ol></details></aside><article><p><strong>In short:</strong> A chip is a very large number of switches, and each switch is a strip of
+silicon whose conductivity a nearby electrode controls. Making the switches smaller
+once made them faster and cheaper to run at the same time. That bargain failed in the
+2000s, because a transistor cannot be turned off sharply enough for its voltage to keep
+falling. Since then engineers have changed the transistor's materials, then its shape,
+to win back control. The limits that matter most now are leakage, heat, the resistance
+of very thin wires, and memory cells that have almost stopped shrinking. Names such as
+&quot;3 nm&quot; describe none of this and are not measurements.</p>
+<h2 id="microprocessors-notes-3-bands-doping-and-junctions">Bands, doping and junctions</h2>
+<p>In a crystal, the energy levels open to electrons
+<a href="https://truenano.com/PSD20/chapter2/ch2_3.htm">crowd together into bands</a>. What matters
+is how full the bands are and how far apart. Electrons in a full band
+<a href="https://truenano.com/PSD20/chapter2/ch2_3.htm">have no free level to move up to</a>, so they
+carry no current. If the next band is far away, the crystal is
+<a href="https://truenano.com/PSD20/chapter2/ch2_3.htm">an insulator</a>. In a semiconductor the gap is
+<a href="https://truenano.com/PSD20/chapter2/ch2_3.htm">small enough for some electrons to cross</a>.
+The band gap is the price of conduction: an electron held by its atom carries no current until
+<a href="https://www.pveducation.org/pvcdrom/pn-junctions/band-gap">it receives at least that much energy</a>.</p>
+<p>Three consequences matter to a designer.</p>
+<ul>
+<li><strong>Doping sets the number of carriers.</strong> Phosphorus atoms
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">turn silicon n-type</a>,
+because they <a href="https://truenano.com/PSD20/chapter2/ch2_6.htm">release mobile electrons</a>.
+Boron <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">turns it p-type</a>,
+because it <a href="https://truenano.com/PSD20/chapter2/ch2_6.htm">releases holes</a>, which are
+gaps that <a href="https://truenano.com/PSD20/chapter2/ch2_3.htm">act like positive charges</a>. For the usual shallow dopants,
+<a href="https://truenano.com/PSD20/chapter2/ch2_6.htm">each impurity atom supplies one carrier</a>.
+The price is speed: in heavily doped silicon, the same field
+<a href="https://truenano.com/PSD20/chapter2/ch2_7.htm">moves carriers more slowly</a>.</li>
+<li><strong>Heat can override doping.</strong> Make silicon hot enough and carriers from the crystal itself
+<a href="https://truenano.com/PSD20/chapter2/ch2_6.htm">swamp those from the dopant</a>. Guess: this
+is one reason why a chip has a maximum junction temperature.</li>
+<li><strong>Junctions insulate.</strong> Where p-type meets n-type silicon, carriers near the boundary
+<a href="https://truenano.com/PSD20/chapter4/ch4_2.htm">spread across it and leave a zone with almost none</a>.
+Transistors use this. Biased in the blocking direction, such junctions
+<a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">stop the source and drain from shorting to the silicon around them</a>.
+The insulation is not perfect, because
+<a href="https://truenano.com/PSD20/chapter4/ch4_4.htm">new carriers keep appearing</a> and produce
+some current.</li>
+</ul>
+<h2 id="microprocessors-notes-3-how-a-mosfet-switches">How a MOSFET switches</h2>
+<p>The gate of a metal-oxide-semiconductor field-effect transistor (MOSFET) never touches the
+silicon: <a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">a layer of oxide lies between them</a>.
+In an n-channel device, a positive gate voltage draws in electrons until
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">the p-type surface behaves as n-type</a>.
+This inversion layer, <a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">about 10 nm thick</a>,
+joins source to drain. In this simple picture, keeping the switch on costs
+<a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">no steady current through the gate</a>. Very
+thin insulators do leak, as described below.</p>
+<p><strong>Threshold voltage</strong> is the gate voltage at which this happens.
+<a href="https://truenano.com/PSD20/chapter7/ch7_4.htm">Three terms add up to it</a>: one set by the
+silicon, one dropped across the oxide, and the flatband voltage, which
+<a href="https://truenano.com/PSD20/chapter7/ch7_4.htm">charge in the oxide shifts</a>. Designers can
+move it. In an n-channel device, heavier doping
+<a href="https://truenano.com/PSD20/chapter7/ch7_4.htm">makes the switch harder to turn on</a>, and
+<a href="https://truenano.com/PSD20/chapter7/ch7_4.htm">biasing the silicon underneath</a> has an
+effect too.</p>
+<p><strong>Drive current</strong> is highest when the channel is
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">wide and short</a>.
+The gain has a ceiling, because carriers have
+<a href="https://truenano.com/PSD20/chapter2/ch2_7.htm">a top speed, however strong the field</a>.</p>
+<p><strong>Turn-off</strong> is the difficult part. Below threshold the current does not stop. Each equal
+step down in gate voltage
+<a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">divides it by the same amount</a>.
+The measure of this is the subthreshold swing:
+<a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">the gate voltage needed to change the current tenfold</a>.
+Physics sets a floor of
+<a href="https://ar5iv.labs.arxiv.org/html/1811.09146">about 60 mV at room temperature</a>, and
+<a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">no conventional bulk transistor reaches it</a>.
+Kin Cheung of the US standards institute NIST wrote in 2010 that
+<a href="https://www.nist.gov/publications/60-mvdec-300-k-limit-mosfet-subthreshold-swing">most people take the floor to be absolute</a>.
+He proposed a way under it, which is
+<a href="https://www.nist.gov/publications/60-mvdec-300-k-limit-mosfet-subthreshold-swing">a source with a specially shaped set of electron states</a>.</p>
+<p>Guess, worked out from that floor: lowering the threshold by 120 mV multiplies the
+off-state current by up to 100. With a more ordinary swing of 90 mV, it is about 20 times.
+Leakage of this kind
+<a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">helped to hold the threshold up</a>.</p>
+<p>Short channels make it worse. When the drain sits close to the source, its voltage
+<a href="https://iue.tuwien.ac.at/phd/gehring/node14.html">helps carriers over the energy barrier</a>
+that only the gate should control. Because of this effect, called drain-induced barrier
+lowering, <a href="https://iue.tuwien.ac.at/phd/gehring/node14.html">a shorter transistor turns on at a lower gate voltage</a>.</p>
+<h2 id="microprocessors-notes-3-why-complementary-logic-won">Why complementary logic won</h2>
+<p>Complementary MOS (CMOS) joins an n-channel network and a p-channel network to each output.
+In a settled gate, <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">only one of the two is on</a>.
+In this simple picture, once the output reaches its final voltage,
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">the current dies away</a>.
+C. T. Sah and Frank Wanlass showed in 1963 that such a circuit, left idle,
+<a href="https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/">hardly drew on its supply</a>.
+The outputs also swing across
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">almost the full supply range</a>,
+which leaves more room for noise.</p>
+<p>At first CMOS <a href="https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/">could not match its rivals' performance</a>.
+Digital watches and other goods that ran on batteries
+<a href="https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/">gave it its first big sales</a>.
+The gap had closed by 1978,
+<a href="https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/">helped by silicon gates and smaller features</a>.
+Heat then decided the matter, because
+<a href="https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/">no rival coped better with crowded chips</a>:
+a frugal circuit could be
+<a href="https://www.computerhistory.org/revolution/digital-logic/12/279">packed densely without running too hot</a>.</p>
+<p>Guess: the cost is area, since each input has to drive a transistor in both networks.</p>
+<h2 id="microprocessors-notes-3-from-gates-to-a-clocked-machine">From gates to a clocked machine</h2>
+<p>Any logic function that can be listed in a table can be
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/">built as a set of ANDs feeding an OR</a>,
+with inverters where needed. In fact
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/">two-input NAND gates alone are enough</a>.
+The interesting question is how fast.</p>
+<p><strong>Arithmetic</strong> shows the trade. In a ripple-carry adder the carry passes through every
+bit, so <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">delay climbs in step with the width</a>.
+A carry-select adder spends more circuitry, and its delay
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">grows only with the logarithm of the width</a>.
+At 32 bits, by the count in one MIT course, doubling the circuitry
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">buys roughly a 2.5-fold gain in speed</a>.</p>
+<p><strong>Storage</strong> comes from feedback. Two inverters in a loop settle one way or the other and
+stay there, so <a href="https://computationstructures.org/notes/sequential_logic/notes.html">the loop remembers one bit</a>.
+An edge-triggered register
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">pairs two such storage loops</a>,
+called latches, and
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">copies its input at the instant the clock rises</a>.</p>
+<p><strong>The clock</strong> then obeys two rules. Data must be steady for the setup time
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">before the edge</a>
+and for the hold time
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">after it</a>.
+So the clock period has to fit in the setup time as well as
+<a href="https://computationstructures.org/notes/sequential_logic/notes.html">the delays of the register and of the slowest logic path</a>,
+while the fastest path must
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">not disturb the next register before its hold time is over</a>.
+Guess: this is why a setup failure can be cured by a slower clock and a hold failure
+cannot, since the period does not appear in the second rule.</p>
+<p><strong>Metastability</strong> is what happens when an outside signal ignores those rules. The loop can
+balance <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/">between its two states</a>,
+and it may then take
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/">any length of time to fall one way</a>.
+A perfect synchroniser
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/">cannot be built</a>.
+But each extra moment of waiting
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/">shrinks the risk by a constant factor</a>,
+so designers buy time by
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/">passing the signal through one more register</a>.</p>
+<h2 id="microprocessors-notes-3-three-ways-to-hold-a-bit">Three ways to hold a bit</h2>
+<p>Static RAM (SRAM), dynamic RAM (DRAM) and flash store a bit as a circuit state, as charge
+that leaks, and as charge that is trapped.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>SRAM</th>
+<th>DRAM</th>
+<th>Flash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where the bit is</td>
+<td><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">Two inverters in a loop</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1807.05102">Charge on a capacitor</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">Charge that shifts a transistor's threshold</a></td>
+</tr>
+<tr>
+<td>Size</td>
+<td><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">Six transistors</a></td>
+<td><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">About a twentieth of the SRAM area</a></td>
+<td>Not compared here</td>
+</tr>
+<tr>
+<td>Read time</td>
+<td><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">No more than a few nanoseconds</a></td>
+<td><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">Tens of nanoseconds</a></td>
+<td><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">NOR type: like DRAM</a>; <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">NAND type: about 10 µs</a></td>
+</tr>
+<tr>
+<td>Main weakness</td>
+<td>Area</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1807.05102">Charge leaks away</a></td>
+<td><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">Slow writes</a> and <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">wear</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The times are typical values from a 2017 MIT course, not limits.</p>
+<p><strong>DRAM</strong> pays for its small cell twice. Opening a row
+<a href="https://ar5iv.labs.arxiv.org/html/1807.05102">empties its cells</a>, so the chip must
+<a href="https://ar5iv.labs.arxiv.org/html/1807.05102">refill them</a> every time. Leakage also forces
+a refresh, and
+<a href="https://ar5iv.labs.arxiv.org/html/1807.05102">64 ms is the usual gap between two refreshes of a row</a>
+in DDR3 memory.</p>
+<p><strong>Flash</strong> keeps its data
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">with the power off</a>. In the classic design the
+charge is marooned on
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">a floating gate</a>,
+an electrode with insulator on all sides. Getting it there takes
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">a high voltage</a>.
+In NAND flash the electrons
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">tunnel through the oxide</a>, a quantum effect.
+Charge slips through that oxide more easily
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">once repeated cycles have worn it</a>.</p>
+<p>How long flash lasts depends heavily on its type. The MIT course gives
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">100,000 to 1,000,000 guaranteed writes</a>.
+A 2017 review of errors in flash drives gives far less for NAND flash made at 15 to 19 nm: about
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">3,000 cycles with two bits in each cell, and 1,000 with three</a>.
+NAND flash also cannot be overwritten in place. Old data
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">has to be cleared first</a>, and that is done
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">a whole block at a time</a>. Floating gates are
+themselves giving way. By 2023, cells that hold the electrons
+<a href="https://www.techtarget.com/searchstorage/tip/Charge-trap-technology-advantages-for-3D-NAND-flash-drives">in an insulator instead</a>,
+called charge-trap cells, made up
+<a href="https://www.techtarget.com/searchstorage/tip/Charge-trap-technology-advantages-for-3D-NAND-flash-drives">most of the flash from Samsung, Micron, SK Hynix and Kioxia</a>.</p>
+<p>None of the three is large, fast and cheap at once, so by the MIT course's account
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">a computer has to mix several kinds</a>.
+Guess: the reason is physical. A bit that is easy to change is hard to keep, and a bit
+that restores itself needs more transistors.</p>
+<h2 id="microprocessors-notes-3-what-sets-speed-gates-then-wires">What sets speed: gates, then wires</h2>
+<p>A logic output changes along
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">a resistance-capacitance (RC) curve</a>.
+The wire <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">adds to both parts</a>.
+Smaller transistors
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">switch faster</a>.
+Wires do the opposite, because
+<a href="https://semiengineering.com/slower-metal-bogs-down-soc-performance">a thinner line resists current more</a>.</p>
+<p>By 2020 a new process no longer delivered its transistors' full gain in speed, because
+<a href="https://semiengineering.com/slower-metal-bogs-down-soc-performance">its wires were slower</a>.
+Rado Danilak, head of the chip company Tachyum, said in 2020 that a millimetre of wire had
+gone from <a href="https://semiengineering.com/slower-metal-bogs-down-soc-performance">about 100 ps of delay to 1,200 ps</a>
+in roughly 20 years. Guess: at 4 GHz, where a cycle lasts 250 ps, his figure means nearly
+five cycles to cross one millimetre, unless the wire is made wider or is broken up by
+amplifying gates. Arm Research reported in 2021 that in very small processes a wire could
+resist current
+<a href="https://developer.arm.com/community/arm-research/b/articles/posts/buried-interconnects-for-signal-routing">to a similar degree as the transistor driving it</a>.
+For the wires that run through SRAM arrays, it put the rise in resistance from 16 nm to 3 nm at
+<a href="https://developer.arm.com/community/arm-research/b/articles/posts/buried-interconnects-for-signal-routing">2 to 3.5 times</a>.</p>
+<p>Geometry is only half of it. Copper itself becomes much more resistive once a wire is
+narrower than
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">the 40 nm or so that an electron travels between collisions</a>.
+Samsung's Jun Hwan Moon and colleagues reported
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">roughly ten times the resistance of bulk copper</a>
+in lines under 10 nm wide. In a 10 nm line,
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">just 2 to 4 nm is left for the copper itself</a>.
+The rest goes to a barrier film around the metal, which
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">does not work if it is thinner than 3 to 4 nm</a>.
+At widths of 17 nm and less,
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">ruthenium becomes the better conductor</a>.
+The research centre imec places the growing trouble with RC delay at wires that repeat
+<a href="https://www.imec-int.com/en/articles/imec-demonstrates-semi-damascene-interconnects-fully-self-aligned-vias-18nm-metal-pitch">every 20 nm or less</a>.</p>
+<h2 id="microprocessors-notes-3-where-the-power-goes">Where the power goes</h2>
+<p><strong>Switching power</strong> is
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">frequency times capacitance times voltage squared</a>
+for each node that charges and discharges. The square makes voltage the strongest lever. At
+1 V a circuit uses
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">less than a tenth of the power</a>
+that it would at 3.3 V, if its frequency and capacitance stay the same. Nothing switches inside
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">a block whose inputs are held still</a>,
+which saves the switching power of idle logic.</p>
+<p><strong>Leakage power</strong> is
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">the cost of simply being switched on</a>.
+One part is the subthreshold current described above,
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">the price of each cut in threshold</a>.
+Another is
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">tunnelling through the gate insulator</a>.
+In 2007 Dian Yang of Apache Design Systems, which sold a power-integrity tool, claimed that
+leakage took
+<a href="https://www.electronicdesign.com/technologies/power/article/21777570/stanch-the-bleeding-of-leakage-power-at-65-nm">over half of total power</a>
+at what he called deep-submicron nodes. No independent measurement was found for this section.</p>
+<p><strong>Heat</strong> ties the two together. Leakage warms the chip, and
+<a href="https://spectrum.ieee.org/hot-chips">a warmer chip leaks more</a>. A chip
+kept too hot for long can
+<a href="https://spectrum.ieee.org/hot-chips">lose some performance for good</a>, and its most
+time-sensitive signals <a href="https://spectrum.ieee.org/hot-chips">may lag</a>.</p>
+<p>Guess: total watts are often less of a problem than watts in one place, because heat must
+spread before a cooler can remove it. James Myers of imec simulated two future processes,
+which imec calls A10 and A5, and found
+<a href="https://spectrum.ieee.org/hot-chips">12 to 15% more power per unit area</a> in the later one.
+Unless the voltage is cut, he projects that this
+<a href="https://spectrum.ieee.org/hot-chips">adds 9 °C</a>. Moving the power wiring to the back of the
+chip <a href="https://spectrum.ieee.org/hot-chips">delivers the supply voltage more faithfully</a>,
+but it leaves the silicon
+<a href="https://spectrum.ieee.org/hot-chips">only about 1 µm thick</a>. That is too thin to
+<a href="https://spectrum.ieee.org/hot-chips">carry heat away from a hot spot well</a>. In a simulated
+80-core server chip, hot spots became
+<a href="https://spectrum.ieee.org/hot-chips">up to 14 °C hotter</a>. Myers expects
+<a href="https://spectrum.ieee.org/hot-chips">cooling hardware by itself to fall behind</a>, whether it
+uses air or liquid.</p>
+<h2 id="microprocessors-notes-3-moore-dennard-and-what-ended">Moore, Dennard and what ended</h2>
+<p>Two laws are involved, and they say different things.</p>
+<p><strong>Gordon Moore's</strong> was about economics. In 1965 he plotted the number of components at which
+<a href="https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/">each one was cheapest to make</a>,
+and predicted
+<a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/moores-law.html">roughly yearly doublings until about 1975</a>.
+In 1975 he
+<a href="https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/">halved the pace, to one doubling in two years</a>.</p>
+<p><strong>Robert Dennard's</strong> was about physics. He and colleagues at IBM, and separately Bruce
+Hoeneisen and Carver Mead at Caltech,
+<a href="https://www.computerhistory.org/siliconengine/scaling-of-ic-process-design-rules-quantified/">published scaling rules in 1972</a>.
+Halve a transistor's dimensions, for example, and it
+<a href="https://www.computerhistory.org/siliconengine/scaling-of-ic-process-design-rules-quantified/">runs twice as fast</a>.
+If <a href="https://www.rambus.com/?p=1816">each shrink also cuts the voltage and the current to match</a>, a
+square millimetre of chip
+<a href="https://research.ibm.com/blog/bob-dennard-in-memoriam">needs no more power than before</a>,
+even with more transistors in it.</p>
+<p>Dennard's rule failed when the supply voltage came down to
+<a href="https://spectrum.ieee.org/hot-chips">about as low as transistors could work with</a>.
+IBM's own history blames
+<a href="https://www.ibm.com/history/bob-dennard">current leaking through ever smaller transistors</a>,
+which turned into heat. Sources disagree about when.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>When Dennard scaling ended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>David Patterson, writing in 2010</td>
+<td><a href="https://spectrum.ieee.org/the-trouble-with-multicore">Around 2003</a> voltage cuts slowed; he does not name Dennard there</td>
+</tr>
+<tr>
+<td>EE Journal, 2024</td>
+<td><a href="https://eejournal.com/article/ibm-research-fellow-robert-h-dennard-1932-2024-inventor-of-the-dram-formulated-mos-scaling-law">Around 2003, at the 90 nm process</a></td>
+</tr>
+<tr>
+<td>Chris Mack, 2015</td>
+<td><a href="https://spectrum.ieee.org/the-multiple-lives-of-moores-law">Early 2000s</a>, as sizes fell <a href="https://spectrum.ieee.org/the-multiple-lives-of-moores-law">below 100 nm</a></td>
+</tr>
+<tr>
+<td>IBM's company history</td>
+<td><a href="https://www.ibm.com/history/bob-dennard">By 2005</a></td>
+</tr>
+<tr>
+<td>James Myers of imec, 2025</td>
+<td><a href="https://spectrum.ieee.org/hot-chips">The mid-2000s</a></td>
+</tr>
+<tr>
+<td>Rambus, 2016</td>
+<td><a href="https://www.rambus.com/?p=1816">Between 2005 and 2007</a>; it says that the industry broadly agrees</td>
+</tr>
+</tbody>
+</table></div>
+<p>Guess: the dates differ because the change was gradual, and the sources look at different
+signs of it, such as voltage, clock speed and leakage.</p>
+<p>Moore's Law is a harder case, because people measure different things.</p>
+<ul>
+<li><strong>Ended.</strong> David Patterson reckoned in 2018 that chips had fallen short of the law
+<a href="https://spectrum.ieee.org/david-patterson-says-its-time-for-new-computer-architectures-and-software-languages">by 15 times</a>.
+Jensen Huang of Nvidia said in September 2022 that it
+<a href="https://www.cnbc.com/2022/09/27/intel-says-moores-law-is-still-alive-nvidia-says-its-ended.html">no longer brought more performance for the same money</a>.</li>
+<li><strong>Alive.</strong> Within days Pat Gelsinger, then head of Intel, called it
+<a href="https://www.cnbc.com/2022/09/27/intel-says-moores-law-is-still-alive-nvidia-says-its-ended.html">&quot;alive and well&quot;</a>.
+Our World in Data, a statistics publisher, wrote in 2023 that for transistor counts
+<a href="https://ourworldindata.org/moores-law">Moore's two-year pace had held</a>.</li>
+<li><strong>Changing.</strong> Mack wondered in 2015 whether
+<a href="https://spectrum.ieee.org/the-multiple-lives-of-moores-law">the long fall in the cost of a transistor was ending</a>,
+but he expected the law
+<a href="https://spectrum.ieee.org/the-multiple-lives-of-moores-law">to change its meaning once more</a>
+and live on. Imec allows that
+<a href="https://www.imec-int.com/en/semiconductor-education-and-workforce-development/microchips/moores-law/moores-law-dead">the law as first understood could be losing pace</a>.</li>
+</ul>
+<p>Guess: both company heads had something to sell. Huang spoke after unveiling products, and
+Gelsinger at a launch event.</p>
+<h2 id="microprocessors-notes-3-new-gate-materials-then-new-shapes">New gate materials, then new shapes</h2>
+<p><strong>The gate insulator failed first.</strong> On leading chips it had been cut
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">from about 100 nm to 1.2 nm</a>.
+Two generations before Intel's 45 nm chips, it was already down to
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">five atoms</a>. Through a
+film like that electrons tunnel, and
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">every cut in thickness makes it worse</a>.
+The answer was a material with a higher dielectric constant, written k. A film of it can be
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">made thicker</a>
+and still <a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">give the gate the control of a much thinner oxide</a>.
+Hafnium dioxide is
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">one example</a>.</p>
+<p>It worked badly under polysilicon gates. Vibrations in the new insulator
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">slowed the electrons</a>,
+and a metal gate
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">cured that by shielding the channel</a>.
+Polysilicon had a second fault. Being a semiconductor, it forms a carrier-free layer of its
+own, <a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">in effect adding to the insulator's thickness</a>.
+Metal <a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">has no such layer</a>.</p>
+<p>Intel's engineers reported two gains for the 45 nm process. At equal drive current,
+source-to-drain leakage was
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">less than a fifth of the 65 nm figure</a>.
+Leakage through the gate itself fell to
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">less than a tenth</a>.
+A later Intel page gives larger gate-leakage cuts:
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">over 25 times for n-channel and 1,000 times for p-channel devices</a>.</p>
+<p><strong>Then the flat channel failed.</strong> In a short planar transistor, the drain voltage can
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">pull current through deeper silicon</a>
+that the gate barely reaches, so the device
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">leaks even when it is off</a>.
+Guess: both later shapes follow one rule, which is to leave no silicon far from the gate.</p>
+<ul>
+<li><strong>FinFET.</strong> The channel stands up as a fin with the gate on
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">three sides</a>.
+Intel <a href="https://www.intc.com/news-events/press-releases/detail/655/intel-reinvents-transistors-using-new-3-d-structure">announced in May 2011</a>
+that its coming 22 nm process would use it, and computers with the first such processors
+<a href="https://www.intc.com/news-events/press-releases/detail/577/3rd-generation-intel-core-processors-bring-exciting">went on sale from April 2012</a>.
+At low voltage, Intel claimed, it performed
+<a href="https://www.intc.com/news-events/press-releases/detail/655/intel-reinvents-transistors-using-new-3-d-structure">up to 37% better</a>
+than the flat transistors of the 32 nm process.</li>
+<li><strong>Gate-all-around, or nanosheet.</strong> A fin's gate cannot reach
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">its underside</a>,
+where <a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">some current still escapes</a>.
+Stacked horizontal sheets fix that, because
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">no side is left without a gate</a>.</li>
+</ul>
+<p>Nanosheets also give designers back a choice. Fins
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">all come out at about the same height</a>,
+so a stronger FinFET
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">needs more of them</a>.
+A sheet's width can be
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">set to favour either drive current or power saving</a>.</p>
+<h2 id="microprocessors-notes-3-what-stops-further-shrinking">What stops further shrinking</h2>
+<p><strong>Gate length.</strong> Denis Mamaluy and Xujiao Gao calculated in 2015 that the
+thermal energy present even at room temperature would make transistors
+<a href="https://sandia.gov/ccr/publications/details/the-fundamental-downscaling-limit-of-field-effect-transistors-2015-05-11">err too often at gate lengths of about 5 nm</a>.
+A different channel material would not help. A 2020 analysis of tunnelling concluded that
+silicon transistors have
+<a href="https://arxiv.org/abs/2012.11203">little room left to shrink</a>.</p>
+<p><strong>Variation.</strong> Two transistors drawn alike are not alike. Asen Asenov's simulations of 1998
+showed that the threshold shifts with
+<a href="https://ntrs.nasa.gov/citations/20010007252">how many dopant atoms a channel has and how they are scattered</a>.
+Guess: the fewer atoms a channel holds, the more each one counts.</p>
+<p><strong>SRAM.</strong> Guess: memory suffers most, because its cells use the smallest transistors and
+need them to match. Daryl Seitzer of the company Synopsys traces the trouble to
+<a href="https://semiengineering.com/memory-wall-gets-higher/">the six-transistor cell itself</a>. Physics
+sets a limit there, he says, and differences between devices
+<a href="https://semiengineering.com/memory-wall-gets-higher/">weigh more as the cell shrinks</a>. In March 2026 Gopi Ranganathan of Cadence put the
+density gain of the cell at
+<a href="https://semiengineering.com/memory-wall-gets-higher/">under 15% on the newest processes</a>,
+those of 2 nm and below. The cells of the chipmaker TSMC show the pattern:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>TSMC process</th>
+<th>Smallest SRAM cell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N5</td>
+<td><a href="https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even">0.021 µm²</a></td>
+</tr>
+<tr>
+<td>N3B</td>
+<td><a href="https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even">0.0199 µm²</a></td>
+</tr>
+<tr>
+<td>N3E</td>
+<td><a href="https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even">0.021 µm²</a></td>
+</tr>
+<tr>
+<td>N2</td>
+<td><a href="https://marklapedus.substack.com/p/intel-tsmc-tout-sram-breakthroughs">0.021 µm²</a>, also <a href="https://spectrum.ieee.org/sram-intel-tsmc">reported by IEEE Spectrum</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>N2 still fits more SRAM into the same area. Reports of TSMC's February 2025 conference paper
+put the gain at <a href="https://marklapedus.substack.com/p/intel-tsmc-tout-sram-breakthroughs">10%</a>
+or <a href="https://spectrum.ieee.org/sram-intel-tsmc">12%</a>. TSMC's engineers raised the
+limit on cells for each bit line, the wire that
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">brings a column's signals out</a>,
+<a href="https://marklapedus.substack.com/p/intel-tsmc-tout-sram-breakthroughs">from 256 to 512</a>.
+By TSMC's account, that alone was worth
+<a href="https://spectrum.ieee.org/sram-intel-tsmc">nearly 10%</a>, and the new transistor made it
+possible, because a nanosheet cell has
+<a href="https://marklapedus.substack.com/p/intel-tsmc-tout-sram-breakthroughs">a better ratio of on-current to off-current</a>.
+Guess: so most of the gain came from longer bit lines, which the nanosheets allowed, and not
+from a smaller cell.</p>
+<p><strong>Wires.</strong> Thin wires slow memory as well as logic. Andre Bonnardot of the company Arteris
+says that SRAM has stopped getting faster. He blames
+<a href="https://semiengineering.com/memory-wall-gets-higher/">bit lines that take more charge to swing, and wires that conduct less well</a>.</p>
+<h2 id="microprocessors-notes-3-what-a-node-name-means">What a node name means</h2>
+<p>A process name used to be a measurement. Until the mid-1990s it
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">gave the transistor's gate length</a>.
+Paolo Gargini, described in 2020 as chairman of the IEEE's device roadmap, says that by the
+time FinFETs arrived the number had
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">&quot;absolutely no meaning&quot;</a>,
+since it matched nothing on the chip. In a &quot;5 nm&quot; chip, by that roadmap, gates repeat
+every <a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">48 nm and metal lines every 36 nm</a>.
+Imec puts the gate pitch of today's 2 nm class at
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imecs-2026-roadmap-details-0-3nm-nodes-by-2038-cfet-transistors-become-viable-at-0-7nm-company-redefines-moores-law-as-cell-sizes-gain-importance-for-density">about 48 nm</a>,
+by a June 2026 report.</p>
+<p>Two better measures have been proposed. One gives
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">gate pitch, metal pitch and the number of device layers</a>.
+The other gives
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">three densities: logic, main memory and the links between them</a>.</p>
+<h2 id="microprocessors-notes-3-what-comes-next-and-how-real-it-is">What comes next, and how real it is</h2>
+<p>As of December 2026. The table gives examples and is not a full list of makers.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Technology</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In production</td>
+<td>Nanosheet transistors, TSMC N2</td>
+<td>TSMC says volume production began in <a href="https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm">the fourth quarter of 2025</a></td>
+</tr>
+<tr>
+<td>In production</td>
+<td><a href="https://www.intel.com/content/www/us/en/foundry/process/18a.html?1">Nanosheets</a> with <a href="https://www.intel.com/content/www/us/en/foundry/process/18a.html?1">power wiring on the back</a>, Intel 18A</td>
+<td>Intel says it is in <a href="https://www.intel.com/content/www/us/en/foundry/process/18a.html?1">high-volume production</a></td>
+</tr>
+<tr>
+<td>Announced</td>
+<td><a href="https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_A16">Nanosheets with backside power</a>, TSMC A16</td>
+<td>SemiEngineering noted in April 2026 that TSMC's roadmap <a href="https://semiengineering.com/tsmc-tech-symposium-2026-by-the-numbers/">had moved it from late 2026 to 2027</a>, though a May report still gave <a href="https://wccftech.com/tsmc-a16-node-promises-speed-boost-power-cut-over-2nm-backside-power-production-q4-2026/">the fourth quarter of 2026</a>; no confirmation of a start was found</td>
+</tr>
+<tr>
+<td>Announced</td>
+<td>TSMC A14</td>
+<td>In October 2026 TSMC gave <a href="https://finance.yahoo.com/markets/stocks/articles/tsmc-tsm-q3-2026-earnings-155842357.html">2027 for trial (&quot;risk&quot;) production and 2028 for volume</a></td>
+</tr>
+<tr>
+<td>Research only</td>
+<td>Stacked transistors (CFET)</td>
+<td>A June 2026 report expects them on sale in <a href="https://spectrum.ieee.org/cfet-ibm-plan">about 2032</a></td>
+</tr>
+<tr>
+<td>Research only</td>
+<td>Channels a few atoms thick</td>
+<td>In work reported in June 2026, the films were moved onto the wafer, a step <a href="https://www.tomshardware.com/tech-industry/semiconductors/imec-asml-and-tsmc-build-complementary-2d-material-transistors-at-50nm-pitch-on-a-300mm-wafer">not yet both clean and fast enough for a factory</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Backside power</strong> frees space for signals. Imec estimates that power wiring takes
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">a fifth or more of the wiring space</a>
+when it shares the front.</p>
+<p><strong>The complementary FET (CFET)</strong> puts
+<a href="https://spectrum.ieee.org/cfet-intel-samsung-tsmc">one type of transistor on top of the other</a>.
+Intel's Marko Radosavljevic said in 2023 that this could make an inverter
+<a href="https://spectrum.ieee.org/cfet-intel-samsung-tsmc">up to 50% smaller</a>. As of June 2026,
+Intel, Samsung and TSMC had all taken
+<a href="https://spectrum.ieee.org/cfet-ibm-plan">the &quot;monolithic&quot; route</a>, which forms both layers
+together. Imec's tentative date for the changeover is
+<a href="https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell">its A7 generation or later</a>,
+and its 2026 roadmap places A7 in
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imecs-2026-roadmap-details-0-3nm-nodes-by-2038-cfet-transistors-become-viable-at-0-7nm-company-redefines-moores-law-as-cell-sizes-gain-importance-for-density">2033</a>.
+In work published in 2026, imec got
+<a href="https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell">85% of the lower p-channel transistors through the process</a>,
+against 45% in earlier results.</p>
+<p><strong>Two-dimensional materials</strong> address a flaw in silicon. In a channel less than about 10 nm
+thick, <a href="https://www.imec-int.com/en/articles/introducing-2d-material-based-devices-logic-scaling-roadmap">carriers slow down and the current drops away</a>.
+Compounds such as <a href="https://www.blog.baldengineering.com/2026/12/iedm-2026-imec-advances-300-mm.html">molybdenum disulphide</a>
+form layers
+<a href="https://www.imec-int.com/en/articles/introducing-2d-material-based-devices-logic-scaling-roadmap">about 0.7 nm thick</a>,
+and imec expects
+<a href="https://www.imec-int.com/en/articles/introducing-2d-material-based-devices-logic-scaling-roadmap">thinness to cost them little speed</a>.
+In June 2026 imec, ASML and TSMC reported
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imec-asml-and-tsmc-build-complementary-2d-material-transistors-at-50nm-pitch-on-a-300mm-wafer">making both halves of CMOS from such films</a>
+on one 300 mm wafer.
+A preview of the partners' December 2026 paper on one p-channel type cautions that
+<a href="https://www.blog.baldengineering.com/2026/12/iedm-2026-imec-advances-300-mm.html">factory production is still unproven</a>.
+Imec is reported to expect the switch
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imec-asml-and-tsmc-build-complementary-2d-material-transistors-at-50nm-pitch-on-a-300mm-wafer">in about 2041</a>.</p>
+<p>Guess: none of these brings back the old bargain. They pack in more transistors, but the
+60 mV floor remains, so voltage and heat will still decide how many can work at once.</p>
+<p>Looked up 23 December 2026.</p>
+</article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Leave the garage</button></dialog><script src="site.js"></script></body></html>
