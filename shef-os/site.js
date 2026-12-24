@@ -17,8 +17,11 @@
   const enter = () => {
     const f = document.createElement('iframe'); f.src = 'garage/index.html'; f.title = 'The garage in 3D';
     room.append(f); room.showModal(); f.focus();
+    // The browser's own back button also leads out of the garage, not off the site.
+    history.pushState({ garage: true }, '');
   };
+  addEventListener('popstate', () => { if (room.open) room.close(); });
   document.querySelectorAll('[data-garage]').forEach(b => b.addEventListener('click', enter));
   room.querySelector('[data-close]').addEventListener('click', () => room.close());
-  room.addEventListener('close', () => room.querySelector('iframe')?.remove());
+  room.addEventListener('close', () => { room.querySelector('iframe')?.remove(); if (history.state?.garage) history.back(); });
 }
