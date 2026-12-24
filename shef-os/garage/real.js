@@ -174,8 +174,9 @@ void main(){vec2 c=u.xy/u.w;vec3 s=vec3(0.);float n=nz(w.xz*2.3)*.6+nz(w.xz*9.)*
     // An unlit room of the same size stands in for the reflections, so that every shader is built once, in its final form.
     dark=pm.fromScene(new T.Scene());sc.environment=dark.texture;await nap(0);
     const film=new T.Scene(),flat=new T.PlaneGeometry(1,1);[bloom.materialHighPassFilter,...bloom.separableBlurMaterials,bloom.compositeMaterial,bloom.materialCopy,grade.material].forEach(m=>m&&film.add(new T.Mesh(flat,m)));
-    R.compile(film,cam);R.compile(sc,cam);
-    for(;;){const all=R.info.programs,done=ext?all.filter(p=>gl.getProgramParameter(p.program,ext.COMPLETION_STATUS_KHR)).length:all.length;say(done/all.length);if(done===all.length)break;await nap(100)}
+    R.compile(film,cam);R.compile(sc,cam);gl.flush();
+    // A driver that never says it is ready must not keep the room shut, so stop waiting after a minute.
+    for(const end=performance.now()+6e4;performance.now()<end;){const all=R.info.programs,done=ext?all.filter(p=>gl.getProgramParameter(p.program,ext.COMPLETION_STATUS_KHR)).length:all.length;say(done/all.length);if(done===all.length)break;await nap(100)}
     warm=true;relight();await nap(0)};
   let first=true;
   self.frame=(dt,t)=>{if(!self.ready||sz[0]<3)return;step(dt,t);
