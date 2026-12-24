@@ -94,7 +94,8 @@ article figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 .short ul{margin:0;padding-left:20px}.short li+li{margin-top:8px}
 .more h2{margin-top:2em}
 .note{background:#ffe3a3;border-radius:10px;padding:12px 16px;font-size:16px!important}
-.scroll{overflow-x:auto;margin:24px 0}
+/* A table too wide for the screen scrolls sideways. A shade at its edge shows that there is more. */
+.scroll{overflow-x:auto;margin:24px 0;background:linear-gradient(90deg,var(--paper) 40%,#0000) 0 0/48px 100% local no-repeat,linear-gradient(270deg,var(--paper) 40%,#0000) 100% 0/48px 100% local no-repeat,linear-gradient(90deg,#5b0f2240,#0000) 0 0/16px 100% no-repeat,linear-gradient(270deg,#5b0f2240,#0000) 100% 0/16px 100% no-repeat}
 table{border-collapse:collapse;font-size:15px;line-height:1.4;min-width:820px}
 th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid #d9ccd2}
 .paper :focus-visible{outline-color:var(--glow)}
@@ -116,6 +117,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .crew li div{padding:0 0 0 18px}
   aside details{position:static;max-height:none;background:#ecdfe3;border-radius:10px;padding:2px 16px}
   .cols{gap:24px}
+  table{width:100%;min-width:calc(var(--c)*104px)}
 }
 @media(max-width:480px){.bar nav a:last-child{display:none}.crew small{display:block;margin:10px 0 0}.short{padding:20px 18px}.mark{font-size:30px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -125,7 +127,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .say{z-index:1;padding-top:clamp(66px,6.6vw,120px);width:44%}
   .hero h1{font-size:clamp(38px,4.2vw,68px);max-width:8.6em}
 }
-@media(max-width:700px){article figure:has(>svg){overflow-x:auto}article figure>svg{min-width:640px}}
+@media(max-width:700px){article figure:has(>svg){overflow-x:auto}article figure>svg{min-width:640px}th,td{padding-right:12px;font-size:14px}}
 .art{padding:0;background:#43235a;overflow:hidden}
 .ready{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px;padding:6px 0}
 .ready .w{display:flex;flex-wrap:wrap;gap:0 22px}
