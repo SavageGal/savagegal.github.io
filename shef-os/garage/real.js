@@ -7,7 +7,7 @@ V.real={tip:'Drag to walk round. Tap a robot, a door or the hood.',init(box){
   (async()=>{await Promise.all(need.map(n=>script(N+n+'.js')));await script('real-room.js');
     const files=['car','arm','GlamVelvetSofa','AnisotropyBarnLamp','BoomBox','TrafficCone','GlassVaseFlowers'],got={},ld=new THREE.GLTFLoader();ld.register(p=>{p.textureLoader=new THREE.TextureLoader(p.options.manager);return{name:'plain-images'}});
     const res=await Promise.all(files.map(f=>new Promise((ok,no)=>ld.load('models/'+f+'.glb',ok,e=>{got[f]=e.loaded;load.textContent='Opening the garage, '+(Object.values(got).reduce((a,b)=>a+b,0)/1048576).toFixed(1)+' of 9 MB'},no))));
-    load.textContent='Switching the lights on';await new Promise(r=>setTimeout(r,30));build(self,box,Object.fromEntries(files.map((f,i)=>[f,res[i].scene])));load.remove();self.ready=true;self.resize();self.wake&&self.wake()})().catch(e=>{console.error(e);load.textContent='The garage could not open. Reload the page to try again.'});
+    load.textContent='Switching the lights on';await new Promise(r=>setTimeout(r,30));build(self,box,Object.fromEntries(files.map((f,i)=>[f,res[i].scene])));await self.prepare(k=>load.textContent='Switching the lights on, '+Math.round(k*100)+'%');load.remove();self.ready=true;self.resize();self.wake&&self.wake()})().catch(e=>{console.error(e);load.textContent='The garage could not open. Reload the page to try again.'});
 }};
 function build(self,wrap,A){
   THREE.ColorManagement.legacyMode=false;const T=THREE,V3=T.Vector3,C=(...a)=>new T.Color(...a),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-(1-x)**3,phone=()=>innerWidth<=820;
@@ -80,7 +80,12 @@ diffuseColor.rgb=mix(diffuseColor.rgb,uLivC,gLv);diffuseColor.rgb=mix(diffuseCol
 void main(){vec2 c=u.xy/u.w;vec3 s=vec3(0.);float n=nz(w.xz*2.3)*.6+nz(w.xz*9.)*.4,r=1.3+n*3.4;for(int i=0;i<12;i++){float a=float(i)*2.4,k=sqrt(float(i)+.5)*r;s+=min(texture2D(tDiffuse,c+vec2(cos(a),sin(a)*1.9)*k*px).rgb,vec3(4.));}s/=12.;float f=1.-max(dot(normalize(cameraPosition-w),vec3(0,1,0)),0.);float fr=.05+.55*pow(f,3.2);gl_FragColor=vec4(s*fr*(1.15-n*.7),1.);}`}});
   refl.material.transparent=true;refl.material.blending=T.AdditiveBlending;refl.material.depthWrite=false;refl.rotation.x=-Math.PI/2;refl.position.set(0,.008,(dim.F-dim.D)/2);refl.renderOrder=1;refl.material.polygonOffset=true;refl.material.polygonOffsetFactor=-6;sc.add(refl);refl.camera.layers.set(0);
   // ---- light the paint with this very room
-  const pm=new T.PMREMGenerator(R);let envRT=null;const relight=()=>{const hide=[car,refl,sparks,sheet,...pulses,...puffs,...arms.map(a=>a.g),...Object.values(B).map(b=>b.g)],was=hide.map(o=>o.visible);hide.forEach(o=>o.visible=false);sc.environment=null;const rt=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(.1,30,rt);cc.children.forEach(c=>c.layers.enable(1));cc.position.set(0,1.0,.3);sc.add(cc);R.shadowMap.needsUpdate=true;cc.update(R,sc);const old=envRT;envRT=pm.fromCubemap(rt.texture);sc.environment=envRT.texture;old&&old.dispose();sc.remove(cc);rt.dispose();hide.forEach((o,i)=>o.visible=was[i])};
+  const pm=new T.PMREMGenerator(R);let envRT=null,dark=null,warm=false;
+  // Hides things but keeps their lights in the scene, switched off. Every shader is built for one number of lights,
+  // so taking a light away makes the graphics chip build all of them again.
+  const solid=o=>{let l=false;o.traverse(x=>{l=l||x.isLight});return !l?[o]:o.isLight?[]:o.children.flatMap(solid)};
+  const away=list=>{const h=list.flatMap(solid).map(o=>[o,o.visible]),l=[];list.forEach(o=>o.traverse(x=>{if(x.isLight)l.push([x,x.intensity])}));h.forEach(([o])=>o.visible=false);l.forEach(([x])=>x.intensity=0);return()=>{h.forEach(([o,v])=>o.visible=v);l.forEach(([x,i])=>x.intensity=i)}};
+  const relight=()=>{if(!warm)return;const back=away([car,refl,sparks,sheet,...pulses,...puffs,...arms.map(a=>a.g),...Object.values(B).map(b=>b.g)]);sc.environment=dark.texture;const rt=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(.1,30,rt);cc.children.forEach(c=>c.layers.enable(1));cc.position.set(0,1.0,.3);sc.add(cc);R.shadowMap.needsUpdate=true;cc.update(R,sc);const old=envRT;envRT=pm.fromCubemap(rt.texture);sc.environment=envRT.texture;old&&old.dispose();sc.remove(cc);rt.dispose();back()};
   // ---- film look: glow, tone curve, gentle vignette and grain
   const comp=new T.EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}));comp.addPass(new T.RenderPass(sc,cam));const bloom=new T.UnrealBloomPass(new T.Vector2(256,256),.26,.6,1.05);[bloom.renderTargetBright,...bloom.renderTargetsHorizontal,...bloom.renderTargetsVertical].forEach(t=>t.texture.type=T.HalfFloatType);bloom.materialHighPassFilter.fragmentShader=bloom.materialHighPassFilter.fragmentShader.replace('vec4 texel = texture2D( tDiffuse, vUv );','vec4 texel = texture2D( tDiffuse, vUv );if(!(texel.r+texel.g+texel.b<9e3))texel=vec4(0.);texel=min(texel,vec4(14.));');comp.addPass(bloom);
   const grade=new T.ShaderPass({uniforms:{tDiffuse:{value:null},t:{value:0},ex:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D tDiffuse;\n#ifndef NANC\n#define NANC .02\n#endif\nuniform float t,ex;varying vec2 u;vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}void main(){vec3 c=texture2D(tDiffuse,u).rgb*ex;if(!(c.r+c.g+c.b<9e3))c=vec3(NANC);vec2 q=u-.5;c*=1.-dot(q,q)*.75;c=aces(c*.82);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));c+=(fract(sin(dot(u*913.+t,vec2(12.98,78.23)))*43758.5)-.5)*.018;gl_FragColor=vec4(c,1.);}'});comp.addPass(grade);
@@ -162,7 +167,16 @@ void main(){vec2 c=u.xy/u.w;vec3 s=vec3(0.);float n=nz(w.xz*2.3)*.6+nz(w.xz*9.)*
     const f=view==='inside'?62:42;if(Math.abs(cam.fov-f)>.1){cam.fov+=(f-cam.fov)*ck;cam.updateProjectionMatrix()}
   };
   R.shadowMap.autoUpdate=false;let sn=0;const draw=t=>{R.shadowMap.needsUpdate=sn++%2===0;grade.uniforms.t.value=(t*7)%10;comp.render()};
-  const photo=i=>{const p=cam.position.clone(),r=cam.quaternion.clone();Object.values(B).forEach(b=>b.g.visible=false);pose(.72,.16,5.4);draw(0);shot(i);cam.position.copy(p);cam.quaternion.copy(r);Object.values(B).forEach(b=>b.g.visible=true)};
+  const photo=i=>{const p=cam.position.clone(),r=cam.quaternion.clone();const back=away([...Object.values(B).map(b=>b.g)]);pose(.72,.16,5.4);draw(0);shot(i);cam.position.copy(p);cam.quaternion.copy(r);back()};
+  self.prepare=async say=>{
+    // Asking for a shader's error list waits for that shader, so the check is off.
+    R.debug.checkShaderErrors=false;const gl=R.getContext(),ext=gl.getExtension('KHR_parallel_shader_compile'),nap=ms=>new Promise(r=>setTimeout(r,ms));
+    // An unlit room of the same size stands in for the reflections, so that every shader is built once, in its final form.
+    dark=pm.fromScene(new T.Scene());sc.environment=dark.texture;await nap(0);
+    const film=new T.Scene(),flat=new T.PlaneGeometry(1,1);[bloom.materialHighPassFilter,...bloom.separableBlurMaterials,bloom.compositeMaterial,bloom.materialCopy,grade.material].forEach(m=>m&&film.add(new T.Mesh(flat,m)));
+    R.compile(film,cam);R.compile(sc,cam);
+    for(;;){const all=R.info.programs,done=ext?all.filter(p=>gl.getProgramParameter(p.program,ext.COMPLETION_STATUS_KHR)).length:all.length;say(done/all.length);if(done===all.length)break;await nap(100)}
+    warm=true;relight();await nap(0)};
   let first=true;
   self.frame=(dt,t)=>{if(!self.ready||sz[0]<3)return;step(dt,t);
     if(first){first=false;const keepS=st;styles.forEach((x,i)=>{st=x;apply();photo(i)});st=keepS;apply()}
