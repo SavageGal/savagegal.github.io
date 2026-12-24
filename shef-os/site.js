@@ -9,6 +9,8 @@
   };
   if (pages.length) { addEventListener('hashchange', show); show(); }
 
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('opened'), 300));
+
   // The contents list starts folded on small screens.
   if (matchMedia('(max-width:960px)').matches) document.querySelectorAll('aside details').forEach(d => { d.open = false; });
 
