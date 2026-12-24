@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Companies working on microprocessors now | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="As of December 2026, a processor is rarely the work of one company. AMD and Intel both have new x86 server processors out.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Companies working on microprocessors now"><meta property="og:description" content="As of December 2026, a processor is rarely the work of one company. AMD and Intel both have new x86 server processors out."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-7.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-7.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><p><a href="index.html#research">Microprocessors and microcontrollers</a></p><h1>Companies working on microprocessors now</h1><p class="facts">Full notes, about 21 minutes. "Guess" marks the researcher's own conclusion.</p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-7-which-companies-are-here">Which companies are here</a></li><li><a href="#microprocessors-notes-7-x86-intel-amd-and-two-chinese-designers">x86: Intel, AMD and two Chinese designers</a></li><li><a href="#microprocessors-notes-7-arm-based-processors-phones-pcs-and-servers">Arm-based processors: phones, PCs and servers</a></li><li><a href="#microprocessors-notes-7-risc-v-power-z-and-loongarch">RISC-V, Power, z and LoongArch</a></li><li><a href="#microprocessors-notes-7-design-tools-and-ready-made-cores">Design tools and ready-made cores</a></li><li><a href="#microprocessors-notes-7-factories-and-what-is-really-in-volume-production">Factories, and what is really in volume production</a></li><li><a href="#microprocessors-notes-7-machines-and-materials-and-where-only-one-source-e">Machines and materials, and where only one source exists</a></li><li><a href="#microprocessors-notes-7-packaging-test-and-stacked-memory">Packaging, test and stacked memory</a></li><li><a href="#microprocessors-notes-7-export-rules-and-public-money">Export rules and public money</a></li><li><a href="#microprocessors-notes-7-who-joined-merged-or-left">Who joined, merged or left</a></li><li><a href="#microprocessors-notes-7-what-the-market-share-figures-count">What the market-share figures count</a></li></ol></details></aside><article><p><strong>In short:</strong> As of December 2026, a processor is rarely the work of one company. AMD
+and Intel both have new x86 server processors out. Arm-based processors come from phone-chip
+makers, cloud companies and Nvidia, and Arm has taken orders for a processor of its own.
+RISC-V has money and new designs, but it also lost a data-centre project this year. TSMC and
+Intel each say that a leading process of theirs is in high-volume production, while
+Rapidus is still working towards it. The chain narrows sharply in places: only ASML sells
+the most advanced printing machines, and one firm supplies their mirrors. Plans and company claims are marked as such throughout.</p>
+<h2 id="microprocessors-notes-7-which-companies-are-here">Which companies are here</h2>
+<p>This section covers two groups. The first designs general-purpose processors, the chips
+that run operating systems and ordinary programs in phones, PCs and servers. The second
+supplies what those designers need: design software, ready-made cores, factories, machines,
+materials, packaging and test.</p>
+<p>Four kinds of company are left out. Makers of microcontrollers and of quantum chips have
+sections of their own. Firms that make only graphics chips or AI accelerators appear only
+where a deal touches processors. Smaller suppliers are missing too, so this is a map of the
+main names and not a directory.</p>
+<p>The words for progress are kept apart. As used here, &quot;announced&quot; means shown or promised.
+&quot;Sampling&quot; means that trial parts are with customers. &quot;Shipping&quot; means that deliveries have
+begun. &quot;Generally available&quot; is the seller's own phrase and is repeated only where the seller
+used it. &quot;Volume production&quot; describes a factory, and this section always says who made that
+statement. Each table also has a column that says whose word a fact rests on. A company's
+word is not wrong for being its own, but it may not have been confirmed by anyone else.</p>
+<h2 id="microprocessors-notes-7-x86-intel-amd-and-two-chinese-designers">x86: Intel, AMD and two Chinese designers</h2>
+<p>An instruction set fixes
+<a href="https://www.arm.com/glossary/isa">which instructions a processor supports and what kinds of data it can work on</a>.
+All four companies in this table design <a href="https://magica.com/news/intel-desktop-cpu-shipment-share-jumps-gaming-verdict-waits">x86 processors</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Company</th>
+<th>What it does here</th>
+<th>Latest dated fact</th>
+<th>Whose word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMD</td>
+<td>Designs <a href="https://datacenterknowledge.com/data-center-chips/amd-launches-epyc-sp7-helion-as-ai-rack-demand-rises">server</a> and <a href="https://wccftech.com/amd-confirms-zen-6-ryzen-desktop-mobile-cpus-olympic-ridge-medusa-am5-fp10/">PC</a> processors</td>
+<td>EPYC 9006 for the SP7 socket <a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">became generally available on 10 November 2026</a></td>
+<td>AMD's, which also says that <a href="https://datacenterknowledge.com/data-center-chips/amd-launches-epyc-sp7-helion-as-ai-rack-demand-rises">servers using it are being delivered</a></td>
+</tr>
+<tr>
+<td>Intel</td>
+<td>Designs processors and <a href="https://gcn.com/intel-18a-chip-high-volume-manufacturing/24170/">also makes them</a></td>
+<td>Xeon 6+ <a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">was shipping on 1 June 2026</a></td>
+<td>A trade review site</td>
+</tr>
+<tr>
+<td>Hygon</td>
+<td>A Chinese maker of <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/25/chinas-hygon-moves-beyond-data-centres-with-embedded-processors-for-robotics-edge-ai">x86-compatible processors</a></td>
+<td><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/25/chinas-hygon-moves-beyond-data-centres-with-embedded-processors-for-robotics-edge-ai">A new range for embedded uses</a>, reported on 25 September 2026</td>
+<td>A news report</td>
+</tr>
+<tr>
+<td>Zhaoxin</td>
+<td>Designs <a href="https://wccftech.com/chinese-chipmaker-zhaoxin-confirms-next-gen-kx-8000-cpus-with-4-ghz-speeds-ddr5-pcie-5-0-competing-against-amd-zen-4/">x86 processors for PCs</a></td>
+<td>KX-8000 confirmed but <a href="https://wccftech.com/chinese-chipmaker-zhaoxin-confirms-next-gen-kx-8000-cpus-with-4-ghz-speeds-ddr5-pcie-5-0-competing-against-amd-zen-4/">without a release date</a>, as of 1 January 2026</td>
+<td>Zhaoxin's, through the trade press</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What AMD plans.</strong> TSMC makes these server chips for AMD. By AMD's account in May
+2026, output <a href="https://ir.amd.com/news-events/press-releases/detail/1287">was being raised in Taiwan</a>, and AMD
+intends to use <a href="https://ir.amd.com/news-events/press-releases/detail/1287">TSMC's Arizona site later</a>.
+The models for the smaller SP8 socket are
+<a href="https://hwbusters.com/news/amd-epyc-venice-ships-on-sp7-but-most-of-the-zen-6-server-lineup-waits-until-2027/">due by mid-2027</a>.
+Two further versions, Venice-X and Verano, are planned for
+<a href="https://www.storagereview.com/news/amd-6th-gen-epyc-venice-256-cores-1-6tb-s-and-the-first-pcie-gen-6-server-cpu">the second half of that year</a>.
+AMD has also <a href="https://wccftech.com/amd-confirms-zen-6-ryzen-desktop-mobile-cpus-olympic-ridge-medusa-am5-fp10/">confirmed Ryzen PC chips built on the same Zen 6 generation</a>.
+In August 2026 one trade site expected them
+<a href="https://wccftech.com/amd-confirms-zen-6-ryzen-desktop-mobile-cpus-olympic-ridge-medusa-am5-fp10/">around the CES show in January 2027</a>.
+In November it passed on an unconfirmed report that the desktop chips
+<a href="https://wccftech.com/amd-zen-6-olympic-ridge-desktop-cpus-reportedly-slip-past-computex-2027-after-a-switch-to-tsmcs-performance-focused-n2x-2nm-process/">might slip to the second half of 2027</a>.
+Neither is AMD's date.</p>
+<p><strong>What Intel plans.</strong> On its October 2026 results call, chief executive Lip-Bu Tan said that
+Nova Lake, a PC chip, was
+<a href="https://wccftech.com/intel-lip-bu-tan-nova-lake-fill-high-end-client-cpu-gap-coral-rapids-14a-competitive-against-amd/">running early against its timetable</a>.
+For servers he gave
+<a href="https://wccftech.com/intel-lip-bu-tan-nova-lake-fill-high-end-client-cpu-gap-coral-rapids-14a-competitive-against-amd/">2027 for Diamond Rapids</a>
+and <a href="https://wccftech.com/intel-lip-bu-tan-nova-lake-fill-high-end-client-cpu-gap-coral-rapids-14a-competitive-against-amd/">2028 for Coral Rapids</a>.
+Intel's nearer problem is quantity. The company says that demand for Xeon is so strong that
+<a href="https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results">finding more supply comes first</a>.</p>
+<h2 id="microprocessors-notes-7-arm-based-processors-phones-pcs-and-servers">Arm-based processors: phones, PCs and servers</h2>
+<p>Arm is <a href="https://newsroom.arm.com/news/arm-agi-cpu-launch">a company</a> as well as
+<a href="https://www.arm.com/glossary/isa">an instruction set</a>. The tables show two ways of using it. Some
+firms, such as Qualcomm, design their own cores for the Arm instruction set. Others, such as
+MediaTek, take cores that Arm has designed and build a chip around them.</p>
+<h3>Phones and PCs</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Company</th>
+<th>Arm link</th>
+<th>Latest dated fact</th>
+<th>Whose word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td><a href="https://macrumors.com/2023/09/06/apple-inks-new-deal-arm-chip-designer">Licenses the instruction set</a> for its own chips</td>
+<td>The 14-inch MacBook Pro and the iMac, with M6, <a href="https://techcrunch.com/2026/10/27/apple-unveils-new-14-inch-macbook-pro-with-m6-chip/">on sale from 6 November 2026</a></td>
+<td>Apple's date, in a news report</td>
+</tr>
+<tr>
+<td>Qualcomm</td>
+<td><a href="https://www.servethehome.com/qualcomm-unveils-snapdragon-8-elite-gen-6-and-elite-extreme-gen-6-next-gen-flagship-mobile-chips/">Custom Oryon cores on the Arm architecture</a></td>
+<td><a href="https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast">Two top-end Snapdragon phone chips</a> announced on 22 September 2026</td>
+<td>Qualcomm's</td>
+</tr>
+<tr>
+<td>MediaTek</td>
+<td><a href="https://9to5google.com/2026/09/15/mediatek-dimensity-9600-pro-chip/">Uses cores designed by Arm</a></td>
+<td><a href="https://9to5google.com/2026/09/15/mediatek-dimensity-9600-pro-chip/">Dimensity 9600 Pro</a> announced, reported on 15 September 2026</td>
+<td>A news report</td>
+</tr>
+<tr>
+<td>Samsung</td>
+<td>Exynos phone chips; the 2700 <a href="https://wccftech.com/samsung-announces-2nm-exynos-2700-and-4nm-exynos-modem-2700/">uses cores designed by Arm</a></td>
+<td>Exynos 2700 <a href="https://wccftech.com/samsung-announces-2nm-exynos-2700-and-4nm-exynos-modem-2700/">announced, and listed as in mass production</a>, reported on 22 December 2026</td>
+<td>Samsung's, through the trade press</td>
+</tr>
+<tr>
+<td>Huawei</td>
+<td>Kirin phone chips; the 9030 <a href="https://www.notebookcheck.net/HiSilicon-Kirin-9030-Processor-Benchmarks-and-Specs.1355627.0.html">runs the Armv8 instruction set</a></td>
+<td><a href="https://technode.com/2026/10/01/huawei-launches-mate-90-series-with-new-kirin-chips-across-the-lineup/">Kirin 9050 Pro in the higher Mate 90 phones</a>, reported on 1 October 2026</td>
+<td>A news report</td>
+</tr>
+<tr>
+<td>Nvidia</td>
+<td>A PC processor <a href="https://aa.com.tr/en/economy/nvidia-pushes-into-pc-market-with-arm-based-chip-for-microsoft-dell-hp-laptops/3953049">designed by MediaTek</a> on Arm</td>
+<td>RTX Spark laptops <a href="https://www.neoteo.com/en/nvidia-announced-global-availability-of-rtx-spark-laptops">on sale worldwide from six brands</a>, announced on 16 October 2026</td>
+<td>Nvidia's, in a news report</td>
+</tr>
+</tbody>
+</table></div>
+<p>Accounts differ on who designed Nvidia's PC processor. The news agency in the table calls it
+MediaTek's design, while a later report has Nvidia saying that
+<a href="https://www.neoteo.com/en/nvidia-announced-global-availability-of-rtx-spark-laptops">MediaTek worked on it jointly</a>.</p>
+<h3>Servers</h3>
+<p>Amazon, Google and Microsoft offer their processors inside rented computers. For them,
+&quot;generally available&quot; therefore means that a customer can rent a machine, not buy a chip.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Company</th>
+<th>Arm link</th>
+<th>Latest dated fact</th>
+<th>Whose word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amazon</td>
+<td>Graviton, whose first version <a href="https://aws.amazon.com/about-aws/whats-new/2018/11/introducing-amazon-ec2-a1-instances">used Arm Neoverse cores</a></td>
+<td>Rented machines with Graviton5 <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/ec2-m9g-m9gd-instances-graviton5-processors-available">generally available from 10 June 2026</a></td>
+<td>Amazon's</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Axion, <a href="https://cloud.google.com/blog/products/compute/axion-based-n4a-vms-now-in-preview?hl=en">built on Arm's Neoverse N3 core</a> in this version</td>
+<td>N4A machines <a href="https://cloud.google.com/blog/products/compute/axion-based-n4a-vms-now-in-preview?hl=en">generally available from 27 January 2026</a></td>
+<td>Google's</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Cobalt 200: <a href="https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/">Arm's Neoverse V3 design plus Microsoft's own custom parts</a></td>
+<td>Rented machines <a href="https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/">generally available from 17 November 2026</a></td>
+<td>Microsoft's</td>
+</tr>
+<tr>
+<td>Nvidia</td>
+<td>Vera, <a href="https://itbrief.com.au/story/nvidia-begins-shipping-vera-cpu-for-ai-data-centres">a custom Arm-based server processor</a></td>
+<td><a href="https://itbrief.com.au/story/nvidia-begins-shipping-vera-cpu-for-ai-data-centres">Deliveries have begun</a>, reported on 2 September 2026</td>
+<td>Nvidia's; it <a href="https://blogs.nvidia.com/blog/vera-cpu-delivery/">names early recipients</a>, OpenAI and Amazon among them, but <a href="https://itbrief.com.au/story/nvidia-begins-shipping-vera-cpu-for-ai-data-centres">gave no volumes</a></td>
+</tr>
+<tr>
+<td>Arm</td>
+<td><a href="https://newsroom.arm.com/news/arm-agi-cpu-launch">Its own data-centre processor</a>, the AGI CPU</td>
+<td>Orders taken, but commercial deliveries <a href="https://newsroom.arm.com/news/arm-q2-fye27-results">still ahead</a>, as of 4 November 2026</td>
+<td>Arm's</td>
+</tr>
+<tr>
+<td>Ampere, <a href="https://amperecomputing.com/">owned by the SoftBank Group</a></td>
+<td>SoftBank Corp. <a href="https://www.softbank.jp/en/corp/news/press/sbkk/2026/20260217_01">calls its processors Arm-powered</a></td>
+<td><a href="https://www.softbank.jp/en/corp/news/press/sbkk/2026/20260217_01">A joint trial with SoftBank Corp.</a> on running AI models, 17 February 2026; no new processor found</td>
+<td>SoftBank's</td>
+</tr>
+<tr>
+<td>Fujitsu</td>
+<td>Monaka, <a href="https://newsroom.arm.com/blog/arm-powered-fujitsu-monaka">built on the Arm architecture</a></td>
+<td>Worldwide sales <a href="https://itwire.com/business-it-news/enterprise-solutions/fujitsu-launches-made-in-japan-next-generation-cpu-fujitsu-monaka-and-fujitsu-monaka-server-for-sovereign-ai-infrastructure">announced</a> in September 2026, to start in November; servers to ship <a href="https://itwire.com/business-it-news/enterprise-solutions/fujitsu-launches-made-in-japan-next-generation-cpu-fujitsu-monaka-and-fujitsu-monaka-server-for-sovereign-ai-infrastructure">from April 2027, in Japan and Europe</a></td>
+<td>Fujitsu's plan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two of these entries show a change of business. Nvidia said in May 2026 that Dell, HPE, Lenovo
+and Supermicro would sell
+<a href="https://nvidianews.nvidia.com/news/nvidia-unveils-vera-the-cpu-for-agents">servers built around Vera alone</a>.
+Arm had supplied designs, and in March 2026 it
+<a href="https://newsroom.arm.com/news/arm-agi-cpu-launch">added finished chips to its range</a>, with
+<a href="https://newsroom.arm.com/news/arm-agi-cpu-launch">Meta as its main partner</a>. Guess: this
+puts Arm in competition with companies that build on its instruction set, because Nvidia
+sells Arm-based server processors too.</p>
+<p>Arm expects its first commercial deliveries in
+<a href="https://newsroom.arm.com/news/arm-q2-fye27-results">the fourth quarter of its 2027 financial year</a>.
+Guess: that means January to March 2027, counting on from the second quarter, whose results
+came out in November 2026.</p>
+<p>Qualcomm is aiming at servers too. In June 2026 it announced a processor for them with
+<a href="https://www.qualcomm.com/news/releases/2026/06/qualcomm-unveils-comprehensive-data-center-roadmap-for-the-agent.md">its own Oryon cores</a>,
+which it expects to sell from
+<a href="https://www.qualcomm.com/news/releases/2026/06/qualcomm-unveils-comprehensive-data-center-roadmap-for-the-agent.md">2028</a>.</p>
+<h2 id="microprocessors-notes-7-risc-v-power-z-and-loongarch">RISC-V, Power, z and LoongArch</h2>
+<p>RISC-V is the open instruction set described in section 1. Power is IBM's line for
+<a href="https://newsroom.ibm.com/2026-07-15-ibm-launches-new-power-systems-and-software-built-for-enterprises-to-address-risk,-productivity,-and-flexibility">vital business computing</a>,
+z is its <a href="https://www.ibm.com/products/z">mainframe line</a>, and LoongArch is used by Loongson in China.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Company</th>
+<th>Instruction set or line</th>
+<th>Latest dated fact</th>
+<th>Whose word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SiFive</td>
+<td>RISC-V; it <a href="https://www.sifive.com/press/sifive-raises-400-million-to-accelerate-high-performance-risc-v-data-center-solutions">supplies core designs</a></td>
+<td><a href="https://www.sifive.com/press/sifive-raises-400-million-to-accelerate-high-performance-risc-v-data-center-solutions">Raised $400 million</a>, 9 April 2026</td>
+<td>SiFive's</td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td><a href="https://www.trendforce.com/news/2026/03/25/news-alibaba-unveils-risc-v-xuantie-c950-cpu-for-ai-agents-5nm-chip-reportedly-made-by-tsmc/">RISC-V</a></td>
+<td><a href="https://www.trendforce.com/news/2026/03/25/news-alibaba-unveils-risc-v-xuantie-c950-cpu-for-ai-agents-5nm-chip-reportedly-made-by-tsmc/">XuanTie C950 announced</a>, reported on 25 March 2026</td>
+<td>Alibaba's, through TrendForce</td>
+</tr>
+<tr>
+<td>Tenstorrent</td>
+<td><a href="https://pc.watch.impress.co.jp/docs/news/2121286.html">RISC-V</a></td>
+<td><a href="https://pc.watch.impress.co.jp/docs/news/2121286.html">TT-Ascalon S announced</a> on 30 June 2026</td>
+<td>A Japanese news report</td>
+</tr>
+<tr>
+<td>SpacemiT</td>
+<td><a href="https://linuxgizmos.com/milk-v-jupiter2-brings-spacemit-k3-risc-v-platform-to-pico-itx-form-factor/">RISC-V</a></td>
+<td>A small board with its K3 chip <a href="https://linuxgizmos.com/milk-v-jupiter2-brings-spacemit-k3-risc-v-platform-to-pico-itx-form-factor/">open for pre-order</a>, 11 May 2026</td>
+<td>A trade site</td>
+</tr>
+<tr>
+<td>AheadComputing</td>
+<td><a href="https://siliconangle.com/2026/01/21/aheadcomputing-lands-30m-build-risc-v-cpus-ai-datacenters/">RISC-V</a></td>
+<td><a href="https://siliconangle.com/2026/01/21/aheadcomputing-lands-30m-build-risc-v-cpus-ai-datacenters/">Raised $30 million</a>, 21 January 2026; its first chip is <a href="https://siliconangle.com/2026/01/21/aheadcomputing-lands-30m-build-risc-v-cpus-ai-datacenters/">still a plan</a></td>
+<td>The company's, through the press</td>
+</tr>
+<tr>
+<td>IBM (Power)</td>
+<td>Power</td>
+<td>A small <a href="https://newsroom.ibm.com/2026-07-15-ibm-launches-new-power-systems-and-software-built-for-enterprises-to-address-risk,-productivity,-and-flexibility">Power11 server</a>, <a href="https://newsroom.ibm.com/2026-07-15-ibm-launches-new-power-systems-and-software-built-for-enterprises-to-address-risk,-productivity,-and-flexibility">due on 24 July 2026</a></td>
+<td>IBM's, on 15 July 2026</td>
+</tr>
+<tr>
+<td>IBM (z)</td>
+<td>z</td>
+<td>Smaller z17 mainframes <a href="https://newsroom.ibm.com/z17-linuxone-single-frame-and-rack-mount">with the Telum II processor</a>, <a href="https://newsroom.ibm.com/z17-linuxone-single-frame-and-rack-mount">due on 12 August 2026</a></td>
+<td>IBM's, on 7 July 2026</td>
+</tr>
+<tr>
+<td>Loongson</td>
+<td><a href="https://loongson.cn/EN/product/show?id=44">LoongArch</a></td>
+<td>3B6600 processor <a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/Loongson-3B6600-9A1000-China-GPU-2027-1534302/">announced for 2027</a>, reported on 13 May 2026</td>
+<td>Loongson's, through the trade press</td>
+</tr>
+</tbody>
+</table></div>
+<p>In November 2026 Loongson said that its chip's design
+<a href="https://m.cls.cn/detail/2529879">had gone to the factory in the second quarter</a>, and that it
+expected <a href="https://m.cls.cn/detail/2529879">the first chips back by the end of the year</a>.</p>
+<p>In this table, money and announcements outnumber deliveries for RISC-V. Investors in SiFive's round
+<a href="https://www.sifive.com/press/sifive-raises-400-million-to-accelerate-high-performance-risc-v-data-center-solutions">include Nvidia</a>,
+which sells Arm-based processors. Qualcomm, another Arm user, announced in December 2025
+<a href="https://www.qualcomm.com/news/releases/2025/12/qualcomm-acquires-ventana-micro-systems--deepening-risc-v-cpu-ex">the purchase of Ventana</a>,
+a RISC-V specialist. Guess: both companies may want an alternative to Arm, although neither
+source gives that as the reason.</p>
+<h2 id="microprocessors-notes-7-design-tools-and-ready-made-cores">Design tools and ready-made cores</h2>
+<p>Electronic design automation (EDA) means the software
+<a href="https://newsletter.semianalysis.com/p/eda-market-primer?open=false">engineers use to work out a chip's design in a form that a foundry can make</a>.
+The research firm SemiAnalysis argues that
+<a href="https://newsletter.semianalysis.com/p/eda-market-primer?open=false">from the 65 nm generation on, only automated tools could do the job</a>.
+In May 2026 it put the three largest suppliers at
+<a href="https://newsletter.semianalysis.com/p/eda-market-primer?open=false">over 85% of the market together</a>.
+They are the three below.</p>
+<ul>
+<li><strong>Synopsys</strong> reported <a href="https://investingnews.com/synopsys-posts-financial-results-for-fourth-quarter-and-fiscal-year-2026/">$9.774 billion of revenue</a>
+for its 2026 financial year, on 8 December 2026. Of that,
+<a href="https://investingnews.com/synopsys-posts-financial-results-for-fourth-quarter-and-fiscal-year-2026/">$3.030 billion came from Ansys</a>,
+which is <a href="https://newsletter.semianalysis.com/p/eda-market-primer?open=false">now part of the company</a>.</li>
+<li><strong>Cadence</strong> said on 26 October 2026 that its main EDA revenue in the third quarter was
+<a href="https://investingnews.com/cadence-reports-third-quarter-2026-financial-results/">a fifth higher than a year before</a>.</li>
+<li><strong>Siemens EDA</strong> said on 22 April 2026 that TSMC had
+<a href="https://news.siemens.com/zh-tw/siemens-eda-tsmc-technology-symposium-2026/">certified its Calibre software</a>
+for processes that include 2 nm.</li>
+</ul>
+<p>A company can also buy parts of the design. A block that one firm designs and others
+<a href="https://newsletter.semianalysis.com/p/eda-market-primer?open=false">build into their own chips</a>
+is called an IP block, short for intellectual property.
+<a href="https://www.sifive.com/press/sifive-raises-400-million-to-accelerate-high-performance-risc-v-data-center-solutions">SiFive's processor cores</a>
+are sold this way, and Tenstorrent's new core
+<a href="https://pc.watch.impress.co.jp/docs/news/2121286.html">can also be used inside a customer's own chip</a>.</p>
+<p>Arm shows how it pays. In the quarter reported on 4 November 2026 it took
+<a href="https://newsroom.arm.com/news/arm-q2-fye27-results">$773 million from licences and other sources</a>
+and <a href="https://newsroom.arm.com/news/arm-q2-fye27-results">$670 million from royalties</a>.</p>
+<p>GlobalFoundries, itself
+<a href="https://www.sec.gov/Archives/edgar/data/0001709048/000170904826000261/gfs-20260930_d2.htm">a chip manufacturer</a>,
+has become an owner of processor cores. It bought
+<a href="https://www.sec.gov/Archives/edgar/data/0001709048/000170904826000261/gfs-20260930_d2.htm">MIPS in August 2025</a>
+and then <a href="https://www.sec.gov/Archives/edgar/data/0001709048/000170904826000261/gfs-20260930_d2.htm">the ARC processor business of Synopsys on 1 June 2026</a>.
+Synopsys <a href="https://dqindia.com/esdm/globalfoundries-completes-acquisition-of-synopsys-processor-ip-solutions-business-12004448">kept its interface and foundation blocks</a>.</p>
+<h2 id="microprocessors-notes-7-factories-and-what-is-really-in-volume-production">Factories, and what is really in volume production</h2>
+<p>A foundry makes chips for other companies. TSMC
+<a href="https://www.tsmc.com/english/dedicatedFoundry">does only that</a>. A chip factory is called a fab, short for
+<a href="https://www.techtarget.com/searchstorage/definition/semiconductor-fab">fabrication</a>. Names such as
+<a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">N2</a>
+and <a href="https://gcn.com/intel-18a-chip-high-volume-manufacturing/24170/">18A</a> are the makers' own, and this
+section does not rank one against another. Two facts matter for each company: which process
+is in volume production now, and who says so.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Company</th>
+<th>In volume production, and who says so</th>
+<th>Announced only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TSMC</td>
+<td>N2 <a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">since the last quarter of 2025</a>, says TSMC</td>
+<td>A14 <a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">in 2028</a></td>
+</tr>
+<tr>
+<td>Samsung</td>
+<td>Its second 2 nm process: the Exynos 2700 is <a href="https://wccftech.com/samsung-announces-2nm-exynos-2700-and-4nm-exynos-modem-2700/">listed as in mass production</a>, by a trade report of 22 December 2026 that cites Samsung</td>
+<td>Mass production in Taylor, Texas, <a href="https://www.trendforce.com/news/2026/09/09/news-samsung-taylor-fab-reportedly-fully-booked-for-2nm-before-operations-begin-fab-2-preparations-accelerate/">in 2027</a>, by Korean press reports</td>
+</tr>
+<tr>
+<td>Intel</td>
+<td>18A in the United States <a href="https://gcn.com/intel-18a-chip-high-volume-manufacturing/24170/">since late 2025</a>, says Intel</td>
+<td>14A, planned for <a href="https://wccftech.com/intel-lip-bu-tan-nova-lake-fill-high-end-client-cpu-gap-coral-rapids-14a-competitive-against-amd/">a 2028 server chip</a></td>
+</tr>
+<tr>
+<td>SMIC</td>
+<td>N+3 <a href="https://www.techinsights.com/blog/analysis-can-china-even-build-data-center-ai-chips">used for Huawei's Kirin 9030</a>, says the analysis firm TechInsights. In December 2025 the press <a href="https://technews.tw/2025/12/12/smic-achieves-mass-production-target-for-5nm-process-using-duv-lithography-machine-with-multiple-exposures/">reported volume production, but serious yield problems</a>; no statement by SMIC was found</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>Rapidus</td>
+<td>None found</td>
+<td>2 nm <a href="https://www.trendforce.com/news/2026/12/09/news-rapidus-teams-up-with-nvidia-to-accelerate-chip-production-eyes-autonomous-fabs-with-digital-twins/">in the year to March 2028 for some chips, later for others</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>TSMC</strong> gives sales evidence as well as a statement. In its results for the third quarter of
+2026, <a href="https://pr.tsmc.com/english/news/3346">8% of wafer revenue came from 2 nm</a>. TechInsights, in an analysis it calls preliminary, also
+<a href="https://www.techinsights.com/blog/apple-a20-pro-tsmc-2nm-processor-analysis">identifies N2 in Apple's A20 Pro</a>.
+In Arizona, TSMC says that its second fab
+<a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">is being equipped, now that the building is complete</a>,
+with volume production planned for
+<a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">the third quarter of 2027</a>.
+Its second fab in Japan is planned to make 3 nm chips in volume
+<a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">in 2028</a>.</p>
+<p><strong>Samsung</strong> said on 29 October 2026 that its foundry
+<a href="https://news.samsungsemiconductor.com/global/samsung-electronics-announces-third-quarter-2026-results/">kept winning 2 nm orders</a>.
+Winning orders is not the same as shipping chips, and the release gives no 2 nm volume.</p>
+<p><strong>Intel</strong> <a href="https://thenextweb.com/news/intel-ceo-lip-bu-tan-says-intel-has-signed-its-first-outside-18a-customer">signed its first outside customer for 18A</a>,
+its chief executive said on 18 November 2026. &quot;First&quot; rests on Intel's word: in August the
+Japanese designer Socionext <a href="https://thenextweb.com/news/intel-ceo-lip-bu-tan-says-intel-has-signed-its-first-outside-18a-customer">had announced plans to use 18A-P</a>.
+That variant is <a href="https://gcn.com/18a-chip-process-intel-signs-first/23486/">what the new customer chose</a>,
+says Intel's technology chief. It entered
+<a href="https://gcn.com/18a-chip-process-intel-signs-first/23486/">risk production, a stage before volume production, in June</a>.
+The order's size and value <a href="https://gcn.com/18a-chip-process-intel-signs-first/23486/">are not public, nor is the customer's name</a>.</p>
+<p>On 15 July 2026 the machine maker ASML said that some Core Ultra Series 3 chips were
+<a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips">in high-volume manufacturing at Intel</a>
+with its High NA machine, <a href="https://www.asml.com/en/products/euv-lithography-systems">a newer type of printing tool</a>.
+The limits matter. By ASML's account, the machine prints <a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips">only certain layers of 18A</a>.
+Intel <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html">confirmed this in September</a>.
+ASML says the older EUV machines are <a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips">approved for the same layers</a>.
+Guess: this supports Intel's statement on volume production, but it is no independent proof,
+since ASML supplies the machine and Intel the chips.</p>
+<p><strong>SMIC</strong> is a Chinese foundry. TechInsights says that China can make dense logic chips
+<a href="https://www.techinsights.com/blog/analysis-can-china-even-build-data-center-ai-chips">with DUV printing</a>,
+which is <a href="https://www.asml.com/en/technology">older than the EUV kind</a> described below.
+For large data-centre AI chips, however, its analysis of March 2026 expects
+<a href="https://www.techinsights.com/blog/analysis-can-china-even-build-data-center-ai-chips">few good ones per wafer</a>.
+SMIC reported that in the third quarter of 2026
+<a href="https://technode.global/2026/11/13/smic-q3-profit-ai-demand-revenue/">97.3% of its capacity was in use</a>.
+That is one figure for the whole company, so it says nothing about N+3 alone.</p>
+<p><strong>Rapidus</strong>, which the Japanese state is funding, had
+<a href="https://www.trendforce.com/news/2026/04/13/news-rapidus-reportedly-launches-back-end-prototype-line-japan-adds-%C2%A5631-5B-to-support-2nm-push/">a packaging prototype line at work</a>
+in April 2026, by its chief executive's account. He also said, in a report of March 2026, that it was
+<a href="https://www.trendforce.com/news/2026-03-02/news-rapidus-reportedly-secures-%C2%A5167-6b-private-funding-60-customers-in-talks-10-receive-preliminary-quotes/">in talks with over 60 companies</a>.
+On 3 December 2026 Nikkei Asia reported that Rapidus would put back large-scale output of its
+high-end AI chips <a href="https://asia.nikkei.com/business/tech/semiconductors/japan-s-rapidus-to-postpone-mass-production-of-high-end-ai-chips">until financial year 2028</a>,
+and make simpler chips first.</p>
+<h2 id="microprocessors-notes-7-machines-and-materials-and-where-only-one-source-e">Machines and materials, and where only one source exists</h2>
+<p>Circuits are <a href="https://www.asml.com/en/technology/lithography-principles">printed on silicon with light</a>. For the smallest features, ASML's machines use
+<a href="https://www.asml.com/en/technology">extreme ultraviolet (EUV) light</a>, with
+<a href="https://www.asml.com/en/products/euv-lithography-systems">a wavelength of 13.5 nm</a>.</p>
+<p><strong>ASML</strong> is the
+<a href="https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na">only company selling EUV machines</a>,
+according to Reuters, and a Financial Times article in the Irish Times also calls its position
+<a href="https://www.irishtimes.com/technology/2026/10/01/cornering-the-market-for-machines-that-make-nvidias-ai-chips/">a monopoly</a>.
+In October 2026 the company said that its planned supply would
+<a href="https://www.neoteo.com/en/asml-reports-q3-2026-results-and-a-supply-shortfall-ahead">not meet demand in 2027 or 2028</a>.
+On the newer High NA type, Reuters reported in September 2026 that Samsung planned to
+<a href="https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na">make memory chips with it from 2028</a> and that
+TSMC had agreed to <a href="https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na">use it from 2030</a>.</p>
+<p><strong>Zeiss</strong> stands behind ASML. Fortune reported on 18 December 2026 that it is
+<a href="https://fortune.com/2026/12/18/inside-europes-fight-to-protect-technology-behind-chipmaking-edge-zeiss/">the only source of the mirrors in those machines</a>.
+<strong>Trumpf</strong> <a href="https://www.irishtimes.com/technology/2026/10/01/cornering-the-market-for-machines-that-make-nvidias-ai-chips/">supplies the lasers</a>.
+The German news site Heise wrote in April 2026 that raising ASML's output
+<a href="https://heise.de/-11259594">depends heavily on both</a>.</p>
+<p>The table adds four other equipment makers.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Company</th>
+<th>What it supplies</th>
+<th>Latest dated fact, by the company's own account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applied Materials</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/0000006951/000162828026073360/exhibit991q42026earningsre.htm">Materials engineering for chips</a></td>
+<td>Revenue of <a href="https://www.sec.gov/Archives/edgar/data/0000006951/000162828026073360/exhibit991q42026earningsre.htm">$34.45 billion</a> in financial year 2026, reported on 12 November 2026</td>
+</tr>
+<tr>
+<td>Lam Research</td>
+<td><a href="https://finviz.com/news/405807/lam-research-corporation-reports-financial-results-for-the-quarter-ended-september-27-2026">Wafer-processing equipment</a></td>
+<td>Revenue of <a href="https://finviz.com/news/405807/lam-research-corporation-reports-financial-results-for-the-quarter-ended-september-27-2026">$8.22 billion</a> in the quarter to 27 September 2026</td>
+</tr>
+<tr>
+<td>KLA</td>
+<td><a href="https://finviz.com/news/410498/kla-corporation-reports-fiscal-2027-first-quarter-results">Process control</a> for wafers and masks</td>
+<td>Revenue of <a href="https://finviz.com/news/410498/kla-corporation-reports-fiscal-2027-first-quarter-results">$4.14 billion</a> in the quarter reported on 28 October 2026</td>
+</tr>
+<tr>
+<td>Tokyo Electron</td>
+<td><a href="https://sharedresearch.jp/en/companies/8035/report/694cef3d05f04596c2a90b52">Machines that apply and develop photoresist</a></td>
+<td><a href="https://sharedresearch.jp/en/companies/8035/report/694cef3d05f04596c2a90b52">91% of that market</a>, by the company's estimate on 2025 data, in a report updated on 8 December 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three materials also come from few suppliers.</p>
+<ul>
+<li><strong>Photoresist</strong> is <a href="https://www.tok.co.jp/eng/products/semiconductor">a material that reacts to light</a>,
+used to print the pattern. For the EUV type, the research firm QYResearch gives three Japanese companies, Tokyo Ohka Kogyo,
+JSR and Shin-Etsu Chemical,
+<a href="https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era">about 90% between them</a> in 2025.
+In December 2026, unnamed industry sources put JSR's delivery times at
+<a href="https://www.trendforce.com/news/2026/12/01/breaking-photoresist-supply-squeeze-threatens-chinas-advanced-node-push-as-jsr-lead-times-reportedly-hit-4-months/">up to about four months</a>.
+Tokyo Ohka Kogyo <a href="https://eetimes.itmedia.co.jp/ee/articles/2610/13/news027.html">completed a new resist building in October 2026</a>.</li>
+<li><strong>Silicon wafers</strong> come mostly from Shin-Etsu, SUMCO and GlobalWafers. An April 2026
+report estimates their joint share at
+<a href="https://news.mynavi.jp/techplus/article/20260403-4291178/">75% or more</a>. SUMCO will
+<a href="https://news.mynavi.jp/techplus/article/20260403-4291178/">spend on the lines it already has</a>. A new
+factory is among the expansion plans it gave up in March 2026. Shin-Etsu said in October 2026 that
+<a href="https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/shin-etsu-profit-climbs-amid-historic-ai-related-investment">some of its products had become scarce</a>
+as spending on AI grew. It did not say which, so this may not mean wafers. GlobalWafers reported
+<a href="https://quartr.com/events/globalwafers-co-ltd-6488-q3-2026_F91WHqaG">revenue of about NT$14.87 billion</a>
+for the third quarter of 2026. On 21 December its shareholders approved
+<a href="https://focustaiwan.tw/business/202612210022">a sale of up to $500 million of bonds to the memory maker Micron</a>.</li>
+<li><strong>Build-up film</strong> is <a href="https://en.edaily.co.kr/news/eda202608265585/">an insulating layer for the base under a chip</a>.
+Ajinomoto, <a href="https://wccftech.com/the-seasoning-company-behind-your-food-flavors-could-control-the-future-of-ai-chips/">which also makes the seasoning MSG</a>, holds
+<a href="https://en.edaily.co.kr/news/eda202608265585/">a near-monopoly in the film used for high-performance chips</a>,
+by a Korean report of 26 August 2026. A September 2026 report puts its share of the whole film market at
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator">about 95%</a>.</li>
+</ul>
+<p>Guess: these narrow points can limit the whole industry, because a fab with money and orders
+still has nowhere else to buy an EUV machine.</p>
+<h2 id="microprocessors-notes-7-packaging-test-and-stacked-memory">Packaging, test and stacked memory</h2>
+<p>Section 1 describes chiplets, dies that
+<a href="https://technav.ieee.org/topic/chiplets/">share one package</a>. Joining them needs
+<a href="https://technav.ieee.org/topic/chiplets/">very dense wiring from die to die</a>. This section calls that work advanced packaging.</p>
+<p><strong>Packaging.</strong> Some chip makers do it themselves. Intel was awarded public money to
+<a href="https://www.nist.gov/chips/chips-program-office-awards?page=2">convert two of its New Mexico fabs for this work</a>.
+In October its chief executive, asked about packaging, expected
+<a href="https://stockanalysis.com/stocks/intc/transcripts/714242-q3-2026/">a couple of customers to be ready to announce within two quarters</a>.
+In November Intel called Microsoft
+<a href="https://www.trendforce.com/news/2026/11/19/news-intel-scores-dual-foundry-wins-microsoft-named-first-emib-customer-tan-says-18a-secures-first-external-deal/">the first announced user of its EMIB packaging</a>,
+for Azure chips.
+TSMC's method is called CoWoS, and its chief executive says that it is still
+<a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">what customers choose most</a>.
+TrendForce reported in July 2026 that
+<a href="https://www.trendforce.com/news/2026/07/31/news-ase-again-raises-2026-capex-to-record-us10-5b-eyes-2x-leading-edge-advanced-packaging-revenue-by-2027/">more of this work goes to outside firms</a>,
+at a time when the largest foundries have little capacity to spare. ASE, one of those firms, raised its 2026 forecast for
+leading-edge packaging and test sales to
+<a href="https://focustaiwan.tw/business/202610300006">$4 billion</a> in October. Amkor lifted its
+planned spending in Arizona to
+<a href="https://evertiq.com/design/2026-09-09-amkor-expands-arizona-campus-to-12-billion-investment">about $12 billion</a>
+in September, but the second phase should be finished only
+<a href="https://evertiq.com/design/2026-09-09-amkor-expands-arizona-campus-to-12-billion-investment">by the end of 2029</a>.</p>
+<p><strong>Test.</strong> Chips are checked on <a href="https://www.sec.gov/Archives/edgar/data/0000097210/000119312526434981/ter-ex99_1.htm">automatic test equipment</a>. Advantest had
+<a href="https://wing.vc/content/the-chip-testing-bottleneck">66% of the market for SoC testers in 2025</a>,
+according to a May 2026 article by the venture firm Wing. On 28 October 2026 the company reported
+<a href="https://www.advantest.com/en/investors/financial-highlights/review">record half-year sales of ¥845.2 billion</a>.
+Teradyne, which also <a href="https://www.sec.gov/Archives/edgar/data/0000097210/000119312526434981/ter-ex99_1.htm">makes test equipment</a>, reported
+<a href="https://www.sec.gov/Archives/edgar/data/0000097210/000119312526434981/ter-ex99_1.htm">$1.072 billion of semiconductor test revenue</a>
+for the third quarter of 2026.</p>
+<p><strong>Stacked memory.</strong> High-bandwidth memory (HBM) is
+<a href="https://semiengineering.com/knowledge_centers/memory/volatile-memory/dynamic-random-access-memory/high-bandwidth-memory/">memory dies piled up to move data faster</a>.</p>
+<ul>
+<li><strong>SK hynix</strong> said on 28 October 2026 that deliveries of HBM4, one version of it,
+<a href="https://news.skhynix.com/en/q3-2026-business-results/">were properly under way</a>.</li>
+<li><strong>Samsung</strong> said a day later that its HBM4 sales had
+<a href="https://news.samsungsemiconductor.com/global/samsung-electronics-announces-third-quarter-2026-results/">risen sharply</a>.</li>
+<li><strong>Micron</strong> is
+<a href="https://www.storagenewsletter.com/2026/12/18/micron-technology-fiscal-1q27-financial-results/">sampling a later version, HBM4E</a>,
+according to a report of 18 December 2026. Its HBM4 is expected to
+<a href="https://www.storagenewsletter.com/2026/12/18/micron-technology-fiscal-1q27-financial-results/">overtake the older HBM3E early in 2027</a>.</li>
+</ul>
+<h2 id="microprocessors-notes-7-export-rules-and-public-money">Export rules and public money</h2>
+<p>This is the position as read on 24 December 2026. It summarises the rules and is not legal
+advice.</p>
+<h3>Rules</h3>
+<ul>
+<li><strong>Advanced chips to China and Macau.</strong> Since
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm">15 January 2026</a>,
+the United States has judged some licence requests
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm">one by one, where refusal used to be the starting point</a>.
+This covers only exports sent from the United States itself; for goods sent on from other
+countries, <a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm">refusal is still the starting point</a>.
+It also covers only chips below
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm">set limits on processing performance</a>
+and <a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm">on memory bandwidth</a>.
+Other conditions apply, including
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm">a cap tied to how much is sold in the United States</a>.</li>
+<li><strong>Remote use and new destinations.</strong> A further rule, issued as
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">an interim final rule</a>, took effect on
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">19 November 2026</a>.
+Sending advanced chips to a foreign data centre now needs a United States licence if it
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">rents out a lot of computing power to firms whose headquarters, or parent company's headquarters, are in Macau or in a listed group of countries, D:5</a>.
+Computing used only for commercial recommendation systems <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">is exempt if details are filed</a>.
+The rule also requires a licence to send advanced chips to
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">Indonesia, Malaysia, Singapore, Thailand or Brazil</a>,
+with <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">an exception for users with a United States headquarters or parent company</a>
+if the exporter files the required reports. It
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">cancels the AI Diffusion Rule</a>
+of the previous government.</li>
+<li><strong>Affiliates of listed companies.</strong> A rule that would extend controls to them is
+<a href="https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22793.htm">on hold until 10 January 2027</a>.</li>
+<li><strong>A bill, not yet law.</strong> The Export Controls Modernization Act would tighten these rules.
+The Senate passed it on <a href="https://www.techtarget.com/news/senate-passes-sweeping-expansion-of-ai-chip-export-controls/886481/">the weekend of 19 and 20 December 2026</a>, and the House followed
+<a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">on 21 December, by 331 votes to 0</a>.
+It has <a href="https://www.globalpolicywatch.com/2026/12/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/">been sent to the President</a>.
+As of 24 December 2026, no report of a signature or veto was found. He
+<a href="https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170">had not said whether he would sign</a>,
+but had warned of <a href="https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/">a trade war</a>.</li>
+<li><strong>Tariff.</strong> Since <a href="https://www.govinfo.gov/content/pkg/DCPD-202600026/html/DCPD-202600026.htm">15 January 2026</a>
+the United States has charged
+<a href="https://www.govinfo.gov/content/pkg/DCPD-202600026/html/DCPD-202600026.htm">25% on imports of a defined group of chips</a>.
+Some uses are exempt, among them
+<a href="https://www.govinfo.gov/content/pkg/DCPD-202600026/html/DCPD-202600026.htm">data centres inside the country</a>.</li>
+</ul>
+<h3>Public money</h3>
+<ul>
+<li><strong>United States.</strong> The Government Accountability Office, in a report of 6 August 2026,
+counts <a href="https://files.gao.gov/reports/GAO-26-109121/index.html">about $31.7 billion awarded to 24 companies</a>
+by 15 July 2026.
+By April 2026, <a href="https://files.gao.gov/reports/GAO-26-109121/index.html">$13.1 billion had been paid out</a>.
+The programme's own list shows
+<a href="https://www.nist.gov/chips/chips-program-office-awards?page=3">$6.6 billion for TSMC in Arizona</a> and
+<a href="https://www.nist.gov/chips/chips-program-office-awards?page=1">$4.745 billion for Samsung in Texas</a>.
+Intel's deal was changed in August 2025 so that the government received
+<a href="https://files.gao.gov/reports/GAO-26-109121/index.html">9.9% of its shares</a>.</li>
+<li><strong>Japan.</strong> The trade ministry approved
+<a href="https://www.trendforce.com/news/2026/04/13/news-rapidus-reportedly-launches-back-end-prototype-line-japan-adds-%C2%A5631-5B-to-support-2nm-push/">another ¥631.5 billion for Rapidus</a>
+on 11 April 2026. That month its total support was reported as
+<a href="https://www.trendforce.com/news/2026/04/13/news-rapidus-reportedly-launches-back-end-prototype-line-japan-adds-%C2%A5631-5B-to-support-2nm-push/">about ¥2.4 trillion</a>
+or <a href="https://www.digitaltoday.co.kr/en/view/47821/japan-to-inject-about-6-trillion-won-into-rapidus-in-bid-to-revive-chip-industry">¥2.35 trillion</a>.
+In June 2026 Nikkei reported
+<a href="https://www.nikkei.com/article/DGXZQOUA050WG0V00C26A6000000/">¥2.9 trillion</a>, but that is the
+total planned by the end of financial year 2027.</li>
+<li><strong>European Union.</strong> On 3 June 2026 the Commission published
+<a href="https://digital-strategy.ec.europa.eu/en/library/proposal-chips-act-20">a proposal for a second Chips Act</a>.
+It is not yet law. The European Parliament's record shows it
+<a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0139%28COD%29">waiting for a committee decision</a>.</li>
+</ul>
+<h2 id="microprocessors-notes-7-who-joined-merged-or-left">Who joined, merged or left</h2>
+<p>These are changes from 24 December 2025 onwards that touch processors directly or nearly so.</p>
+<p><strong>Joined.</strong> Arm and Nvidia, described above, moved into new kinds of processor sales.</p>
+<p><strong>Bought or sold.</strong> GlobalFoundries puts the total price of the ARC business at
+<a href="https://www.sec.gov/Archives/edgar/data/0001709048/000170904826000261/gfs-20260930_d2.htm">$455 million, of which $440 million was cash</a>.
+Nvidia <a href="https://finance.yahoo.com/news/nvidia-makes-good-key-2025-222517139.html">completed a $5 billion investment in Intel</a>,
+disclosed on 29 December 2025. AMD said that it had
+<a href="https://www.unite.ai/amd-closes-taalas-deal-to-add-model-specific-ai-inference-chips/">completed its purchase of Taalas</a>,
+a designer of AI chips, on 17 November 2026.</p>
+<p><strong>Left or in trouble.</strong> Andes Technology
+<a href="https://www.jonpeddie.com/news/condor-flies-no-more/">closed Condor Computing</a>, by a report
+of 13 August 2026. Condor had been set up to design
+<a href="https://www.jonpeddie.com/news/condor-flies-no-more/">data-centre RISC-V cores in the United States</a>.
+Andes says that it
+<a href="https://www.jonpeddie.com/news/condor-flies-no-more/">will carry on work on the designs itself</a>.
+The Slovak arm of Tachyum
+<a href="https://hwbusters.com/news/tachyum-bankruptcy-filing-leaves-the-never-shipped-prodigy-cpu-in-limbo/">filed for bankruptcy in October 2026</a>.
+When this was reported, the court <a href="https://hwbusters.com/news/tachyum-bankruptcy-filing-leaves-the-never-shipped-prodigy-cpu-in-limbo/">had not yet formally declared it bankrupt</a>.
+Its Prodigy processor was
+<a href="https://hwbusters.com/news/tachyum-bankruptcy-filing-leaves-the-never-shipped-prodigy-cpu-in-limbo/">never shown working in public</a>.</p>
+<p>Guess: the two cases suggest that a new high-end processor is hard to bring to market even
+while others, such as SiFive, raise money for the attempt. Two cases are weak evidence.</p>
+<h2 id="microprocessors-notes-7-what-the-market-share-figures-count">What the market-share figures count</h2>
+<p>All figures below are for the third quarter of 2026. Each row counts something different, so
+no row should be compared with another.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>What is counted</th>
+<th>Share</th>
+<th>Whose estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x86 desktop processors, by units</td>
+<td>Intel <a href="https://hwbusters.com/news/intel-takes-back-five-points-of-desktop-cpu-share-in-q3-as-amd-slips-below-30/">70.1%</a></td>
+<td>Mercury Research, through the trade press</td>
+</tr>
+<tr>
+<td>x86 server processors without connected-device chips, by units</td>
+<td>AMD <a href="https://magica.com/news/intel-desktop-cpu-shipment-share-jumps-gaming-verdict-waits">35.5%</a></td>
+<td>Mercury Research, through the trade press</td>
+</tr>
+<tr>
+<td>PC processors, x86 and Arm together; units or revenue not stated</td>
+<td>Arm-based chips <a href="https://magica.com/news/intel-desktop-cpu-shipment-share-jumps-gaming-verdict-waits">15.3%</a></td>
+<td>Mercury Research, through the press</td>
+</tr>
+<tr>
+<td>Phone SoCs, by units</td>
+<td>MediaTek <a href="https://counterpointresearch.com/insights/global-smartphone-apsoc-market-share-quarterly">28%</a>, Qualcomm <a href="https://counterpointresearch.com/insights/global-smartphone-apsoc-market-share-quarterly">23%</a>, Apple <a href="https://counterpointresearch.com/insights/global-smartphone-apsoc-market-share-quarterly">21%</a></td>
+<td>Counterpoint Research</td>
+</tr>
+<tr>
+<td>Foundry work, by revenue</td>
+<td>TSMC <a href="https://www.trendforce.com/presscenter/news/20261210-13349.html">74%</a>, Samsung <a href="https://www.trendforce.com/presscenter/news/20261210-13349.html">5.4%</a>, SMIC <a href="https://www.trendforce.com/presscenter/news/20261210-13349.html">5.1%</a></td>
+<td>TrendForce</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three cautions follow. <a href="https://magica.com/news/intel-desktop-cpu-shipment-share-jumps-gaming-verdict-waits">Nobody publishes combined revenue figures for Arm-based processors</a>,
+so the Arm share is a rough estimate.
+The text of the foundry ranking
+<a href="https://www.trendforce.com/presscenter/news/20261210-13349.html">does not mention Intel</a>, so it
+cannot show how much Intel makes for itself. And a share of units is not a share of money.</p>
+<p>Looked up 24 December 2026.</p>
+</article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Leave the garage</button></dialog><script src="site.js"></script></body></html>
