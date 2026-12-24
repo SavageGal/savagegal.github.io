@@ -25,4 +25,5 @@ button{font:600 15px Figtree,sans-serif;color:inherit;cursor:pointer;border:0;bo
 #rb button{touch-action:none;user-select:none}
 #rb [aria-pressed=true]{background:#f6efe9;color:#16060e}
 #rb button:disabled{opacity:.45}
-@media(max-width:820px){#tip{display:none}#rb{left:12px;right:12px;flex-wrap:nowrap;overflow-x:auto}#rb button{flex:none;touch-action:pan-x}#rs{left:12px;top:64px;max-height:60%}}
+@media(max-width:1000px){#tip{display:none}}
+@media(max-width:820px){#rb{left:12px;right:12px;flex-wrap:nowrap;overflow-x:auto}#rb button{flex:none;touch-action:pan-x}#rs{left:12px;top:64px;max-height:60%}}
