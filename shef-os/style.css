@@ -57,6 +57,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 
 .about{background:var(--gold);color:#1a0a10;padding:clamp(48px,6vw,88px) 0}
 .about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 56px}
+.about .in>:nth-child(n+3){margin-top:clamp(20px,3vw,40px)}
 .about p{font-size:19px;max-width:36em}
 .about p+p{margin-top:14px}
 .about :focus-visible{outline-color:#1a0a10}
@@ -84,6 +85,7 @@ article .end a:hover{text-decoration:underline}
 .top h1{font-size:clamp(36px,5vw,68px);max-width:17em;margin:8px 0 16px}
 .top .big{max-width:40em}
 .facts{margin-top:16px;color:#ffd48a;font-weight:600}
+.made{margin-top:14px;max-width:44em;font-size:16px;line-height:1.5}
 .cols{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-block:clamp(28px,4vw,56px) 88px}
 aside{font-size:15px;line-height:1.35}
 aside details{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
@@ -99,6 +101,7 @@ article figure{margin:36px 0;max-width:920px}
 article figure svg,article figure img{display:block;width:100%;background:#fbfbf8;border-radius:6px}
 article figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 .video video{display:block;width:100%;aspect-ratio:16/9;background:#101c2c;border-radius:6px}
+.sources{margin-top:6px;font-size:15px;line-height:1.5;color:var(--soft);overflow-wrap:break-word}
 .video figcaption{font-size:16px;font-weight:600;color:var(--ink)}
 .short{background:#ecdfe3;border-radius:14px;padding:24px 28px}
 .short h2{margin:0 0 10px;font-size:28px}
@@ -122,6 +125,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .say{width:auto;padding:92px clamp(16px,4vw,48px) 28px}
   .hero h1{font-size:clamp(40px,9vw,60px);max-width:11em}
   .lead,.about .in,.cols{grid-template-columns:minmax(0,1fr)}
+  .about .in>div{margin-top:0!important}
   .crew ol{grid-template-columns:minmax(0,1fr);gap:14px;padding-inline:clamp(16px,4vw,48px)}
   .crew li{display:grid;grid-template-columns:clamp(120px,34vw,220px) minmax(0,1fr);align-items:center}
   .crew li img{aspect-ratio:1;border-radius:10px;object-position:50% 40%}
@@ -131,7 +135,8 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   table{width:100%;min-width:calc(var(--c)*104px)}
 }
 @media(max-width:480px){.bar nav a:last-child{display:none}.crew small{display:block;margin:10px 0 0}.short{padding:20px 18px}.mark{font-size:30px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Smooth only after the page has opened, so that a link from another page lands on its place at once. */
+@media(prefers-reduced-motion:no-preference){.opened{scroll-behavior:smooth}}
 @media(min-width:961px){
   .hero::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#160c17e6,#160c1700)}
   .hero::after{content:"";position:absolute;inset:0 50% 40% 0;background:linear-gradient(90deg,#160c17b3,#160c1700)}
