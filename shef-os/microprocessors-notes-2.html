@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A microcontroller (MCU) puts a processor, its memory and its input and output on one cheap chip. Calculator chips did this in 1971, and general-purpose parts followed from 1974.">
 
 <meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="The evolution of the microcontroller"><meta property="og:description" content="A microcontroller (MCU) puts a processor, its memory and its input and output on one cheap chip. Calculator chips did this in 1971, and general-purpose parts followed from 1974."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-2.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-2.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="microprocessors-read-1.html">Back to the short read</a><a href="index.html">Home page</a></nav><h1>The evolution of the microcontroller</h1><p class="facts">Full notes, about 20 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked its claims, but only against short extracts of the sources, not the full pages. <a href="index.html#checks">How the research is checked</a></p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-2-what-makes-it-a-microcontroller">What makes it a microcontroller</a></li><li><a href="#microprocessors-notes-2-which-chip-was-first">Which chip was first</a></li><li><a href="#microprocessors-notes-2-intel-s-8048-and-the-long-life-of-the-8051">Intel's 8048 and the long life of the 8051</a></li><li><a href="#microprocessors-notes-2-what-the-rivals-did-differently">What the rivals did differently</a></li><li><a href="#microprocessors-notes-2-program-memory-from-factory-mask-to-field-update">Program memory: from factory mask to field update</a></li><li><a href="#microprocessors-notes-2-32-bits-and-a-shared-core">32 bits and a shared core</a></li><li><a href="#microprocessors-notes-2-low-power-becomes-the-product">Low power becomes the product</a></li><li><a href="#microprocessors-notes-2-peripherals-move-on-chip">Peripherals move on chip</a></li><li><a href="#microprocessors-notes-2-who-could-use-them">Who could use them</a></li><li><a href="#microprocessors-notes-2-the-last-ten-years">The last ten years</a></li><li><a href="#microprocessors-notes-2-why-8-bit-parts-are-still-sold">Why 8-bit parts are still sold</a></li><li><a href="#microprocessors-notes-2-what-is-current-now">What is current now</a></li><li><a href="#microprocessors-notes-2-what-changed-most">What changed most</a></li></ol></details></aside><article><p class="see"><a class="btn" href="microprocessors-lesson-2.html" aria-label="Open the visual lesson: How the microcontroller evolved">Open the visual lesson</a> <span><b>How the microcontroller evolved.</b> A microcontroller puts a processor, its memory and its input and output on one cheap chip. The story of the microprocessor is about speed. This one is about everything around the processor.</span></p><p><strong>In short:</strong> a microcontroller (MCU) puts a processor, its memory and its input and
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="microprocessors-read-1.html">Back to the short read</a><a href="index.html">Home page</a></nav><h1>The evolution of the microcontroller</h1><p class="facts">Full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked its claims, but only against short extracts of the sources, not the full pages. <a href="index.html#checks">How the research is checked</a></p></div></header><div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-2-what-makes-it-a-microcontroller">What makes it a microcontroller</a></li><li><a href="#microprocessors-notes-2-which-chip-was-first">Which chip was first</a></li><li><a href="#microprocessors-notes-2-intel-s-8048-and-the-long-life-of-the-8051">Intel's 8048 and the long life of the 8051</a></li><li><a href="#microprocessors-notes-2-what-the-rivals-did-differently">What the rivals did differently</a></li><li><a href="#microprocessors-notes-2-program-memory-from-factory-mask-to-field-update">Program memory: from factory mask to field update</a></li><li><a href="#microprocessors-notes-2-32-bits-and-a-shared-core">32 bits and a shared core</a></li><li><a href="#microprocessors-notes-2-low-power-becomes-the-product">Low power becomes the product</a></li><li><a href="#microprocessors-notes-2-peripherals-move-on-chip">Peripherals move on chip</a></li><li><a href="#microprocessors-notes-2-who-could-use-them">Who could use them</a></li><li><a href="#microprocessors-notes-2-the-last-ten-years">The last ten years</a></li><li><a href="#microprocessors-notes-2-why-8-bit-parts-are-still-sold">Why 8-bit parts are still sold</a></li><li><a href="#microprocessors-notes-2-what-is-current-now">What is current now</a></li><li><a href="#microprocessors-notes-2-what-changed-most">What changed most</a></li></ol></details></aside><article><p class="see"><a class="btn" href="microprocessors-lesson-2.html" aria-label="Open the visual lesson: How the microcontroller evolved">Open the visual lesson</a> <span><b>How the microcontroller evolved.</b> A microcontroller puts a processor, its memory and its input and output on one cheap chip. The story of the microprocessor is about speed. This one is about everything around the processor.</span></p><p><strong>In short:</strong> a microcontroller (MCU) puts a processor, its memory and its input and
 output on one cheap chip. Calculator chips did this in 1971, and general-purpose parts
 followed from 1974. The microprocessor's story is about speed. This one is about
 everything around the processor: program memory that became easy to rewrite, peripherals
@@ -32,12 +32,15 @@ No source found here says who first used the word.</p>
 calculator chip. The earliest one-chip calculator that the sources here describe was
 Mostek's MK6010 of
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">late 1970</a>,
-not a part from Texas Instruments (TI). The same article does not say whether that chip ran
-a stored program, so it cannot settle whether it was a microcontroller. TI announced its TMS1802NC on
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">17 September 1971</a>,
-and this one did hold a program: its ROM had room for
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">320 instructions, each 11 bits wide</a>.</p>
-<p>Two writers favour TI. Steven Leibson gives the title to
+not a part from Texas Instruments (TI). That date is Steven Leibson's, in EE Journal (2022).
+The Old Calculator Museum holds a newspaper report on Mostek's chip from
+<a href="https://oldcalculatormuseum.com/n-busicomhandyle120a.html">February 1971</a>. No source read here
+says whether that chip ran a stored program, so it may not have been a microcontroller. TI
+announced its TMS1802NC on
+<a href="http://www.datamath.org/Chips/TMS0100.htm">17 September 1971</a>,
+and this one did hold a program. TI's patent describes a ROM with room for
+<a href="https://patents.google.com/patent/US4074351A/en">320 instructions, each 11 bits wide</a>.</p>
+<p>Two writers favour TI. Leibson gives the title to
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">the calculator chips that Gary Boone and Michael Cochran designed there</a>.
 Chip historian Ken Shirriff points to a calculator family, the TMS0100, which he dates to
 1971. It is, he says,
@@ -60,85 +63,102 @@ computer. In June 1998 a United States appeals court decided the contest
 also left standing a finding that Hyatt's application
 <a href="https://www.law.cornell.edu/patent/comments/96_1514.htm">failed patent law's test for describing an invention</a>.</p>
 <p>In volume a TMS1000 cost
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">$2 or $3</a>.
-A toy and a burglar alarm might
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">$2</a>,
+or <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">$2 or $3</a>
+by Leibson's account. A toy and a burglar alarm might
 <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">both have one inside</a>,
 but not the same one. The program was fixed in the silicon, so each new use
-<a href="https://www.righto.com/2020/11/reverse-engineering-ram-storage-in.html">needed its own version from the factory</a>.</p>
+<a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">needed its own version from the factory</a>.</p>
 <h2 id="microprocessors-notes-2-intel-s-8048-and-the-long-life-of-the-8051">Intel's 8048 and the long life of the 8051</h2>
-<p>Intel announced its <a href="https://www.cpushack.com/Historyofthe8051.html">8-bit</a> MCS-48 family in
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">late 1976</a>.
+<p>Intel introduced its <a href="https://archive.org/stream/bitsavers_intel80489sersManualJul78_18547955/9800270D_MCS-48_Family_Users_Manual_Jul78_djvu.txt">8-bit</a> MCS-48 family in
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">1976</a>.
 It sold one design with
 <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">two kinds of program memory</a>.
 The 8048 had mask ROM, written in the factory. The 8748 had EPROM, which the customer
-could erase and use again, and it
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">came out before its sister</a>.
-With it,
+could erase and use again. It came out before its sister, by
+<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">Leibson's reading of the engineers' oral history</a>,
+and Intel's own text of May 1980 names
+<a href="https://archive.org/stream/bitsavers_intel8051TcrocomputerArchitecturalSpecificationand_7250526/TP-40_8051_Single-Chip_Microcomputer_Architectural_Specification_and_Functional_Description_May1980_djvu.txt">the 8748 as the part of 1976</a>.
+With the 8748,
 <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">a prototype or a short production run</a>
-no longer needed a factory mask. The keyboard controller of the IBM PC was
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">an 8048</a>.</p>
-<p>The MCS-48 was about a year old when Intel
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">began to define a successor</a>.
-By then some customers were already
+no longer needed a factory mask. The IBM PC's keyboard was scanned by
+<a href="https://archive.org/stream/IBMPCIBM5150TechnicalReference6322507APR84/IBM%20PC%20IBM_5150_Technical_Reference_6322507_APR84_djvu.txt">an 8048</a>.</p>
+<p>By Leibson's account, the MCS-48 was about a year old when Intel
+<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">began to define a successor</a>,
+and some customers were already
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">short of space for their programs</a>.
 The result, the 8051, was introduced in
 <a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a>.
-It carried
-<a href="https://www.cpushack.com/Historyofthe8051.html">4 KB of ROM and 128 bytes of RAM</a>,
-<a href="https://www.cpushack.com/Historyofthe8051.html">two 16-bit timers</a> and a serial port
+Intel's January 1981 manual gives it
+<a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">4 KB of ROM and 128 bytes of RAM</a>,
+<a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">two 16-bit timers</a> and a serial port
 (UART). Jan Waclawek, who wrote a history of the part, mentions
 <a href="https://www.cpushack.com/Historyofthe8051.html">many cheaper MCUs without a UART as late as the 2000s</a>.
 It was not quick. The clock had to tick
-<a href="https://www.cpushack.com/Historyofthe8051.html">12 times for one instruction cycle</a>, so a
+<a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">12 times for one instruction cycle</a>, so a
 12 MHz part got through a million cycles a second.</p>
 <p>Intel puts its own sales of the family at
 <a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">100 million by the end of its first ten years</a>.
 Three things bear on its long life.</p>
 <ul>
-<li><strong>Many suppliers, one design.</strong> Because Intel
-<a href="https://www.cpushack.com/Historyofthe8051.html">licensed the 8051 out</a>, a buyer could turn
-to other makers, whose versions
+<li><strong>Many suppliers, one design.</strong> Intel licensed the design out. Atmel's annual report for
+1998 lists a member of the family as
+<a href="https://sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">&quot;licensed from Intel&quot;</a>.
+A buyer could turn to other makers, whose versions
 <a href="https://www.cpushack.com/Historyofthe8051.html">usually stayed compatible with the original</a>.
 Waclawek holds that these two facts together
-<a href="https://www.cpushack.com/Historyofthe8051.html">kept the part alive</a>. A flyer from the
-tools firm Keil, picked up in 2006, listed
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">more than 1,000 variants from over 60 suppliers</a>.</li>
+<a href="https://www.cpushack.com/Historyofthe8051.html">kept the part alive</a>. Leibson reports that a
+flyer from the tools firm Keil, picked up in 2006, listed
+<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">more than 1,000 variants from over 60 suppliers</a>.
+Keil's website still names
+<a href="https://www.keil.com/dd/chips/all/8051.htm">dozens of makers</a>.</li>
 <li><strong>Unchanging jobs.</strong> Typing demands
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">no better chip than it did 30 years earlier</a>,
 in the view of John Wharton, whose proposal became the 8051, because the typist sets the
-pace.</li>
-<li><strong>Life as a building block.</strong> Inside a Bluetooth chip there
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">may be an 8051 core</a>.</li>
+pace (a 2008 oral history, quoted by Leibson).</li>
+<li><strong>Life as a building block.</strong> TI's CC2540, a Bluetooth chip,
+<a href="https://www.ti.com/product/CC2540">has an 8051 core inside</a>.</li>
 </ul>
 <p>Guess: together these separated the instruction set from Intel's product. Once tools and
 code worked with many makers' chips, the end of any one part no longer mattered.</p>
 <h2 id="microprocessors-notes-2-what-the-rivals-did-differently">What the rivals did differently</h2>
-<p><strong>Motorola followed the car.</strong> General Motors (GM) was the lead customer for the MC6801,
-announced in
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">1977</a>,
-and could shape the design:
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">the multiply instruction was there for GM</a>.
-Government limits on pollution and fuel use had pushed GM towards
+<p><strong>Motorola followed the car.</strong> General Motors (GM) was
+<a href="https://www.cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu/">the lead customer</a>
+for the MC6801. <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">Leibson</a>
+and the CPU Shack site both date it to
+<a href="https://www.cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu/">1977</a>,
+though CPU Shack notes that most sources say 1978. Its
+<a href="https://archive.org/stream/bitsavers_motorola68ReferenceManualMay84_19173732/MC6801RM_AD2_MC6801_Reference_Manual_May84_djvu.txt">multiply instruction</a>
+was, by Leibson's account,
+<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">there for GM</a>.
+Government limits on pollution and fuel use, he writes, had pushed GM towards
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">a carburettor run by electronics</a>.
-That one customer was using
+GM's engineers described
+<a href="https://saemobilus.sae.org/papers/gm-micro-computer-engine-control-system-800053">such a system in 1980</a>.
+Leibson puts GM's use at
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">25,000 Motorola MCUs a day</a>
-by the second half of 1980.
-The later 68HC11, of <a href="https://carleton.ca/scs/vintage-computing/item/vin113/">1984</a>,
-had <a href="https://carleton.ca/scs/vintage-computing/item/vin113/">an eight-channel analogue-to-digital converter (ADC)</a>.</p>
+by the second half of 1980. No second source was found for that number.
+Carleton University dates the 68HC11 to <a href="https://carleton.ca/scs/vintage-computing/item/vin113/">1984</a>.
+Motorola and GM <a href="https://saemobilus.sae.org/papers/automotive-electronics-microprocessors-hood-852272">defined it together</a>,
+a GM engineer wrote in 1985. It
+had <a href="https://archive.org/stream/bitsavers_motorola68hnicalDataRev6_8429539/1991_68HC11A8_Technical_Data_Rev6_djvu.txt">an eight-channel analogue-to-digital converter (ADC)</a>.</p>
 <p><strong>Zilog's Z8</strong> was described in the trade press by
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-7-the-zilog-z8">31 August 1978</a>,
-a year before the date that many online sources give. Results did not have to
-pass through one special register, the accumulator:
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-7-the-zilog-z8">any of its 144 bytes of registers would do</a>.
-The computer mouse was
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-7-the-zilog-z8">one of its markets, and the remote control another</a>.</p>
-<p><strong>The PIC started as a helper.</strong> General Instrument had a 16-bit processor, the CP1600,
-and the PIC1650 of
+as Leibson found, a year before the date that many online sources give. Results did not have to
+pass through one special register, the accumulator. By Zilog's manual,
+<a href="https://archive.org/stream/bitsavers_zilogz8033rPreliminaryTechnicalManual197812_5183766/03-3047-02_Z8_Microcomputer_Preliminary_Technical_Manual_197812_djvu.txt">any of its 124 general-purpose registers would do</a>.
+In 1995 Zilog named
+<a href="https://www.oocities.org/siliconvalley/peaks/3938/z8otp.htm">keyboards and infrared remote controls</a>
+as uses for later parts.</p>
+<p><strong>The PIC may have started as a helper.</strong> General Instrument had a 16-bit processor, the CP1600.
+Leibson writes that the PIC1650 of
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instruments-pic1650">1976</a>
 was
 <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instruments-pic1650">to be its peripheral chip</a>.
-The name Microchip Technology came
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instruments-pic1650">in 1989, with new owners</a>.
+The maker's own 1977 catalogue already sold it as
+<a href="https://archive.org/stream/gimicroelectronicsdatacatalog1977full/GI%20MicroElectronics%20Data%20Catalog%201977%20-%20Full_djvu.txt">an 8-bit single-chip microcomputer</a>.
+By Microchip Technology's account, it was
+<a href="https://www.twst.com/interview/gordon-parnell-microchip-technology-incorporated-mchp">spun off from General Instrument</a> in 1989.
 By the museum's account, the family's successes were in
 <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">cheap consumer goods</a>.</p>
 <p><strong>Atmel's AVR</strong> grew out of
@@ -150,6 +170,8 @@ Ease of programming was
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">one of their aims</a>.
 IEEE Spectrum dates the first commercial part, the AT90S8515, to
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">1996</a>.
+Atmel's annual report for 1998 says that the family was announced in
+<a href="https://sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">June 1997</a>.
 Atmel itself was
 <a href="https://ir.microchip.com/news-events/press-releases/detail/543/microchip-technology-completes-atmel-acquisition-and-provides-update-on-its-fiscal-fourth-quarter-2016">bought by Microchip in April 2016</a>,
 and as of December 2026 AVR is
@@ -171,18 +193,18 @@ closer to the user.</p>
 <td>Mask ROM</td>
 <td>The chip factory</td>
 <td>The starting point, as in the TMS1000</td>
-<td><a href="https://www.righto.com/2020/11/reverse-engineering-ram-storage-in.html">A factory version for each use</a></td>
+<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">A factory version for each use</a></td>
 </tr>
 <tr>
 <td>EPROM</td>
 <td>The developer, who erases it with ultraviolet light</td>
 <td><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">A prototype no longer needs a factory mask</a></td>
-<td><a href="https://www.cpushack.com/EPROM.html">A quartz window, set in expensive ceramic</a></td>
+<td><a href="https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/">An expensive window</a>, <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/eprom.html">made of quartz</a></td>
 </tr>
 <tr>
 <td>One-time programmable (OTP)</td>
 <td>The customer, once</td>
-<td><a href="https://www.cpushack.com/EPROM.html">No window, so cheaper plastic will do</a></td>
+<td><a href="https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/">No window, so a lower price</a></td>
 <td>No second chance</td>
 </tr>
 <tr>
@@ -195,7 +217,7 @@ closer to the user.</p>
 <td>Flash</td>
 <td>The developer, or the product itself</td>
 <td><a href="https://www.cpushack.com/Historyofthe8051.html">Quick changes of program</a></td>
-<td><a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">Until about 2001, a higher price than OTP</a></td>
+<td><a href="https://design-reuse.com/news/472/microchip-develops-flash-technology-cut-cost-re-programmable-mcus.html">Until about 2001</a>, <a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">a higher price than OTP</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -205,9 +227,9 @@ was an 8-bit MCU with EEPROM. Its lead designer, Rod Drake, said that users coul
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">&quot;change their code on the fly&quot;</a>.
 By IEEE Spectrum's figures, rival parts cost
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">about four times its price of under $5</a>.
-In the same decade Atmel put
-<a href="https://www.cpushack.com/Historyofthe8051.html">flash on an 8051, the 89C51</a>. In
-Waclawek's view, that is how
+By Waclawek's account, Atmel put
+<a href="https://www.cpushack.com/Historyofthe8051.html">flash on an 8051, the 89C51</a>, in the same
+decade, which is how
 <a href="https://www.cpushack.com/Historyofthe8051.html">the hobbyist came to the 8051</a>.</p>
 <p>Flash was dearer at first. By November 2001 the gap could run the other way, by
 <a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">as much as 15%</a>,
@@ -215,8 +237,10 @@ according to Electronic Design's report on Microchip's flash parts.</p>
 <p>Rewritable memory also changed what happens after sale. Embedded-software consultant
 Jacob Beningo argued in 2018 that
 <a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">field updates had become a near-universal requirement</a>.
-Flash had already
-<a href="https://www.cpushack.com/Historyofthe8051.html">allowed them in 8051 products</a>. The price is
+The idea was old: Intel's manual of 1978 offered the 8748 for
+<a href="https://archive.org/stream/bitsavers_intel80489sersManualJul78_18547955/9800270D_MCS-48_Family_Users_Manual_Jul78_djvu.txt">temporary updates in the field</a>,
+and Waclawek credits flash with
+<a href="https://www.cpushack.com/Historyofthe8051.html">allowing them in 8051 products</a>. The price is
 a second program on the chip, the bootloader, and, Beningo warns,
 <a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">real development work for a team that writes its own</a>.
 His way round that work, for updates over USB, is an MCU
@@ -226,7 +250,7 @@ STMicroelectronics (ST) explains its task:
 Guess: updates also opened a security problem, because a route that lets the maker replace
 the program can let an attacker do so.</p>
 <h2 id="microprocessors-notes-2-32-bits-and-a-shared-core">32 bits and a shared core</h2>
-<p><strong>The limit</strong> was fragmentation. One 2009 article counted, for 2007,
+<p><strong>The limit</strong> was fragmentation. A 2009 article from the firm Embedded Labs counted, for 2007,
 <a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">over 50 architectures from more than 40 vendors</a>,
 and even the largest vendor held
 <a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">no more than 5% of the market</a>.
@@ -243,7 +267,7 @@ That is Arm's own account, and the offer was open to many firms. Atmel was
 <a href="https://design-reuse.com/news/4125/philips-arm-microcontroller-line.html">years ahead of Philips</a>,
 which still had its ARM7TDMI parts
 <a href="https://design-reuse.com/news/4125/philips-arm-microcontroller-line.html">in development</a>
-in October 2002. Why buy a standard part at all? Philips's marketing director for MCUs
+in October 2002. In favour of standard parts, Philips's marketing director for MCUs
 pointed to
 <a href="https://design-reuse.com/news/4125/philips-arm-microcontroller-line.html">the rising one-off cost of designing a custom chip</a>.
 Atmel's pitch in October 2004 was price. Its ARM7 flash parts started
@@ -270,11 +294,13 @@ forms.</li>
 <li><a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">A single wire was enough for debugging</a>,
 which leaves more pins free.</li>
 </ul>
-<p>In May 2006 Electronic Design described Luminary Micro's new parts as
-<a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">&quot;the first 32-bit microcontrollers based on the ARM Cortex-M3 processor&quot;</a>,
-at
-<a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">$1 each</a>.
-Six of the world's ten largest chip companies
+<p>In March 2006 Luminary Micro announced parts with the core, which it called
+<a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">the first anywhere in silicon</a>,
+at prices from
+<a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">$1</a>.
+That May, Electronic Design described them as
+<a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">&quot;the first 32-bit microcontrollers based on the ARM Cortex-M3 processor&quot;</a>.
+By the same 2009 article, six of the world's ten largest chip companies
 <a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">had licensed the core by March 2009</a>,
 out of 28 licensees in all.</p>
 <p><strong>What was lost.</strong> No source found here weighs this up. Guess: the facts below point to three
@@ -306,14 +332,15 @@ and a wake-up of
 <a href="https://phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">under six microseconds</a>.
 An analyst quoted in the same article saw uses in
 <a href="https://phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">security systems and in several kinds of meter, gas included</a>.
-For a 2007 version built for metering, the promise was a battery lasting
-<a href="https://www.electronicdesign.com/technologies/embedded/article/21766792/mcus-for-automated-meter-reading-use-very-little-power">more than a dozen years</a>.</p>
+For a 2007 version built for metering, TI's promise was a battery lasting
+<a href="https://www.webwire.com/ViewPressRel.asp?aId=35544">more than a dozen years</a>.</p>
 <p>Rivals quoted the same kind of figure. For Atmel's picoPower AVRs of 2006 it was
-<a href="https://www.electronicdesign.com/lighting/ultra-low-power-mcu-line-adds-three-members">0.65 µA at best, again with the clock counting</a>.
+<a href="https://www.presseportal.ch/fr/pm/100005958/100515873">0.65 µA at best, again with the clock counting</a>.
 They were meant for products such as keyless entry, which spend long periods asleep and need
-<a href="https://www.electronicdesign.com/lighting/ultra-low-power-mcu-line-adds-three-members">a battery to last for years</a>.
-In 2009 Microchip's XLP parts were quoted at
-<a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21758430/mcu-sleeps-using-20-na">0.5 µA in the same state and 0.02 µA in their deepest sleep</a>.
+<a href="https://www.presseportal.ch/fr/pm/100005958/100515873">a battery to last for years</a>.
+In <a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21758430/mcu-sleeps-using-20-na">2009</a>
+Microchip quoted its XLP parts at
+<a href="https://futurlec.com/News/Microchip/nanoWatt.shtml">0.5 µA in the same state and 0.02 µA in their deepest sleep</a>.
 These are makers' figures, and the test conditions may differ. Guess: the shared pattern is
 to wake quickly, work briefly and return to a choice of sleep modes. TI's MSP430F235, for
 example, has
@@ -342,14 +369,14 @@ taken from one history, and earlier examples of each may exist.</p>
 <tbody>
 <tr>
 <td>Timers and serial port</td>
-<td><a href="https://www.cpushack.com/Historyofthe8051.html">Intel 8051</a></td>
+<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">Intel 8051</a></td>
 <td><a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a></td>
-<td><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">Its designer reported a demand for both</a></td>
+<td><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">John Wharton recalled a demand for both</a></td>
 </tr>
 <tr>
 <td>ADC</td>
-<td><a href="https://carleton.ca/scs/vintage-computing/item/vin113/">Motorola 68HC11</a></td>
-<td><a href="https://carleton.ca/scs/vintage-computing/item/vin113/">1984</a></td>
+<td><a href="https://archive.org/stream/bitsavers_motorola68hnicalDataRev6_8429539/1991_68HC11A8_Technical_Data_Rev6_djvu.txt">Motorola 68HC11</a></td>
+<td><a href="https://carleton.ca/scs/vintage-computing/item/vin113/">1984, by Carleton University</a></td>
 <td>Guess: control work with analogue sensors</td>
 </tr>
 <tr>
@@ -398,12 +425,12 @@ The CC2430 combined
 <a href="https://www.ti.com/product/CC2430">a 2.4 GHz transceiver</a> with
 <a href="https://www.ti.com/product/CC2430">an 8051 core</a> and flash. Guess: the cost of all this
 is choice. Every added block suits some customers and is dead area for others, which may be
-why the 8051 alone came in more than 1,000 variants.</p>
+why the 8051 alone came in so many variants.</p>
 <h2 id="microprocessors-notes-2-who-could-use-them">Who could use them</h2>
 <p>Seeing inside a running processor once took special hardware. Engineers plugged in an
 emulator built around a bond-out chip,
-<a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solution-the-history-behind-vanishing-visibility">made with extra connections for that purpose</a>.
-The plug between emulator and board
+<a href="https://hackaday.com/2025/10/01/lost-techniques-cpu-in-circuit-emulation">made with extra connections for that purpose</a>.
+The plug between emulator and board, Gary Swoboda wrote in 2003,
 <a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solution-the-history-behind-vanishing-visibility">became the weak point</a>.
 Later both the plug and the bond-out chip fell out of use, because the debugging logic had
 moved
@@ -593,36 +620,36 @@ the old definition.</p>
 <th>Top clock</th>
 <th>Program memory</th>
 <th>RAM</th>
-<th>Price reported then</th>
+<th>Price</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>TI TMS1000</td>
 <td><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">1974</a></td>
-<td><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">4-bit</a></td>
-<td><a href="https://www.nyx.net/~lturner/public_html/TMS1000.html">0.4 MHz</a></td>
-<td><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">1 KB</a></td>
-<td><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">32 bytes</a></td>
-<td><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">$2 or $3 in volume</a></td>
+<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">4-bit</a></td>
+<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">0.4 MHz</a></td>
+<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">1 KB</a></td>
+<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">32 bytes</a></td>
+<td><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">$2</a> or <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">$3</a> in volume</td>
 </tr>
 <tr>
 <td>Intel 8051</td>
 <td><a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a></td>
-<td><a href="https://www.cpushack.com/Historyofthe8051.html">8-bit external data access</a></td>
-<td><a href="https://www.cpushack.com/Historyofthe8051.html">12 MHz</a></td>
-<td><a href="https://www.cpushack.com/Historyofthe8051.html">4 KB</a></td>
-<td><a href="https://www.cpushack.com/Historyofthe8051.html">128 bytes</a></td>
+<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">8-bit</a></td>
+<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">12 MHz</a></td>
+<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">4 KB</a></td>
+<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">128 bytes</a></td>
 <td>Not found</td>
 </tr>
 <tr>
 <td>Luminary LM3S101</td>
-<td><a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">2006</a></td>
-<td><a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">32-bit</a></td>
-<td><a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">20 MHz</a></td>
-<td><a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">8 KB</a></td>
-<td><a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">2 KB</a></td>
-<td><a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">$1</a></td>
+<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">2006</a></td>
+<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">32-bit</a></td>
+<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">20 MHz</a></td>
+<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">8 KB</a></td>
+<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">2 KB</a></td>
+<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">$1</a></td>
 </tr>
 <tr>
 <td>WCH CH32V003</td>
