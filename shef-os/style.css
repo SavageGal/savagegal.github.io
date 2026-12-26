@@ -43,6 +43,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .soon{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;padding:14px 0;text-decoration:none}
 .t{font:600 24px/1.2 var(--head)}
 .topic a .w{color:#ffd48a;font-weight:600}
+.files{margin-top:20px}
+.files a{color:#ffd48a;font-weight:600}
 .soon{color:#e2bcc4}
 
 .crew{padding:clamp(56px,7vw,104px) 0}
