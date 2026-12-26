@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:01.524
+10 GHz.
+
+2
+00:00:01.804 --> 00:00:06.561
+That is the clock speed Intel once expected its Pentium 4 design to reach.
+
+3
+00:00:06.841 --> 00:00:10.276
+It means ten billion ticks a second, to pace the chip's work.
+
+4
+00:00:10.556 --> 00:00:14.972
+In November 2004, the design stopped at 3.8 GHz.
+
+5
+00:00:15.252 --> 00:00:18.452
+So why did chip clocks stop racing ahead, and who paid?
+
+6
+00:00:19.202 --> 00:00:21.570
+Look at this line, the one for clock speed.
+
+7
+00:00:21.850 --> 00:00:24.602
+From the late 1970s it climbs steeply.
+
+8
+00:00:24.882 --> 00:00:27.677
+On this scale, each step up multiplies the speed.
+
+9
+00:00:27.957 --> 00:00:30.901
+After 2004, the line is nearly flat.
+
+10
+00:00:31.181 --> 00:00:35.682
+By March 2024, desktop chips had reached 6.2 GHz.
+
+11
+00:00:36.432 --> 00:00:37.669
+The answer is heat.
+
+12
+00:00:37.949 --> 00:00:43.581
+Until about 2003, each new way of making chips usually allowed a lower voltage.
+
+13
+00:00:43.861 --> 00:00:45.995
+Then the voltage stopped falling as it had.
+
+14
+00:00:46.275 --> 00:00:50.755
+A faster clock now made more heat than the housing around the chip could get rid of.
+
+15
+00:00:51.035 --> 00:00:53.680
+Heat was the limit long before 10 GHz.
+
+16
+00:00:54.430 --> 00:00:58.227
+In May 2004, Intel canceled the next Pentium 4.
+
+17
+00:00:58.507 --> 00:01:00.513
+It hurried its dual-core chips along.
+
+18
+00:01:00.793 --> 00:01:03.907
+A core is one complete unit for running instructions.
+
+19
+00:01:04.187 --> 00:01:07.238
+IBM had put two on one chip in 2001.
+
+20
+00:01:07.518 --> 00:01:11.337
+The plan was no longer one faster core, but two side by side.
+
+21
+00:01:12.087 --> 00:01:14.348
+At the top of this picture sits the software.
+
+22
+00:01:14.628 --> 00:01:18.703
+It relies on the instruction set, the list of commands a chip obeys.
+
+23
+00:01:18.983 --> 00:01:22.289
+Before, an old program simply got faster on a new chip.
+
+24
+00:01:22.569 --> 00:01:26.729
+Now the full gain went only to software rewritten to work in parallel.
+
+25
+00:01:27.009 --> 00:01:30.593
+Programmers had to split the work and keep the pieces coordinated.
+
+26
+00:01:31.343 --> 00:01:33.669
+Phones need parts that use little energy.
+
+27
+00:01:33.949 --> 00:01:39.453
+In October 2011, the company Arm announced a way to pair large cores with small ones.
+
+28
+00:01:39.733 --> 00:01:41.823
+Both kinds run the same instructions.
+
+29
+00:01:42.103 --> 00:01:44.279
+So light work can move to the small core.
+
+30
+00:01:44.559 --> 00:01:48.250
+But the operating system has to know that its cores are not alike.
+
+31
+00:01:48.530 --> 00:01:50.898
+Again, software picks up part of the cost.
+
+32
+00:01:51.648 --> 00:01:55.765
+AMD's new server family goes up to 256 cores.
+
+33
+00:01:56.045 --> 00:02:00.696
+As of December 2026, some models are due only in 2027.
+
+34
+00:02:00.976 --> 00:02:06.885
+In the example AMD has shown, eight pieces hold the cores, and two handle input and output.
+
+35
+00:02:07.165 --> 00:02:12.691
+A guess is that extra cores, among other things, took over from the clock, and ask more of software.
+
+36
+00:02:13.441 --> 00:02:15.681
+So why did chip clocks stop racing ahead?
+
+37
+00:02:15.961 --> 00:02:18.051
+Because a faster clock made too much heat.
+
+38
+00:02:18.331 --> 00:02:19.270
+And who paid?
+
+39
+00:02:19.550 --> 00:02:21.918
+First of all, the people who write software.
+
+40
+00:02:22.198 --> 00:02:27.467
+A guess, from this chart, is that the number of tiny switches called transistors kept growing.
+
+41
+00:02:27.747 --> 00:02:31.246
+Who should pay when the next limit comes is still an open question.
