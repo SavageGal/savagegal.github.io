@@ -24,7 +24,125 @@
 </ul>
 </section>
 <p class="see"><a class="btn" href="microprocessors-lesson-4.html" aria-label="Open the visual lesson: How a processor is designed">Open the visual lesson</a> <span><b>How a processor is designed.</b> A processor starts as a list of limits. The team chooses an instruction set, tries out designs on models and writes the best one as code. Then it tries to prove that code wrong, which can take more people than writing it.</span></p><p class="see"><a class="btn" href="microprocessors-lesson-5.html" aria-label="Open the visual lesson: Microcontroller architecture, from idea to working product">Open the visual lesson</a> <span><b>Microcontroller architecture, from idea to working product.</b> A microcontroller carries its own memory and peripherals beside the processor. The effort goes into predictable timing, quick answers, cheap sleep and years of support. Most examples come from one named chip family, and other families may differ.</span></p>
-
+<figure class="video" id="microprocessors-read-3-video"><video controls playsinline preload="metadata" poster="media/video-3-what-a-processor-does-while-it-waits.jpg" aria-label="What does a processor do while it waits?"><source src="media/video-3-what-a-processor-does-while-it-waits.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/video-3-what-a-processor-does-while-it-waits.vtt"></video><figcaption>What does a processor do while it waits?</figcaption><div class="sources"><p>Drawings: made for this topic, the same as in the lessons. Written with AI help, checked against quotations from its sources. The voice is a computer
+voice: Kokoro v1.0, voice af_heart, <a href="https://github.com/hexgrad/kokoro">Apache 2.0</a>.</p>
+<details><summary>Sources of this video</summary><p>Each fact comes from the checked daily read with the same number, and there from the source named here.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Part</th>
+<th>Starts at</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:00</td>
+<td>Main memory is several hundred cycles away, a register about one</td>
+<td><a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">Cornell course, 2026</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:17</td>
+<td>What a cache is, and why it works</td>
+<td><a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">Cornell course, 2026</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:17</td>
+<td>About 4, 14 and 49 cycles on Zen 4, as Jason Patterson lists them</td>
+<td><a href="https://www.lighterra.com/papers/modernmicroprocessors/">Lighterra</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:17</td>
+<td>Main memory would be far off the picture</td>
+<td>Worked out: 49 cycles fill more than half of the drawing's width, so several hundred run far past its edge.</td>
+</tr>
+<tr>
+<td>3, 8</td>
+<td>0:38</td>
+<td>A waiting instruction does not hold up later ones whose data is there</td>
+<td><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">Berkeley report, 2017</a></td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>0:38</td>
+<td>Results become final in program order, kept by the reorder buffer</td>
+<td><a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">BOOM documentation</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>0:56</td>
+<td>The open design is BOOM, and other cores differ</td>
+<td><a href="https://boom-core.org/">BOOM</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>0:56</td>
+<td>448 entries in Zen 5, often full in the three games that Chester Lam tested</td>
+<td><a href="https://chipsandcheese.com/p/running-gaming-workloads-through">Chips and Cheese</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>1:14</td>
+<td>Microcontrollers often keep their program in flash</td>
+<td>Explanation in the read, without a link</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1:14</td>
+<td>Flash can be slower than the core, which then waits</td>
+<td><a href="https://www.ti.com/document-viewer/TMS570LC4357-SEP/datasheet/GUID-68060CB7-3214-4F99-B770-79505ED700BE">TI</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>1:14</td>
+<td>No wait up to 24 MHz, one up to 48 MHz, two up to 80 MHz, on TI's MSPM0G3507-Q1</td>
+<td><a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000372734">TI's data sheet</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>1:14</td>
+<td>Such chips can also hide part of the wait: TI's three chips and ST's STM32F205</td>
+<td><a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">ST's data sheet</a>, <a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-B6E3AFA2-7D26-4F4C-87BD-8288C2E3392C">TI's data sheet</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:37</td>
+<td>Waking the core for each small event takes time and energy. Families from at least four makers have a direct link</td>
+<td><a href="https://arxiv.org/html/2311.09645v2">arXiv 2311.09645</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:37</td>
+<td>The processor takes no part, shown for Nordic's nRF52840</td>
+<td><a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">Nordic</a></td>
+</tr>
+<tr>
+<td>7, 8</td>
+<td>1:58</td>
+<td>A deeper sleep takes longer to leave</td>
+<td><a href="https://www.digikey.com/en/articles/wakeup-time-as-a-low-power-specification">DigiKey</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>1:58</td>
+<td>The order of the steps, from sleep to shutdown</td>
+<td>The modes of TI's MSPM0: <a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">TI</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>2:09</td>
+<td>A cache makes timing uneven</td>
+<td><a href="https://docs.kernel.org/arch/arm/tcm.html">Linux kernel documentation</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Looked up on December 23 and 24, 2026.</p>
+</details></div></figure>
 <p>In 1994 Intel took
 <a href="https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt">a charge of $475 million</a>
 over a division bug in its Pentium processor. The money covered

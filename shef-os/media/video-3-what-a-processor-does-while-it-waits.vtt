@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.292
+Several hundred ticks of the clock.
+
+2
+00:00:02.572 --> 00:00:05.345
+That is how far away a value in main memory is.
+
+3
+00:00:05.625 --> 00:00:07.225
+Each tick is called a cycle.
+
+4
+00:00:07.505 --> 00:00:11.516
+A register, a tiny store inside the core, answers in about one.
+
+5
+00:00:11.796 --> 00:00:14.057
+The core is the part that runs the program.
+
+6
+00:00:14.337 --> 00:00:16.449
+So what does a processor do while it waits?
+
+7
+00:00:17.199 --> 00:00:19.333
+The first trick is to wait less often.
+
+8
+00:00:19.613 --> 00:00:22.514
+A cache is a small, fast memory close to the core.
+
+9
+00:00:22.794 --> 00:00:25.205
+Programs tend to come back to the same data.
+
+10
+00:00:25.485 --> 00:00:30.391
+On AMD's Zen 4, one writer lists about 4 cycles for the first cache level.
+
+11
+00:00:30.671 --> 00:00:34.170
+The second takes about 14, and the third about 49.
+
+12
+00:00:34.450 --> 00:00:37.543
+On this scale, main memory would be far off the picture.
+
+13
+00:00:38.293 --> 00:00:40.384
+The second trick is to do something else.
+
+14
+00:00:40.664 --> 00:00:43.736
+Each number is one instruction, so follow number 3.
+
+15
+00:00:44.016 --> 00:00:46.128
+Number 2 is waiting for its data.
+
+16
+00:00:46.408 --> 00:00:49.608
+Number 3 has its data, so it runs before number 2.
+
+17
+00:00:49.888 --> 00:00:52.917
+Results still become final in the order of the program.
+
+18
+00:00:53.197 --> 00:00:55.416
+That is the last column, marked commit.
+
+19
+00:00:56.166 --> 00:00:57.745
+Hiding the wait has a price.
+
+20
+00:00:58.025 --> 00:01:01.139
+This map follows one open design, and others differ.
+
+21
+00:01:01.419 --> 00:01:04.129
+Its reorder buffer keeps the order of the program.
+
+22
+00:01:04.409 --> 00:01:08.889
+In AMD's Zen 5, a block like this has 448 entries.
+
+23
+00:01:09.169 --> 00:01:13.350
+An analyst tested three games, and still found it full on many occasions.
+
+24
+00:01:14.100 --> 00:01:18.751
+Small chips called microcontrollers often keep their program in flash memory.
+
+25
+00:01:19.031 --> 00:01:20.780
+Flash can be slower than the core.
+
+26
+00:01:21.060 --> 00:01:24.452
+For one Texas Instruments chip, the wait stands in a table.
+
+27
+00:01:24.732 --> 00:01:27.655
+Up to 24 MHz, the data comes at once.
+
+28
+00:01:27.935 --> 00:01:30.367
+Each faster range adds one pink wait.
+
+29
+00:01:30.647 --> 00:01:33.740
+The data sheet says so, and a designer can plan for it.
+
+30
+00:01:34.020 --> 00:01:36.345
+Such chips can also hide part of the wait.
+
+31
+00:01:37.095 --> 00:01:39.463
+Sometimes the wait is for the world outside.
+
+32
+00:01:39.743 --> 00:01:41.109
+Then the core can sleep.
+
+33
+00:01:41.389 --> 00:01:45.037
+But waking the core for every small event takes time and energy.
+
+34
+00:01:45.317 --> 00:01:48.069
+So follow the yellow arrow, marked direct link.
+
+35
+00:01:48.349 --> 00:01:52.125
+One helper circuit, called a peripheral, starts another by itself.
+
+36
+00:01:52.405 --> 00:01:54.367
+The processor takes no part in it.
+
+37
+00:01:54.647 --> 00:01:57.421
+Chip families from at least four makers can do this.
+
+38
+00:01:58.171 --> 00:01:59.728
+Sleep is a trade as well.
+
+39
+00:02:00.008 --> 00:02:02.675
+These steps lead from light sleep down to shutdown.
+
+40
+00:02:02.955 --> 00:02:04.640
+The heights only show the order.
+
+41
+00:02:04.920 --> 00:02:06.968
+A deeper sleep takes longer to leave.
+
+42
+00:02:07.248 --> 00:02:09.232
+So even resting has to be planned.
+
+43
+00:02:09.982 --> 00:02:12.094
+So what does a processor do while it waits?
+
+44
+00:02:12.374 --> 00:02:17.046
+A large one tries to hide the wait, with data kept close and a changed order.
+
+45
+00:02:17.326 --> 00:02:22.062
+A small one may list its memory waits in a table, and sleep between outside events.
+
+46
+00:02:22.342 --> 00:02:26.545
+A cache makes the timing uneven, and a deeper sleep ends more slowly.
+
+47
+00:02:26.825 --> 00:02:29.321
+Someone has to decide where the waiting goes.

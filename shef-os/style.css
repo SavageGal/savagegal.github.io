@@ -109,6 +109,11 @@ figure.wide figcaption{max-width:50em}
 @media(min-width:700px){figure.small:has(figcaption){max-width:42em;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:end}figure.small figcaption{margin:0}}
 .video video{display:block;width:100%;aspect-ratio:16/9;background:#101c2c;border-radius:6px}
 .sources{margin-top:6px;font-size:15px;line-height:1.5;color:var(--soft);overflow-wrap:break-word}
+.sources p+p,.sources details p{margin-top:6px}
+.sources summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}
+.sources .scroll{margin:8px 0}
+.sources summary::before{content:"";flex:none;width:8px;height:8px;margin:0 11px 0 3px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
+.sources [open] summary::before{transform:translateY(-3px) rotate(45deg)}
 .video figcaption{font-size:16px;font-weight:600;color:var(--ink)}
 .short{background:#ecdfe3;border-radius:14px;padding:24px 28px}
 .short h2{margin:0 0 10px;font-size:28px}
@@ -153,7 +158,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .say{z-index:1;padding-top:clamp(66px,6.6vw,120px);width:44%}
   .hero h1{font-size:clamp(38px,4.2vw,68px);max-width:8.6em}
 }
-@media(max-width:700px){.pan img{min-width:680px}.pan img[width="1600"]{min-width:860px}.slide{display:block}th,td{padding-right:12px;font-size:14px}}
+@media(max-width:700px){.pan img{min-width:680px}.pan img[width="1600"]{min-width:860px}.slide{display:block}.sources table{min-width:0}.sources :is(th,td):first-child{display:none}th,td{padding-right:12px;font-size:14px}}
 .art{padding:0;background:#43235a;overflow:hidden}
 .ready{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px;padding:6px 0}
 .ready .w{display:flex;flex-wrap:wrap;gap:0 22px}

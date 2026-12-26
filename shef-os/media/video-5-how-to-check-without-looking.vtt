@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.015
+101 qubits.
+
+2
+00:00:02.295 --> 00:00:08.225
+In 2025, Google reported using them all to hold one protected, logical qubit.
+
+3
+00:00:08.505 --> 00:00:12.345
+A qubit is the quantum version of a bit, and it is easily spoiled.
+
+4
+00:00:12.625 --> 00:00:14.311
+The picture shows only twelve.
+
+5
+00:00:14.591 --> 00:00:17.044
+Even a direct look would ruin what they hold.
+
+6
+00:00:17.324 --> 00:00:19.479
+So how do you check something you may not look at?
+
+7
+00:00:20.229 --> 00:00:23.535
+Behind each possible outcome of a qubit stands a weight.
+
+8
+00:00:23.815 --> 00:00:26.695
+Weights carry signs, shown here as plus and minus.
+
+9
+00:00:26.975 --> 00:00:30.005
+So two routes to one outcome can add up, or cancel.
+
+10
+00:00:30.285 --> 00:00:33.357
+But a look returns one plain bit, a 0 or a 1.
+
+11
+00:00:33.637 --> 00:00:36.047
+The weights that were there cannot be called back.
+
+12
+00:00:36.797 --> 00:00:38.995
+The trick is to ask a smaller question.
+
+13
+00:00:39.275 --> 00:00:41.941
+Ask two people if their cards have the same color.
+
+14
+00:00:42.221 --> 00:00:44.547
+You learn whether they match, but not the color.
+
+15
+00:00:44.827 --> 00:00:47.984
+The pink qubits on this chip ask questions of that kind.
+
+16
+00:00:48.264 --> 00:00:53.341
+Their answers go to an ordinary computer, the decoder, which works out what went wrong.
+
+17
+00:00:53.621 --> 00:00:55.136
+What is stored stays hidden.
+
+18
+00:00:55.886 --> 00:00:56.803
+Does it help?
+
+19
+00:00:57.083 --> 00:01:01.563
+By Google's account, each step up in size cut the failures by more than half.
+
+20
+00:01:01.843 --> 00:01:05.769
+A Chinese university has seen a smaller gain of the same kind.
+
+21
+00:01:06.049 --> 00:01:09.355
+But suppose only one round of checks in a million may fail.
+
+22
+00:01:09.635 --> 00:01:16.185
+Google estimates that its scheme then needs 1,457 physical qubits per protected one.
+
+23
+00:01:16.935 --> 00:01:21.201
+Now take a claim that a quantum chip did what no ordinary computer can.
+
+24
+00:01:21.481 --> 00:01:24.148
+For tasks like the next one, how would you check that?
+
+25
+00:01:24.428 --> 00:01:28.332
+If an ordinary computer can quickly repeat the work, the claim falls.
+
+26
+00:01:28.612 --> 00:01:30.489
+If it cannot, that check is missing.
+
+27
+00:01:31.239 --> 00:01:36.893
+In 2023, IBM reported accurate results from 127 qubits.
+
+28
+00:01:37.173 --> 00:01:40.607
+The task was too large for a simulation without shortcuts.
+
+29
+00:01:40.887 --> 00:01:44.983
+In 2024, a reviewed paper described an ordinary method.
+
+30
+00:01:45.263 --> 00:01:49.829
+For the quantities tested, it could run on a laptop, and was more accurate than the chip.
+
+31
+00:01:50.109 --> 00:01:53.650
+So this result does not show a lead over ordinary computers.
+
+32
+00:01:54.400 --> 00:01:56.640
+A number can also hide what was left out.
+
+33
+00:01:56.920 --> 00:01:59.523
+Here are ten runs of one invented experiment.
+
+34
+00:01:59.803 --> 00:02:02.725
+Only the three yellow ones passed a check and were kept.
+
+35
+00:02:03.005 --> 00:02:05.907
+Some real experiments throw away runs in this way.
+
+36
+00:02:06.187 --> 00:02:09.109
+Noticing an error is not the same as putting it right.
+
+37
+00:02:09.859 --> 00:02:12.014
+So how do you check something you may not look at?
+
+38
+00:02:12.294 --> 00:02:15.878
+For a qubit, you ask whether things match, and never what they are.
+
+39
+00:02:16.158 --> 00:02:18.931
+For the big claims, there is no settled answer yet.
+
+40
+00:02:19.211 --> 00:02:26.401
+The research behind this video found no independently confirmed case of useful work that only quantum machines can do.
+
+41
+00:02:26.681 --> 00:02:30.329
+That was in December 2026, and a search can miss things.
