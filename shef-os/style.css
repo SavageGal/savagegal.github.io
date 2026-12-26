@@ -67,6 +67,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .foot details{flex:0 1 560px;font-size:15px}
 .foot summary,aside summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .foot details p{margin-bottom:10px}
+.use{flex:0 1 460px;font-size:16px;line-height:1.5;padding-top:8px}
 
 /* The two ways back: one step up, then the home page. At the end of a page they are buttons. */
 .ways{display:flex;flex-wrap:wrap;gap:0 28px}
