@@ -1,10 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#1F2933">
-  <title id="title">Transistors kept climbing; clock speed nearly levelled off after 2004</title>
+  <title id="title">Transistors kept climbing; clock speed nearly leveled off after 2004</title>
   <desc id="desc">Two charts, one above the other, share a time axis from 1970 to 2030. Both vertical scales are logarithmic. The upper chart shows transistors per processor: 4004, 2,300 in 1971; 8086, 29,000 in 1978; 386 DX, 275,000 in 1985; Pentium, 3.1 million in 1993; Pentium 4, 42 million in 2000; and, as a separate diamond, the AMD EPYC 9006 server family, up to 203 billion in 2026, a press figure for several dies together. The lower chart shows clock speed: 4004, a bar from 108 to 740 kHz because sources differ; 8086, 5 MHz; 386 DX, 12.5 or 16 MHz, drawn at 16; Pentium, up to 66 MHz; Pentium 4, 1.5 GHz in 2000 and 3.8 GHz in 2004; a desktop chip, 6.2 GHz in 2024; and, as a separate diamond, the EPYC server family, up to 5.3 GHz boost in 2026. A dashed line marks about 2003, when heat became the limit.</desc>
 
   <rect x="0" y="0" width="1600" height="1200" fill="#FAFAF7"/>
 
-  <text x="50" y="58" font-size="36" font-weight="bold">Transistors kept climbing; clock speed nearly levelled off after 2004</text>
+  <text x="50" y="58" font-size="36" font-weight="bold">Transistors kept climbing; clock speed nearly leveled off after 2004</text>
   <text x="50" y="98" font-size="26">Transistors per processor, and clock speed in hertz (cycles per second), by date</text>
   <text x="50" y="132">Both vertical scales are logarithmic: equal steps up multiply the value by equal amounts.</text>
 

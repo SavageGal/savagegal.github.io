@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quantum chips: checking without looking | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How can something be checked when a look would ruin it? This read follows that question through the qubit, error correction and the headlines.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Quantum chips: checking without looking"><meta property="og:description" content="How can something be checked when a look would ruin it? This read follows that question through the qubit, error correction and the headlines."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-read-5.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-read-5.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav><h1>Quantum chips: checking without looking</h1><p class="big">How can something be checked when a look would ruin it? This read follows that question through the qubit, error correction and the headlines.</p><p class="facts">23 minute read. Sources looked up on December 23 and 24, 2026.</p><p class="made">AI agents wrote this page from the full notes. A second agent compared the two. <a href="index.html#checks">How the research is checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-read-5-a-weight-behind-each-answer">A weight behind each answer</a></li><li><a href="#microprocessors-read-5-a-program-that-ends-with-a-look">A program that ends with a look</a></li><li><a href="#microprocessors-read-5-what-is-on-the-chip">What is on the chip</a></li><li><a href="#microprocessors-read-5-left-alone-yet-under-orders">Left alone, yet under orders</a></li><li><a href="#microprocessors-read-5-asking-without-looking">Asking without looking</a></li><li><a href="#microprocessors-read-5-the-ordinary-chips-around-it">The ordinary chips around it</a></li><li><a href="#microprocessors-read-5-who-checked-the-claim">Who checked the claim?</a></li><li><a href="#microprocessors-read-5-claims-that-remain-open">Claims that remain open</a></li><li><a href="#microprocessors-read-5-what-a-number-leaves-out">What a number leaves out</a></li><li><a href="#microprocessors-read-5-where-things-stand">Where things stand</a></li></ol></details></aside><article>
+<section class="short" id="microprocessors-read-5-short"><h2>The short version</h2><h3>Quantum chips as of December 2026</h3>
+<ul>
+<li><strong>Qubit:</strong> It carries <a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">one weight for 0 and one for 1</a>. Reading it gives <a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">a single 0 or 1</a>.</li>
+<li><strong>Use:</strong> Gains are expected for a few problems, such as <a href="https://ar5iv.labs.arxiv.org/html/1511.04206">factoring</a>, not for computing in general.</li>
+<li><strong>Errors:</strong> These are the main obstacle. In 2025 Google reported storing one protected (logical) qubit in <a href="https://ar5iv.labs.arxiv.org/html/2408.13687">101 physical ones</a>.</li>
+<li><strong>Claims:</strong> Several claims of beating ordinary computers were later <a href="https://arxiv.org/html/2406.18889v1">matched</a> or <a href="https://arxiv.org/html/2612.25068">challenged</a>, most recently in December 2026.</li>
+<li><strong>Proof:</strong> <a href="microprocessors-notes-9.html#microprocessors-notes-9-which-performance-claims-stand">No independently confirmed case</a> was found of useful work only a quantum computer could do.</li>
+<li><strong>Future:</strong> NIST, the US standards institute, sees <a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">ordinary computers staying</a>, perhaps <a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">alongside quantum ones</a>.</li>
+</ul>
+</section>
+<p class="see"><a class="btn" href="microprocessors-lesson-9.html" aria-label="Open the visual lesson: Quantum chips">Open the visual lesson</a> <span><b>Quantum chips.</b> This lesson describes December 2026, and it will age quickly. A quantum chip holds qubits, which follow other rules than the bits of an ordinary chip. That could help with a few kinds of problem, not with computing in general. The main obstacle is error.</span></p>
+
+<p>A qubit is the quantum counterpart of a bit, and it is easily spoiled. In a result that Google published in <em>Nature</em> in
+2025, a chip used <a href="https://ar5iv.labs.arxiv.org/html/2408.13687">101 of them</a> to hold a single protected one. Every
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">1.1 millionths of a second</a>, some of the 101 were read. Those readings
+could show that something had gone wrong
+<a href="https://ar5iv.labs.arxiv.org/html/0905.2794">without revealing what was being held</a>. That was the point. A direct look
+would have
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">forced the protected state into a plain 0 or 1</a>.</p>
+<p>How can something be checked when a look would ruin it? This read follows that question through three places. The first is
+the qubit itself. The second is error correction, which asks about mistakes in a roundabout way. The third is the headline.
+A claim that a quantum chip has done what ordinary computers cannot do is hard to check too, for a reason of its own.
+Ordinary chips turn up in all three.</p>
+<p>Everything below is as known in December 2026, and it will age quickly. Many results are the makers' own, and the text says
+so. &quot;Reviewed&quot; means that other scientists have judged a paper for a journal or a conference. A &quot;preprint&quot; has not been
+through that, or not yet. The full section on <a href="microprocessors-notes-9.html">quantum chips</a> has the tables, the companies
+and the cases left out here. The earlier reads, on <a href="microprocessors-read-1.html">history</a>, <a href="microprocessors-read-2.html">science and making</a>,
+<a href="microprocessors-read-3.html">design</a> and <a href="microprocessors-read-4.html">companies</a>, are called back where they help.</p>
+<h2 id="microprocessors-read-5-a-weight-behind-each-answer">A weight behind each answer</h2>
+<p>A qubit has <a href="https://ar5iv.labs.arxiv.org/html/1904.06560">two levels</a>, named 0 and 1. That much it shares with a bit. The
+difference lies behind the scenes. Each outcome has a weight, called
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">its amplitude</a>. The weight is a
+complex number, which has a size and a direction. Its size, multiplied by itself, gives
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">the chance that a reading will show that outcome</a>.</p>
+<p>Chances can only add up. Weights
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">carry signs</a>, so two routes to the
+same outcome may also wipe each other out.</p>
+<figure class="small"><img src="media/09-lesson-cancel.svg" alt="Two small sums of bars. On the left, two bars with a plus sign make one bar twice as tall. On the right, a bar with a plus sign and an equal bar with a minus sign make 0." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at the right side: a plus and an equal minus leave nothing. The bars are a simplified picture of the weights. Source:
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">Quanta Magazine</a>.</figcaption></figure>
+<p>A qubit is in a superposition when
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">more than one outcome has weight</a>. People
+often say that it is then
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">&quot;both 0 and 1 at the same time&quot;</a>.
+The phrase leaves out what a look does. A reading
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">settles the qubit in one state</a> and returns
+one ordinary bit. The weights themselves never show. When they are equal,
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">chance alone decides</a> which bit it is.
+A guess: one run therefore says little, and a program is normally repeated many times so that the results can be counted.</p>
+<p>The third read followed doors that close while a chip is designed. Some can be forced open again. Raspberry Pi says that it
+<a href="https://www.raspberrypi.com/news/rp2350-a4/">put right a fault in its RP2350 chip</a> in a later version. By way of comparison,
+a reading is a door too, and a stricter one. The weights that were there before it cannot be called back.</p>
+<h2 id="microprocessors-read-5-a-program-that-ends-with-a-look">A program that ends with a look</h2>
+<p>Between the start and that final look come the gates, the small operations of a quantum program. A program made of them is
+called <a href="https://ar5iv.labs.arxiv.org/html/1801.00862">a circuit</a>.</p>
+<p>It is tempting to picture a machine that tries every answer at once and hands over the best. It does not work that way. With
+the same weight on every answer, the final look would
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">draw one at random</a>. The skill lies in
+arranging the gates so that
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">the routes to wrong answers cancel out</a>,
+and it has to be done
+<a href="https://www.quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608/">before anyone knows which answer is right</a>.</p>
+<p>Several qubits can share one state, which is called entanglement. One member of an entangled group, read alone,
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">looks like noise</a>. When the group is highly
+entangled, nearly everything there is to know lies
+<a href="https://ar5iv.labs.arxiv.org/html/1801.00862">in how the members relate to each other</a>, and it shows only when
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">their results are compared</a>.</p>
+<p>This pays for some problems and not for others. Searching N possibilities with no clue takes
+<a href="https://ar5iv.labs.arxiv.org/html/1511.04206">about √N tries where an ordinary computer needs N</a>, in the worst case. That
+is proven, if only the tries are counted. For factoring large numbers, which would break some cryptography, the gain is
+<a href="https://ar5iv.labs.arxiv.org/html/1511.04206">expected to keep growing with the numbers</a>. It is not proven, because the
+yardstick is the best ordinary method known, and
+<a href="https://ar5iv.labs.arxiv.org/html/1511.04206">the speed of that one has only been estimated</a>. A third hope is to simulate
+quantum systems, since ordinary computers cannot follow highly entangled ones,
+<a href="https://ar5iv.labs.arxiv.org/html/1801.00862">as far as anyone knows</a>.</p>
+<p>A proven gain can still be too small to use. In a <a href="https://ar5iv.labs.arxiv.org/html/2307.00523">2023 analysis</a>, Torsten
+Hoefler and colleagues compared an imagined machine with
+<a href="https://ar5iv.labs.arxiv.org/html/2307.00523">10,000 error-corrected qubits</a> to
+<a href="https://ar5iv.labs.arxiv.org/html/2307.00523">a single ordinary chip of that time</a>. A gain like √N did not pay off. In their
+view it takes <a href="https://ar5iv.labs.arxiv.org/html/2307.00523">at least a cubic or quartic one</a>, which shrinks the number of
+steps to its cube root or fourth root.</p>
+<h2 id="microprocessors-read-5-what-is-on-the-chip">What is on the chip</h2>
+<p>There is more than one way to build a qubit. It can be an ion, which is a charged atom, often
+<a href="https://ar5iv.labs.arxiv.org/html/1904.04178">held above the electrodes of a chip</a>. It can be a neutral atom
+<a href="https://ar5iv.labs.arxiv.org/html/2006.12326">in the focus of a laser</a>. It can be the spin of an electron, a magnetic
+property with two settings, in a spot of silicon
+<a href="https://ar5iv.labs.arxiv.org/html/2112.08863">about 100 nm wide</a>, or a ten-thousandth of a millimeter. The kind followed
+most closely here is superconducting: an electrical circuit that carries current without resistance once it is cold enough.
+<a href="https://www.ibm.com/quantum/blog/qdc-2026">IBM</a> and
+<a href="https://research.google/blog/towards-a-quantum-computer-that-learns-from-its-errors/">Google</a> both build such chips.</p>
+<p>The key part of that circuit is the Josephson junction,
+<a href="https://www.imec-int.com/en/articles/imec-demonstrates-high-quality-superconducting-qubits-fabricated-cmos-compatible">two pieces of metal with a thin insulator between them</a>.
+In an ordinary oscillating circuit the energy levels are
+<a href="https://ar5iv.labs.arxiv.org/html/1904.06560">evenly spaced</a>, like the rungs of a ladder. A guess: the junction makes the
+spacing uneven. Each step then answers to a microwave pulse of its own, and one step can be driven without touching the rest.
+Such chips typically work at <a href="https://ar5iv.labs.arxiv.org/html/1904.06560">about 20 mK</a>, or 0.02 kelvin. That is a fiftieth of a degree
+above absolute zero, the lowest temperature there is.</p>
+<p>They are also large. Superconducting qubits measure
+<a href="https://www.imec-int.com/en/articles/taking-quantum-leap-lab-fab">millimeters</a>. For comparison, in the second read the gates of 2 nm class
+transistors repeat
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imecs-2026-roadmap-details-0-3nm-nodes-by-2038-cfet-transistors-become-viable-at-0-7nm-company-redefines-moores-law-as-cell-sizes-gain-importance-for-density">about every 48 nm</a>,
+by a figure of the research center imec reported in June 2026. (Here a gate is the electrode that turns a transistor on and off,
+not an operation, and &quot;2 nm&quot; is a label, not a size.)</p>
+<p>A guess: much of the making carries over from ordinary chips, though not some materials, the junctions or the testing in the cold. Take yield,
+which in the second read was the share of the pieces on a wafer that
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">work as specified</a>. Imec has made
+superconducting qubits on
+<a href="https://ideas.repec.org/a/nat/nature/v634y2024i8032d10.1038_s41586-024-07941-9.html">wafers 300 mm across</a>, as it reported
+in <em>Nature</em> in 2024, and counted
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446867/">98.25% of 400 as working</a>. Intel's researchers tested silicon devices
+with 12 of the spots described above, on wafers cooled to
+<a href="https://ar5iv.labs.arxiv.org/html/2307.04812">1.0 K at the holder</a>. On one wafer
+<a href="https://ar5iv.labs.arxiv.org/html/2307.04812">96% passed</a>.</p>
+<p>But look at what was asked in Intel's test.
+<a href="https://ar5iv.labs.arxiv.org/html/2307.04812">Every contact, gate and spot</a> had to work. Whether they would serve as qubits
+was not part of it. A check answers the question it is given, and no other. That will matter again below.</p>
+<h2 id="microprocessors-read-5-left-alone-yet-under-orders">Left alone, yet under orders</h2>
+<p>A qubit must be <a href="https://ar5iv.labs.arxiv.org/html/1801.00862">nearly sealed off from everything around it</a>. It must also
+take orders, and a way in for an order can be a way in for trouble. Errors come from several sides. The qubit gives up energy
+and <a href="https://ar5iv.labs.arxiv.org/html/1904.06560">sinks to its lowest level</a>. Its superposition is spoiled by
+<a href="https://ar5iv.labs.arxiv.org/html/1904.06560">dephasing</a>, in which the weights lose their fixed relation to each other. An
+operation on one part of the chip <a href="https://ar5iv.labs.arxiv.org/html/1908.09855">spills over into another</a>, which is called
+crosstalk. And on one superconducting test chip, cosmic rays, which are particles from space, set off linked errors
+<a href="https://arxiv.org/abs/2402.03208">about every ten minutes</a>.</p>
+<p>The second read was about control too. In a transistor the gate should rule the current, and nothing
+else should. Under it lies a thin film. On leading chips it was cut down
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">from about 100 nm to 1.2 nm</a>, and
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">each further cut lets more electrons slip through</a>.
+Put side by side, as a comparison and not a measurement, the qubit is the stricter case. A transistor that leaks is still a
+switch. A qubit that the outside world gets hold of can lose the state it was meant to keep.</p>
+<p>Makers describe their control by its fidelity, which says how close an operation comes to the ideal one. What is missing from
+100% is, on average, <a href="https://ar5iv.labs.arxiv.org/html/1404.6025">the error rate</a>. For gates on two qubits, Quantinuum gives
+its Helios machine, with 98 trapped ions, an average of
+<a href="https://ideas.repec.org/a/nat/nature/v655y2026i8121d10.1038_s41586-026-10676-4.html">99.921%</a> in a <em>Nature</em> paper of 2026.
+Rigetti gives one of its superconducting systems a median of
+<a href="https://finance.yahoo.com/technology/ai/articles/rigetti-computing-reports-third-quarter-210500475.html">99.5%</a> in a release
+of November 2026. Both figures are the makers' own, and no repeat by outsiders was found. A guess: the two should not be ranked,
+since one is an average and the other a median.</p>
+<p>Such numbers sound close to perfect, but a long program wears them down. A guess: multiply 99.921% by itself 1,000 times, and
+about 45% is left. With 99.5% it is less than 1%. That would be the chance that 1,000 two-qubit gates all succeed, if nothing
+else went wrong.</p>
+<p>Computing with parts that fail is not new. ENIAC, in the first read, depended on
+<a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">about 18,000 vacuum tubes</a>, and every day or two
+<a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">one of them failed and had to be swapped</a>. On today's
+best quantum machines, by the account of the US standards institute NIST,
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">about one operation in a thousand</a> goes wrong.
+Tubes are parts and operations are events, so the two figures can only stand side by side. The repair is different as well. A
+dead tube could be replaced. A look at a spoiled state would only spoil it further, and there is no spare.</p>
+<h2 id="microprocessors-read-5-asking-without-looking">Asking without looking</h2>
+<p>There is no spare because quantum physics
+<a href="https://ar5iv.labs.arxiv.org/html/0905.2794">rules out an exact copy</a> of a state that nobody knows. Help comes from
+entanglement. A group of entangled physical qubits, the ones that are really on the chip,
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">carries a single logical qubit between them</a>. The logical one is the protected
+one.</p>
+<figure class="small"><img src="media/09-lesson-one-from-many.svg" alt="Twelve small circles in a frame, marked many physical qubits. An arrow marked hold together leads to one large circle, marked one logical qubit." width="330" height="190" data-size="small" loading="lazy"><figcaption>Follow the arrow: many physical qubits together hold one logical qubit. The number twelve is only an illustration. Source:
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">Google's paper</a>.</figcaption></figure>
+<p>Extra qubits in the group ask the questions. Again and again they
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">check a parity</a>, which in the simplest kind tells whether the number of
+ones in a small set is even or odd. For two qubits the question is only whether they match. It is like asking two people whether their cards have the
+same color, without asking for the color. The answer can betray an error and still
+<a href="https://ar5iv.labs.arxiv.org/html/0905.2794">keep the stored state hidden</a>. An ordinary computer, called the decoder, then
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">infers from the answers what went wrong</a>.</p>
+<p>Such a scheme is called a code. How many errors it can put right depends on its distance, a number that grows with the
+group. Distance 7 is enough for <a href="https://ar5iv.labs.arxiv.org/html/0905.2794">three</a>. In Google's code that takes
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">97 physical qubits</a>. The other 4 of its 101
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">deal with states that have leaked above 0 and 1</a>.</p>
+<p>A larger group also has more places where something can fail. Size therefore helps only
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">below a threshold</a>, when physical errors are rare enough. From there on, each
+step of two in distance cuts the failures
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">by about the same factor again</a>. By Google's account its factor was
+<a href="https://arxiv.org/abs/2408.13687">2.14</a>, and the group of 101 failed at a rate of
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">0.143% per cycle</a>, a cycle being one round of checks. The effect has been seen
+elsewhere too. The Chinese university USTC reported
+<a href="https://quantumcomputingreport.com/ustcs-zuchongzhi-3-2-achieves-below-threshold-qec-milestone/">a factor of 1.40</a> on a chip
+of its own, in a reviewed paper of December 2025.</p>
+<p>In October 2026 Quantinuum, with trapped ions, reported a larger factor,
+<a href="https://arxiv.org/html/2610.24077">about 12</a>, and about
+<a href="https://arxiv.org/html/2610.24077">5 failures in a million cycles</a> at distance 7. The limits belong beside the number. This
+is a preprint, and the rate rests on <a href="https://arxiv.org/html/2610.24077">only 3 failures</a>. One cycle takes
+<a href="https://postquantum.com/industry-news/quantinuum-color-code-helios/">about a fifth of a second</a>, by the analyst Marin
+Ivezic's reading of a chart in it.</p>
+<p>All of this is storage. Computing is another matter. For operations on two logical qubits, the same preprint gives about
+<a href="https://arxiv.org/html/2610.24077">7 failures in 100,000</a>, at the smaller distance of 5. USTC and Tsinghua, another Chinese
+university,
+<a href="https://pandaily.com/ustc-tsinghua-zuchongzhi-3-2-surface-code-logical-operations-science">ran gates on logical qubits</a> of a
+superconducting chip, in work that <em>Science</em> published in December 2026. Their logical two-qubit gate had an average fidelity
+of <a href="https://arxiv.org/html/2607.01473">0.643</a>, where 1 would be ideal. No runs were thrown out to get it. The two results
+measure different things, so they are no ranking.</p>
+<p>The first read followed a bill that moves on as limits are removed. When processors turned from faster clocks to more
+cores, for example, the full gain went
+<a href="https://spectrum.ieee.org/the-trouble-with-multicore">only to software rewritten to work in parallel</a>. By comparison, error
+correction moves a bill as well: fewer errors are paid for in qubits. For one error in a million cycles, each logical qubit in Google's code would
+need <a href="https://ar5iv.labs.arxiv.org/html/2408.13687">1,457 physical ones</a>, by an estimate that the company drew from the trend
+of its own experiment. Another part of the bill goes to ordinary electronics.</p>
+<h2 id="microprocessors-read-5-the-ordinary-chips-around-it">The ordinary chips around it</h2>
+<p>Something has to send the pulses and record the replies. In a superconducting machine that is typically done by
+<a href="https://arxiv.org/html/2601.03922v1">racks of ordinary instruments</a> outside the refrigerator, with
+<a href="https://arxiv.org/html/2601.03922v1">more than one cable</a> to every physical qubit.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/09-lesson-warm-to-cold.svg" alt="On the left, outside a refrigerator, stand two boxes: control electronics, and the decoder, an ordinary computer. Cables lead from the control electronics into the refrigerator, straight to the quantum chip or, by a dashed way, through control chips in the cold. On the quantum chip, yellow circles hold the state and pink circles run the checks." width="900" height="700" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>White boxes are ordinary electronics, and the circles are qubits. The dashed way is used only in some designs. The picture is
+simplified. Sources: <a href="https://arxiv.org/html/2601.03922v1">racks and cables</a>,
+<a href="https://ar5iv.labs.arxiv.org/html/1904.06560">20 mK</a>, <a href="https://ar5iv.labs.arxiv.org/html/2408.13687">checks and decoder</a>,
+<a href="https://www.intc.com/news-events/press-releases/detail/1429/intel-debuts-2nd-gen-horse-ridge-cryogenic-quantum-control">a test at 4 K</a>.</figcaption></figure>
+<p>Names from the earlier reads return here. QICK, an open-source controller for qubits, uses a chip that
+<a href="https://arxiv.org/abs/2110.00557">combines an FPGA with radio-frequency converters</a>, which turn numbers into signals and
+back. An FPGA has
+<a href="https://www.wevolver.com/article/fpga-vs-microcontroller">circuits that can be changed after manufacture</a>. In the third read,
+designers used such chips to try out a design before it was made. On QICK's chip,
+<a href="https://ar5iv.labs.arxiv.org/html/2110.00557">Arm cores run Linux</a>, while a small processor
+<a href="https://ar5iv.labs.arxiv.org/html/2110.00557">sends out instructions at set times</a>. Another project, RISC-Q, is software that
+writes designs for controllers. They <a href="https://arxiv.org/html/2505.14902v1">run code for RISC-V</a>, an open list of processor
+commands that the earlier reads met. Microcontrollers help in laboratories: US researchers built a timing controller for
+experiments from <a href="https://arxiv.org/html/2406.17603v1">a Raspberry Pi Pico</a>. Driving the gates of a quantum computer is
+another job, and the search behind this read found no off-the-shelf microcontroller that does it.</p>
+<p>The decoder has to keep up with the checks. Google's ran on
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">a workstation</a>, and for a distance-5 code its answers came
+<a href="https://ar5iv.labs.arxiv.org/html/2408.13687">63 µs</a> late on average, while a cycle lasts 1.1 µs. (1 µs is a millionth of a
+second.) A steady delay is one thing. A backlog is another: if checks came in faster than they were worked through, they
+would pile up. Decoding needs <a href="https://ar5iv.labs.arxiv.org/html/2408.13687">fast ordinary hardware</a>. In a preprint of October
+2025, IBM described a decoder on an FPGA that takes
+<a href="https://arxiv.org/html/2510.21600v1">less than 1 µs per cycle on average</a>, for one code and with physical error rates below
+0.3%. By then it had been tested with <a href="https://arxiv.org/html/2510.21600v1">artificial data</a> only.</p>
+<p>The cables are a limit as well. Shiro Kawabata of Hosei University argues that more of the same will not do for
+<a href="https://arxiv.org/html/2601.03922v1">100,000 to a million physical qubits</a>. He names
+<a href="https://arxiv.org/html/2601.03922v1">heat, wiring, space and cost</a> among the reasons. Control chips inside the refrigerator
+could <a href="https://arxiv.org/html/2601.03922v1">save some of the cables</a>. In an early test, IBM says, such chips drove
+<a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">about half of the two-qubit gates</a> on one processor, and warm
+electronics <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">did the one-qubit gates</a>.</p>
+<p>The fourth read asked who else has to deliver for the name on a chip. The question fits here too. PsiQuantum, which builds
+qubits from light, has its chips made by
+<a href="https://www.financialcontent.com/article/bizwire-2026-12-9-psiquantum-and-globalfoundries-expand-silicon-photonics-partnership-to-advance-utility-scale-quantum-computing">GlobalFoundries</a>.
+Hitachi, by a trade report of July 2026, is planning qubit chips
+<a href="https://www.trendforce.com/news/2026/07/27/news-intel-18a-gains-external-adopter-hitachi-for-silicon-quantum-chip-project-1000-qubit-system-targeted-for-fy2030/">together with Intel, for Intel's 18A process</a>.
+A plan is not yet a chip.</p>
+<h2 id="microprocessors-read-5-who-checked-the-claim">Who checked the claim?</h2>
+<p>Now to the headline. Here is the puzzle, as plain logic, for tasks like those told below. If an ordinary computer can quickly repeat what a quantum chip did,
+it can check the answer, but then the task was not beyond ordinary computers. If it cannot, that check is missing.</p>
+<p>Designers of ordinary chips have it easier. They can try a processor on a simulator before it exists. In one set of tests a
+simulator called gem5 took <a href="https://ar5iv.labs.arxiv.org/html/2011.04567">about 29,000 times as long</a> as the real machine.
+That is slow, but it can be done. Highly entangled systems, as said above, are something that ordinary
+computers cannot follow, as far as anyone knows.</p>
+<p>Even so, a single experiment can still lie within their reach. Ordinary computers have caught up with several claims.</p>
+<p>In 2019 Google reported in <em>Nature</em> that its Sycamore chip had sampled random circuits. It ran circuits of randomly chosen
+gates and collected the results. By Google's account, a million samples took
+<a href="https://arxiv.org/html/2406.18889v1">200 seconds, against an estimated 10,000 years</a> for ordinary computers. Another team, in
+<a href="https://repository.sutd.edu.sg/esploro/outputs/journalArticle/Leapfrogging-Sycamore-harnessing-1432-GPUs-for/9912745509846">a reviewed paper</a>
+posted in 2024, used 1,432 graphics chips, ordinary processors that do many sums at once. These produced
+<a href="https://arxiv.org/html/2406.18889v1">3 million samples in 86.4 seconds</a>. For as many, Sycamore had needed
+<a href="https://arxiv.org/html/2406.18889v1">600</a>.</p>
+<p>In June 2023 IBM reported in <em>Nature</em> accurate results from 127 physical qubits, on circuits
+<a href="https://ideas.repec.org/a/nat/nature/v618y2023i7965d10.1038_s41586-023-06096-3.html">too large for brute force</a>, that is,
+for a simulation without shortcuts. <a href="https://arxiv.org/abs/2306.14887">A reviewed paper of 2024</a> describes an ordinary method.
+For the quantities tested, it could run on a laptop, and its results were
+<a href="https://ar5iv.labs.arxiv.org/html/2306.14887">more accurate than the chip's</a>.</p>
+<p>In October 2025 Google reported, again in <em>Nature</em>, a physics calculation called Quantum Echoes on
+<a href="https://spectrum.ieee.org/quantum-echoes">65 qubits</a> of its Willow chip. It ran, the company said,
+<a href="https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/">13,000 times faster</a>
+than a leading supercomputer could with the best ordinary method. Two preprints answered in December 2026. One, written
+mostly at NVIDIA, gives two hours for each circuit on Willow and
+<a href="https://arxiv.org/html/2612.25068">only seconds on four graphics chips</a>. The other simulated the 65-qubit case as well, and
+<a href="https://arxiv.org/abs/2612.17283">questions whether tests of this kind can prove an advantage</a>.</p>
+<p>Losing the race does not make a chip wrong. For Sycamore, a Chinese team
+<a href="https://ar5iv.labs.arxiv.org/html/2212.04749">computed the exact odds of the outputs</a>, in a reviewed paper of 2024, and found a fidelity of 0.191%, where
+0.224% had been estimated. Both are far below the figures for single gates, since a whole circuit wears fidelity down. But they lie
+close together, which supports the estimate of the chip's accuracy. The NVIDIA preprint
+<a href="https://arxiv.org/html/2612.25068">agrees with Google's 65-qubit signals</a>, allowing for noise. For IBM the support is
+partial: one preprint <a href="https://arxiv.org/abs/2306.16372">agreed well</a> with the results, and a later reviewed paper by its
+authors <a href="https://arxiv.org/abs/2308.05077">found inaccuracies</a> in them. None of this supports a lead over ordinary computers.</p>
+<p>The third read had a warning about such mix-ups. Intel's Pentium could test its own table of ready-made values, and the test
+missed the fault in it. By Ken Shirriff's analysis, the error lay in
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">what the table was supposed to contain</a>. A test of the
+table was not a test of the intention behind it. In the same way, a test of accuracy is not a test of speed.</p>
+<h2 id="microprocessors-read-5-claims-that-remain-open">Claims that remain open</h2>
+<p>D-Wave's machine <a href="https://ar5iv.labs.arxiv.org/html/1803.03372">does not work with gates</a>. The user turns a problem into
+settings, and the machine should then come to rest
+<a href="https://docs.dwavequantum.com/en/latest/quantum_research/quantum_annealing_intro.html">at the lowest-energy answer or near it</a>.
+In <em>Science</em> in 2025 the company said that it had simulated spin glasses, a kind of magnetic material, more accurately than
+<a href="https://arxiv.org/abs/2403.00910">rival approximations could in a practical time</a>. In 2026 another <em>Science</em> paper, using ordinary computers,
+<a href="https://arxiv.org/html/2503.05693v4">made smaller errors on two patterns of links between the magnets, and similar ones on a third</a>.
+D-Wave answered that its result stands, because the other team had
+<a href="https://finance.yahoo.com/sectors/technology/articles/d-wave-quantum-supremacy-result-180000643.html">skipped the hardest cases</a>
+and some of the patterns and measurements. A preprint of September 2026 then
+<a href="https://arxiv.org/abs/2609.01719">came close to the machine</a> on one hard case, but it needed
+<a href="https://arxiv.org/html/2609.01719">hundreds of graphics-chip hours, against seconds</a>. (One such hour is one graphics chip at work
+for an hour.)</p>
+<p>With Microsoft the open question is more basic: has its kind of qubit been shown to exist? By a company preprint, the design
+relies on <a href="https://arxiv.org/html/2502.12252">Majorana states, at the ends of superconducting wires</a>, and built-in protection
+from noise <a href="https://arxiv.org/abs/2502.12252">is the aim</a>. In February 2025 the company presented Majorana 1, a chip built, it
+says, on
+<a href="https://news.microsoft.com/source/features/innovation/majorana-2-microsoft-discovery-agentic-ai/">a topological superconductor</a>,
+the material meant to carry those states. A related paper in <em>Nature</em>
+<a href="https://arxiv.org/html/2401.09549v3">left open</a> whether the states it had seen were of the right kind.
+<a href="https://physicsworld.com/?p=119973">The review file</a> published beside it says that the results are no evidence for Majorana
+states.</p>
+<p>In June 2026 <em>Nature</em> published
+<a href="https://www.networkworld.com/article/4189610/researchers-cast-new-doubt-on-microsofts-quantum-computing-advance.html">a critique by the physicist Henry Legg</a>,
+who sees other effects that could explain the results, and faults the analysis rather than the raw data. In the same journal
+<a href="https://www.scientificamerican.com/article/top-quantum-computer-expert-claims-microsofts-topological-qubit-doesnt-hold-up/">Microsoft replied</a>
+that its measurements justify the claim. A newer chip, Majorana 2, has not settled the matter. Its paper is
+<a href="https://arxiv.org/abs/2606.03884">a preprint</a>. A working qubit would have to show two kinds of measurement, and by Ivezic's
+reading the paper has <a href="https://postquantum.com/industry-news/microsoft-majorana-2-analysis/">only one</a>. A preprint of 2025
+had reported <a href="https://arxiv.org/abs/2507.08795">both for Majorana 1</a>, and by his account that was
+<a href="https://postquantum.com/industry-news/microsoft-majorana-2-analysis/">criticized as well</a>.</p>
+<p>One claim seems to have met no answer yet. Quantinuum says that Helios ran random circuits that ordinary computers are
+<a href="https://ideas.repec.org/a/nat/nature/v655y2026i8121d10.1038_s41586-026-10676-4.html">nowhere near able to simulate</a>. The paper,
+with the US laboratory Sandia, appeared in
+<a href="https://newsreleases.sandia.gov/in-the-mountain-west-a-quantum-computing-collaboration-announces-major-results/"><em>Nature</em> in June 2026</a>.
+Neither outside support nor a challenge was found, which describes the search and not the result. IBM's three claims of July
+2026, in <a href="https://spectrum.ieee.org/ibm-verifiable-quantum-advantage">papers not yet reviewed</a>, are left to the full section.
+Two of them have been challenged.</p>
+<p>Who, then, vouches for a claim? The fourth read put that question to chip factories. TSMC says that its 2 nm process is
+<a href="https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/">in volume production</a>. An
+outside firm, in work that it calls preliminary,
+<a href="https://www.techinsights.com/blog/apple-a20-pro-tsmc-2nm-processor-analysis">identified the process in an Apple chip</a>. For
+Intel's 18A process the witness was a supplier. ASML said that Intel was
+<a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips">making some of its chips in high volume</a> with
+ASML's newer machines. The first is a look from outside, and the second is not. In this read, error correction has an outside witness of
+another kind: USTC saw Google's effect on a chip of its own. A journal's review
+judges the paper. It does not repeat the work.</p>
+<h2 id="microprocessors-read-5-what-a-number-leaves-out">What a number leaves out</h2>
+<p>Three things are easily lost on the way to a headline.</p>
+<p>The first is what was counted. Researchers led by Timothy Proctor put it in five words:
+<a href="https://arxiv.org/html/2407.08828v2">&quot;more qubits is not enough&quot;</a>. A count says nothing about how well the qubits work. It
+can also be made in more than one way. IBM's next processor, a plan announced in November 2026, is to have
+<a href="https://www.ibm.com/quantum/blog/qdc-2026">520 programmable qubits</a> and
+<a href="https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality,-with-plans-to-scale-beyond-1,000-qubits-in-2027">2,034 physical ones in all</a>.</p>
+<p>The second is what was thrown away. In
+<a href="https://infleqtion.com/infleqtion-achieves-30-entangled-logical-qubits-on-its-sqale-quantum-computer/">September 2026</a>
+Infleqtion said that it had made
+<a href="https://ir.infleqtion.com/news-events/press-releases/detail/219/infleqtion-reports-third-quarter-2026-record-revenue-results-achieves-30-logical-qubit-milestone-and-maintains-full-year-revenue-guidance">30 logical qubits out of 80 physical ones</a>.
+Ivezic writes that runs which failed a check
+<a href="https://postquantum.com/industry-news/infleqtion-30-logical-qubits/">were left out</a>.
+<a href="https://spectrum.ieee.org/ibm-verifiable-quantum-advantage">Other experiments</a> do this too. Noticing an error is not the same
+as putting it right.</p>
+<figure class="small"><img src="media/09-lesson-discard.svg" alt="Ten squares stand for ten runs of one experiment. Three are yellow, for runs that passed a check and were kept. Seven are crossed out, for runs that were thrown away." width="330" height="190" data-size="small" loading="lazy"><figcaption>Count the yellow squares: only those runs were kept. The numbers are invented. Source:
+<a href="https://spectrum.ieee.org/ibm-verifiable-quantum-advantage">IEEE Spectrum, on discarding failed runs</a>.</figcaption></figure>
+<p>The third is whether anything was run at all. In May 2025 Craig Gidney of Google estimated what it would take to
+break RSA, a kind of encryption, at a key length of 2,048 bits:
+<a href="https://arxiv.org/abs/2505.15917">less than a week, on fewer than a million physical qubits</a>, if
+<a href="https://arxiv.org/abs/2505.15917">gates fail once in a thousand times</a>. In October 2026 two companies named lower numbers of qubits,
+for other machines: <a href="https://www.iceberg-quantum.com/blog/releases/pinnacle-1-2/">Iceberg Quantum</a> in a web post, and
+<a href="https://arxiv.org/html/2610.37839">Alice &amp; Bob</a> in a preprint. All three are
+<a href="https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/">calculations, not demonstrations</a>, and no
+reviewed version of them was found. The best machines of today, says NIST, have
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">hundreds of physical qubits</a>.</p>
+<p>Could one agreed test help? In the first read, low-power microcontrollers got one in
+<a href="https://eembc.org/press/pressrelease/140304.htm">March 2014</a>. The president of the group behind it called it a tool for
+getting <a href="https://design-reuse.com/news/34078/eembc-benchmark-ultra-low-power-microcontroller.html">&quot;to the truth of the manufacturer's claims&quot;</a>.
+Quantum machines have a score called quantum volume, a single number for
+<a href="https://quantum-journal.org/papers/q-2022-05-09-707/">how many qubits there are, their quality and their links</a>. Researchers
+at Los Alamos tested 24 machines, and in their reviewed paper of 2022 the scores were typically
+<a href="https://arxiv.org/abs/2203.03816">below those that the makers had reported</a>. But the score depends on
+<a href="https://arxiv.org/html/2407.08828v2">an ordinary computer that simulates the circuits</a>. Where that stops working, the score
+stops too. The puzzle from above is back.</p>
+<h2 id="microprocessors-read-5-where-things-stand">Where things stand</h2>
+<p>Will quantum machines take over? As of December 2026, NIST says no. In its view
+<a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">ordinary computers will stay</a>, and the two
+kinds <a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">could work together</a>. The search behind
+this read found no independently confirmed case of useful work that only a quantum computer could do. A search can miss things,
+so this is weak evidence. Could any approach
+<a href="https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage">be worth its cost</a> by
+2033? DARPA, a US agency, is still running tests to find out.</p>
+<p>The companies have plans of their own. IBM plans a machine called Starling for
+<a href="https://www.ibm.com/quantum/blog/qdc-2026">2029</a>, and Microsoft a scalable quantum computer
+<a href="https://news.microsoft.com/source/features/innovation/majorana-2-microsoft-discovery-agentic-ai/">by the same year</a>. Plans
+are not evidence, and they
+<a href="https://news.microsoft.com/source/features/innovation/majorana-2-microsoft-discovery-agentic-ai/">can change</a>. A first module
+of Starling, <a href="https://www.ibm.com/roadmaps/quantum/2026/">Kookaburra</a>, stood on IBM's roadmap for 2026. Ivezic
+<a href="https://postquantum.com/engineering-news/ibm-quantum-roadmap-kookaburra/">did not find it</a> in the company's announcements of
+November.</p>
+<p>A guess: success would give these machines a place like that of the accelerators in the first read, blocks built for one kind
+of work. A few narrow jobs would go to them, and everything else would stay with ordinary processors.</p>
+<p>Each of the earlier reads had a thread: a bill that moves, a small thing that must be controlled, doors that close, others who
+have to deliver. All four run through a quantum chip as well, and a fifth is added. What it holds has to be checked without
+a look.</p>
+<p>So here is something to think about. Suppose a quantum computer gives an answer that matters, and no ordinary computer can
+repeat it. What would have to be shown before anyone relied on it?</p>
+
+<section class="more"><h2>Go deeper</h2><p><a href="microprocessors-notes-9.html">Quantum chips</a>, the full notes, about 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

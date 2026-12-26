@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The science and the making: keeping control of a switch | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A transistor has to control its current, and a factory has to control its sizes. This read follows both kinds of control, from a single switch to a finished chip.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="The science and the making: keeping control of a switch"><meta property="og:description" content="A transistor has to control its current, and a factory has to control its sizes. This read follows both kinds of control, from a single switch to a finished chip."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-read-2.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-read-2.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav><h1>The science and the making: keeping control of a switch</h1><p class="big">A transistor has to control its current, and a factory has to control its sizes. This read follows both kinds of control, from a single switch to a finished chip.</p><p class="facts">22 minute read. Sources looked up on December 23 and 24, 2026.</p><p class="made">AI agents wrote this page from the full notes. A second agent compared the two. <a href="index.html#checks">How the research is checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-read-2-a-switch-that-works-at-a-distance">A switch that works at a distance</a></li><li><a href="#microprocessors-read-2-off-is-never-quite-off">Off is never quite off</a></li><li><a href="#microprocessors-read-2-the-bargain-that-failed">The bargain that failed</a></li><li><a href="#microprocessors-read-2-clean-silicon-and-a-short-burst-of-heat">Clean silicon and a short burst of heat</a></li><li><a href="#microprocessors-read-2-the-film-that-had-to-grow-thicker">The film that had to grow thicker</a></li><li><a href="#microprocessors-read-2-printing-finer-than-the-light">Printing finer than the light</a></li><li><a href="#microprocessors-read-2-when-light-comes-in-grains">When light comes in grains</a></li><li><a href="#microprocessors-read-2-keep-every-bit-of-silicon-near-the-gate">Keep every bit of silicon near the gate</a></li><li><a href="#microprocessors-read-2-the-wires-push-back">The wires push back</a></li><li><a href="#microprocessors-read-2-when-control-slips">When control slips</a></li><li><a href="#microprocessors-read-2-where-things-stand">Where things stand</a></li></ol></details></aside><article>
+<section class="short" id="microprocessors-read-2-short"><h2>The short version</h2><h3>The science inside a chip</h3>
+<ul>
+<li><strong>Switch:</strong> In a transistor, a <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">gate voltage</a> turns the current through silicon on or off.</li>
+<li><strong>Leak:</strong> The current <a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">never fully stops</a>. Cutting it tenfold takes <a href="https://ar5iv.labs.arxiv.org/html/1811.09146">at least about 60 mV</a> of gate voltage at room temperature.</li>
+<li><strong>Old bargain:</strong> Smaller transistors were <a href="https://www.computerhistory.org/siliconengine/scaling-of-ic-process-design-rules-quantified/">faster</a> at <a href="https://research.ibm.com/blog/bob-dennard-in-memoriam">the same power per area</a>, if <a href="https://www.rambus.com/?p=1816">voltage and current fell too</a>. It ended between <a href="https://eejournal.com/article/ibm-research-fellow-robert-h-dennard-1932-2024-inventor-of-the-dram-formulated-mos-scaling-law">about 2003</a> and <a href="https://www.rambus.com/?p=1816">2007</a>; sources differ.</li>
+<li><strong>New shapes:</strong> Gates now surround the current's path on <a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">three sides</a> (FinFET) or <a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">all sides</a> (nanosheet), to limit leakage.</li>
+<li><strong>Other limits:</strong> <a href="https://semiengineering.com/slower-metal-bogs-down-soc-performance">Thinner wires</a> resist current more, and <a href="https://semiengineering.com/memory-wall-gets-higher/">memory cells</a> have almost stopped shrinking.</li>
+<li><strong>Names:</strong> Labels such as &quot;3 nm&quot; are <a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">not measurements</a>.</li>
+</ul>
+<h3>How chips are made</h3>
+<ul>
+<li><strong>Who:</strong> One company often <a href="https://www.everycrsreport.com/reports/R47508.html">designs</a>, a foundry <a href="https://www.everycrsreport.com/reports/R47508.html">manufactures</a>, and a third may <a href="https://www.everycrsreport.com/reports/R47508.html">package and test</a>.</li>
+<li><strong>Loop:</strong> Add a film, print, etch, implant, polish, clean, measure. Chips go through such steps <a href="https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps">hundreds of times</a>.</li>
+<li><strong>Printing:</strong> <a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">Extreme ultraviolet (EUV) light</a> spares fine layers <a href="https://technav.ieee.org/topic/extreme-ultraviolet-lithography/">a long chain</a> of older printing steps.</li>
+<li><strong>Time:</strong> An average chip order takes <a href="https://www.everycrsreport.com/reports/R47508.html">over four months</a>, US congressional researchers wrote in 2023.</li>
+<li><strong>Finish:</strong> Dies are <a href="https://averroes.ai/blog/wafer-probe-test">tested</a>, <a href="https://semiengineering.com/plasma-dicing-101-the-basics/">cut out</a>, packaged and <a href="https://averroes.ai/blog/wafer-probe-test">tested again</a>; several can <a href="https://semiengineering.com/next-gen-3d-chip-packaging-race-begins">share one package</a>.</li>
+<li><strong>Microcontrollers:</strong> Built-in flash can hold them on older processes; it <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">had halted at 28 nm</a>, by a July 2026 report.</li>
+</ul>
+</section>
+<p class="see"><a class="btn" href="microprocessors-lesson-3.html" aria-label="Open the visual lesson: The science inside a chip">Open the visual lesson</a> <span><b>The science inside a chip.</b> A chip is a very large number of switches. Smaller switches were once both faster and cheaper to run. That ended in the 2000s: a transistor does not turn off sharply enough for its voltage to go on falling. This lesson opens one switch, then follows what engineers did about it.</span></p><p class="see"><a class="btn" href="microprocessors-lesson-6.html" aria-label="Open the visual lesson: How chips are made">Open the visual lesson</a> <span><b>How chips are made.</b> A chip is often the work of several companies. The factory builds it up from a short list of operations, repeated again and again. This lesson follows the work from sand to the tested part, then looks at what can hold microcontrollers on older processes. Here, a process means a factory’s way of making chips.</span></p>
+
+<p>Under the gate of a transistor, the electrode that turns it on and off, lies a film that is meant to stop electrons from
+crossing. On leading chips this film was thinned from
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">about 100 nm to 1.2 nm</a>. A nanometer, or nm, is a
+millionth of a millimeter. Two generations before Intel's 45 nm chips, the film was down to
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">five atoms</a>. (Here &quot;45 nm&quot; is
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">the name of a manufacturing process, not a size</a>.)
+A film that thin leaks. Electrons slip straight through it, and
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">each further cut lets more of them pass</a>.</p>
+<p>The film is a good place to start, because it can be seen from two sides. For the physics, it is about control: the gate
+should rule the current, and nothing else should. For the factory it is about control as well. The film has to come out
+right, at that size, all over a wafer, the round slice of silicon on which many chips are made at once.</p>
+<p>This read follows both kinds of control, from a single switch to a finished chip. Three things are worth watching at each
+stage: what has to be controlled, at what size, and what goes wrong when control slips. This read leaves out far more than it tells. The rest is in the full sections on <a href="microprocessors-notes-3.html">the science</a> and
+<a href="microprocessors-notes-6.html">how chips are made</a>.</p>
+<h2 id="microprocessors-read-2-a-switch-that-works-at-a-distance">A switch that works at a distance</h2>
+<p>A transistor starts with silicon, which is a semiconductor. In an insulator, electrons would have to cross a wide gap in
+energy before they could carry current. In a semiconductor
+<a href="https://truenano.com/PSD20/chapter2/ch2_3.htm">the gap is small enough for some of them to make it</a>.</p>
+<p>Designers can also choose how many carriers, charges that are free to move, the silicon holds. This is called doping, and
+it means adding atoms of another element. Phosphorus
+<a href="https://truenano.com/PSD20/chapter2/ch2_6.htm">gives off electrons that can move</a>, and the silicon becomes
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">n-type</a>. Boron
+<a href="https://truenano.com/PSD20/chapter2/ch2_6.htm">gives off holes</a>, gaps that
+<a href="https://truenano.com/PSD20/chapter2/ch2_3.htm">behave as if they were positive charges</a>, and the silicon becomes
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">p-type</a>. With the usual dopants,
+which are called shallow, <a href="https://truenano.com/PSD20/chapter2/ch2_6.htm">every added atom brings one carrier</a>. A count of atoms, in
+other words, sets how many carriers the silicon has.</p>
+<p>The place where the two types meet is a junction. Carriers near the border
+<a href="https://truenano.com/PSD20/chapter4/ch4_2.htm">wander across, and an almost empty zone is left behind</a>. When the voltage
+is in the blocking direction, a junction works as insulation, although
+<a href="https://truenano.com/PSD20/chapter4/ch4_4.htm">some current still appears</a>.</p>
+<p>Now the switch. The type described here is the MOSFET, short for metal-oxide-semiconductor field-effect transistor. In its
+n-channel version two n-type regions, the source and the drain, sit in p-type silicon, and junctions
+<a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">keep them from shorting to the silicon around them</a>. Over the space between
+the two sits the gate. It is separated from the silicon by
+<a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">a layer of oxide</a>, which is an insulator.</p>
+<p>Put a positive voltage on the gate, and electrons collect under the oxide until
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">the top of the p-type silicon acts like n-type</a>.
+Source and drain are now joined by a channel <a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">about 10 nm deep</a>, and current
+can flow. In this simple picture the gate keeps the switch on
+<a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">without drawing any steady current itself</a>.</p>
+<p>The gate voltage at which the channel forms is called the threshold voltage. Much of this story turns on that number. It
+can be moved: in an n-channel transistor, for example,
+<a href="https://truenano.com/PSD20/chapter7/ch7_4.htm">heavier doping raises it</a>.</p>
+<p>There are good reasons to make the switch small. The current is strongest when the channel is
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">short as well as wide</a>, and smaller
+transistors <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">switch faster</a>.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/03-lesson-transistor-cut.svg" alt="A flat n-channel transistor seen from the side and switched on. The gate is at the top, with the oxide below it. A thin pink channel at the surface of the silicon joins the source on the left to the drain on the right." width="900" height="600" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Look at the pink channel: the voltage on the gate creates it, and it joins source to drain. Nothing is to scale. Sources: <a href="https://truenano.com/PSD20/chapter7/ch7_1.htm">truenano.com</a> and <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">a 2017 MIT course</a>.</figcaption></figure>
+<h2 id="microprocessors-read-2-off-is-never-quite-off">Off is never quite off</h2>
+<p>In principle, a chip's logic should cost almost nothing while it rests. In <a href="https://www.computerhistory.org/revolution/digital-logic/12/279">the kind of circuit that won out</a>, complementary
+MOS (CMOS), each output is joined to one network of n-channel transistors and another of p-channel transistors, the mirror
+image, in which holes carry the current. Once the
+output has settled,
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">only one of the two networks conducts</a>,
+and in the simple picture
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">the current fades to nothing</a>. In 1963
+C. T. Sah and Frank Wanlass showed that a circuit of this kind
+<a href="https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/">needs very little power while it waits</a>.</p>
+<p>Real switches spoil the picture. Below the threshold the current shrinks, but it does not stop. Every equal step down in
+gate voltage <a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">cuts it by the same factor</a>. How sharp a switch is can be
+given as the gate voltage that it takes to
+<a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">change the current tenfold</a>. Less is better. Physics sets a floor of
+<a href="https://ar5iv.labs.arxiv.org/html/1811.09146">about 60 millivolts (mV) at room temperature</a>, and
+<a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">no conventional transistor built in the body of the wafer gets there</a>.
+Most people
+<a href="https://www.nist.gov/publications/60-mvdec-300-k-limit-mosfet-subthreshold-swing">treat that floor as absolute</a>, Kin Cheung
+of the US standards institute NIST wrote in 2010, although he proposed
+<a href="https://www.nist.gov/publications/60-mvdec-300-k-limit-mosfet-subthreshold-swing">a way under it</a>.</p>
+<p>A guess, worked out from that floor: lowering the threshold by 120 mV would let up to 100 times as much current through a
+switch that is off. With a more ordinary figure of 90 mV for each tenfold change, it would be about 20 times. Leakage of this
+kind <a href="https://iue.tuwien.ac.at/phd/stockinger/node13.html">helped to stop the threshold from coming down</a>.</p>
+<p>This matters because a switch that cannot be turned off sharply enough also keeps the supply voltage, the voltage that the
+whole circuit runs on, from falling. That voltage is the strongest lever on the power that switching takes. Each point in a circuit that charges
+and discharges uses power equal to
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">frequency times capacitance times voltage squared</a>.
+Capacitance is the amount of charge that a point takes up for each volt. Take the voltage from 3.3 V down to
+1 V, and the power falls to
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">less than a tenth</a>, as
+long as nothing changes in frequency or capacitance.</p>
+<h2 id="microprocessors-read-2-the-bargain-that-failed">The bargain that failed</h2>
+<p>For a while shrinking went hand in hand with lower voltage. Robert Dennard and colleagues at IBM, and separately Bruce
+Hoeneisen and Carver Mead at Caltech,
+<a href="https://www.computerhistory.org/siliconengine/scaling-of-ic-process-design-rules-quantified/">published rules for it in 1972</a>.
+A transistor with half the dimensions, for example,
+<a href="https://www.computerhistory.org/siliconengine/scaling-of-ic-process-design-rules-quantified/">works at twice the speed</a>. If
+<a href="https://www.rambus.com/?p=1816">voltage and current come down to match</a>, each square millimeter of chip
+<a href="https://research.ibm.com/blog/bob-dennard-in-memoriam">needs no extra power</a>, although it holds more transistors.</p>
+<p>In the 2000s the bargain failed. The supply voltage had come down to
+<a href="https://spectrum.ieee.org/hot-chips">about the lowest that transistors could work with</a>, and IBM's own history blames
+<a href="https://www.ibm.com/history/bob-dennard">current that escaped through transistors as they shrank</a> and turned into heat.
+Sources disagree on the date. One says
+<a href="https://eejournal.com/article/ibm-research-fellow-robert-h-dennard-1932-2024-inventor-of-the-dram-formulated-mos-scaling-law">around 2003</a>,
+another <a href="https://www.rambus.com/?p=1816">between 2005 and 2007</a>.</p>
+<p>Size itself adds to the trouble. In a short channel the drain is close to the source, and its voltage
+<a href="https://iue.tuwien.ac.at/phd/gehring/node14.html">helps carriers over the barrier</a> that only the gate should control. A
+shorter transistor therefore
+<a href="https://iue.tuwien.ac.at/phd/gehring/node14.html">starts to conduct at a lower gate voltage</a>. The gate has gained a rival.
+Heat then closes a loop: a chip that leaks gets warmer, and
+<a href="https://spectrum.ieee.org/hot-chips">warmth makes it leak more</a>.</p>
+<p>So current can escape under the gate, or straight through the film below it. Before either leak can be dealt with, someone
+has to make the silicon.</p>
+<h2 id="microprocessors-read-2-clean-silicon-and-a-short-burst-of-heat">Clean silicon and a short burst of heat</h2>
+<p>A wafer begins as quartz sand. In an arc furnace, carbon
+<a href="https://www.mks.com/n/silicon-wafer-production">pulls the oxygen out of it</a>, and what is left is
+<a href="https://www.mks.com/n/silicon-wafer-production">about 98% silicon</a>. For electronics that is
+<a href="https://www.mks.com/n/silicon-wafer-production">not nearly clean enough</a>. The silicon is therefore turned into a compound,
+trichlorosilane, that can be purified until its main impurities are down to
+<a href="https://www.mks.com/n/silicon-wafer-production">a few parts per billion</a>. Then it is turned
+<a href="https://www.mks.com/n/silicon-wafer-production">back into solid silicon</a>.</p>
+<p>In the Czochralski method this silicon is melted, and a small seed crystal is lifted out of the melt at
+<a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">a few centimeters an hour</a>. New crystal grows on the seed, and
+the speed of the pull <a href="https://www.mks.com/n/crystal-silicon-wafer-manufacturing">sets its diameter</a>. Cut into slices and
+polished, it becomes wafers that are typically
+<a href="https://www.everycrsreport.com/reports/R47508.html">about 200 or 300 mm across</a>.</p>
+<p>The factory now repeats a short list of jobs. It lays down a film, prints a pattern, etches material away, implants atoms,
+polishes, cleans and measures. A chip has
+<a href="https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps">dozens of layers</a>, and it goes through
+steps of this kind
+<a href="https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps">hundreds of times</a>.</p>
+<p>Implanting is <a href="https://www.mks.com/n/ion-implantation">the usual way to dope silicon</a>. Ions, which are charged atoms, are
+fired into the wafer, and how deep they go
+<a href="https://www.mks.com/n/ion-implantation">depends on their energy and their angle</a>. Heat must then
+<a href="https://www.mks.com/n/thermal-annealing">repair the crystal and make the new atoms active</a>. But heat that lasts too long
+<a href="https://www.mks.com/n/thermal-annealing">sets those atoms wandering</a>. This is why a short, hotter treatment can be the
+better one: <a href="https://www.mks.com/n/thermal-annealing">20 seconds or less at 1,050 °C</a> instead of
+<a href="https://www.mks.com/n/thermal-annealing">30 minutes at 900 °C</a>.</p>
+<p>What has to be controlled here is where the added atoms end up. The energy and angle of the ions set how deep they go, and a
+short burst of heat keeps them from wandering far. Even so, two
+transistors that are drawn alike do not come out alike. Simulations that Asen Asenov made in 1998 showed the threshold
+moving with
+<a href="https://ntrs.nasa.gov/citations/20010007252">the number of dopant atoms in a channel and the way they are scattered</a>. A
+guess: each atom matters more when a channel holds fewer of them.</p>
+<p>Chance has a say in the switch, then. It will come back when the factory turns to light.</p>
+<h2 id="microprocessors-read-2-the-film-that-had-to-grow-thicker">The film that had to grow thicker</h2>
+<p>Now back to the film from the start. Electrons get through it by tunneling, a quantum effect in which they turn up on the
+far side of a barrier that should have stopped them.</p>
+<p>The way out was another material. How well a gate can act through an insulator depends on its thickness, and also on its
+dielectric constant, written k, which belongs to the material itself. With a higher k, the film can be
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">made thicker</a>, and the gate still
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">has the grip that a much thinner oxide would give</a>.
+Hafnium dioxide is
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">one such material</a>. To win back control, the
+film had to grow.</p>
+<p>The new film did not suit gates made of polysilicon, a form of silicon. Vibrations in the film
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">slowed the electrons down</a>, and a gate of metal
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">solved this by shielding the channel</a>. Polysilicon had
+another weakness. A layer without carriers forms inside it and
+<a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">acts like extra thickness in the insulator</a>.
+In metal <a href="https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm">no such layer forms</a>.</p>
+<p>By the account of Intel's engineers, their 45 nm process gained in two ways. The gate leaked
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">less than a tenth as much</a>. Leakage from source to drain was
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">less than a fifth of the 65 nm figure</a>, at the same
+drive current, which is the current of a switch that is on.</p>
+<p>That is the physics. The factory still has to make a film of this kind, and one method for it is atomic layer deposition. The
+chemical reaction that builds the film is
+<a href="https://www.mks.com/n/thin-film-deposition-overview">split into separate steps</a>, so that the film
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">grows one layer of atoms at a time</a>.</p>
+<p>The metal gate brought a puzzle of its own, and again it was heat. In the order of work that used to be normal, the gate was
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">in place before source and drain were doped</a>, so it had
+to live through the heating that follows. Polysilicon can do that, but
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">some metals may not</a>. Intel's engineers chose to
+<a href="https://spectrum.ieee.org/semiconductors/design/the-highk-solution">put the metal in afterward</a>.</p>
+<p>A patent of the chipmaker TSMC shows how such an order can work. First comes
+<a href="https://patents.google.com/patent/US11862638B2/en">a stand-in gate</a>, laid across the future channels. The source and drain
+are <a href="https://patents.google.com/patent/US11862638B2/en">grown as crystal</a>. Then the stand-in is
+<a href="https://patents.google.com/patent/US11862638B2/en">etched away</a>, and
+<a href="https://patents.google.com/patent/US11862638B2/en">the insulator and the real electrode</a> go in where it stood. The factory
+builds a gate, works around it and takes it out again. That detour will be needed once more below.</p>
+<h2 id="microprocessors-read-2-printing-finer-than-the-light">Printing finer than the light</h2>
+<p>A film is grown to its thickness, but a width has to be printed. The wafer is coated with a resist,
+<a href="https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps">a layer that reacts to light</a>. A mask
+carries the pattern, rather as a negative carries a photograph, and
+<a href="https://semiengineering.com/next-gen-mask-writer-race-begins">chips are copied from it</a>. In a general recipe from the
+equipment maker Newport, the pattern on the mask is
+<a href="https://www.newport.com/n/photolithography-overview">four to five times larger</a> than the final one. Once the light has done
+its work, <a href="https://www.newport.com/n/photolithography-overview">a developer makes the pattern appear</a>.</p>
+<p>The light sets the limit. The finest line that can be printed equals
+<a href="https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion">a factor called k1, times the wavelength, divided by the numerical aperture</a>.
+The numerical aperture says
+<a href="https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion">how much light the optics collect</a>. The factor
+k1 covers the rest of the process, and
+<a href="https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion">its lowest possible value is 0.25</a>. Once k1 is
+as low as it can go, two ways are left: a larger aperture, or a shorter wavelength.</p>
+<p>Argon-fluoride lasers give deep ultraviolet light with
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">a wavelength of 193 nm</a>. Machines that put
+<a href="https://www.asml.com/en/news/stories/2023/how-immersion-lithography-saved-moores-law">water between the lens and the wafer</a>
+have a larger aperture, and ASML, which makes them, gives their limit as
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">38 nm</a>. That is the
+real width of a line, unlike &quot;7 nm&quot; and similar names, which are
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">labels for processes</a>.</p>
+<p>With this light, finer lines need a detour. In self-aligned double patterning, a film is laid over a printed line and etched
+back, until all that remains of it is
+<a href="https://semiengineering.com/self-aligned-double-patterning-part-deux/">a spacer on each side</a>. Where there was one line,
+<a href="https://semiengineering.com/self-aligned-double-patterning-part-deux/">there are now two</a>. By a 2016 account, printing the
+7 nm generation with water under the lens divides a pattern into four parts,
+<a href="https://semiengineering.com/multi-patterning-problems-grow/">double the number at 16 and 14 nm</a>.</p>
+<figure class="small"><img src="media/06-lesson-spacers.svg" alt="Three stages from left to right. A yellow printed line stands on a purple base. A pink film covers the line and the base. After etching, only two pink spacers are left of the film, one on each side of the line." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at stage 3: the two spacers were never printed. They are what the etching leaves of the film. The drawing does not show what happens to the yellow line later. It is not to scale. Source: <a href="https://semiengineering.com/self-aligned-double-patterning-part-deux/">Semiconductor Engineering</a>.</figcaption></figure>
+<h2 id="microprocessors-read-2-when-light-comes-in-grains">When light comes in grains</h2>
+<p>The other way is a shorter wavelength. Extreme ultraviolet light, or EUV, has one of
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">13.5 nm</a>. By ASML's account, its source makes
+this light from
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">tin droplets about 25 µm wide</a>, where 1 µm is a
+thousandth of a millimeter. A first laser pulse
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">squashes the droplet flat</a>, a stronger one
+<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">turns it into a glowing plasma</a>, a gas of charged
+particles, and this
+happens <a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">50,000 times a second</a>.</p>
+<p>Lenses <a href="https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors">would soak up this light</a>, so the
+machine works with
+<a href="https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors">mirrors in a vacuum</a>. The mask reflects too. It
+reflects with a stack of thin films of molybdenum and silicon,
+<a href="https://patents.google.com/patent/US7935460">40 pairs of them in one patent's example</a>. In return, fine layers can do without
+<a href="https://technav.ieee.org/topic/extreme-ultraviolet-lithography/">a long series of steps with the older light</a>.</p>
+<p>Then chance comes back. Light arrives in packets called photons. At the same dose, which is the light energy that lands on
+each patch of resist, EUV brings
+<a href="https://semiengineering.com/finding-predicting-euv-stochastic-defects">only a fourteenth as many as 193 nm light</a>. Luck
+therefore counts for more. Some lines come out broken, and
+<a href="https://www.imec-int.com/en/articles/high-na-euvl-next-major-step-lithography">some holes meant for contacts stay closed</a>.</p>
+<p>ASML gives its EUV machines with a numerical aperture of 0.33 a resolution of
+<a href="https://www.asml.com/en/products/euv-lithography-systems">13 nm</a>, again the width of a line. In 2019 the
+research center imec put the practical limit of a single exposure at
+<a href="https://imec-int.com/en/imec-magazine/imec-magazine-june-2019/euv-lithography-weighing-the-options-for-future-logic-and-memory-applications">15 to 16 nm</a>,
+and it gave
+<a href="https://imec-int.com/en/imec-magazine/imec-magazine-june-2019/euv-lithography-weighing-the-options-for-future-logic-and-memory-applications">random failures as one cause</a>.
+A stronger dose helps, but
+<a href="https://semiengineering.com/finding-predicting-euv-stochastic-defects">the machine then works more slowly</a>.
+<a href="https://semiengineering.com/finding-predicting-euv-stochastic-defects">Better resists and processes</a> have helped as well. It
+seems to be the same kind of problem as with the dopant atoms: when there are few of something, chance has more to say.</p>
+<p>Position has to be controlled too. Each new pattern must land on the one below it, and how well it does so is called overlay.
+On leading processes the error may be
+<a href="https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning/">no more than a few nanometers</a>, by a 2022 report.
+Factories measure it
+<a href="https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning/">once the pattern stands in the resist</a>, when a bad
+wafer <a href="https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning/">can still be printed again</a>.</p>
+<h2 id="microprocessors-read-2-keep-every-bit-of-silicon-near-the-gate">Keep every bit of silicon near the gate</h2>
+<p>The film was one leak. The other runs under the gate. In a short, flat transistor the drain can
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">draw current through silicon farther down</a>,
+where the gate has little hold. The device then
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">leaks although it is switched off</a>.
+A guess: the two shapes that came later share one rule, to keep every bit of silicon close to the gate.</p>
+<p>The first is the FinFET. Its channel stands up like a fin, and the gate covers
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">three sides of it</a>. In May
+2011 Intel
+<a href="https://www.intc.com/news-events/press-releases/detail/655/intel-reinvents-transistors-using-new-3-d-structure">announced the shape for its coming 22 nm process</a>,
+and computers with the first of these processors
+<a href="https://www.intc.com/news-events/press-releases/detail/577/3rd-generation-intel-core-processors-bring-exciting">were on sale from April 2012</a>.
+For the factory, a fin is what remains after cutting. In the TSMC patent named above, trenches are made,
+<a href="https://patents.google.com/patent/US11862638B2/en">the fins are left standing between them</a>, and
+<a href="https://patents.google.com/patent/US11862638B2/en">insulation goes into the gaps</a>.</p>
+<p>The gate cannot get at
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">the underside of a fin</a>,
+though, and
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">some current gets away there</a>.
+The second shape, called gate-all-around, deals with that. The channel is now a stack of flat sheets, or nanosheets, and
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">the gate goes all the way around each one</a>.</p>
+<p>How does a factory wrap a gate around something that hangs in empty space? It first fills the space with a material that can
+be taken out later. The first layers on the wafer
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">alternate between silicon and silicon-germanium</a>. A
+stand-in gate goes on, as before. The silicon-germanium is then
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">trimmed back</a> to make room for an
+insulating spacer, and this cut
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">settles how long the gate will be</a>. The source and
+drain <a href="https://semiengineering.com/whats-different-about-next-gen-transistors">follow</a>, and they hold the sheets at both ends.</p>
+<p>Now the stand-in gate is removed, <a href="https://patents.google.com/patent/US10714392">as in one IBM patent</a>, and
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">the filling between the sheets</a>
+can be dissolved. The chemical that does this has to spare the silicon, or narrow transistors
+<a href="https://semiengineering.com/whats-different-about-next-gen-transistors">lose some of theirs</a>. At the end, atomic layer
+deposition coats each sheet with
+<a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">insulator and then metal</a>.
+The stand-in gate and the film grown by atomic layers are both back at work.</p>
+<figure class="small"><img src="media/03-lesson-sheets.svg" alt="Three flat purple sheets of silicon, one above the other. Each has a pale insulator around it, and a yellow gate surrounds all three." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look for a side of a sheet that has no gate: there is none. The current flows toward the viewer. The drawing is not to scale, and the number of sheets is only an example. Source: <a href="https://spectrum.ieee.org/the-nanosheet-transistor-is-the-next-and-maybe-last-step-in-moores-law">IEEE Spectrum</a>.</figcaption></figure>
+<h2 id="microprocessors-read-2-the-wires-push-back">The wires push back</h2>
+<p>A switch is of no use until it is wired up. Contacts, in a common form, are small holes
+<a href="https://semiengineering.com/dealing-with-resistance-in-chips/">filled with tungsten</a> that land on
+<a href="https://www.imec-int.com/en/articles/view-logic-technology-roadmap">source, drain and gate</a>. Above them comes the wiring,
+<a href="https://www.imec-int.com/en/articles/view-logic-technology-roadmap">up to 15 layers of metal</a> by imec's count in 2020.</p>
+<p>Copper wiring is made in reverse. The insulator comes first, and
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">the shape of the wires is cut into it</a>. A barrier film,
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">typically based on tantalum</a>, is added so that
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">no copper gets into the insulator</a>. After
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">a thin first coat of copper</a>, electroplating
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">fills the wires together with the vias</a>, which are
+<a href="https://www.imec-int.com/en/articles/view-logic-technology-roadmap">the upright links between layers</a>. Polishing then
+<a href="https://www.iue.tuwien.ac.at/phd/orio/node10.html">removes the excess</a>.</p>
+<p>Here the physics works against shrinking. Smaller transistors get faster, but
+<a href="https://semiengineering.com/slower-metal-bogs-down-soc-performance">a thinner wire has more resistance</a>. Copper itself gets
+much worse below a width of
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">about 40 nm, the distance that an electron covers between two collisions</a>.
+The barrier film cannot shrink along with the wire, since it
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">needs at least 3 to 4 nm to do its work</a>. In a line 10 nm wide,
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">only 2 to 4 nm remain for copper</a>.</p>
+<figure class="small"><img src="media/03-lesson-wire.svg" alt="The cut end of a wire 10 nm wide. A pale barrier film fills most of it, and a small yellow core of copper, 2 to 4 nm wide, is left in the middle." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at how little of the wire is copper. The width is drawn to scale, with 3.5 nm of film on each side. The height and the square shape are only an illustration. Source: <a href="https://semiengineering.com/the-end-of-copper-interconnects/">Semiconductor Engineering</a>.</figcaption></figure>
+<p>Samsung's Jun Hwan Moon and colleagues reported
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">about ten times the resistance that the bulk metal would give</a> in lines
+narrower than 10 nm. By 2020 slower wires meant that a new process
+<a href="https://semiengineering.com/slower-metal-bogs-down-soc-performance">no longer passed on all the speed its transistors had gained</a>.
+One answer is a different metal: in lines of 17 nm or less,
+<a href="https://semiengineering.com/the-end-of-copper-interconnects/">ruthenium conducts better</a>.</p>
+<p>Another answer is to free some space by moving the power wiring to the back of the chip. When it shares the front, imec
+estimates, it takes up
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">at least a fifth of the wiring space</a>. In a flow that imec
+described in 2022, the factory
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">bonds the finished front to a second wafer</a> and
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">grinds and polishes the back until it is thin</a>. Bonding
+<a href="https://www.imec-int.com/en/articles/how-power-chips-backside">distorts the wafer</a>, but with corrections, imec says, the
+alignment error can be held <a href="https://www.imec-int.com/en/articles/how-power-chips-backside">under 10 nm</a>.</p>
+<p>This has its own price in heat. The silicon that is left is
+<a href="https://spectrum.ieee.org/hot-chips">only about 1 µm thick</a>, too thin to
+<a href="https://spectrum.ieee.org/hot-chips">spread the heat of a hot spot well</a>. In a simulated server chip with 80 processor
+cores, hot spots became <a href="https://spectrum.ieee.org/hot-chips">up to 14 °C hotter</a>. And a warmer chip, as seen above, leaks
+more.</p>
+<h2 id="microprocessors-read-2-when-control-slips">When control slips</h2>
+<p>A wafer carries many dies, the separate pieces that become chips. The yield is the share of them that
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">work as specified</a>. The simplest model puts it at
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">exp(−D₀A)</a>, where D₀ counts
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">defects per square centimeter</a> and A is
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">the area of the die</a>. A guess, with an invented D₀ of 0.1: a die of
+1 cm² would reach about 90%, and a die of 8 cm² about 45%. Real defects
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">come in clusters</a>, so the model
+<a href="https://technav.ieee.org/topic/integrated-circuit-yield/">is too gloomy</a>.</p>
+<p>Not every fault is chance. By a 2022 report, systematic faults, for example those
+<a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">tied to a particular layout</a>, are
+starting to worry the most advanced processes
+<a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">more than random ones</a>. On one
+14 nm process of the chipmaker GlobalFoundries, a short circuit at a contact, in the layout of a single small block called a cell, led to
+<a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">a die loss of over 5% at the edge of the wafer</a>.
+The cure was
+<a href="https://semiengineering.com/systematic-yield-issues-now-top-priority-at-advanced-nodes">a new mask correction</a>. Such
+corrections are deliberate changes to the shapes on a mask. In one TSMC patent, for example, lines may
+<a href="https://patents.google.com/patent/US7571421">get a different width or different ends</a>.</p>
+<p>All this takes time. A 2017 article gave an average of
+<a href="https://semiengineering.com/battling-fab-cycle-times">1 to 1.5 days for each mask layer</a>, and with the
+printing methods of that time it expected
+<a href="https://semiengineering.com/battling-fab-cycle-times">80 to 85 layers</a> at 7 nm. The largest single share of the time was
+<a href="https://semiengineering.com/battling-fab-cycle-times">waiting</a>. The US Congressional Research Service wrote in 2023 that
+advanced logic may take <a href="https://www.everycrsreport.com/reports/R47508.html">more than 1,000 steps</a>, and that an average chip
+order takes <a href="https://www.everycrsreport.com/reports/R47508.html">over four months</a>.</p>
+<p>Then the dies are tested. By the account of Averroes, which sells inspection software to chip factories,
+<a href="https://averroes.ai/blog/wafer-probe-test">each die is probed on the wafer</a>, before cutting. This saves money, because
+<a href="https://averroes.ai/blog/wafer-probe-test">a die known to be bad is not packaged</a>, so no protective housing is
+spent on it. Cutting
+<a href="https://semiengineering.com/quest-for-kgd-drives-singulated-die-screening">can crack a die that had passed</a>, so some
+companies <a href="https://semiengineering.com/quest-for-kgd-drives-singulated-die-screening">test once more afterward</a>.</p>
+<p>After packaging, parts may go through burn-in,
+<a href="https://technav.ieee.org/topic/burn-in/">a spell of raised voltage, heat or both</a>. It brings out
+<a href="https://technav.ieee.org/topic/burn-in/">the parts that would fail early</a>. Voltage and heat, which the design worked so hard
+to hold down, are here turned up on purpose.</p>
+<h2 id="microprocessors-read-2-where-things-stand">Where things stand</h2>
+<p>As of December 2026, at least two makers say that they produce transistors with the gate all around. TSMC says that volume
+production of its N2 process, which uses nanosheets, began in
+<a href="https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm">the fourth quarter of 2025</a>. Intel says that its 18A
+process, with <a href="https://www.intel.com/content/www/us/en/foundry/process/18a.html?1">nanosheets</a> and
+<a href="https://www.intel.com/content/www/us/en/foundry/process/18a.html?1">power wiring on the back</a>, is in
+<a href="https://www.intel.com/content/www/us/en/foundry/process/18a.html?1">high-volume production</a>.</p>
+<p>Printing has moved on too. ASML's High NA machines, named for their larger numerical aperture, reach a
+resolution of <a href="https://www.asml.com/en/products/euv-lithography-systems">8 nm</a> by the company's figures. In July 2026 ASML said that Intel
+was using them in volume production, for
+<a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips?type=News">certain layers of some Core Ultra Series 3 chips</a>.
+Intel
+<a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html">confirmed it in September</a>.
+ASML says that its older EUV machines are
+<a href="https://thenextweb.com/news/intel-asml-high-na-euv-panther-lake-laptop-chips?type=News">qualified for those layers as well</a>.</p>
+<p>The name of a process no longer says how small anything is. Until the mid-1990s it
+<a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">stood for the length of the gate</a>. In the 2 nm
+class, by an imec figure reported in June 2026, gates repeat
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imecs-2026-roadmap-details-0-3nm-nodes-by-2038-cfet-transistors-become-viable-at-0-7nm-company-redefines-moores-law-as-cell-sizes-gain-importance-for-density">about every 48 nm</a>.</p>
+<p>One part has almost stopped shrinking. Static RAM, or SRAM, is fast memory that holds each bit in
+<a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/">six transistors</a>. TSMC's smallest cell
+of this kind measures
+<a href="https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even">0.021 µm² in its N5 process</a> and
+<a href="https://marklapedus.substack.com/p/intel-tsmc-tout-sram-breakthroughs">the same in N2</a>. Reports of a TSMC
+conference paper from February 2025 say that N2 still fits more SRAM into an area, by
+<a href="https://marklapedus.substack.com/p/intel-tsmc-tout-sram-breakthroughs">10%</a> compared with the
+process just before N2, which is not N5, or by <a href="https://spectrum.ieee.org/sram-intel-tsmc">12%</a>. A guess at why the cell suffers: it uses the
+smallest transistors, and they have to match.</p>
+<p>Two further ideas are still research only. One is to stack transistors, with
+<a href="https://spectrum.ieee.org/cfet-intel-samsung-tsmc">one type on top of the other</a>. A June 2026 report expects these on sale in
+<a href="https://spectrum.ieee.org/cfet-ibm-plan">about 2032</a>. The other is a channel a few atoms thick. Compounds such as
+<a href="https://www.blog.baldengineering.com/2026/12/iedm-2026-imec-advances-300-mm.html">molybdenum disulfide</a> form layers
+<a href="https://www.imec-int.com/en/articles/introducing-2d-material-based-devices-logic-scaling-roadmap">about 0.7 nm thick</a>. In
+work reported in June 2026, such films were moved onto the wafer, and that step is
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imec-asml-and-tsmc-build-complementary-2d-material-transistors-at-50nm-pitch-on-a-300mm-wafer">not yet clean and fast enough at once for a factory</a>.
+Imec is reported to expect the change to such channels in
+<a href="https://www.tomshardware.com/tech-industry/semiconductors/imec-asml-and-tsmc-build-complementary-2d-material-transistors-at-50nm-pitch-on-a-300mm-wafer">about 2041</a>.</p>
+<p>A guess: none of this restores the bargain that failed in the 2000s. More transistors will fit on a chip, but the floor of 60
+mV will still be there, and so voltage and heat will go on limiting how many can run together.</p>
+<p>Here is a question to end on. The film under the gate was once five atoms thick, and layers even thinner than that film are
+now being tried as channels. When a part is only a few atoms thick, which is harder: knowing what it should be, or making it
+the same way every time?</p>
+
+<section class="more"><h2>Go deeper</h2><p><a href="microprocessors-notes-3.html">The science inside a chip</a>, the full notes, about 20 minutes</p><p><a href="microprocessors-notes-6.html">How chips are made</a>, the full notes, about 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>
