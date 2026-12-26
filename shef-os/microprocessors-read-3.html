@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>From idea to chip: the doors that close | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A chip begins as a list of wishes, when anything can still change. Each decision then closes a door, and a mistake can be shut in with it.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="From idea to chip: the doors that close"><meta property="og:description" content="A chip begins as a list of wishes, when anything can still change. Each decision then closes a door, and a mistake can be shut in with it."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-read-3.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-read-3.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav><h1>From idea to chip: the doors that close</h1><p class="big">A chip begins as a list of wishes, when anything can still change. Each decision then closes a door, and a mistake can be shut in with it.</p><p class="facts">22 minute read. Sources looked up on December 23 and 24, 2026.</p><p class="made">AI agents wrote this page from the full notes. A second agent compared the two. <a href="index.html#checks">How the research is checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-read-3-a-wish-becomes-a-number">A wish becomes a number</a></li><li><a href="#microprocessors-read-3-the-contract-with-software">The contract with software</a></li><li><a href="#microprocessors-read-3-hiding-the-wait">Hiding the wait</a></li><li><a href="#microprocessors-read-3-knowing-the-wait">Knowing the wait</a></li><li><a href="#microprocessors-read-3-answering-on-time">Answering on time</a></li><li><a href="#microprocessors-read-3-trying-it-before-it-exists">Trying it before it exists</a></li><li><a href="#microprocessors-read-3-trying-to-break-it">Trying to break it</a></li><li><a href="#microprocessors-read-3-the-layout-talks-back">The layout talks back</a></li><li><a href="#microprocessors-read-3-what-comes-back">What comes back</a></li><li><a href="#microprocessors-read-3-more-than-silicon">More than silicon</a></li><li><a href="#microprocessors-read-3-where-things-stand">Where things stand</a></li></ol></details></aside><article>
+<section class="short" id="microprocessors-read-3-short"><h2>The short version</h2><h3>From idea to working microprocessor</h3>
+<ul>
+<li><strong>Order:</strong> Teams <a href="https://ar5iv.labs.arxiv.org/html/2011.04567">simulate ideas</a>, write the best one <a href="https://ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">as code</a>, hunt for errors, then turn it <a href="https://openroad.readthedocs.io/en/latest/main/README.html">into a layout</a>.</li>
+<li><strong>Contract:</strong> An instruction set fixes <a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">what software may expect</a>; <a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">many different chips</a> can share it.</li>
+<li><strong>Waiting:</strong> Main memory takes <a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">several hundred cycles</a>. Small, fast <a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">caches</a> hide that, and out-of-order cores let later instructions <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">overtake</a>.</li>
+<li><strong>Checking:</strong> Some processor projects have <a href="https://blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-functional-verification-study/">five verification engineers per designer</a>, by a 2022 Siemens and Wilson survey.</li>
+<li><strong>First try:</strong> In the 2026 survey, <a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">5% of custom-chip projects</a> reported success with first silicon. Siemens's Harry Foster advises <a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">caution with that figure</a>.</li>
+<li><strong>Cost:</strong> Estimates differ widely. Gartner gave <a href="https://semiengineering.com/5nm-vs-3nm/">$210 to 680 million</a> for a 5 nm design in 2019.</li>
+</ul>
+<h3>From idea to working microcontroller</h3>
+<ul>
+<li><strong>Timing:</strong> With ideal memory, Arm says, its Cortex-M4 starts answering an interrupt (an urgent request) in <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">12 cycles</a>.</li>
+<li><strong>Flash:</strong> This memory can <a href="https://www.ti.com/document-viewer/TMS570LC4357-SEP/datasheet/GUID-68060CB7-3214-4F99-B770-79505ED700BE">lag behind the processor</a>. Remedies: <a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">read wider</a>, <a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">read ahead</a> or <a href="https://ti.com/document-viewer/MSPM0L1117/datasheet/GUID-AD1831BE-18C3-44F8-AD34-6219C034E9C1">run from RAM</a>.</li>
+<li><strong>Peripherals:</strong> On some chips, built-in blocks such as timers can trigger each other <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">without the processor</a>, saving <a href="https://arxiv.org/html/2311.09645v2">time and energy</a>.</li>
+<li><strong>Sleep:</strong> Deeper sleep <a href="https://www.digikey.com/en/articles/wakeup-time-as-a-low-power-specification">takes longer to leave</a>. One TI chip's maximum standby current at 125 °C is <a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000327702">25 times</a> its typical figure at 25 °C.</li>
+<li><strong>Wrong choice:</strong> Needing Linux or external memory points to <a href="https://circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision/">a microprocessor</a>, a Microchip marketer of microprocessors advised in 2019.</li>
+</ul>
+</section>
+<p class="see"><a class="btn" href="microprocessors-lesson-4.html" aria-label="Open the visual lesson: How a processor is designed">Open the visual lesson</a> <span><b>How a processor is designed.</b> A processor starts as a list of limits. The team chooses an instruction set, tries out designs on models and writes the best one as code. Then it tries to prove that code wrong, which can take more people than writing it.</span></p><p class="see"><a class="btn" href="microprocessors-lesson-5.html" aria-label="Open the visual lesson: Microcontroller architecture, from idea to working product">Open the visual lesson</a> <span><b>Microcontroller architecture, from idea to working product.</b> A microcontroller carries its own memory and peripherals beside the processor. The effort goes into predictable timing, quick answers, cheap sleep and years of support. Most examples come from one named chip family, and other families may differ.</span></p>
+
+<p>In 1994 Intel took
+<a href="https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt">a charge of $475 million</a>
+over a division bug in its Pentium processor. The money covered
+<a href="https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt">replacement chips, and stock that had lost its value</a>.
+Ken Shirriff, who analyzed the chip, traces the trouble to
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">a mathematical mistake</a>
+that left gaps in a lookup table, a list of ready-made values that the chip consults. Intel's
+own explanation was
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">a script that went wrong</a>.
+The Pentium was even able to test its own table. The test could not catch this fault, because
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">the error was in what the table was supposed to contain</a>.</p>
+<p>How does a mistake get that far? A chip begins as a list of wishes, when anything can still
+change. Each decision then closes a door, and a mistake can be shut in with it. The last big
+door is called tape-out. The finished design files are handed over, and from them the factory
+<a href="https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon">makes its masks</a>,
+the plates that carry the chip's patterns. A closed door can sometimes be forced open again,
+at a price.</p>
+<p>This story follows two kinds of chip through those doors. A microprocessor runs the
+instructions of a program. A microcontroller contains a processor
+too, but it shares the chip with
+<a href="https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/">memory for the program and its data</a>
+and with
+<a href="https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/">helper circuits of its own, called peripherals</a>,
+such as timers and converters. In the examples below, the two set out along the same road and
+part over one question: what to do about waiting. Most of the detail is left out. It is in the
+full sections on <a href="microprocessors-notes-4.html">microprocessors</a> and
+<a href="microprocessors-notes-5.html">microcontrollers</a>.</p>
+<h2 id="microprocessors-read-3-a-wish-becomes-a-number">A wish becomes a number</h2>
+<p>Nobody can build &quot;faster&quot;. A team needs figures to aim at, and for a processor the usual
+starting point is how long a program takes to run. Three things multiply together to give that
+time:
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">the number of instructions, the clock cycles that each one takes, and the length of a cycle</a>.
+A clock cycle is one tick of the signal that keeps the chip in step.</p>
+<p>The first is mostly decided by
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">the instruction set and the compiler</a>,
+the program that translates source code into instructions. The hardware team is left with the
+other two, and they pull against each other. A cycle
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">has to be long enough for the work that must fit inside it</a>.</p>
+<p>AMD's first Zen core shows what a target looks like. A core is one complete unit for running
+instructions. AMD said it wanted
+<a href="https://ir.amd.com/news-events/press-releases/detail/709/amd-demonstrates-breakthrough-performance-of-next-generation-zen-processor-core">40% more instructions out of each clock cycle</a>
+than the previous generation,
+<a href="https://www.top500.org/news/optimism-abounds-at-amd-as-zen-flexes-its-performance-muscles/">Excavator</a>,
+had managed. Power was to
+<a href="https://www.networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">count for as much as speed</a>,
+said AMD's Mike Clark, although earlier projects had usually left it until late. His account
+appeared in August 2016, when the design work was
+<a href="https://www.networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">about four years old</a>.
+A guess: such a team has to picture the software and the competing chips of several years
+later. If so, the
+first door closes on a forecast.</p>
+<p>Space and time set limits as well. A die, one cut piece of silicon, is more likely to contain
+a flaw when it is large, and so
+<a href="https://arxiv.org/html/2503.15753v1">a smaller share of large dies work</a>.
+<a href="https://www.intel.com/content/www/us/en/newsroom/news/turning-power-into-intelligence-12th-gen-chips.html">&quot;Area is money&quot;</a>
+is how Arik Gihon puts it. He led power management for Intel's 12th-generation Core chips. As
+for time, Harry Foster of Siemens, which sells tools for checking designs, warns about the
+newest processes, the recipes by which factories make chips. There, one respin can
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-harder-for-system-companies">cost a whole product generation</a>.
+A respin is another round of making the chip, with
+<a href="https://patents.google.com/patent/US10735004B1/en">at least some new masks</a>.</p>
+<p>A microcontroller can start from a different list. Launching its RP2040 microcontroller in
+January 2021, Raspberry Pi named three aims:
+<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">a price within everyone's reach, quick whole-number arithmetic and pins that can adapt</a>.
+Eben Upton of Raspberry Pi added more in 2025:
+<a href="https://www.sunfounder.com/blogs/news/eben-upton-x-sunfounder-on-rp2040-pico-and-growing-the-raspberry-pi-ecosystem">a quick link to the outside world, ample memory and behavior that can be predicted</a>.</p>
+<p>Such wishes become numbers too, though of another kind. Texas Instruments (TI) gives its
+MSPM0L1306 a standby current of
+<a href="https://www.ti.com/product/mspm0l1306">1.0 µA with a timer running</a>, where 1 µA is a millionth
+of an ampere, and a working range of
+<a href="https://www.ti.com/product/mspm0l1306">−40 to 125 °C</a>. The chip maker NXP promises the products
+in its supply program for
+<a href="https://www.nxp.com/productlongevity">at least 10 or 15 years</a>,
+<a href="https://www.nxp.com/productlongevity">starting from launch</a>, as of December 2026.</p>
+<p>So in these examples one list asks mainly how much work gets done within a budget of power and
+silicon. The other asks how cheaply, how predictably and for how many years.</p>
+<h2 id="microprocessors-read-3-the-contract-with-software">The contract with software</h2>
+<p>The next door is the instruction set, the list of operations that programs may ask for. It
+works as a contract. One such contract can have
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">many different chips behind it</a>,
+says the manual of RISC-V, an open instruction set. The contract settles
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">which operations every chip has to provide</a>
+and
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">how memory must behave</a>. The
+internal design, or microarchitecture, stays
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">free where that is possible</a>.
+A guess: this is why the same program works on a small core and on a large one, only at a
+different speed.</p>
+<figure class="small"><img src="media/04-lesson-contract.svg" alt="A box marked software stands on a wide bar marked instruction set, with three chips of different widths below the bar." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at the wide bar: the software rests on it and never touches the chips below. The number
+and the sizes of the chips are only an illustration. Source: the
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">RISC-V manual</a>.</figcaption></figure>
+<p>What a team signs here decides how much freedom it keeps. There are three broad choices, and
+the first two follow Arm's own description from 2015. A team can license a finished core,
+which comes with
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">some settings to choose</a>
+but an internal design that
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">cannot be altered</a>.
+It can license only the instruction set. The core is then
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">all its own work</a>,
+in return for
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">a larger engineering bill</a>,
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">tests that Arm sets</a>
+and
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">no freedom to change Arm's instructions</a>.
+Or it can build on an open instruction set. RISC-V has
+<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">one base that is required and extensions that are optional</a>,
+and it keeps some instruction codes, the bit patterns that stand for instructions,
+<a href="https://docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">free for private ones</a>.
+A guess: a team that adds private instructions has to support them in software itself.</p>
+<p>Microcontrollers come to the same door, and one of them leaves it ajar. Raspberry Pi's later
+chip, RP2350, carries two Arm Cortex-M33 cores and
+<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">two open RISC-V cores</a>.
+At start-up,
+<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">one pair can take the place of the other</a>.</p>
+<p>The same chip also shows how far an old decision can reach. Raspberry Pi says that RP2350
+inherited several parts of RP2040's design,
+<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">the memories and the ADC among them</a>.
+An ADC, or analog-to-digital converter, gives
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html">a number that stands for a voltage</a>.
+The new chip also stayed on
+<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">the same 40 nm process</a>,
+where the figure in nanometers names the recipe. A move would have meant
+<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">getting and learning a new set of ready-made blocks</a>.</p>
+<h2 id="microprocessors-read-3-hiding-the-wait">Hiding the wait</h2>
+<p>Now the roads part, at a door marked waiting. A value in main memory is
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">several hundred cycles</a> away. A
+register, a tiny store inside the core, answers in
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">about one</a>. What should a core do while it waits for memory?</p>
+<p>A large processor tries to hide the wait. One tool is the cache, a small, fast memory close to
+the core. It works because programs
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">tend to return to the same data, and to data stored next to it</a>.
+Caches come in levels. For AMD's Zen 4 the writer Jason Patterson lists about
+<a href="https://www.lighterra.com/papers/modernmicroprocessors/">4 cycles for the first, 14 for the second and 49 for the third</a>.
+A guess: there are several levels because a small cache is quick to answer, while in a large
+one the data is missing less often.</p>
+<p>Another tool is overlap. A pipeline
+<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">works on several instructions at once</a>,
+each at a different stage, much like an assembly line. An out-of-order core goes further and
+lets instructions change places. An instruction still waiting for data
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">does not delay later ones whose data is there</a>.</p>
+<p>The Berkeley Out-of-Order Machine, or BOOM, is
+<a href="https://boom-core.org/">an open-source core</a> whose steps are documented in public. Other cores
+do some of this in their own ways. At a branch, where a program can go one of two ways, BOOM
+does not stop to find out. It guesses, and then
+<a href="https://docs.boom-core.org/en/latest/sections/branch-prediction/index.html">guesses again with a more complex predictor that takes longer</a>.
+An operation with an input missing
+<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">waits in a queue</a>,
+and a later one
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">can overtake it</a>. Yet
+results become final in the order of the program, which
+<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">a structure called the reorder buffer keeps</a>.
+The programmer can therefore
+<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">think as if every instruction had waited its turn</a>.</p>
+<figure class="small"><img src="media/04-lesson-overtake.svg" alt="Three columns of numbered instructions. The program order is 1, 2, 3, the running order is 1, 3, 2, and the final order is 1, 2, 3 again." width="330" height="190" data-size="small" loading="lazy"><figcaption>Follow number 3: it runs before number 2, which is waiting, and still takes its proper place at
+the end. The column marked &quot;commit&quot; shows the order in which results become final. Sources: <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">Berkeley report on BOOM, 2017</a>
+and <a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">BOOM's documentation</a>.</figcaption></figure>
+<p>None of this is free. The reorder buffer of AMD's Zen 5 has
+<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">448 entries</a>, and analyst
+Chester Lam still
+<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">found it full on many occasions</a>
+in the three games he tested. Patterson puts the gain from reordering, over a similar core that
+works in order, at
+<a href="https://www.lighterra.com/papers/modernmicroprocessors/">roughly 20 to 40%</a>, and counts
+<a href="https://www.lighterra.com/papers/modernmicroprocessors/">a harder design job</a> as part of the
+price. There is a side effect as well. A cache makes timing uneven, because
+<a href="https://docs.kernel.org/arch/arm/tcm.html">the core has to wait whenever the data is not there</a>.</p>
+<h2 id="microprocessors-read-3-knowing-the-wait">Knowing the wait</h2>
+<p>A guess: reordering instructions would not pay in a microcontroller, because the machinery
+takes silicon and energy and leaves delays harder to predict. Arm's Cortex-M0+ core goes the opposite
+way. Its pipeline has two stages, with
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">none set aside for decoding</a>,
+the step that works out what an instruction asks for. Arm's Thomas Ensergueix set out the gains
+in 2013. Power falls because the design
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">needs one row of registers fewer</a>
+between its stages,
+and branches
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">take one cycle less</a>.
+For a given job, he claimed, the core is
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">over 40% more energy-efficient</a>
+than the Cortex-M0. A guess: with more work in each stage, the clock cannot be pushed as high.</p>
+<p>The program brings a delay of its own. It is often kept in flash, a memory that holds its
+contents when the power is off, and flash can be slower than the core. If a memory cannot
+answer within one processor clock, the core sits out
+<a href="https://www.ti.com/document-viewer/TMS570LC4357-SEP/datasheet/GUID-68060CB7-3214-4F99-B770-79505ED700BE">extra cycles, called wait states</a>.
+How many depends on the clock speed, counted in megahertz (MHz), or millions of cycles a second.
+TI's data sheet for the MSPM0G3507-Q1 and two sister chips gives the numbers:
+<a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000372734">none up to 24 MHz, one up to 48 MHz and two up to 80 MHz</a>.</p>
+<figure class="small"><img src="media/05-lesson-wait-states.svg" alt="Three rows of tiles show one read from flash on TI's MSPM0G3507-Q1. Up to 24 MHz the data comes at once, up to 48 MHz after one wait, and up to 80 MHz after two." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at the pink &quot;wait&quot; tiles: on these TI chips, each faster clock range adds one. The tiles are equally wide,
+although a cycle is shorter at a higher clock speed. Source:
+<a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000372734">TI's data sheet</a>.</figcaption></figure>
+<p>The wait stands in a table, where a designer can plan for it.</p>
+<p>Microcontrollers can hide part of it too. The same TI chips have
+<a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-B6E3AFA2-7D26-4F4C-87BD-8288C2E3392C">logic that reads ahead and a small cache for instructions</a>.
+The STM32F205, from the chip maker ST, reads
+<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">128 bits of flash at a time</a>
+and adds
+<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">a queue that reads ahead and a cache for branches</a>.
+By ST's account, the chip then runs
+<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">as if there were no wait states, up to 120 MHz</a>.
+The yardstick is CoreMark, <a href="https://www.eembc.org/coremark/">a test program for processor cores</a>. A
+guess: this holds on average, while a jump to code outside the cache still has to wait. Some
+parts with Arm's Cortex-M7 core also have
+<a href="https://onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75CC-4D13-8FA6-288FE57E34DF.html">tightly coupled memory</a>,
+whose access time
+<a href="https://onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75CC-4D13-8FA6-288FE57E34DF.html">is the same every time</a>.</p>
+<p>The choice of process can take flash off the list altogether. According to the journalist Bryon
+Moyer, writing in July 2026,
+<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">28 nm is as far as flash built into logic chips has gone</a>.
+On newer processes he expects two other kinds of memory, magnetic RAM and resistive RAM,
+<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">to replace it</a>. A guess:
+that leaves two ways out. One is a newer kind of memory on the chip,
+<a href="https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and">as in Renesas's RX74M</a>.
+The other is to keep the program outside. RP2040 already does this, though on an older 40 nm
+process. It has
+<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">no flash on the chip</a>
+and can use
+<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">up to 16 MB outside it</a>,
+where 1 MB is 1,024 × 1,024 bytes.</p>
+<h2 id="microprocessors-read-3-answering-on-time">Answering on time</h2>
+<p>The same question comes back when the outside world knocks. An interrupt is a signal that makes
+a core drop what it is doing and run a short routine, called a handler. Interrupt latency is
+the time
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">from the request to the handler's first instruction</a>.
+Arm's Joseph Yiu gives
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">16 cycles for the Cortex-M0, 15 for the M0+ and 12 for the M3 and M4</a>.
+All of these assume
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">memory without wait states</a>,
+and none
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">includes software</a>.</p>
+<p>Speed is only half of it. If the answer takes a different time on each occasion, the variation
+is called
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">jitter</a>.
+On the M0 and M0+, Arm offers makers of special designs a way to remove it. It is a trade:
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">every response becomes as slow as the slowest one</a>.
+A guess: for a control loop, which measures and corrects something again and again, steady often
+beats fast. An out-of-order core hides part of a wait by
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">letting later instructions go ahead</a>.
+Arm's option gives up speed so that
+<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">every response takes equally long</a>.</p>
+<p>A further step is to leave the core asleep. Waking it for each small event
+<a href="https://arxiv.org/html/2311.09645v2">takes time and energy</a>, and families from
+<a href="https://arxiv.org/html/2311.09645v2">at least four makers</a> let one peripheral trigger another
+directly. In Nordic's nRF52840,
+<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">an event in one block can start a task in another</a>
+with
+<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">no part played by the processor</a>.
+Even sleep is a trade, since
+<a href="https://www.digikey.com/en/articles/wakeup-time-as-a-low-power-specification">a deeper sleep takes longer to leave</a>.</p>
+<h2 id="microprocessors-read-3-trying-it-before-it-exists">Trying it before it exists</h2>
+<p>By this point the design is a stack of choices. How can a team learn that one of them is wrong
+while the door is still open?</p>
+<p>Processor architects try ideas on a simulator, a program that plays the part of the planned
+machine and keeps count of its clock cycles. It is slow. In one set of tests, work took
+<a href="https://ar5iv.labs.arxiv.org/html/2011.04567">about 29,000 times as long</a> in the simulator gem5
+as on the real machine. A guess: one second of real work would then fill about eight hours,
+which leaves architects to study samples of a program.</p>
+<p>A model can also mislead. In his 2018 thesis at Berkeley, Christopher Celio argued that
+gains had become so slight that
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">a software model may get them wrong</a>.
+His answer was
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">to run the design's own code</a>.
+An open tool called FireSim does this on FPGAs, chips with
+<a href="https://www.wevolver.com/article/fpga-vs-microcontroller">circuits that can be changed after manufacture</a>.
+By its makers' figures it reaches
+<a href="https://docs.fires.im/en/latest/firesim-basics/">tens to hundreds of megahertz</a>.</p>
+<p>Raspberry Pi's team used an FPGA copy of RP2040
+<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">to write and try out its software</a>.
+The copy ran at
+<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">48 MHz, against 133 MHz for the chip</a>.
+The company says that simulating a single second of a chip's work
+<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">can take several hours</a>.</p>
+<p>Such a copy has a blind spot. An FPGA stands in for
+<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">a chip's digital part</a>,
+the part that works in ones and zeros. A guess: the ADC, the pins, the oscillators that make
+the clock and the regulators that steady the supply are therefore first tried together in
+silicon, and faults gather there. The pins will come back in this story.</p>
+<h2 id="microprocessors-read-3-trying-to-break-it">Trying to break it</h2>
+<p>Once a design has been picked, it becomes code, written at what is called the register-transfer
+level, or RTL. The code states
+<a href="https://ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">each register's next value, and the logic that derives it from other registers</a>.</p>
+<figure class="small"><img src="media/04-lesson-rtl.svg" alt="Two registers marked now feed a block of logic, which feeds one register marked next." width="330" height="190" data-size="small" loading="lazy"><figcaption>Read it from left to right: two registers hold values now, and logic works out what a third
+will hold next. The number of registers is only an example. Source:
+<a href="https://ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">Dartmouth, on RTL</a>.</figcaption></figure>
+<p>Then the team tries to prove the code wrong, which is called verification. That can take more
+people than the writing did. A 2022 survey by Siemens and Wilson Research Group found some
+processor projects with
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-functional-verification-study/">five verification engineers for every designer</a>.</p>
+<p>There are three main methods. Simulation
+<a href="https://arxiv.org/html/2508.02236">can run a complete processor design</a>, but it
+<a href="https://www.mdpi.com/2079-9292/7/6/81">cannot try every case</a>. Formal proof puts mathematics in
+place of test cases. It
+<a href="https://www.mdpi.com/2079-9292/7/6/81">misses no case within the question it is given</a>,
+although a large design
+<a href="https://www.mdpi.com/2079-9292/7/6/81">can have more states than it can handle</a>. A state is one
+combination of the values that the registers can hold. Emulation runs the RTL on special
+hardware. In tests by the company Zero ASIC in 2024, using FPGAs, it ran at
+<a href="https://arxiv.org/html/2407.20537">over 7,000 times the speed of simulation</a>, but a big chip
+<a href="https://arxiv.org/html/2604.15073v1">may need hours or days of setting up</a>.</p>
+<p>Arm's engineers made a test out of the contract itself. They turned
+<a href="https://alastairreid.github.io/papers/CAV_16">the official text of the instruction set into code</a>
+and compared processors with it. By their report, this found bugs in all
+<a href="https://alastairreid.github.io/papers/CAV_16">eight Arm processors they tried</a>. It has gaps
+too. One of its authors, Alastair Reid, lists
+<a href="https://alastairreid.github.io/isa-formal-limitations">the memory system</a> and
+<a href="https://alastairreid.github.io/isa-formal-limitations">the fetching of instructions</a> among
+them.</p>
+<p>When is it enough? Complete verification is
+<a href="https://semiengineering.com/when-is-verification-done-2">&quot;a myth&quot;</a>, in the words of Sean
+Safarpour of Synopsys. Teams settle for a bar, a level that will count as enough.
+One open-source project for secure chips,
+<a href="https://opentitan.org/book/doc/introduction.html">OpenTitan</a>, makes its bar public. The bar is set in
+terms of coverage, a measure of how much the tests have reached. For its last stage of
+verification, OpenTitan asks for
+<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">100%</a> of two kinds,
+<a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">one measured on the code and one on cases that engineers have listed</a>.
+<a href="https://opentitan.org/book/doc/project_governance/development_stages.html">Agreed exceptions</a>
+are allowed. It also wants
+<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">at least a week in which the nightly tests never fail</a>.</p>
+<p>Coverage tells how much has been tried. It cannot tell whether the intention was right, and
+that brings back the Pentium. By Shirriff's analysis, its error lay in
+<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">what the table was supposed to contain</a>,
+so a test built on the same intention had nothing to object to.</p>
+<h2 id="microprocessors-read-3-the-layout-talks-back">The layout talks back</h2>
+<p>Code is not yet a shape. In a step called synthesis, software picks small standard circuits,
+called cells, that
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">as a group do what the code says</a>.
+The result is
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the netlist</a>,
+which lists the cells and how they connect. Later steps find
+<a href="https://openroad.readthedocs.io/en/latest/main/README.html">a place for every cell</a> and draw
+the wires. The designers tell the tools
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">which limits to respect</a>,
+among them
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">how long a clock cycle may last</a>.</p>
+<p>Do the signals arrive in time? A check called static timing analysis
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">searches for paths that break the limits</a>.
+The remedies are small, such as
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">a cell of another size, or an extra buffer</a>,
+a cell that only passes a signal on.</p>
+<p>Sometimes no small remedy will do, and a door that closed long before has to be opened again.
+BOOM's second version is an example. Working from
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">trial layouts</a>, its team
+named the register file, the block that holds the core's registers, as
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">the main thing holding back the clock</a>.
+The internal design had to change. After layout, the cycle shrank from
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">65 to 50</a>, counted in the
+delays of a standard inverter, a very simple logic circuit. In return the core completed
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">up to 20% fewer instructions per clock</a>.
+The two factors from the start of this story were pulling against each other again.</p>
+<p>The same report holds a warning about early numbers. After synthesis alone, the new design had
+looked like
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">37 delays</a>, not 50.</p>
+<p>At sign-off,
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the final check before manufacture</a>,
+the questions become plain. Within the limits stated for the chip, could
+<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_corners.html">heat or a low voltage</a> make a
+signal arrive too late? Has every shape been drawn
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">as the foundry, the factory that will make the chip, demands</a>?
+Does the drawing
+<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">still match the netlist</a>?</p>
+<h2 id="microprocessors-read-3-what-comes-back">What comes back</h2>
+<p>Tape-out closes the last big door, and in time the first samples arrive. Getting them to run is
+called bring-up. In August 2024 Intel reported that two processors made on a process it calls 18A
+<a href="https://intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones.html">were able to start an operating system</a>,
+<a href="https://intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones.html">within six months of tape-out</a>.
+Faults are hard to track down at this stage, as
+<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">most of what happens inside stays out of sight</a>.
+Engineers can rewire a sample with a focused beam of ions, to
+<a href="https://patents.google.com/patent/US10735004B1/en">find out if a repair works</a> before they order
+new masks.</p>
+<p>What becomes of a fault that is found? The examples show three answers.</p>
+<p>It can be repaired in a new version. Here the pins come back. Raspberry Pi launched RP2350 in a
+version called A2, and reported
+<a href="https://www.raspberrypi.com/news/rp2350-a4/">a design fault in its pads</a>, the circuits at the
+pins, that kept them from switching off cleanly. With a 3.3 V supply, an input pin could leak
+<a href="https://hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leakage-current">up to 120 µA</a>
+when its voltage was neither clearly low nor clearly high. Board designers could add
+<a href="https://hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leakage-current">a pull-down resistor of 8.2 kΩ or less</a>,
+which draws the pin toward zero volts. In July 2025 the company announced version A4. It says
+that the
+<a href="https://www.raspberrypi.com/news/rp2350-a4/">slightly changed pads are free of this leak</a> and
+that A4
+<a href="https://www.raspberrypi.com/news/rp2350-a4/">can take A2's place directly</a>.</p>
+<p>It can be worked around. AMD's quad-core Barcelona chips had
+<a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/AMD-TLB-Fehler-Auch-bekannt-als-The-Layoff-Bug-1451316/">a fault in their B2 version</a>,
+in the small cache that helps to convert memory addresses. On the related Phenom, the remedy in
+firmware, the software stored with the hardware, cost
+<a href="https://www.legitreviews.com/amd-phenom-tlb-patch-benchmarked-and-explained_618/2">2 to 11.7%</a>
+of speed in one set of tests.</p>
+<p>Or it can stay. The November 2026 version of Intel's list of known faults for its
+13th-generation Core chips marks one of them
+<a href="https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processor-specification-update/summary-tables-of-changes/">&quot;No Fix&quot;</a>.
+That means no repair is planned, though the BIOS, a PC's start-up software,
+<a href="https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processor-specification-update/errata-details/">may be able to soften it</a>.</p>
+<p>In these examples the cost landed on the board designer, who could add a resistor, or on the
+user, who lost speed. With the Pentium it landed on the maker.</p>
+<h2 id="microprocessors-read-3-more-than-silicon">More than silicon</h2>
+<p>A working chip is not yet a product. For a microcontroller, start-up code, documents and years
+of supply belong to it as well.</p>
+<p>Software can keep one door open after the sale, if somebody planned for it. A bootloader is a
+small program that
+<a href="https://interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch">runs at reset, sets the application in place and then starts it</a>.
+The application is the program that does the product's own job. A bootloader with an updater of
+its own
+<a href="https://interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch">can still replace new firmware that does not work</a>.</p>
+<p>Other doors are meant to be locked. On the STM32F205, the highest protection level
+<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=17">closes the JTAG port permanently</a>.
+JTAG is
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html">a connection for debugging</a>,
+the hunt for faults. A guess: the same step makes a failed unit from the field hard to examine.</p>
+<p>Documents are a kind of promise. TI marks early samples of its MSPM0 chips with an X and warns
+that they
+<a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-3F8C32B0-AD84-4262-BFE3-EAC8450A6B9D">may differ from the final electrical figures</a>.
+Even a final number needs its conditions. The standby figure of 1.0 µA on TI's web page for the
+MSPM0L1306
+<a href="https://www.ti.com/product/mspm0l1306">names no temperature in that line</a>. In the data sheet of
+the MSPM0L1305, standby with one timer running at 3.3 V is
+<a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000327702">typically 1.0 µA at 25 °C, with a maximum of 25 µA at 125 °C</a>.</p>
+<p>Supply is a promise too. As of December 2026, the chip maker Espressif commits
+to its ESP32 microcontroller for
+<a href="https://www.espressif.com/en/products/longevity-commitment">at least 15 years from January 2016</a>.
+A guess: this matters because a customer's product may have to be approved again if a chip
+disappears.</p>
+<h2 id="microprocessors-read-3-where-things-stand">Where things stand</h2>
+<p>As of December 2026, the first version to come back from the factory, called first silicon, is
+often not the last. In that year's survey by Siemens
+and Wilson Research Group, the normal case was
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">two attempts or more</a>.
+Reported success with first silicon
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">fell to 5% of custom-chip projects, from 14.4% in 2024</a>.
+That covers custom chips in general, not processors alone. Siemens sells tools for the problem,
+and its own Harry Foster warns
+<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">against reading too much into the first-silicon figure</a>.</p>
+<p>What a design costs is less clear. No audited figure for a leading design was found, and
+the estimates are far apart. The research firm International Business Strategies put a 5 nm design at
+<a href="https://semiengineering.com/what-will-that-chip-cost">$542.2 million in 2018</a> and at
+<a href="https://semiengineering.com/transistors-reach-tipping-point-at-3nm/">$416 million in 2022</a>. The
+articles that report those sums do not say in their text what they cover. A team led from the
+University of Washington estimated in 2023
+<a href="https://ar5iv.labs.arxiv.org/html/2307.02666">about $35 million at 7 nm</a> for one AI chip. Its
+model counts
+<a href="https://ar5iv.labs.arxiv.org/html/2307.02666">masks, tools, licenses, packaging, server design and labor</a>,
+and does not list software. Teams vary as much. By the estimate of Marc Swinnen of Ansys, a new
+Apple chip takes
+<a href="https://semiengineering.com/what-will-that-chip-cost">hundreds of designers 18 months</a>. BOOM's
+test chip sits at the other end:
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">two graduate students</a> took
+it through tape-out, and they
+<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">built on open tools and designs</a>.</p>
+<p>The two kinds of chip, which parted over waiting in these examples, can meet again in one project. The operating
+system Linux is
+<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">badly suited to quick control of single pins</a>,
+Raspberry Pi said when it launched RP2040. The company added that
+<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">many home and industrial projects pair one of its computers with a microcontroller</a>,
+which takes care of the pins.</p>
+<p>So here is something to think about. No amount of coverage could show that the intention behind
+the Pentium's table was wrong. Somebody had to question the intention itself. Whose job should
+that be, and at which door?</p>
+
+<section class="more"><h2>Go deeper</h2><p><a href="microprocessors-notes-4.html">Microprocessor architecture, from idea to working chip</a>, the full notes, about 21 minutes</p><p><a href="microprocessors-notes-5.html">Microcontroller architecture, from idea to working product</a>, the full notes, about 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

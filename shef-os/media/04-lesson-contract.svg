@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 190" width="660" height="380" role="img" aria-labelledby="l4-contract-title l4-contract-desc">
+<title id="l4-contract-title">One instruction set, many chips</title>
+<desc id="l4-contract-desc">A box marked software stands on a wide bar marked instruction set. Below the bar are three chips of different widths. It shows the instruction set as the contract between software and many different chips. The number and the sizes of the chips are only an illustration.</desc>
+<rect width="330" height="190" fill="#43235a"/>
+<rect x="95" y="16" width="140" height="34" rx="4" fill="#b98ad4"/>
+<text x="165" y="39" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">software</text>
+<path d="M165 50v24M54 110v24M150 110v24M259 110v24" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<rect x="24" y="74" width="282" height="36" rx="4" fill="#e8b441"/>
+<text x="165" y="98" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">instruction set</text>
+<rect x="24" y="134" width="60" height="38" rx="4" fill="#f3ecf8"/>
+<text x="54" y="158" font-size="15" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">chip</text>
+<rect x="110" y="134" width="80" height="38" rx="4" fill="#f3ecf8"/>
+<text x="150" y="158" font-size="15" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">chip</text>
+<rect x="212" y="134" width="94" height="38" rx="4" fill="#f3ecf8"/>
+<text x="259" y="158" font-size="15" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">chip</text>
+</svg>

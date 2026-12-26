@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 190" width="660" height="380" role="img" aria-labelledby="l4-overtake-title l4-overtake-desc">
+<title id="l4-overtake-title">Overtaking, then back in order</title>
+<desc id="l4-overtake-desc">Three columns of numbered instructions are joined by lines. The program column reads 1, 2, 3. The run column reads 1, 3, 2, because 3 overtakes 2 while it waits. The commit column reads 1, 2, 3 again. It shows that instructions can run out of order while their results become final in program order.</desc>
+<rect width="330" height="190" fill="#43235a"/>
+<text x="55" y="32" font-size="16" font-family="Arial" font-weight="700" fill="#f3ecf8" text-anchor="middle">program</text>
+<text x="165" y="32" font-size="16" font-family="Arial" font-weight="700" fill="#f3ecf8" text-anchor="middle">run</text>
+<text x="275" y="32" font-size="16" font-family="Arial" font-weight="700" fill="#f3ecf8" text-anchor="middle">commit</text>
+<path d="M92 61H128M92 97C110 97 110 133 128 133M92 133C110 133 110 97 128 97M202 61H238M202 97C220 97 220 133 238 133M202 133C220 133 220 97 238 97" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<rect x="20" y="48" width="70" height="26" rx="3" fill="#b98ad4"/>
+<text x="55" y="67" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">1</text>
+<rect x="20" y="84" width="70" height="26" rx="3" fill="#e8b441"/>
+<text x="55" y="103" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">2</text>
+<rect x="20" y="120" width="70" height="26" rx="3" fill="#ff5c96"/>
+<text x="55" y="139" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">3</text>
+<rect x="130" y="48" width="70" height="26" rx="3" fill="#b98ad4"/>
+<text x="165" y="67" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">1</text>
+<rect x="130" y="84" width="70" height="26" rx="3" fill="#ff5c96"/>
+<text x="165" y="103" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">3</text>
+<rect x="130" y="120" width="70" height="26" rx="3" fill="#e8b441"/>
+<text x="165" y="139" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">2</text>
+<rect x="240" y="48" width="70" height="26" rx="3" fill="#b98ad4"/>
+<text x="275" y="67" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">1</text>
+<rect x="240" y="84" width="70" height="26" rx="3" fill="#e8b441"/>
+<text x="275" y="103" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">2</text>
+<rect x="240" y="120" width="70" height="26" rx="3" fill="#ff5c96"/>
+<text x="275" y="139" font-size="17" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">3</text>
+<text x="165" y="174" font-size="15" font-family="Arial" font-weight="700" fill="#f3ecf8" text-anchor="middle">3 overtakes 2</text>
+</svg>

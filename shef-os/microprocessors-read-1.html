@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>How we got here: the processor and its moving bill | Shef OS</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Again and again, engineers removed the limit that hurt most, and the cost turned up somewhere else, often in software. A short history of the processor, from ENIAC to 2026.">
+<html lang="en"><head><meta charset="utf-8"><title>How we got here: two kinds of chip and one moving bill | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Again and again, engineers removed the limit that hurt most, and the cost turned up somewhere else, often in software. This read traces that bill through both kinds of chip, from the 1940s to the end of 2026.">
 
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="How we got here: the processor and its moving bill"><meta property="og:description" content="Again and again, engineers removed the limit that hurt most, and the cost turned up somewhere else, often in software. A short history of the processor, from ENIAC to 2026."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-read-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-read-1.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav><h1>How we got here: the processor and its moving bill</h1><p class="big">Again and again, engineers removed the limit that hurt most, and the cost turned up somewhere else, often in software. A short history of the processor, from ENIAC to 2026.</p><p class="facts">11 minute read. Sources looked up 23 and 24 December 2026.</p><p class="made">AI agents wrote this page. A second agent checked its claims, but only against short extracts of the sources, not the full pages. <a href="index.html#checks">How the research is checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-read-1-getting-it-all-onto-one-chip">Getting it all onto one chip</a></li><li><a href="#microprocessors-read-1-too-few-pins-too-few-addresses">Too few pins, too few addresses</a></li><li><a href="#microprocessors-read-1-the-stand-in-that-stayed">The stand-in that stayed</a></li><li><a href="#microprocessors-read-1-doing-more-with-every-tick">Doing more with every tick</a></li><li><a href="#microprocessors-read-1-the-heat-bill">The heat bill</a></li><li><a href="#microprocessors-read-1-one-chip-becomes-several">One chip becomes several</a></li><li><a href="#microprocessors-read-1-an-old-debt-falls-due">An old debt falls due</a></li><li><a href="#microprocessors-read-1-where-things-stand">Where things stand</a></li></ol></details></aside><article>
-<section class="short" id="microprocessors-read-1-short"><h2>The short version</h2><ul>
-<li><strong>Before:</strong> ENIAC (<a href="https://penntoday.upenn.edu/news/worlds-first-general-purpose-computer-turns-75">1946</a>) used <a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">some 18,000 valves</a> (vacuum tubes). Later, a small computer's processor <a href="https://www.righto.com/2015/05/the-texas-instruments-tmx-1795-first.html">filled a circuit board</a>.</li>
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="How we got here: two kinds of chip and one moving bill"><meta property="og:description" content="Again and again, engineers removed the limit that hurt most, and the cost turned up somewhere else, often in software. This read traces that bill through both kinds of chip, from the 1940s to the end of 2026."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-read-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-read-1.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="index.html#research">Back to research</a><a href="index.html">Home page</a></nav><h1>How we got here: two kinds of chip and one moving bill</h1><p class="big">Again and again, engineers removed the limit that hurt most, and the cost turned up somewhere else, often in software. This read traces that bill through both kinds of chip, from the 1940s to the end of 2026.</p><p class="facts">21 minute read. Sources looked up on December 23 and 24, 2026.</p><p class="made">AI agents wrote this page from the full notes. A second agent compared the two. <a href="index.html#checks">How the research is checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-read-1-getting-it-all-onto-one-chip">Getting it all onto one chip</a></li><li><a href="#microprocessors-read-1-the-program-that-came-built-in">The program that came built in</a></li><li><a href="#microprocessors-read-1-too-few-pins-too-few-addresses">Too few pins, too few addresses</a></li><li><a href="#microprocessors-read-1-doing-more-with-every-tick">Doing more with every tick</a></li><li><a href="#microprocessors-read-1-who-may-change-the-program-and-when">Who may change the program, and when</a></li><li><a href="#microprocessors-read-1-the-heat-bill">The heat bill</a></li><li><a href="#microprocessors-read-1-one-design-many-makers">One design, many makers</a></li><li><a href="#microprocessors-read-1-one-chip-becomes-several">One chip becomes several</a></li><li><a href="#microprocessors-read-1-an-old-debt-falls-due">An old debt falls due</a></li><li><a href="#microprocessors-read-1-where-things-stand">Where things stand</a></li></ol></details></aside><article>
+<section class="short" id="microprocessors-read-1-short"><h2>The short version</h2><h3>How the microprocessor evolved</h3>
+<ul>
+<li><strong>Before:</strong> ENIAC (<a href="https://penntoday.upenn.edu/news/worlds-first-general-purpose-computer-turns-75">1946</a>) used <a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">some 18,000 vacuum tubes</a>. Later, a small computer's processor <a href="https://www.righto.com/2015/05/the-texas-instruments-tmx-1795-first.html">filled a circuit board</a>.</li>
 <li><strong>One chip:</strong> Denser manufacturing allowed it. Intel's 4004 was <a href="https://www.guinnessworldrecords.com/world-records/first-microprocessor">first on sale</a>, in <a href="https://spectrum.ieee.org/the-surprising-story-of-the-first-microprocessors">November 1971</a>; overall, &quot;first&quot; <a href="https://www.computerhistory.org/blog/who-invented-the-microprocessor/">depends on definition</a>.</li>
 <li><strong>1970s to 1990s:</strong> Designers tackled <a href="https://spectrum.ieee.org/chip-hall-of-fame-mos-technology-6502-microprocessor">price</a>, <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">memory limits</a>, then <a href="https://www.lighterra.com/papers/modernmicroprocessors/">work per clock tick</a>.</li>
 <li><strong>After about 2003:</strong> <a href="https://spectrum.ieee.org/the-trouble-with-multicore">Heat slowed clock-speed growth</a>, so makers added cores (processing units). Only software <a href="https://spectrum.ieee.org/the-trouble-with-multicore">rewritten for parallel work</a> gained fully.</li>
 <li><strong>Next:</strong> Large dies (pieces of silicon) <a href="https://technav.ieee.org/topic/chiplets/">fail more often</a>, so makers began splitting chips into several.</li>
-<li><strong>As of December 2026:</strong> Server chips ship with <a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">up to 288 cores</a>. All four AMD and Intel products <a href="microprocessors-notes-1.html">listed</a> use several dies; Apple's M6 uses <a href="https://www.cultofmac.com/buying-guides/apple-m6-vs-m5-pro">one</a>.</li>
+<li><strong>As of December 2026:</strong> Server chips ship with <a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">up to 288 cores</a>. All four AMD and Intel products <a href="microprocessors-notes-1.html#microprocessors-notes-1-what-is-on-sale-now">listed</a> use several dies; Apple's M6 uses <a href="https://www.cultofmac.com/buying-guides/apple-m6-vs-m5-pro">one</a>.</li>
+</ul>
+<h3>How the microcontroller evolved</h3>
+<ul>
+<li><strong>One chip:</strong> A microcontroller puts processor, memory and input/output on <a href="https://www.computerhistory.org/revolution/digital-logic/12/284">one chip</a>, for <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">smaller jobs</a>.</li>
+<li><strong>First:</strong> Definitions differ. Texas Instruments (TI) announced a calculator chip in <a href="http://www.datamath.org/Chips/TMS0100.htm">September 1971</a> and the general-purpose TMS1000 in <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">1974</a>.</li>
+<li><strong>Program memory:</strong> Early programs were <a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">fixed in the factory</a>. Erasable <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">EPROM</a> and quickly rewritten <a href="https://www.cpushack.com/Historyofthe8051.html">flash memory</a> followed.</li>
+<li><strong>Long life:</strong> Intel's 8051 (<a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a>) survived because many makers sold <a href="https://www.cpushack.com/Historyofthe8051.html">mostly compatible versions</a>, by one history's account.</li>
+<li><strong>Shared cores:</strong> <a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">Licensed processor designs</a> such as Arm's Cortex-M3 (<a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">2004</a>) replaced makers' own in many families.</li>
+<li><strong>Latest:</strong> <a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">Security hardware</a>, <a href="https://www.eenewseurope.com/en/st-rolls-out-ai-microcontroller-family/">machine-learning blocks</a> and cores for <a href="https://www.gigadevice.com/about/news-and-event/news/gigadevice-unveils-the-gd32v-series-with-risc-v-core">RISC-V</a>, a <a href="https://riscv.org/about/">royalty-free</a> set of processor instructions.</li>
 </ul>
 </section>
 <p class="see"><a class="btn" href="microprocessors-lesson-1.html" aria-label="Open the visual lesson: How the microprocessor evolved">Open the visual lesson</a> <span><b>How the microprocessor evolved.</b> From 18,000 glass valves to a reported 203 billion transistors. Most steps removed one limit and sent the bill somewhere else, often to software.</span></p><p class="see"><a class="btn" href="microprocessors-lesson-2.html" aria-label="Open the visual lesson: How the microcontroller evolved">Open the visual lesson</a> <span><b>How the microcontroller evolved.</b> A microcontroller puts a processor, its memory and its input and output on one cheap chip. The story of the microprocessor is about speed. This one is about everything around the processor.</span></p>
@@ -25,19 +35,26 @@ and a 4 GHz version was
 <a href="https://www.computerworld.com/article/1711338/intel-reaches-pentium-4-speed-limit-at-3-8-ghz.html">dropped</a>.
 By March 2024, after 19 more years of work, desktop chips had reached
 <a href="https://www.pcworld.com/article/2264250/intel-launches-the-fastest-pc-processor-ever-at-6-2ghz.html">6.2 GHz</a>.</p>
-<p>That wall is one turn in a longer story. Again and again, engineers
+<p>The design had hit a wall, and that is one turn in a longer story. Again and again, engineers
 removed the limit that hurt most, and the cost turned up somewhere else, often in
-software. As I read the history, the bill was often left to the next generation. What follows traces that bill from
-the 1940s to the end of 2026. It leaves out many chips and several arguments, which are
-in the <a href="microprocessors-notes-1.html">detailed history</a>.</p>
+software. It seems the bill was often left to the next generation.</p>
+<p>Two kinds of chip share the story. A microprocessor is a processor on a chip, like the one
+in a PC. A microcontroller puts
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">a processor and its memory</a>
+on one chip, with inputs and outputs, for small jobs such as
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">running a toy or a microwave oven</a>.
+What follows traces the bill through both, from the 1940s to the end of 2026. It leaves out
+many chips and several arguments, which are in the detailed histories of the
+<a href="microprocessors-notes-1.html">microprocessor</a> and the
+<a href="microprocessors-notes-2.html">microcontroller</a>.</p>
 <h2 id="microprocessors-read-1-getting-it-all-onto-one-chip">Getting it all onto one chip</h2>
 <p>ENIAC, an early computer <a href="https://penntoday.upenn.edu/news/worlds-first-general-purpose-computer-turns-75">shown to the public in February 1946</a>,
 depended on
-<a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">about 18,000 valves</a>,
-the glass tubes that came before transistors. Every day or two,
+<a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">about 18,000 vacuum tubes</a>,
+the glass parts that came before transistors. Every day or two,
 <a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">one of them failed and had to be swapped</a>.
 Transistors, which are switches made of solid material, had
-<a href="https://www.computerhistory.org/siliconengine/transistorized-computers-emerge/">replaced valves in new computer designs by 1960</a>.
+<a href="https://www.computerhistory.org/siliconengine/transistorized-computers-emerge/">replaced tubes in new computer designs by 1960</a>.
 In that same year Fairchild had
 <a href="https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/">working integrated circuits</a>:
 several components made and wired together on a single piece of silicon.</p>
@@ -49,8 +66,8 @@ an insulated gate turns the current on and off. Bell Labs had the first working 
 <a href="https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/">gave up on it, partly because it was slow</a>.
 But by 1964 MOS circuits were
 <a href="https://spectrum.ieee.org/the-surprising-story-of-the-first-microprocessors">denser and cheaper to make</a>
-than those using the rival bipolar transistor. Making the gate from silicon instead of
-aluminium then helped with speed, by
+than those built with a rival type, the bipolar transistor. Making the gate from silicon instead of
+aluminum then helped with speed, by
 <a href="https://www.computerhistory.org/siliconengine/silicon-gate-technology-developed-for-ics/">a factor of three to five</a>,
 according to the Computer History Museum.</p>
 <p>Now somebody had to want the result. By Intel's account, a calculator company called
@@ -58,7 +75,7 @@ Busicom asked it for
 <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html">twelve custom chips for one printing model</a>.
 Intel offered
 <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html">four, one of them controlled by a program</a>.
-The company's reasoning was economic. If behaviour is built into the circuits,
+The company's reasoning was economic. If behavior is built into the circuits,
 <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html">every new product means paying for another chip design</a>.
 A general chip can be
 <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html">made in quantity, and software gives it its job</a>.
@@ -74,8 +91,46 @@ and the chip historian
 <a href="https://www.righto.com/2015/05/the-texas-instruments-tmx-1795-first.html">Ken Shirriff</a>
 agree. Whether it was first in every sense depends on
 <a href="https://www.computerhistory.org/blog/who-invented-the-microprocessor/">a definition that experts do not share</a>.</p>
+<h2 id="microprocessors-read-1-the-program-that-came-built-in">The program that came built in</h2>
+<p>Calculators stand at the start of the other story too. In
+<a href="http://www.datamath.org/Chips/TMS0100.htm">September 1971</a>, two months before the 4004 went on
+general sale, Texas Instruments (TI) announced a calculator chip that held its own program. A TI patent
+describes a memory with room for
+<a href="https://patents.google.com/patent/US4074351A/en">320 instructions</a>. The writer Steven
+Leibson gives the title of first microcontroller to
+<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">TI's calculator chips</a>.
+If the chip must be one sold for general use, the evidence points to TI's TMS1000,
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">announced in 1974</a>.
+Shirriff <a href="https://www.righto.com/2020/11/reverse-engineering-ram-storage-in.html">puts that one first</a>,
+counting single-chip computers on commercial sale. Once again the answer depends on the
+definition.</p>
+<p>The TMS1000 was cheap:
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">$2</a>
+apiece in large orders, although Leibson gives
+<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">$2 or $3</a>. A toy and a burglar alarm might
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">each hold one</a>,
+but the two chips would differ. The program sat in ROM, memory that can be read but not
+changed, and it was
+<a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">written into the silicon at the factory</a>.
+Every new use therefore
+<a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">called for its own version</a>.</p>
+<p>The argument for the 4004 had been that software would spare each new product the price of
+another chip design. The TMS1000 shows a cost that remained: its software was part of the
+silicon, so a new use still meant a new version from the factory.</p>
+<figure class="small"><img src="media/02-lesson-mask.svg" alt="Two chips of the same shape lie side by side, one marked toy and one marked alarm. Each carries a different pattern of squares, which stands for its program." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at the two patterns: the chips have the same shape, but each has its own program fixed inside. The patterns are invented. Sources: <a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">TI's manual of 1975, on a version for each use</a>, <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">Computer History Museum, on toys and alarms</a>.</figcaption></figure>
+<p>Intel's MCS-48 family, introduced in
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">1976</a>,
+offered a choice: it came
+<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">with either of two program memories</a>.
+The 8048 was written in the factory. The 8748 used EPROM, a memory that the customer could
+<a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/eprom.html">clear with ultraviolet light and fill again</a>.
+Now <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">a prototype or a small batch</a>
+could skip the factory step. The freedom had a price, because the light needed a way in:
+<a href="https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/">an expensive window</a>,
+<a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/eprom.html">made of quartz</a>.</p>
 <h2 id="microprocessors-read-1-too-few-pins-too-few-addresses">Too few pins, too few addresses</h2>
-<p>Putting a processor on one chip moved the trouble to the edge of the chip. Intel's 8008
+<p>Back to the microprocessor, which had met a limit of its own. Putting a processor on one
+chip moved the trouble to the edge of the chip. Intel's 8008
 had to pass
 <a href="https://www.righto.com/2016/12/die-photos-and-analysis-of_24.html">14 bits of address and 8 of data through 18 pins</a>.
 Signals had to take turns, and Federico Faggin, who had worked on the 4004, counted
@@ -92,13 +147,12 @@ It went into the
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-mos-technology-6502-microprocessor">Apple II and the Commodore PET</a>.
 A rival, the Z80, had a different attraction: it could
 <a href="https://spectrum.ieee.org/chip-hall-of-fame-zilog-z80-microprocessor">run programs already written for the 8080</a>.
-My guess is that these two chips spread computing for those two separate reasons, a low
+A guess: these two chips spread computing for those two separate reasons, a low
 price and a ready supply of software. The second reason will come back.</p>
 <p>What none of this fixed was the ceiling of 64 KB.</p>
-<h2 id="microprocessors-read-1-the-stand-in-that-stayed">The stand-in that stayed</h2>
 <p>Intel's intended flagship was a processor called the iAPX 432. While that was
 <a href="https://www.righto.com/2020/06/a-look-at-die-of-8086-processor.html">still being developed</a>,
-the company brought out something simpler, the 8086, in
+the company brought out a simpler stand-in, the 8086, in
 <a href="https://www.righto.com/2020/06/a-look-at-die-of-8086-processor.html">June 1978</a>.
 It could reach
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">1 MB</a>, but only by looking at
@@ -106,19 +160,24 @@ memory through
 <a href="https://hackaday.com/2026/07/06/he-comes-to-bury-segmented-memory-not-to-praise-it/">windows of 64 KB, called segments</a>.
 This was kind to existing 8080 programmers, whose code was
 <a href="https://hackaday.com/2026/07/06/he-comes-to-bury-segmented-memory-not-to-praise-it/">already built around 16-bit addresses</a>.
-It was probably less kind to anyone whose data did not fit in one window, because their
-program then had to juggle several. The hardware limit had become a software chore.</p>
-<p>IBM chose a close relative, the 8088, for its PC. The team
-<a href="https://ardent-tool.com/5150/PC_origins.html">wanted more address space</a> than the
-older 8-bit chips gave, and the 8088's narrower connection to memory
+It seems to have been less kind to anyone whose data did not fit in one window, because their
+program then had to juggle several. If so, the hardware limit had become a
+software chore.</p>
+<figure class="small"><img src="media/01-history-win.svg" alt="A long bar stands for 1 MB of memory, and a frame marked 64 KB covers a small part of it." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at the frame: the 8086 reached its memory only through windows like this one. A true 64 KB would be a sixteenth of the bar, so the frame is drawn too wide. Sources: <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">Intel, on the 1 MB</a>, <a href="https://hackaday.com/2026/07/06/he-comes-to-bury-segmented-memory-not-to-praise-it/">Hackaday, on the windows</a>.</figcaption></figure>
+<p>IBM chose a close relative, the 8088, for its PC. By the account of the IBM
+engineer David Bradley, the team
+<a href="https://ardent-tool.com/5150/PC_origins.html">wanted more address space</a> than the older chips
+gave. Those were 8-bit chips, which work on eight bits of data at a time. The 8088's narrower
+connection to memory
 <a href="https://ardent-tool.com/5150/PC_origins.html">made the surrounding parts cheaper</a>.
-The writer Steven Leibson argued in 2022 that
+Leibson argued in 2022 that
 <a href="https://eejournal.com/article/how-the-intel-8088-got-its-bus">price mattered more than anything else</a>.
 The PC was shown in
 <a href="https://spectrum.ieee.org/how-the-ibm-pc-won-then-lost-the-personal-computer-market">August 1981</a>,
 and because IBM
 <a href="https://spectrum.ieee.org/how-the-ibm-pc-won-then-lost-the-personal-computer-market">held no exclusive rights to the processor or the operating system</a>,
-competitors could build compatible machines.</p>
+competitors could build compatible machines. The PC had a microcontroller as well: an
+<a href="https://archive.org/stream/IBMPCIBM5150TechnicalReference6322507APR84/IBM%20PC%20IBM_5150_Technical_Reference_6322507_APR84_djvu.txt">8048 scanned its keyboard</a>.</p>
 <p>The stand-in's design still had to grow. For several programs to share a computer safely,
 its hardware has to stop each from touching another's memory. In
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">1982</a> the 80286 brought
@@ -132,110 +191,6 @@ Shirriff argues that this chip
 <a href="https://www.righto.com/2023/10/intel-386-die-versions.html">settled the family's place in the industry</a>.
 The family is known as x86. That is the name of its instruction set, the list of
 commands and rules that software relies on.</p>
-<figure>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#1F2933">
-  <title id="title">Transistors kept climbing; clock speed nearly levelled off after 2004</title>
-  <desc id="desc">Two charts, one above the other, share a time axis from 1970 to 2030. Both vertical scales are logarithmic. The upper chart shows transistors per processor: 4004, 2,300 in 1971; 8086, 29,000 in 1978; 386 DX, 275,000 in 1985; Pentium, 3.1 million in 1993; Pentium 4, 42 million in 2000; and, as a separate diamond, the AMD EPYC 9006 server family, up to 203 billion in 2026, a press figure for several dies together. The lower chart shows clock speed: 4004, a bar from 108 to 740 kHz because sources differ; 8086, 5 MHz; 386 DX, 12.5 or 16 MHz, drawn at 16; Pentium, up to 66 MHz; Pentium 4, 1.5 GHz in 2000 and 3.8 GHz in 2004; a desktop chip, 6.2 GHz in 2024; and, as a separate diamond, the EPYC server family, up to 5.3 GHz boost in 2026. A dashed line marks about 2003, when heat became the limit.</desc>
-
-  <rect x="0" y="0" width="1600" height="1200" fill="#FAFAF7"/>
-
-  <text x="50" y="58" font-size="36" font-weight="bold">Transistors kept climbing; clock speed nearly levelled off after 2004</text>
-  <text x="50" y="98" font-size="26">Transistors per processor, and clock speed in hertz (cycles per second), by date</text>
-  <text x="50" y="132">Both vertical scales are logarithmic: equal steps up multiply the value by equal amounts.</text>
-
-  <!-- Gridlines -->
-  <g stroke="#D5D9DE" stroke-width="2">
-    <line x1="170" y1="210" x2="1550" y2="210"/>
-    <line x1="170" y1="330" x2="1550" y2="330"/>
-    <line x1="170" y1="450" x2="1550" y2="450"/>
-    <line x1="170" y1="730" x2="1550" y2="730"/>
-    <line x1="170" y1="870" x2="1550" y2="870"/>
-  </g>
-
-  <!-- Time axes: base line of each panel, with a tick every ten years -->
-  <g stroke="#5B6672" stroke-width="2" fill="none">
-    <path d="M170 570H1550M170 570v8M400 570v8M630 570v8M860 570v8M1090 570v8M1320 570v8M1550 570v8"/>
-    <path d="M170 1010H1550M170 1010v8M400 1010v8M630 1010v8M860 1010v8M1090 1010v8M1320 1010v8M1550 1010v8"/>
-  </g>
-
-  <!-- Vertical scale labels -->
-  <g text-anchor="end">
-    <text x="156" y="218">1 trillion</text>
-    <text x="156" y="338">1 billion</text>
-    <text x="156" y="458">1 million</text>
-    <text x="156" y="578">1 thousand</text>
-    <text x="156" y="738">1 GHz</text>
-    <text x="156" y="878">10 MHz</text>
-    <text x="156" y="1018">100 kHz</text>
-  </g>
-
-  <!-- Year labels -->
-  <g text-anchor="middle">
-    <text x="170" y="1046">1970</text>
-    <text x="400" y="1046">1980</text>
-    <text x="630" y="1046">1990</text>
-    <text x="860" y="1046">2000</text>
-    <text x="1090" y="1046">2010</text>
-    <text x="1320" y="1046">2020</text>
-    <text x="1550" y="1046">2030</text>
-  </g>
-
-  <!-- Upper panel: transistors -->
-  <text x="170" y="186" font-size="28" font-weight="bold" fill="#0B4F8A">Transistors per processor</text>
-  <polyline points="212.2,555.5 363.6,511.5 532.3,472.4 702.8,430.3 879.2,385.1" fill="none" stroke="#0B4F8A" stroke-width="3"/>
-  <g fill="#0B4F8A">
-    <circle cx="212.2" cy="555.5" r="8"/>
-    <circle cx="363.6" cy="511.5" r="8"/>
-    <circle cx="532.3" cy="472.4" r="8"/>
-    <circle cx="702.8" cy="430.3" r="8"/>
-    <circle cx="879.2" cy="385.1" r="8"/>
-    <path d="M1477.2 226.7L1488.2 237.7L1477.2 248.7L1466.2 237.7Z"/>
-  </g>
-  <text x="180" y="506">4004: 2,300</text>
-  <text x="378" y="538">8086: 29,000</text>
-  <text x="546" y="500">386 DX: 275,000</text>
-  <text x="689" y="420" text-anchor="end">Pentium: 3.1 million</text>
-  <text x="893" y="412">Pentium 4: 42 million</text>
-  <text x="1455" y="236" text-anchor="end">AMD EPYC 9006 server family:</text>
-  <text x="1455" y="266" text-anchor="end">up to 203 billion</text>
-
-  <!-- Lower panel: clock speed -->
-  <text x="170" y="636" font-size="28" font-weight="bold" fill="#9A3412">Clock speed</text>
-  <line x1="929" y1="660" x2="929" y2="1010" stroke="#5B6672" stroke-width="2" stroke-dasharray="6 6"/>
-  <polyline points="363.6,891.1 532.3,855.7 702.8,812.6 879.2,717.7 971.2,689.4 1415.8,674.5" fill="none" stroke="#9A3412" stroke-width="3"/>
-  <!-- 4004: a range from 108 to 740 kHz, with a tick at 400 kHz -->
-  <path d="M212.2 949.2V1007.7M202.2 949.2h20M202.2 967.9h20M202.2 1007.7h20" fill="none" stroke="#9A3412" stroke-width="4"/>
-  <g fill="#9A3412">
-    <circle cx="363.6" cy="891.1" r="8"/>
-    <circle cx="532.3" cy="855.7" r="8"/>
-    <circle cx="702.8" cy="812.6" r="8"/>
-    <circle cx="879.2" cy="717.7" r="8"/>
-    <circle cx="971.2" cy="689.4" r="8"/>
-    <circle cx="1415.8" cy="674.5" r="8"/>
-    <path d="M1477.2 668.3L1488.2 679.3L1477.2 690.3L1466.2 679.3Z"/>
-  </g>
-  <text x="236" y="960">4004: 108, 400 or 740 kHz</text>
-  <text x="236" y="990">(sources differ)</text>
-  <text x="378" y="918">8086: 5 MHz</text>
-  <text x="546" y="900">386 DX: 12.5 or 16 MHz</text>
-  <text x="717" y="842">Pentium: 66 MHz</text>
-  <text x="865" y="708" text-anchor="end">Pentium 4: 1.5 GHz</text>
-  <text x="985" y="716">Pentium 4: 3.8 GHz</text>
-  <text x="1424" y="650" text-anchor="end">Desktop chip, 2024: 6.2 GHz</text>
-  <text x="1550" y="716" text-anchor="end">EPYC server: 5.3 GHz</text>
-
-  <g fill="#4A5560">
-    <text x="945" y="770">From about 2003, heat was the limit:</text>
-    <text x="945" y="802">faster clocks meant more power</text>
-    <text x="945" y="834">than a package could shed</text>
-  </g>
-
-  <!-- Notes -->
-  <text x="50" y="1092">Diamonds: a 2026 server family of several dies. 203 billion is a press figure; 5.3 GHz is a boost clock.</text>
-  <text x="50" y="1124">Pentium: up to 66 MHz. 386 DX: drawn at 16 MHz. Pentium 4 in 2000: also 1.4 GHz.</text>
-  <text x="50" y="1166" fill="#4A5560">Data: section 1 of these notes; sources there</text>
-</svg>
-<figcaption>Transistor counts kept rising. Clock speed nearly levelled off after 2004. The sources of its figures are in the <a href="microprocessors-notes-1.html">full notes</a>.</figcaption></figure>
 <h2 id="microprocessors-read-1-doing-more-with-every-tick">Doing more with every tick</h2>
 <p>The next cost was waiting. In
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">1989</a> the 486 took in two things
@@ -263,8 +218,8 @@ complex instructions make
 <a href="https://www.lighterra.com/papers/modernmicroprocessors/">begins one instruction while others are still in progress</a>,
 much like an assembly line. Superscalar chips
 <a href="https://www.lighterra.com/papers/modernmicroprocessors/">start more than one together</a>.
-To keep the line full, the processor guesses which way each branch in the program will
-go, and starts on the instructions along that path. This is speculative execution: work
+At a branch, a program can go on in one of two ways. To keep the line full, the processor
+guesses which, and starts on the instructions along that path. This is speculative execution: work
 done before anyone knows whether it is needed. After
 <a href="https://www.lighterra.com/papers/modernmicroprocessors/">a wrong guess</a>, the work is
 thrown away.</p>
@@ -274,7 +229,7 @@ out of order, letting later ones pass one that was stuck. And it had an answer t
 <a href="https://www.raspberrypi.com/news/90s-retro-tech-intel-pentium-pro-custom-pc-230/">turned x86 instructions into simpler internal steps</a>
 and scheduled those. Old programs kept working on the new engine, although
 <a href="https://halfhill.com/byte/1995-9_p6-weakness.html">older 16-bit code ran poorly on it</a>. All that guessing left a debt, though, and it would take until 2018 to surface.</p>
-<p>The value of old software showed again when memory ran short. An address of 32 bits
+<p>Old software came up again when memory ran short. An address of 32 bits
 reaches only
 <a href="https://www.computerworld.com/article/1704794/64-bit-cpus.html">4 GB</a>, too little for
 large servers. Itanium, a new 64-bit design whose first systems
@@ -284,17 +239,64 @@ slowly, and in 2004 Computerworld blamed
 AMD stretched x86 to 64 bits in
 <a href="https://www.computerworld.com/article/1704794/64-bit-cpus.html">2003</a> and
 <a href="https://www.computerworld.com/article/1727179/amd-s-opteron-debuts.html">left existing 32-bit programs working</a>. Intel
-<a href="https://www.infoworld.com/article/2295244/intel-unwraps-nocona.html">adopted a similar approach a year later</a>. My guess is that
+<a href="https://www.infoworld.com/article/2295244/intel-unwraps-nocona.html">adopted a similar approach a year later</a>. A guess:
 compatibility decided the matter.</p>
+<h2 id="microprocessors-read-1-who-may-change-the-program-and-when">Who may change the program, and when</h2>
+<p>Through those same years the microcontroller had a question of its own: who may change the
+program, and when? A guess, from the steps below: each one brought the last word on the
+program nearer to the user.</p>
+<p>One way to save money was to leave out the window. One-time programmable chips
+<a href="https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/">cost less without it</a>,
+but the customer had a single try at writing the program. Another kind of memory, EEPROM,
+could be erased
+<a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">without ultraviolet light</a>.
+Microchip used it in the PIC16C84 of
+<a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">1993</a>,
+whose lead designer, Rod Drake, said that users could now
+<a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">&quot;change their code on the fly&quot;</a>.
+By IEEE Spectrum's figures it sold for under $5,
+<a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">about a quarter of what rivals cost</a>.</p>
+<p>Flash memory is rewritable too, and
+<a href="https://www.cpushack.com/Historyofthe8051.html">quick to change</a>. Jan Waclawek, who wrote a
+history of Intel's 8051 microcontroller, says that Atmel
+<a href="https://www.cpushack.com/Historyofthe8051.html">put flash on an 8051</a> in the 1990s, and
+that this <a href="https://www.cpushack.com/Historyofthe8051.html">brought hobbyists to the chip</a>.
+At first the convenience cost extra. Flash parts were
+<a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">priced above the write-once kind</a>
+<a href="https://design-reuse.com/news/472/microchip-develops-flash-technology-cut-cost-re-programmable-mcus.html">until about 2001</a>.
+In November of that year Electronic Design reported that Microchip's could be
+<a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">up to 15% cheaper</a>
+instead.</p>
+<p>A program that can be rewritten need not be finished on the day of sale. In 2018 the
+consultant Jacob Beningo argued that nearly every product with such a chip inside
+<a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">needed a way to take updates</a>
+once in use. That brings a bill of its own. The chip has to hold a second program, the
+bootloader, whose task is to
+<a href="https://community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller">put the new one into flash</a>.
+A team that writes its own, Beningo warns, faces
+<a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">no small piece of work</a>.
+A guess: there is a hidden charge as well. A route by which the maker can replace the program
+may serve an attacker too.</p>
+<figure class="small"><img src="media/02-lesson-bootloader.svg" alt="A box marked new program stands outside a chip. An arrow leads from it to a small block on the chip marked bootloader, and a second arrow leads down to a larger block marked application, in flash." width="330" height="190" data-size="small" loading="lazy"><figcaption>Follow the arrows: the new program goes to the bootloader, a second program on the chip, which puts it into flash. Sources: <a href="https://community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller">STMicroelectronics, on the bootloader's task</a>, <a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">Jacob Beningo, on updates</a>.</figcaption></figure>
+<p>The tools came within reach as well. Massimo Banzi, a teacher at an Italian design
+institute, had been working with a board called the BASIC Stamp, which cost
+<a href="https://spectrum.ieee.org/the-making-of-arduino">around $100</a> with basic parts. In
+<a href="https://spectrum.ieee.org/the-making-of-arduino">2005</a> came its replacement, a microcontroller
+board named Arduino. The price its makers aimed for was
+<a href="https://spectrum.ieee.org/the-making-of-arduino">$30</a>. In June 2010 TI priced a kit of
+its own, the LaunchPad, at <a href="https://www.eejournal.com/article/20100623-07/">$4.30</a>. A guess: what
+changed for good is who can begin. Tools that used to take a company's money were now
+something a student could afford.</p>
 <h2 id="microprocessors-read-1-the-heat-bill">The heat bill</h2>
-<p>Then came the wall. Until about 2003, each new manufacturing process had usually let
-chips run at a lower voltage. After that,
+<p>Then the microprocessor met the wall that opened this story. Until about 2003, each new
+manufacturing process had usually let chips run at a lower voltage. After that,
 <a href="https://spectrum.ieee.org/the-trouble-with-multicore">voltage no longer fell the way it had</a>, and a faster clock
 now meant more heat than a chip's package could get rid of. In May 2004 Intel
-<a href="https://www.nbcnews.com/id/wbna4923373">cancelled the next Pentium 4</a> and
+<a href="https://www.nbcnews.com/id/wbna4923373">canceled the next Pentium 4</a> and
 <a href="https://www.nbcnews.com/id/wbna4923373">hurried its dual-core chips along</a>. A core is one
 complete instruction-running unit, and a chip can hold several. IBM had
 <a href="https://www.ibm.com/history/power">put two on a chip in 2001</a>.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/01-transistors-and-clock.svg" alt="Transistors kept climbing; clock speed nearly leveled off after 2004" width="1600" height="1200" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Transistor counts kept rising. Clock speed nearly leveled off after 2004. The sources of the figures are in the <a href="microprocessors-notes-1.html">full notes</a>.</figcaption></figure>
 <p>This time the bill went straight to programmers. Before, old programs simply got
 faster on new machines. Now the full gain went
 <a href="https://spectrum.ieee.org/the-trouble-with-multicore">only to software rewritten to work in parallel</a>,
@@ -309,25 +311,95 @@ paired large cores with small ones
 so that light jobs could move to the thrifty core. Again software picked up part of the
 cost, since an operating system
 <a href="https://docs.kernel.org/7.3/scheduler/sched-capacity.html">has to know that its cores are no longer alike</a>.</p>
+<p>For a microcontroller, the limit could be a battery. In August 2004, three months after Intel's
+cancellation, TI was promoting a chip that drew
+<a href="https://phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">0.8 µA at best while it waited, with a clock still running</a>.
+One µA is a millionth of an amp. Atmel quoted
+<a href="https://www.presseportal.ch/fr/pm/100005958/100515873">0.65 µA at best, clock included</a>, in 2006, for products
+such as keyless entry, which
+<a href="https://www.presseportal.ch/fr/pm/100005958/100515873">are asleep most of the time and need a battery to last for years</a>.
+A guess: what these chips share is the habit of waking fast, doing a little work and going back
+to sleep. The figures are the makers' own, and their tests may differ. In
+<a href="https://eembc.org/press/pressrelease/140304.htm">March 2014</a> the benchmark group EEMBC released
+one agreed test, which its president called a tool for getting
+<a href="https://design-reuse.com/news/34078/eembc-benchmark-ultra-low-power-microcontroller.html">&quot;to the truth of the manufacturer's claims&quot;</a>.</p>
+<h2 id="microprocessors-read-1-one-design-many-makers">One design, many makers</h2>
+<p>Somebody also has to design the processor inside each chip. The microcontroller's history
+shows two ways of sharing that work.</p>
+<p>The first began as one company's product. The 8051, which followed the 8048, came out in
+<a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a>,
+and Intel let others make it. One of them was Atmel, whose yearly report for 1998 describes a
+chip of this family as
+<a href="https://sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">&quot;licensed from Intel&quot;</a>.
+The other makers' versions
+<a href="https://www.cpushack.com/Historyofthe8051.html">mostly stayed compatible</a>, and in Waclawek's view
+the choice of makers and that compatibility together
+<a href="https://www.cpushack.com/Historyofthe8051.html">kept the chip alive</a>. Leibson cites a flyer
+by Keil, a tools firm. Collected in 2006, it named
+<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">over 60 suppliers and more than 1,000 variants</a>.
+A guess: a ready supply of software was at work again. With code and tools that suited many
+makers' chips, the design could outlive any single part.</p>
+<p>The wider market was split. In an article of 2009 the firm Embedded Labs gave the numbers for 2007:
+<a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">more than 40 vendors and over 50 architectures</a>.
+An architecture here is a processor's basic design, as its programs see it. A guess: each one
+needed its own tools and its own trained engineers, which tied a customer's code and skills to
+one vendor.</p>
+<p>The second way was to buy the processor design in. Arm offered its cores to many firms. By its
+own account, a customer paid
+<a href="https://newsroom.arm.com/blog/arm-official-history">a fee for the license, then more as its chips were made</a>.
+In <a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">October 2004</a>
+Arm announced the Cortex-M3, a core meant for this kind of chip. Luminary Micro announced
+microcontrollers built on it in March 2006, at prices from
+<a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">$1</a>.
+By March 2009, says the article from Embedded Labs, the core had
+<a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">28 licensees, six of them among the world's ten largest chip companies</a>.</p>
+<p>What did sharing cost? A guess, from the facts that follow: three things. The first was a
+selling point. With the same processor as their rivals, makers were left to compete
+<a href="https://design-reuse.com/articles/36581/basics-of-the-cortex-mcu-software-interface-standard.html">on the blocks around it</a>,
+as Trevor Martin of the tools firm Hitex saw it in 2015. The second is easy movement between
+makers. A timer or a connection port can still differ from one to another, and Arm's shared software layer
+<a href="https://arm-software.github.io/CMSIS_6/latest/General/index.html">does not define those blocks</a>, so it
+seems that the code driving them still has to be rewritten when a customer changes vendor. The third is independence. In August 2023
+five chip companies, NXP and Infineon among them, said they would
+<a href="https://www.nordicsemi.com/News/2023/08/Leading-Semiconductor-Industry-Players-Join-Forces-to-Accelerate-RISC-V">invest in a joint company</a>
+for RISC-V, an instruction set that is
+<a href="https://riscv.org/about/">free of royalties</a>. Network World called all five
+<a href="https://www.networkworld.com/article/3704230/chip-makers-team-up-to-take-on-arm-with-risc-v.html">dependent on Arm</a>
+and reported that many saw the motive there.</p>
+<figure class="small"><img src="media/02-lesson-shared-core.svg" alt="Three chips, marked maker A, maker B and maker C, each hold the same block marked core. The block below it differs: radio, USB and CAN." width="330" height="190" data-size="small" loading="lazy"><figcaption>Look at what changes from chip to chip: the core stays the same, and the block below it does not. The makers are invented, and CAN is a network used in cars. Sources: <a href="https://design-reuse.com/articles/36581/basics-of-the-cortex-mcu-software-interface-standard.html">Trevor Martin, on competing around a shared core</a>, <a href="https://www.nxp.com/products/P80C592FFA">NXP, on CAN in cars</a>.</figcaption></figure>
 <h2 id="microprocessors-read-1-one-chip-becomes-several">One chip becomes several</h2>
 <p>The next bill was for the silicon itself. A die, one cut piece of silicon, is
 <a href="https://technav.ieee.org/topic/chiplets/">more likely to be faulty when it is large</a>.
 One way out is the chiplet:
 <a href="https://technav.ieee.org/topic/chiplets/">a die made to share a package with others</a>.
-AMD's first Epyc server processor, in June 2017, used
+AMD's first Epyc server processor, in
+<a href="https://ir.amd.com/news-events/press-releases/detail/773/amd-epyc-datacenter-processor-launches-with-record-setting-performance-optimized-platforms-and-global-server-ecosystem-support">June 2017</a>, used
 <a href="https://hexus.net/tech/news/cpu/107080-amd-epyc-7000-series-cpus-released-take-fight-intel-xeons/?page=2">four dies</a>. AMD estimated that this cost
 <a href="https://www.pcgameshardware.de/AMD-Zen-Architektur-261795/News/Ryzen-Threadripper-Epyc-Multi-Die-Kosten-1250731/">41% less than a single 32-core die</a>.
 It was not free. By the company's own estimate, the four took
 <a href="https://www.pcgameshardware.de/AMD-Zen-Architektur-261795/News/Ryzen-Threadripper-Epyc-Multi-Die-Kosten-1250731/">852 mm² of silicon, where one would have needed about 777 mm²</a>,
 because of the links between them and the parts repeated on each.</p>
+<p>Microcontrollers had been moving the other way, taking more functions on board. Philips's
+P8xC592, with a data sheet of <a href="https://www.nxp.com/products/P80C592FFA">1996</a>, made
+<a href="https://www.nxp.com/products/P80C592FFA">one chip out of two</a>: an 8051-type microcontroller and a
+controller for CAN, a network that Bosch had started because
+<a href="https://www.can-cia.org/can-knowledge/history-of-can-technology">no existing one gave cars what they needed</a>.
+A chip that the firm Chipcon announced in
+<a href="https://us.design-reuse.com/news/11336/chipcon-true-system-chip-soc-zigbee-solution.html">September 2005</a>
+put <a href="https://www.ti.com/product/CC2430">a radio</a> beside
+<a href="https://www.ti.com/product/CC2430">an 8051 core</a>. A guess: the bill for this comes as lost
+choice. Each extra block helps some buyers and is wasted space for the rest, which may be why
+the 8051 came in so many variants.</p>
 <p>Silicon can also go into accelerators, blocks built for one kind of work.
 Apple's A11 phone chip of September 2017 had what the company calls
 <a href="https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/">a &quot;neural engine&quot;</a>
-for machine learning. Here, my guess is, the cost is space that sits idle until somebody
-writes software for it.</p>
+for machine learning. Here, it seems, the cost is space that sits idle until somebody
+writes software for it. By March 2026 the idea had reached cheap microcontrollers. TI says that its
+MSPM0G5187 has a block of this kind, is in production and costs
+<a href="https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device">under $1 each, bought by the thousand</a>.</p>
 <h2 id="microprocessors-read-1-an-old-debt-falls-due">An old debt falls due</h2>
 <p>On
-<a href="https://projectzero.google/2018/01/reading-privileged-memory-with-side.html">3 January 2018</a>
+<a href="https://projectzero.google/2018/01/reading-privileged-memory-with-side.html">January 3, 2018</a>,
 Google researchers showed that work thrown away after a wrong guess
 <a href="https://projectzero.google/2018/01/reading-privileged-memory-with-side.html">can still be traced in the cache</a>.
 One attack, Meltdown, allowed a program to
@@ -345,6 +417,25 @@ In March 2018 Intel said it was
 yet one variant of Spectre was
 <a href="https://www.macrumors.com/2018/03/15/intel-8th-gen-processors-spectre-meltdown-fix">left for software to handle</a>.
 The bill had moved once more.</p>
+<p>Microcontrollers face a security bill too. In
+<a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">June 2018</a>
+Microchip announced the SAM L11. By the company's account, its hardware
+<a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">keeps certified code apart from the application</a>,
+and it has
+<a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">protected storage for keys</a>.
+Now the law adds to that bill. In the European Union, the reporting duties of the Cyber
+Resilience Act started on
+<a href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">September 11, 2026</a>,
+and all of it applies from
+<a href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">December 11, 2027</a>.
+A maker that sells a device will then also have to
+<a href="https://techcrunch.com/2024/12/10/eu-cybersecurity-rules-for-smart-devices-enter-into-force">give security support, such as updates that repair the holes found in it</a>.</p>
+<p>Compare that with 1974. The TMS1000's program was
+<a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">final when the chip left the factory</a>.
+Once the whole act applies, a maker selling in the European Union will have to go on
+<a href="https://techcrunch.com/2024/12/10/eu-cybersecurity-rules-for-smart-devices-enter-into-force">working on a device's program after the sale</a>,
+at least when security holes are found. There, changing the program will be a duty as well
+as a freedom.</p>
 <h2 id="microprocessors-read-1-where-things-stand">Where things stand</h2>
 <p>As of December 2026, the processor that took such effort to fit on one chip is often
 several chips again. AMD's EPYC 9006 server family, which AMD says
@@ -358,17 +449,40 @@ and the example the company has shown uses
 Intel's Xeon 6+ goes
 <a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">up to 288 cores</a>,
 built from
-<a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">12 compute dies, three base dies and two for input and output</a>,
+<a href="https://www.servethehome.com/intel-xeon-6-clearwater-forest-is-out/">12 dies for computing and five others</a>,
 17 in all.
 Not every design has gone that way: Apple's M6 laptop processor is
 <a href="https://www.cultofmac.com/buying-guides/apple-m6-vs-m5-pro">a single chip</a>.</p>
+<p>Microcontrollers now cover a wide range. STMicroelectronics' STM32N6, whose volume supply
+began in
+<a href="https://www.eenewseurope.com/en/st-rolls-out-ai-microcontroller-family/">December 2024</a>, runs by
+the maker's figures at
+<a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">800 MHz</a>,
+or 800 million ticks a second, and has
+<a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">4.2 MB of working memory, but no flash on the chip</a>.
+A guess: with its program memory outside again, it strains the old definition. At the small
+end, new 8-bit chips still appear. Microchip quotes a family announced in April 2026 at
+<a href="https://www.electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrated-designs/">prices from $0.32 in volume</a>.
+A guess: price alone does not explain why such chips last, since a 32-bit chip described below
+was reported at an even lower price. Old designs, tested code and familiar
+tools probably matter more.</p>
 <p>Set the ends of the story side by side. The 4004 had
 <a href="https://www.intel.com/pressroom/kits/quickreffam.htm">2,300 transistors</a>. AMD's new family
 has <a href="https://wccftech.com/amd-epyc-venice-cpus-256-zen-6-cores-203b-transistors-over-5-ghz-stomp-nvidia-vera/">up to 203 billion</a>,
-by a press figure, spread over several dies. My reading is that transistors kept coming
+by a press figure, spread over several dies. A guess: transistors kept coming
 after the easy gains in clock speed had gone. Extra cores, special-purpose blocks and
 memory placed closer to the processor took over from the clock, and the first two seem to
 ask more of software than a faster clock did.</p>
+<p>The microcontroller's two ends show something else. The CH32V003, a
+<a href="https://github.com/openwch/ch32v003">32-bit</a> chip from a maker called WCH, was
+reported in October 2022 at
+<a href="https://riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16kb-flash-in-sop8-to-qfn20-packages-jean-luc-aufranc">under 10 cents in quantity</a>.
+By the makers' own figures, its program memory is
+<a href="https://github.com/openwch/ch32v003">16 KB</a>, where the TMS1000 had
+<a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">1 KB</a>.
+That is 16 times as much for less than a twentieth of the price, before allowing for inflation.
+A guess: the microprocessor spent its gains mostly on speed, while the microcontroller also spent
+them on becoming cheap enough to go anywhere.</p>
 <p>So here is something to think about. If each fix sends the bill somewhere else, and so
 much of it has already gone to software, who is best placed to pay the next one?</p>
 
