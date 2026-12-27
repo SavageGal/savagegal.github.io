@@ -7,16 +7,16 @@ G.FLEET={
  ai:{name:'AI and its evolution',bay:'ARTIFICIAL INTELLIGENCE',job:'ai',at:[7.5,-1.3],turn:-.3,size:[2.75,5.3],top:1.32,voice:[92,700,760]},
  memory:{name:'Memory',bay:'MEMORY',job:'memory',at:[8.1,2.5],turn:-.6,size:[1.5,3.0],top:1.22,voice:[31,130,260]}};
 // ---- the wing: things that never move, merged into the room
-G.wing=(P,{D,E})=>{const{M,box,cyl,sph,tor,glow,cv,tex,std}=G,z=-D;
+G.wing=async(P,{D,E})=>{const{M,box,cyl,sph,tor,glow,cv,tex,std}=G,z=-D;
   // racks of computers, for the work on AI
-  const led=['#8fe01f','#35d6ff','#ff4f93'].map(c=>glow(c,2.6));for(let k=0;k<3;k++){const x=8.75+k*.68;P(box(.64,2.1,.8,.015),M.black,x,1.05,z+.46);for(let i=0;i<13;i++){const y=.2+i*.145;P(box(.55,.118,.02,.006),i%4===3?M.steel:M.dark,x,y,z+.865);for(let j=0;j<9;j++)P(box(.034,.05,.006,.003),M.black,x-.2+j*.045,y,z+.877);for(let j=0;j<3;j++)if((i*3+j+k)%4)P(box(.012,.012,.006,0),led[(i+j*2+k)%3],x+.2+j*.022,y+.02,z+.878)}
+  const led=['#8fe01f','#35d6ff','#ff4f93'].map(c=>glow(c,2.6));for(let k=0;k<3;k++){await rest();const x=8.75+k*.68;P(box(.64,2.1,.8,.015),M.black,x,1.05,z+.46);for(let i=0;i<13;i++){const y=.2+i*.145;P(box(.55,.118,.02,.006),i%4===3?M.steel:M.dark,x,y,z+.865);for(let j=0;j<9;j++)P(box(.034,.05,.006,.003),M.black,x-.2+j*.045,y,z+.877);for(let j=0;j<3;j++)if((i*3+j+k)%4)P(box(.012,.012,.006,0),led[(i+j*2+k)%3],x+.2+j*.022,y+.02,z+.878)}
     P(G.tube([[x-.2,2.1,z+.3],[x-.18,2.5,z+.2],[x+.05,2.62,z+.12],[x+.4,2.66,z+.1]],.02,20),[M.orange,M.main,M.cyan][k])}
-  // a shelf of helmets over a steel cabinet
+  await rest();// a shelf of helmets over a steel cabinet
   P(box(1.9,.86,.55,.015),M.dark,7.25,.45,z+.32);for(let i=0;i<3;i++){P(box(.6,.7,.02,.008),M.main,6.63+i*.62,.46,z+.605);P(box(.03,.2,.03,.008),M.chrome,6.87+i*.62,.5,z+.63)}P(box(1.96,.04,.6,.008),M.wood,7.25,.9,z+.32);
   P(box(2.0,.04,.36,.008),M.wood,7.25,1.62,z+.2);[-.8,.8].forEach(d=>P(box(.03,.22,.3,.005),M.black,7.25+d,1.5,z+.17));
   [M.main,M.gold,M.pearl,M.lilac].forEach((m,i)=>{const x=6.55+i*.47,y=1.79,s=sph(.155,30,22);s.scale(.92,1.02,1.12);P(s,m,x,y,z+.21,0,(i-1.5)*.16);const v=new T.SphereGeometry(.158,26,10,Math.PI*.17,Math.PI*.66,Math.PI*.34,Math.PI*.25);v.scale(.95,1.03,1.13);P(v,M.glass,x,y,z+.214,0,(i-1.5)*.16);P(tor(.118,.018,30),M.black,x,y-.135,z+.21,Math.PI/2)});
   [[6.8,M.orange],[7.15,M.main],[7.42,M.chrome]].forEach(([x,m],i)=>P(cyl(.055,.055,.2+i*.05,24),m,x,1.02+i*.025,z+.3));
-  // a framed plane of magnetic core memory: rings on a grid of wires
+  await rest();// a framed plane of magnetic core memory: rings on a grid of wires
   const art=cv(1200,820,(g,w,h)=>{g.fillStyle='#12100f';g.fillRect(0,0,w,h);g.lineWidth=5;for(let i=0;i<22;i++){g.strokeStyle='#b8683a';g.beginPath();g.moveTo(60+i*51.5,20);g.lineTo(60+i*51.5,h-20);g.stroke()}for(let i=0;i<14;i++){g.strokeStyle='#c98a4e';g.beginPath();g.moveTo(20,70+i*52);g.lineTo(w-20,70+i*52);g.stroke()}
     g.strokeStyle='#d9d2c4';g.lineWidth=3;g.beginPath();for(let i=-14;i<22;i++){g.moveTo(60+i*51.5-26,70-26);g.lineTo(60+(i+14)*51.5-26,70+14*52-26)}g.stroke();for(let i=0;i<22;i++)for(let j=0;j<14;j++){g.save();g.translate(60+i*51.5,70+j*52);g.rotate((i+j)%2?.78:-.78);g.strokeStyle='#0008';g.lineWidth=12;g.beginPath();g.ellipse(2,4,17,8,0,0,7);g.stroke();g.strokeStyle='#5d5654';g.lineWidth=9;g.beginPath();g.ellipse(0,0,17,8,0,0,7);g.stroke();g.strokeStyle='#a39a96';g.lineWidth=2;g.beginPath();g.ellipse(-1,-2,17,8,0,3.3,5.6);g.stroke();g.restore()}});
   const o=new T.Mesh(new T.PlaneGeometry(1.0,.68),std(0xffffff,.55,0,{map:tex(art)}));o.position.set(5.45,2.2,z+.075);o.receiveShadow=true;const f=[[0,.36,1.1,.05],[0,-.36,1.1,.05],[-.525,0,.05,.77],[.525,0,.05,.77]];f.forEach(([x,y,w,h])=>P(box(w,h,.07,.012),M.gold,5.45+x,2.2+y,z+.05));P(box(1.04,.72,.03,0),M.black,5.45,2.2,z+.03);return o};

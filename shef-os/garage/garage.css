@@ -52,3 +52,15 @@ button{font:600 15px Figtree,sans-serif;color:inherit;cursor:pointer;border:0;bo
   #snd{right:12px;top:64px}
   #names b{font-size:17px}#names small{font-size:13px}#names button{padding:6px 10px}
 }
+
+/* Low graphics mode, and the message when the graphics chip stops */
+#rs #low{display:grid;width:100%;min-height:44px;text-align:left;padding:7px 0 8px;background:none;color:inherit;border-radius:0;border-top:1px solid #ffffff1f}
+#low small{font-size:13px;font-weight:500;color:#b9aeb4}
+#rs #low[aria-pressed=true] small{color:var(--ac)}
+#low:hover span{text-decoration:underline;text-underline-offset:3px}
+#halt{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#0c0a0cf2}
+#halt[hidden]{display:none}
+#halt h2{margin:0;font:700 30px/1.05 "Saira Condensed",sans-serif}
+#halt p{margin:0;max-width:44ch}
+#halt button{min-width:200px;background:var(--ac);color:#16060e}
+@media(max-width:820px){#rs:not(:has([open])) #low{display:none}}
