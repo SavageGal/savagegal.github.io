@@ -5,7 +5,7 @@ const CREW={
   super:['Supervisor','I take the job, share it out and check what comes back.'],
   planner:['Planner','I turn a job into steps small enough to check.'],
   advisor:['Advisor','I look for risks before any work starts.'],
-  maker:['Executioner','I carry out the plan, step by step.'],
+  maker:['Executor','I carry out the plan, step by step.'],
   helper:['Researcher','I read the sources and link claims back to them.']};
 const E={step:'idle',u:0,job:null,seen:[],talk:null,vers:[],now:null,on(){},gate:()=>false,busy:()=>false,
   name:a=>CREW[a==='order'?'super':a][0],status:()=>'',line:a=>CREW[a][1]};
