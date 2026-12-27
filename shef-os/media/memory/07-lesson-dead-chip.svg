@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-labelledby="m7-dead-chip-title m7-dead-chip-desc"><title id="m7-dead-chip-title">One dead chip on a DDR module and on an LPDDR or HBM channel</title><desc id="m7-dead-chip-desc">Two panels. Left, a DDR module with chipkill: eighteen memory chips side by side, sixteen for data and two yellow ones for check bits. One data chip is crossed out as dead. A wire from every chip leads to one shared channel and on to the controller. Each chip supplies only a part of the bits, so the code can rebuild what is lost. Right, LPDDR or HBM: one chip alone serves the whole channel. It is crossed out, and nothing is left on that channel to rebuild from. The module is a DDR4 module with four-bit chips. Nothing is to scale.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect width="900" height="500" rx="14" fill="#43235a"/>
+<rect x="16" y="16" width="528" height="428" rx="10" fill="#24142f"/>
+<rect x="560" y="16" width="324" height="428" rx="10" fill="#24142f"/>
+<text x="280" y="54" font-size="24" fill="#e8b441" text-anchor="middle" font-weight="700">DDR module with chipkill</text>
+<text x="722" y="54" font-size="24" fill="#e8b441" text-anchor="middle" font-weight="700">LPDDR or HBM</text>
+<rect x="36" y="84" width="488" height="120" rx="8" fill="#0f5257"/>
+<rect x="45" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M55 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="71" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M81 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="97" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M107 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="123" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M133 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="149" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M159 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="175" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M185 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="201" y="102" width="20" height="80" rx="4" fill="#24142f" stroke="#ff8fb8" stroke-width="3"/>
+<path d="M204 110L218 174M218 110L204 174" fill="none" stroke="#ff8fb8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211 182V242" fill="none" stroke="#ff8fb8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+<rect x="227" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M237 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="253" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M263 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="279" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M289 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="305" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M315 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="331" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M341 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="357" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M367 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="383" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M393 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="409" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M419 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="435" y="102" width="20" height="80" rx="4" fill="#b98ad4"/>
+<path d="M445 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="469" y="102" width="20" height="80" rx="4" fill="#e8b441"/>
+<path d="M479 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="495" y="102" width="20" height="80" rx="4" fill="#e8b441"/>
+<path d="M505 182V242" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="242" width="488" height="44" rx="6" fill="#cfd6de"/>
+<text x="280" y="272" font-size="21" fill="#24142f" text-anchor="middle" font-weight="700">one channel, bits from every chip</text>
+<path d="M280 286V322" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="150" y="322" width="260" height="46" rx="6" fill="#0f5257"/>
+<text x="280" y="352" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">memory controller</text>
+<text x="280" y="408" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">The code rebuilds the lost part</text>
+<rect x="662" y="96" width="120" height="96" rx="6" fill="#24142f" stroke="#ff8fb8" stroke-width="4"/>
+<path d="M668 104L776 184M776 104L668 184" fill="none" stroke="#ff8fb8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M722 192V242" fill="none" stroke="#ff8fb8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+<rect x="590" y="242" width="264" height="44" rx="6" fill="#cfd6de"/>
+<text x="722" y="272" font-size="21" fill="#24142f" text-anchor="middle" font-weight="700">one whole channel</text>
+<path d="M722 286V322" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="592" y="322" width="260" height="46" rx="6" fill="#0f5257"/>
+<text x="722" y="352" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">memory controller</text>
+<text x="722" y="408" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">Nothing left to rebuild from</text>
+<text x="450" y="478" font-size="19" fill="#f3ecf8" text-anchor="middle" font-weight="400">DDR4 with four-bit chips: 16 for data, the last 2 (yellow) for check bits. Not to scale.</text>
+</g></svg>

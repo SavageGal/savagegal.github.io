@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:01.844
+Look at the second square.
+
+2
+00:00:02.124 --> 00:00:04.833
+A chip is in it, but the eye sees only noise.
+
+3
+00:00:05.113 --> 00:00:07.503
+A machine can practice on pictures like this.
+
+4
+00:00:07.783 --> 00:00:10.983
+It guesses what the noise was, compares, and is corrected.
+
+5
+00:00:11.263 --> 00:00:14.719
+With a covered word in a sentence, the exercise is the same.
+
+6
+00:00:14.999 --> 00:00:17.729
+So what does a machine learn from guessing what is missing?
+
+7
+00:00:18.479 --> 00:00:19.610
+Start with text.
+
+8
+00:00:19.890 --> 00:00:23.389
+Whoever covers a word still has it, so the right answer is free.
+
+9
+00:00:23.669 --> 00:00:28.639
+On the left, an early translation network packs a sentence into one list of numbers.
+
+10
+00:00:28.919 --> 00:00:31.202
+Quality dropped fast as sentences grew.
+
+11
+00:00:31.482 --> 00:00:33.829
+On the right, every word keeps its own list.
+
+12
+00:00:34.109 --> 00:00:36.925
+Attention weighs these lists again for each new word.
+
+13
+00:00:37.675 --> 00:00:39.360
+Models hide different parts.
+
+14
+00:00:39.640 --> 00:00:44.824
+BERT, from Google in 2018, hides 15 percent of the tokens, picked at random.
+
+15
+00:00:45.104 --> 00:00:48.283
+A token is a common word, or a piece of a rarer one.
+
+16
+00:00:48.563 --> 00:00:52.424
+GPT, from OpenAI, always hides the next token.
+
+17
+00:00:52.704 --> 00:00:54.731
+It sees only what stands to the left.
+
+18
+00:00:55.011 --> 00:00:58.147
+The striped cells show that rule: later words are blocked.
+
+19
+00:00:58.427 --> 00:01:00.816
+Token by token, such a model writes.
+
+20
+00:01:01.566 --> 00:01:03.934
+For training, read this from right to left.
+
+21
+00:01:04.214 --> 00:01:07.649
+A program adds noise until nothing of the picture is left.
+
+22
+00:01:07.929 --> 00:01:09.870
+The network must say what the noise was.
+
+23
+00:01:10.150 --> 00:01:13.819
+Again the answer is free, because the program knows every value.
+
+24
+00:01:14.099 --> 00:01:15.998
+In use, read from left to right.
+
+25
+00:01:16.278 --> 00:01:19.841
+The machine starts from noise, guesses it, and takes a little away.
+
+26
+00:01:20.121 --> 00:01:23.534
+In a paper of 2020, it does that 1,000 times.
+
+27
+00:01:24.284 --> 00:01:26.801
+Now the odd case: the steps to an answer.
+
+28
+00:01:27.081 --> 00:01:28.233
+Nobody has them.
+
+29
+00:01:28.513 --> 00:01:31.415
+DeepSeek described its way in 2025.
+
+30
+00:01:31.695 --> 00:01:34.340
+Its model writes 16 attempts at each question.
+
+31
+00:01:34.620 --> 00:01:38.332
+A program checks the result, and a right answer earns a reward.
+
+32
+00:01:38.612 --> 00:01:40.084
+Attempts can also vote.
+
+33
+00:01:40.364 --> 00:01:44.524
+In this invented example, the vote helps a model that is usually right.
+
+34
+00:01:44.804 --> 00:01:46.873
+It hurts one that is usually wrong.
+
+35
+00:01:47.623 --> 00:01:50.311
+In hardware design, tests are often the judge.
+
+36
+00:01:50.591 --> 00:01:55.690
+A Belgian research center took 448 designs, written with AI agents.
+
+37
+00:01:55.970 --> 00:01:57.741
+All had passed the official tests.
+
+38
+00:01:58.021 --> 00:01:59.535
+At least 31 were wrong.
+
+39
+00:01:59.815 --> 00:02:03.549
+Only 216 could be compared with a reference design.
+
+40
+00:02:03.829 --> 00:02:07.135
+Put ten such blocks on one chip, with independent faults.
+
+41
+00:02:07.415 --> 00:02:10.871
+At most, all ten are right in 49 percent of cases.
+
+42
+00:02:11.621 --> 00:02:13.648
+So what does a machine learn from guessing?
+
+43
+00:02:13.928 --> 00:02:18.600
+This network reads digits, and the pink arrows at the bottom carry the correction back.
+
+44
+00:02:18.880 --> 00:02:23.317
+A word is corrected by the word, noise by the noise, steps by the result.
+
+45
+00:02:23.597 --> 00:02:25.453
+Here is a guess, not from a source.
+
+46
+00:02:25.733 --> 00:02:28.805
+The surest gain is in what the machine is corrected on.
+
+47
+00:02:29.085 --> 00:02:31.133
+Which check would you trust with your own design?

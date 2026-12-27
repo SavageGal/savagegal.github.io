@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>From idea to chip | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Quantum computing began around 1980 as a question about physics, not as a machine. In the 1990s it gained a reason to be built (factoring), a way to survive errors (correction codes) and physical proposals.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="From idea to chip"><meta property="og:description" content="Quantum computing began around 1980 as a question about physics, not as a machine. In the 1990s it gained a reason to be built (factoring), a way to survive errors (correction codes) and physical proposals."><meta property="og:url" content="https://savagegal.github.io/shef-os/quantum-chips-notes-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/quantum-chips-notes-1.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav><h1>From idea to chip</h1><p class="facts">Full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its claims with quotations from the sources and the words around them, not with each paper from start to end. <a href="quantum-chips.html#quantum-chips-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#quantum-chips-notes-1-the-first-proposals-1980-to-1985">The first proposals, 1980 to 1985</a></li><li><a href="#quantum-chips-notes-1-the-1990s-a-reason-a-repair-kit-and-a-machine-to-t">The 1990s: a reason, a repair kit and a machine to try</a></li><li><a href="#quantum-chips-notes-1-the-five-requirements-of-2000">The five requirements of 2000</a></li><li><a href="#quantum-chips-notes-1-from-tunnelling-experiments-to-the-transmon">From tunnelling experiments to the transmon</a></li><li><a href="#quantum-chips-notes-1-five-other-beginnings">Five other beginnings</a></li><li><a href="#quantum-chips-notes-1-when-devices-became-designed-processors">When devices became designed processors</a></li><li><a href="#quantum-chips-notes-1-milestones-since-2019-and-the-challenges">Milestones since 2019, and the challenges</a></li><li><a href="#quantum-chips-notes-1-ideas-that-were-dropped-or-set-aside">Ideas that were dropped, or set aside</a></li></ol></details></aside><article><p class="see"><a class="btn" href="quantum-chips-lesson-1.html" aria-label="Open the visual lesson: From idea to chip">Open the visual lesson</a> <span><b>From idea to chip.</b> Quantum computing began around 1980 as a question about physics. In the 1990s it gained a reason to be built, a way to fight errors, and proposals for hardware. This lesson follows the idea until it became chips that are designed to a specification. A qubit, the quantum counterpart of a bit, is explained in the quantum section of the first topic.</span></p><p><strong>In short:</strong> Quantum computing began around 1980 as a question about physics, not as a machine.
+In the 1990s it gained a reason to be built (factoring), a way to survive errors (correction codes)
+and physical proposals. In 2000 a short list of requirements told hardware builders what to aim for.
+The superconducting kind of device came from tunnelling
+experiments of the 1980s and became a practical circuit in 2007, when the transmon traded a little of one
+property for a great deal of another. Since 2019, processors have been designed as whole products,
+and most claims that they beat ordinary computers have been challenged.</p>
+<p>What a qubit is, and which performance claims stand today,
+is covered in <a href="microprocessors-notes-9.html">the quantum section of the first topic</a>.
+How each kind works comes in <a href="quantum-chips-notes-2.html">section 2</a>,
+<a href="quantum-chips-notes-4.html">section 4</a> and
+<a href="quantum-chips-notes-5.html">section 5</a>.</p>
+<h2 id="quantum-chips-notes-1-the-first-proposals-1980-to-1985">The first proposals, 1980 to 1985</h2>
+<p>Four names stand at the start.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Who</th>
+<th>When</th>
+<th>What was claimed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yuri Manin</td>
+<td>1980</td>
+<td>For an ordinary computer, the work of simulating many quantum particles <a href="https://arxiv.org/abs/2106.10522">grows exponentially</a></td>
+</tr>
+<tr>
+<td>Paul Benioff</td>
+<td>1980</td>
+<td>A computation can itself be <a href="https://arxiv.org/abs/2106.10522">treated as a quantum process</a>. He asked whether such a computer <a href="https://arxiv.org/abs/2106.10522">need lose any energy</a>, not whether it would be faster</td>
+</tr>
+<tr>
+<td>Richard Feynman</td>
+<td>May 1981</td>
+<td>Imitating quantum systems is <a href="https://arxiv.org/abs/2106.10522">a job for a computer that is itself quantum</a>. It would be <a href="https://arxiv.org/abs/2106.10522">&quot;a machine of a different kind&quot;</a>, not a Turing machine, the standard model of an ordinary computer</td>
+</tr>
+<tr>
+<td>David Deutsch</td>
+<td>1985</td>
+<td>He <a href="https://arxiv.org/abs/2106.10522">defined the quantum computer formally</a> and asked whether it could win on <a href="https://arxiv.org/abs/2106.10522">problems from outside quantum physics</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Who was first depends on the question. Peter Shor, writing in 1996, cautiously named Benioff as
+<a href="https://arxiv.org/abs/quant-ph/9508027">the earliest to bring the two fields together</a>, and Feynman as
+<a href="https://arxiv.org/abs/quant-ph/9508027">the earliest to suspect extra computing power</a>.</p>
+<p>Feynman's argument is one of scaling. If the space or the time to be simulated doubles, he wanted the simulator to need
+<a href="https://arxiv.org/abs/2106.10522">no more than double the parts</a>. An
+ordinary computer cannot offer that, because a quantum system has
+<a href="https://arxiv.org/abs/2106.10522">more variables than it can handle</a>. Our comparison: it is like replacing a
+circuit simulation that no longer fits in memory with a breadboard that obeys the same equations. The
+comparison breaks down at the read-out, because a quantum breadboard cannot be probed without disturbing it.</p>
+<h2 id="quantum-chips-notes-1-the-1990s-a-reason-a-repair-kit-and-a-machine-to-t">The 1990s: a reason, a repair kit and a machine to try</h2>
+<p><strong>A reason.</strong> In 1994 Peter Shor <a href="https://arxiv.org/abs/quant-ph/9508027">presented quantum methods</a>
+for factoring and for a related problem, discrete logarithms. The work follows
+<a href="https://arxiv.org/abs/quant-ph/9508027">a polynomial in the length of the number</a>, so longer numbers
+cost more steps, but not explosively more. Factoring matters because
+<a href="https://arxiv.org/abs/quant-ph/9508027">the RSA cipher</a> depends on its being hard. By physicist John Preskill's account, interest
+then <a href="https://arxiv.org/abs/2106.10522">rose steeply</a>. No one, Shor wrote, could yet say
+<a href="https://arxiv.org/abs/quant-ph/9508027">how the hardware should be built</a>, and
+<a href="https://arxiv.org/abs/quant-ph/9508027">something basic might stop a small machine from growing</a>.</p>
+<p><strong>A repair kit.</strong> Two obstacles looked worst. One was decoherence, the loss of a quantum state
+<a href="https://arxiv.org/abs/quant-ph/9508027">to its surroundings</a>. The other was
+<a href="https://arxiv.org/abs/quant-ph/9508027">inaccurate gates</a>. As Shor put it, quantum computers are
+<a href="https://arxiv.org/abs/quant-ph/9605011">&quot;fundamentally analog-type devices&quot;</a>: a gate turns a state by an angle, and the angle is
+never exact. The answer was largely his too:
+<a href="https://arxiv.org/abs/2106.10522">codes that correct errors</a>, and ways to run gates
+<a href="https://arxiv.org/abs/quant-ph/9605011">while the data stays encoded</a>. By Preskill's account, 1996 ended with the main doubt
+answered on paper: a large machine could work if errors were
+<a href="https://arxiv.org/abs/2106.10522">rare enough and seldom struck many qubits together</a>.</p>
+<p>For an engineer this is the turning point. Our reading: before it, tolerance had to improve with every
+extra gate. After it, a gate had to beat one fixed error figure, a threshold, and size could be bought
+with more qubits. <a href="quantum-chips-notes-7.html">Section 7</a> shows the price.</p>
+<p><strong>A machine to try.</strong> In <a href="https://arxiv.org/abs/1009.2267">1995</a> Ignacio Cirac and Peter Zoller offered a candidate:
+<a href="https://arxiv.org/abs/1904.04178">trapped ions, one for each qubit</a>. It needed an
+entangling gate, the operation that links two qubits. A gate of this kind was
+<a href="https://arxiv.org/abs/1904.04178">shown the same year inside one ion</a>, whose internal state it linked with its motion.
+A gate <a href="https://arxiv.org/abs/1904.04178">between two ions</a> followed in 1998.</p>
+<h2 id="quantum-chips-notes-1-the-five-requirements-of-2000">The five requirements of 2000</h2>
+<p>In April 2000 David DiVincenzo of IBM set out <a href="https://arxiv.org/abs/quant-ph/0002077">a list that had grown out of years of talk with colleagues</a>.
+Five requirements concern computing. <a href="https://arxiv.org/abs/quant-ph/0002077">Two more</a>, about moving
+qubits from place to place, concern communication. The comparisons in the last column are ours.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Requirement</th>
+<th>What it asks of hardware</th>
+<th>Nearest thing on a board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/quant-ph/0002077">Well-understood qubits, in growing numbers</a></td>
+<td><a href="https://arxiv.org/abs/quant-ph/0002077">Each qubit's properties pinned down</a>, and <a href="https://arxiv.org/abs/quant-ph/0002077">little chance of straying into levels above 0 and 1</a></td>
+<td>A part with a full data sheet and tolerances</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/quant-ph/0002077">A clean starting state</a></td>
+<td>Error correction also needs <a href="https://arxiv.org/abs/quant-ph/0002077">newly reset qubits all the time</a></td>
+<td>Power-on reset, but needed all through the run</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/quant-ph/0002077">States that last</a></td>
+<td>One gate must take only a small fraction of the decoherence time</td>
+<td>Hold time of a sample-and-hold against the sampling period</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/quant-ph/0002077">A universal set of gates</a></td>
+<td>Random errors of about <a href="https://arxiv.org/abs/quant-ph/0002077">one in 10,000 to one in 100,000</a> per gate, by the estimates of the time</td>
+<td>A small cell library that can build any function</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/quant-ph/0002077">Measuring one chosen qubit</a></td>
+<td><a href="https://arxiv.org/abs/quant-ph/0002077">An efficiency of 1%</a> would do, given hundreds of repeats or copies, and provided that measuring does not disturb the rest of the machine</td>
+<td>One test point per net, without loading its neighbours</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/01-lesson-requirements-machine.svg" alt="An imagined quantum machine. Inside a frame marked quiet enclosure, a box marked reset to a clean start has an arrow down to a chip with linked qubits. On the left, a box marked gates drives the chip, and one pink qubit is read by a box marked measurement. A dashed line leads to another machine." width="900" height="700" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>An imagined machine with the requirements drawn as parts. The dashed box stands for the two requirements on communication. The number of qubits is only an illustration, and nothing is to scale. Source: <a href="https://arxiv.org/abs/quant-ph/0002077">DiVincenzo, 2000</a>.</figcaption></figure>
+<p>With the codes known in 2000, a qubit had
+to hold its state for <a href="https://arxiv.org/abs/quant-ph/0002077">10,000 to 100,000 times the length of one gate</a>. Correction also needs
+<a href="https://arxiv.org/abs/quant-ph/0002077">many operations at the same moment</a>, so,
+as we read it, a machine that can drive only one gate at a time falls short.</p>
+<p>The figures have since relaxed. In 2014 a superconducting group could cite the surface code, a grid of qubits in which some check the others,
+with a threshold of <a href="https://arxiv.org/abs/1402.4848">about one error in a hundred steps</a>. <a href="quantum-chips-notes-7.html">Section 7</a>
+uses <a href="https://arxiv.org/abs/1208.0928">0.57%</a>, from a 2012 paper. A threshold depends on the errors assumed, so the two should not be ranked.</p>
+<p>A 2010 review found that
+<a href="https://arxiv.org/abs/1009.2267">its wording suits many newer ideas badly</a>, and distrusted the word &quot;scalable&quot;, because
+<a href="https://arxiv.org/abs/1009.2267">what it takes to control a qubit</a>, from chip area to refrigerators, varies so much. It also saw
+<a href="https://arxiv.org/abs/1009.2267">a tension between the basic needs</a>. Our comparison: a qubit has to be isolated from its surroundings like a
+precision reference, and driven and probed like a bus.</p>
+<p>In 2019 researchers at MIT Lincoln Laboratory judged that trapped ions had
+<a href="https://arxiv.org/abs/1904.04178">in essence passed every test by 2004</a>. Fifteen years later,
+<a href="https://arxiv.org/abs/1904.04178">20 ions</a> was still the most that anyone had under full control.</p>
+<h2 id="quantum-chips-notes-1-from-tunnelling-experiments-to-the-transmon">From tunnelling experiments to the transmon</h2>
+<p><strong>The 1980s: can a circuit be quantum?</strong> A Josephson junction is
+<a href="https://arxiv.org/abs/cond-mat/0411174">two superconductors with an insulator about 1 nm thick between them</a>†.
+In the middle of the 1980s physicists asked whether <a href="https://arxiv.org/abs/2005.12667">a whole circuit, not only a single particle</a>,
+could tunnel through a barrier or have separate energy levels, as an atom does. In 1985 experiments on junctions
+showed <a href="https://arxiv.org/abs/2005.12667">first the tunnelling, then the levels</a>. The variable that
+tunnelled was not a particle but <a href="https://arxiv.org/abs/2005.12667">the junction's phase</a>, a quantity of the
+whole circuit. Others had reported signs of it earlier. A member of a Leiden group believes that its results of 1979
+<a href="https://arxiv.org/abs/2606.02770">came before all others, but grants that they left room for doubt</a>†. The 1985 work, by John Clarke, Michel
+Devoret and John Martinis, <a href="https://arxiv.org/abs/2606.02770">won the Nobel prize in physics in 2025</a>†.</p>
+<p>A review of 2004, two of whose authors had taken
+part in the 1985 work, knew of no electronic element but the junction that
+<a href="https://arxiv.org/abs/cond-mat/0411174">is non-linear and yet wastes no energy, however cold it gets</a>†. A plain resonator has
+<a href="microprocessors-notes-9.html">evenly spaced levels</a>.
+A pulse that drives one step would then <a href="https://arxiv.org/abs/1904.06560">drive the others too</a>. The junction prevents this by
+<a href="https://arxiv.org/abs/1904.06560">spoiling the even spacing</a>.</p>
+<p><strong>1999: a controlled oscillation.</strong> At NEC in Japan, Yasunobu Nakamura and colleagues used
+<a href="https://arxiv.org/abs/cond-mat/9904003">a strip of aluminium of 700 by 50 by 15 nm</a>, a &quot;Cooper-pair
+box&quot;, whose state is the number of electron pairs on it. A short voltage pulse made its state
+<a href="https://arxiv.org/abs/cond-mat/9904003">swing back and forth</a>, and the swing was seen
+<a href="https://arxiv.org/abs/cond-mat/9904003">for about 2 ns</a>. Slow drift of stray charge
+<a href="https://arxiv.org/abs/cond-mat/9904003">blurred the signal</a>, so the authors found it hard to tell how fast the swing died away.</p>
+<p><strong>2002 to 2004: symmetry and a resonator.</strong></p>
+<ul>
+<li><em>Bias at the flat point.</em> Qubit frequency plotted against charge has a place with no slope, the
+&quot;sweet spot&quot;. There, small charge noise has <a href="https://arxiv.org/abs/cond-mat/0411174">no first-order effect</a>†.
+A French group built such a circuit, <a href="https://arxiv.org/abs/cond-mat/0205343">the &quot;quantronium&quot;</a>, which
+<a href="https://arxiv.org/abs/cond-mat/0205343">kept its control input apart from its read-out</a>.
+At that point coherence could last <a href="https://arxiv.org/abs/cond-mat/0703002">microseconds in place of nanoseconds</a>,
+but the bias had to be set again <a href="https://arxiv.org/abs/cond-mat/0703002">whenever a large jump in charge moved it away</a>.</li>
+<li><em>Put the qubit in a resonator.</em> In 2004 a Yale group proposed coupling it to
+<a href="https://arxiv.org/abs/cond-mat/0402216">a transmission-line resonator</a> on
+<a href="https://arxiv.org/abs/cond-mat/0402216">one chip</a>. Experiments
+<a href="https://arxiv.org/abs/2005.12667">reached the strong coupling they wanted</a> that year.</li>
+</ul>
+<p><strong>2007: the transmon.</strong> The box has two energies. EJ, the Josephson energy, says <a href="https://arxiv.org/abs/2005.12667">how readily pairs cross the junction</a>. EC, the
+charging energy, is set by capacitance: <a href="https://arxiv.org/abs/cond-mat/0703002">more capacitance, less EC</a>. The transmon adds
+<a href="https://arxiv.org/abs/cond-mat/0703002">a shunt capacitor</a>, large for a qubit (tens of femtofarads in <a href="quantum-chips-notes-2.html">section 2</a>), and so
+<a href="https://arxiv.org/abs/cond-mat/0703002">raises the ratio EJ/EC</a> to
+<a href="https://arxiv.org/abs/cond-mat/0703002">tens or hundreds</a>.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/01-lesson-box-to-transmon.svg" alt="Two simplified circuits. On the left, the Cooper-pair box: a junction, drawn as a pink square with a cross, joined to a small capacitor and a charge bias. On the right, the transmon: the same junction with a large yellow capacitor across it and no charge bias." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The box on the left, the transmon on the right. Simplified and not to scale. Source: <a href="https://arxiv.org/abs/cond-mat/0703002">the transmon paper of 2007</a>.</figcaption></figure>
+<p>Raise the ratio, and sensitivity to charge collapses
+<a href="https://arxiv.org/abs/cond-mat/0703002">exponentially</a>. The uneven spacing of the levels, called anharmonicity,
+<a href="https://arxiv.org/abs/cond-mat/0703002">shrinks far more gently</a>, as a power of the ratio. In figures:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>EJ/EC</th>
+<th>Steepest slope of energy against charge, in units of EC per electron pair</th>
+<th>Relative anharmonicity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td><a href="https://arxiv.org/abs/cond-mat/0703002">0.073</a></td>
+<td>7.9%</td>
+</tr>
+<tr>
+<td>50</td>
+<td><a href="https://arxiv.org/abs/cond-mat/0703002">0.00015</a></td>
+<td>5.0%</td>
+</tr>
+<tr>
+<td>100</td>
+<td><a href="https://arxiv.org/abs/cond-mat/0703002">0.000000089</a></td>
+<td>3.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last column is our own calculation from <a href="https://arxiv.org/abs/cond-mat/0703002">the paper's approximation</a>,
+1/√(8 × EJ/EC): 1/√160 = 0.079, 1/√400 = 0.050 and 1/√800 = 0.035.
+The formula is meant for large ratios and comes out too low. A full solution, also our own calculation, gives about 10 to 13% at 20,
+6.1% at 50 and, for the design in <a href="quantum-chips-notes-2.html">section 2</a> at 60, 5.4% instead of 4.6%. By the table, going from 20 to 50 divides the charge
+slope by 0.073/0.00015, about 490, and the anharmonicity by only 0.079/0.050, about 1.6.</p>
+<p>The transmon needs <a href="https://arxiv.org/abs/cond-mat/0703002">no electrode of its own to set its charge, and no tuning to a sweet spot</a>.
+Our comparison: it is like choosing a topology that rejects supply noise in place of trimming each board.
+It breaks down because the anharmonicity that is given up limits speed: a pulse must be
+<a href="https://arxiv.org/abs/cond-mat/0703002">long enough to excite one step and not the next</a>.</p>
+<p>The 2004 review had already spotted the opening: as the ratio rises,
+<a href="https://arxiv.org/abs/cond-mat/0411174">non-linearity gives way last, which leaves room for a bargain</a>†.
+In 2008 the Yale group <a href="https://arxiv.org/abs/0803.4490">repeatedly passed a microsecond</a> of coherence. In the same paper a model
+<a href="https://arxiv.org/abs/0803.4490">foretold the lifetimes of seven transmons</a>, which spread over a hundredfold range. Guess: this mattered as
+much as the longer times, because a lifetime that can be predicted can be designed.
+By 2020, says a review published in 2021, <a href="https://arxiv.org/abs/2005.12667">no superconducting qubit was in wider use</a>.</p>
+<h2 id="quantum-chips-notes-1-five-other-beginnings">Five other beginnings</h2>
+<p><strong>Ions.</strong> From 1980 a radio-frequency trap
+<a href="https://arxiv.org/abs/1904.04178">could hold one ion</a>, and the idea of computing with ions
+<a href="https://arxiv.org/abs/1904.04178">came from work on atomic clocks</a>. Early traps were
+<a href="https://arxiv.org/abs/1904.04178">ordinary machined parts</a>. The step towards a chip was to
+<a href="https://arxiv.org/abs/1904.04178">flatten the electrodes onto one surface</a>, chiefly
+<a href="https://arxiv.org/abs/1904.04178">to allow two-dimensional arrays</a>. In January 2006 the US standards institute NIST
+said that it was the first to <a href="https://arxiv.org/abs/quant-ph/0601173">hold atomic ions steadily in such a trap</a>,
+<a href="https://arxiv.org/abs/quant-ph/0601173">about 40 µm over the gold</a>.</p>
+<p><strong>Neutral atoms.</strong> Atoms without charge keep their state <a href="https://arxiv.org/abs/quant-ph/0004038">for a very long time</a>,
+but it is <a href="https://arxiv.org/abs/quant-ph/0004038">hard to make two of them interact</a> on command. In 2000
+Dieter Jaksch and colleagues proposed exciting them briefly to
+<a href="https://arxiv.org/abs/quant-ph/0004038">Rydberg states</a>, highly excited states
+in which atoms act on each other as electric dipoles. In 2009
+<a href="https://arxiv.org/abs/2608.05010">two groups, in Wisconsin and in France, saw the effect</a>† between two atoms.
+Around 2016 two teams, one of them the same French group, learned to
+<a href="https://arxiv.org/abs/2608.05010">sort single atoms into arrays with no gaps</a>†.</p>
+<p><strong>Spins in semiconductors.</strong> Two proposals came within months of each other. In 1997 Daniel Loss and DiVincenzo suggested
+<a href="https://arxiv.org/abs/cond-mat/9701055">single electrons in quantum dots</a>, small pockets defined by electrodes, with
+gates worked by <a href="https://arxiv.org/abs/cond-mat/9701055">a voltage on the barrier between two dots</a>. They admitted that the
+dot systems they needed were <a href="https://arxiv.org/abs/cond-mat/9701055">not yet built</a>. A patent by Bruce Kane, with a priority date of
+<a href="https://patents.google.com/patent/US6472681B1/en">17 September 1997</a>, put
+<a href="https://patents.google.com/patent/US6472681B1/en">phosphorus atoms in silicon</a>, one per cell, under
+<a href="https://patents.google.com/patent/US6472681B1/en">metal gates on silicon oxide</a>. The main attraction of Kane's proposal was
+<a href="https://arxiv.org/abs/1009.2267">its apparent fit with ordinary chipmaking</a>. By about 2010 the kind of gate that such silicon proposals relied on
+<a href="https://arxiv.org/abs/1009.2267">was still unproven</a>. Dots were first studied mostly in
+<a href="https://arxiv.org/abs/1411.5760">gallium arsenide and similar compounds</a>. Silicon had to wait
+<a href="https://arxiv.org/abs/1912.09807">until 2012</a> for <a href="https://arxiv.org/abs/2011.13907">its first</a> electron-spin qubit. In 2014 a Sydney group showed a two-qubit gate in
+<a href="https://arxiv.org/abs/1411.5760">purified silicon</a>, using <a href="https://arxiv.org/abs/1411.5760">the coupling that Loss and DiVincenzo had
+proposed</a>.</p>
+<p><strong>Photons.</strong> Light travels well, but two photons <a href="https://arxiv.org/abs/quant-ph/0006088">hardly affect each other</a>.
+In June 2000 Emanuel Knill, Raymond Laflamme and Gerard Milburn showed a way round it. Given sources and detectors of single photons,
+<a href="https://arxiv.org/abs/quant-ph/0006088">ordinary passive optics</a> can compute, provided that the detectors' results
+<a href="https://arxiv.org/abs/quant-ph/0006088">are fed back to the optics</a>. The price was
+<a href="https://arxiv.org/abs/1009.2267">so much extra hardware that most people doubted it at first</a>. The first
+circuits were <a href="https://arxiv.org/abs/1009.2267">centimetre-sized parts fixed to a table</a>. In 2024 the
+company PsiQuantum reported parts made in
+<a href="https://arxiv.org/abs/2404.17570">a commercial foundry on 300 mm wafers</a>, which is its own claim.</p>
+<p><strong>Majorana devices.</strong> In October 2000 Alexei Kitaev, at Microsoft Research, described a wire that could store a
+qubit in two states at its ends and <a href="https://arxiv.org/abs/cond-mat/0010440">by its nature resist decoherence</a>.
+He called his own model <a href="https://arxiv.org/abs/cond-mat/0010440">&quot;simple but rather unrealistic&quot;</a>, and
+noted that it would protect <a href="https://arxiv.org/abs/cond-mat/0010440">a memory, not automatically the gates</a>.
+In 2012 a Delft group saw <a href="https://arxiv.org/abs/1204.2792">signals that supported the idea</a> in indium antimonide wires.</p>
+<p>Our reading: each kind got some of the five requirements almost free from nature and had to
+engineer the rest. <a href="https://arxiv.org/abs/1904.04178">Ions</a> and <a href="https://arxiv.org/abs/2608.05010">atoms</a>† come identical, while a superconducting qubit's frequency is
+<a href="https://arxiv.org/abs/1904.04178">set by its fabrication</a>.</p>
+<h2 id="quantum-chips-notes-1-when-devices-became-designed-processors">When devices became designed processors</h2>
+<p>No source gives one date. This order is our reading.</p>
+<ol>
+<li><strong>2009: a processor by function.</strong> Yale showed a chip with <a href="https://arxiv.org/abs/0903.2030">two transmons</a>
+that ran two small algorithms. Its authors defined a processor by what it does:
+it <a href="https://arxiv.org/abs/0903.2030">runs whatever list of gates it is given</a> on qubits that start in a known state.
+There was time for <a href="https://arxiv.org/abs/0903.2030">about ten gates</a>. They noted that ion,
+optical and magnetic-resonance systems <a href="https://arxiv.org/abs/0903.2030">had got there first</a>.</li>
+<li><strong>2014: a processor by structure.</strong> A group in Santa Barbara gave its cross-shaped qubits
+<a href="https://arxiv.org/abs/1402.4848">separate arms for coupling, control and read-out</a>, put five in a row, and called the
+layout <a href="https://arxiv.org/abs/1402.4848">modular</a>. Its best two-qubit gate reached
+<a href="https://arxiv.org/abs/1402.4848">99.4%</a> fidelity (accuracy), which the authors placed
+<a href="https://arxiv.org/abs/1402.4848">at the threshold for the surface code</a>.</li>
+<li><strong>2016: a processor as a service.</strong> In May IBM put a superconducting chip of <a href="https://arxiv.org/abs/1605.04220">five qubits</a>
+<a href="https://spectrum.ieee.org/ibm-puts-a-quantum-processor-in-the-cloud">on the internet</a>.
+Bristol had opened <a href="https://spectrum.ieee.org/ibm-puts-a-quantum-processor-in-the-cloud">a two-qubit optical system in 2013</a>.</li>
+<li><strong>2019: a processor from a specification.</strong> Google designed Sycamore
+<a href="https://arxiv.org/abs/1910.11333">for two named uses</a>: a contest with ordinary computers, and small, noisy applications.
+A two-qubit gate error of <a href="https://arxiv.org/abs/1910.11333">0.3% to 0.6%</a> would do for the contest;
+the aim for error correction was <a href="https://arxiv.org/abs/1910.11333">0.1%</a>.</li>
+</ol>
+<p>Sycamore reads like a board project. By Google's description it has <a href="https://arxiv.org/abs/1910.11333">142 transmons</a>, but only
+<a href="https://arxiv.org/abs/1910.11333">54 serve as qubits</a>, of which the contest used <a href="https://arxiv.org/abs/1910.11333">53</a>. The rest, 88 of them,
+<a href="https://arxiv.org/abs/1910.11333">tune the links between qubits</a>. The price is
+<a href="https://arxiv.org/abs/1910.11333">more cabling and more channels to drive</a>.
+Two silicon dies are <a href="https://arxiv.org/abs/1910.11333">joined by indium bumps</a>, after
+<a href="https://arxiv.org/abs/1910.11333">14 lithography layers</a> in all, and wire-bonded to
+<a href="https://arxiv.org/abs/1910.11333">a three-layer circuit board</a>.</p>
+<p>There are <a href="https://arxiv.org/abs/1910.11333">54 microwave lines, 54 fast flux lines and 88 coupler
+lines</a>. Flux lines <a href="https://arxiv.org/abs/1910.11333">tune frequency</a> with a magnetic field. That makes 196 lines, or about 3.6 for each qubit, by our own calculation (196/54), before read-out.
+<a href="quantum-chips-notes-6.html">Section 6</a> follows them out of the refrigerator.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/01-lesson-qubits-and-couplers.svg" alt="On the left, four yellow qubits at the corners of a square, with a pink coupler between each pair of neighbours. On the right, three bars for the lines to the chip: 54 microwave, 54 fast flux and 88 coupler lines." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The bars are to scale with each other and leave out read-out. The four qubits are only an illustration of a small part, not to scale. Source: <a href="https://arxiv.org/abs/1910.11333">Google's description of its own chip</a>.</figcaption></figure>
+<p>A design called the QCCD moves ions
+<a href="https://arxiv.org/abs/2305.03828">between several zones on one trap</a>, so that each gate handles only a few.
+Quantinuum's H2 of 2023 used <a href="https://arxiv.org/abs/2305.03828">a microfabricated surface trap</a> and started with
+<a href="https://arxiv.org/abs/2305.03828">32 qubits</a>. In November 2025 its Helios had
+<a href="https://arxiv.org/abs/2511.05465">98</a>. These are the company's own figures.</p>
+<h2 id="quantum-chips-notes-1-milestones-since-2019-and-the-challenges">Milestones since 2019, and the challenges</h2>
+<p>The table is our selection.
+<a href="microprocessors-notes-9.html">The first topic</a>
+has a longer list, up to December 2026.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Milestone, as its makers put it</th>
+<th>Challenge</th>
+<th>Our reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2019, Google, Sycamore.</strong> Sampled random circuits in <a href="https://arxiv.org/abs/2111.03011">about 200 seconds, against an estimated 10,000 years</a></td>
+<td>In October 2019 IBM estimated <a href="https://arxiv.org/abs/1910.09534">two and a half days</a>† on the Summit supercomputer and its disks, but <a href="https://arxiv.org/abs/1910.09534">did not run it</a>†. In 2021 to 2022 a Chinese team did the sampling in <a href="https://arxiv.org/abs/2111.03011">about 15 hours on 512 graphics chips</a>. In 2024 another was <a href="https://arxiv.org/abs/2406.18889">seven times faster than Sycamore</a> on 1,432</td>
+<td>The chip stands as engineering. The gap in speed has gone</td>
+</tr>
+<tr>
+<td><strong>2020, USTC, light.</strong> Detected <a href="https://arxiv.org/abs/2012.01625">up to 76 photons</a> in a sampling task, and claimed a rate <a href="https://arxiv.org/abs/2012.01625">about 10¹⁴ times faster</a> than the best simulation</td>
+<td>A Chicago-led team wrote in 2023 that photon loss makes such experiments easier to imitate. On the experimenters' own tests, its ordinary method <a href="https://arxiv.org/abs/2306.03709">beat the largest ones of the time</a></td>
+<td>Contested, and still moving. In 2025 USTC answered with <a href="https://arxiv.org/abs/2508.09092">up to 3,050 detected photons</a>† and claims to <a href="https://arxiv.org/abs/2508.09092">beat that method</a>†</td>
+</tr>
+<tr>
+<td><strong>2023, IBM, 127 qubits.</strong> Accurate results <a href="https://arxiv.org/abs/2306.14887">with noise reduced afterwards</a>, without correction</td>
+<td>An ordinary simulation was <a href="https://arxiv.org/abs/2306.14887">more accurate than the chip</a></td>
+<td>Shows accuracy at scale, not an advantage</td>
+</tr>
+<tr>
+<td><strong>2023, Harvard and partners, atoms.</strong> Up to <a href="https://arxiv.org/abs/2312.03982">48 logical qubits</a> in one circuit, on a processor with <a href="https://arxiv.org/abs/2312.03982">up to 280 physical ones</a></td>
+<td>We did not search for one. Part of the gain came <a href="https://arxiv.org/abs/2312.03982">with error detection</a>, not full correction</td>
+<td>Counts, with that condition</td>
+</tr>
+<tr>
+<td><strong>2023, Microsoft, Majorana.</strong> Several devices <a href="https://arxiv.org/abs/2207.02472">passed its own test</a>, which in its view makes the wanted state <a href="https://arxiv.org/abs/2207.02472">very likely</a></td>
+<td>Physicist Henry Legg finds that the result <a href="https://arxiv.org/abs/2502.19560">depends on the chosen measurement ranges</a>†. Microsoft calls such objections <a href="https://arxiv.org/abs/2504.13240">&quot;unfounded&quot;</a>†. Its own read-out paper, first posted in 2024, had said that the read-out alone <a href="https://arxiv.org/abs/2401.09549">does not settle the matter</a></td>
+<td>Unproven</td>
+</tr>
+<tr>
+<td><strong>2024, Google, Willow.</strong> In a memory test, each step up in code size <a href="https://arxiv.org/abs/2408.13687">divided the logical error by 2.14</a></td>
+<td>None found. In simpler tests (repetition codes) the authors met rare linked errors, <a href="https://arxiv.org/abs/2408.13687">about one an hour</a>, which <a href="https://arxiv.org/abs/2408.13687">they could not then explain</a></td>
+<td>Counts: it is the effect promised in 1996</td>
+</tr>
+</tbody>
+</table></div>
+<p>First, a speed claim against ordinary computers has two moving sides. Google's 10,000 years assumed
+<a href="https://arxiv.org/abs/2111.03011">one way of doing the sum</a>; nobody had proved that there was no quicker one. Secondly, the task was chosen for
+the contest. Preskill saw <a href="https://arxiv.org/abs/2106.10522">no other use for it</a>.</p>
+<h2 id="quantum-chips-notes-1-ideas-that-were-dropped-or-set-aside">Ideas that were dropped, or set aside</h2>
+<p>Few ideas were ever formally closed. &quot;Dropped&quot; here is our judgement from what the sources stopped building on.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Idea</th>
+<th>Why it lost ground</th>
+<th>What lived on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nuclear spins in a liquid (NMR)</strong></td>
+<td>See below</td>
+<td>Control methods. NMR <a href="https://arxiv.org/abs/1009.2267">was still shaping quantum control</a> in 2010</td>
+</tr>
+<tr>
+<td><strong>The plain Cooper-pair box</strong></td>
+<td><a href="https://arxiv.org/abs/cond-mat/0703002">Charge noise</a>, and a bias that had to be reset</td>
+<td>The transmon is <a href="https://arxiv.org/abs/cond-mat/0703002">the same circuit in another regime</a></td>
+</tr>
+<tr>
+<td><strong>The phase qubit</strong>, a junction with a direct-current bias, in Santa Barbara</td>
+<td>It needed <a href="https://arxiv.org/abs/1410.5793">large capacitors</a>†, and making them with low loss <a href="https://arxiv.org/abs/1410.5793">looked too difficult</a>†</td>
+<td>The group <a href="https://arxiv.org/abs/1410.5793">moved to the transmon</a>†</td>
+</tr>
+<tr>
+<td><strong>Gallium arsenide dots as the main path</strong></td>
+<td>Nuclear spins in the host <a href="https://arxiv.org/abs/2011.13907">cannot be avoided</a>, and blur the qubit's phase in <a href="https://arxiv.org/abs/2011.13907">about 10 ns</a> unless countered</td>
+<td>A test bed, and the same dots in <a href="https://arxiv.org/abs/1411.5760">silicon</a>, which <a href="https://arxiv.org/abs/1411.5760">can be purified</a> of such nuclei</td>
+</tr>
+<tr>
+<td><strong>One long chain of ions</strong></td>
+<td><a href="https://arxiv.org/abs/2305.03828">The chain's vibrations crowd together</a>, and picking out one ion gets harder</td>
+<td>Short groups, <a href="https://arxiv.org/abs/2305.03828">moved between zones</a></td>
+</tr>
+<tr>
+<td><strong>Optics fixed to a table</strong></td>
+<td>Useful machines would need <a href="https://arxiv.org/abs/2404.17570">millions of parts</a>, says PsiQuantum</td>
+<td><a href="https://arxiv.org/abs/1009.2267">Waveguides on chips</a></td>
+</tr>
+<tr>
+<td><strong>A conductance peak as proof of a Majorana</strong></td>
+<td>See below</td>
+<td>Stricter tests, still disputed</td>
+</tr>
+<tr>
+<td><strong>A broad speed-up from annealers</strong></td>
+<td>A 2014 test on up to 503 qubits saw <a href="https://arxiv.org/abs/1401.2910">no sign of one</a> on one benchmark, but <a href="https://arxiv.org/abs/1401.2910">left other problems open</a></td>
+<td>In October 2026 <a href="microprocessors-notes-9.html">a maker announced the delivery of an annealer</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Liquid NMR</strong> is the clearest case. In 2001 IBM and Stanford factored 15 with
+<a href="https://arxiv.org/abs/quant-ph/0112176">seven nuclei in one kind of molecule</a>, at
+<a href="https://arxiv.org/abs/quant-ph/0112176">room temperature</a>. The weakness was the starting state. A warm liquid is <a href="https://arxiv.org/abs/quant-ph/9811018">almost fully random</a>, and the trick used to imitate a clean start was
+<a href="https://arxiv.org/abs/1009.2267">exponentially inefficient</a>. DiVincenzo wrote in 2000 that
+<a href="https://arxiv.org/abs/quant-ph/0002077">only new cooling methods could make it scale</a>. A 1998 paper had already gone further: no NMR experiment up to then had used
+<a href="https://arxiv.org/abs/quant-ph/9811018">a state with any entanglement in it</a>.</p>
+<p><strong>The Majorana peak</strong> is a lesson in test design. Theory said that the wanted state gives
+a peak in conductance at zero voltage and, in the limit of zero temperature,
+<a href="https://arxiv.org/abs/2101.11456">of one fixed height</a>†. The Delft-led group published
+such a height as evidence. After others raised problems it re-examined its data, found discrepancies, and
+<a href="https://arxiv.org/abs/2101.11456">withdrew the paper in full</a>†. The re-analysis warns that such a peak
+<a href="https://arxiv.org/abs/2101.11456">has to be there, but does not prove the case</a>†, since disorder can produce
+<a href="https://arxiv.org/abs/2101.11456">the same height</a>†. It also names a trap that any
+engineer knows: a search tuned to find the expected plateau
+<a href="https://arxiv.org/abs/2101.11456">may find it where it means nothing</a>†.</p>
+<p>Guess: a pattern runs through the table. Most of these ideas did not fail as physics. They stalled on
+starting state, noise from the materials, or the number of parts, which are matters that
+DiVincenzo's list had told people to check.</p>
+<p>† We saw no journal version of this paper on 26 December 2026.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="quantum-chips-read-1.html">Found or drawn: two ways to get a qubit</a>, 22 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

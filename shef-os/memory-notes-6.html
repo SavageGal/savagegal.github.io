@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How memory fails, and what protects it | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Every kind of memory loses bits, each in its own way. DRAM forgets because its charge leaks, and it can be disturbed by its neighbours.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="How memory fails, and what protects it"><meta property="og:description" content="Every kind of memory loses bits, each in its own way. DRAM forgets because its charge leaks, and it can be disturbed by its neighbours."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-notes-6.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-notes-6.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>How memory fails, and what protects it</h1><p class="facts">Full notes, about 20 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. Other AI agents compared its claims with quotations from the sources, and read the words around those quotations. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#memory-notes-6-refresh-how-often-how-hot-at-what-cost">Refresh: how often, how hot, at what cost</a></li><li><a href="#memory-notes-6-why-cells-in-one-chip-differ">Why cells in one chip differ</a></li><li><a href="#memory-notes-6-row-hammer">Row hammer</a></li><li><a href="#memory-notes-6-particles-that-flip-bits">Particles that flip bits</a></li><li><a href="#memory-notes-6-what-studies-of-real-servers-found">What studies of real servers found</a></li><li><a href="#memory-notes-6-what-each-kind-of-ecc-catches">What each kind of ECC catches</a></li><li><a href="#memory-notes-6-how-flash-wears-leaks-and-is-disturbed">How flash wears, leaks and is disturbed</a></li><li><a href="#memory-notes-6-when-power-fails-during-a-write">When power fails during a write</a></li><li><a href="#memory-notes-6-how-long-will-a-flash-part-last-a-worked-example">How long will a flash part last? A worked example</a></li><li><a href="#memory-notes-6-what-real-failures-taught">What real failures taught</a></li><li><a href="#memory-notes-6-how-this-was-made">How this was made</a></li></ol></details></aside><article><p class="see"><a class="btn" href="memory-lesson-6.html" aria-label="Open the visual lesson: How memory fails, and what protects it">Open the visual lesson</a> <span><b>How memory fails, and what protects it.</b> Every kind of memory loses bits, each in its own way. DRAM leaks and can be disturbed by its neighbors. A particle can flip a bit in SRAM and in DRAM. Flash wears out, slowly forgets, and can be corrupted when the power fails during a write. This lesson places each fault in the circuit, then asks which protection catches it and which one looks the other way.</span></p><p><strong>In short:</strong> Every kind of memory loses bits, each in its own way. DRAM forgets because its
+charge leaks, and it can be disturbed by its neighbours. SRAM and DRAM can both be flipped by
+a particle. Flash wears out, leaks when it is warm and stored for long, and can be corrupted if
+the power fails while it is being written. Protection comes in layers: refresh, error-correcting codes, wear
+levelling and careful write order. Each catches some faults and misses others.</p>
+<h2 id="memory-notes-6-refresh-how-often-how-hot-at-what-cost">Refresh: how often, how hot, at what cost</h2>
+<p>A DRAM cell is a small charge that leaks. Each is therefore rewritten within a refresh
+window, <a href="https://arxiv.org/html/2406.19094v3">typically 64 ms or 32 ms</a>. The paper refers to the standards
+<a href="https://arxiv.org/html/2406.19094v3">of DDR3 and DDR4</a> for the first figure, and <a href="https://arxiv.org/html/2406.19094v3">of LPDDR4, LPDDR5 and DDR5</a>
+for the second. Intel's 1103, in <a href="memory-notes-1.html">section 1</a>, had needed it every
+<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">2 ms</a>. The controller sends a refresh command
+<a href="https://arxiv.org/html/2406.19094v3">every 7.8 µs or 3.9 µs</a>, and each command
+<a href="https://arxiv.org/html/2406.19094v3">renews several rows</a>.</p>
+<p><strong>Heat shortens the window.</strong> One 2022 paper gives 64 ms at normal temperature and
+<a href="https://arxiv.org/html/2201.06853v1">32 ms at 85 °C and above</a>. It refers to
+<a href="https://arxiv.org/html/2201.06853v1">a Micron document on DDR4</a>, so here one type changes with heat. As a cell warms, its
+retention time
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">falls exponentially</a>. Tests on
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">368 LPDDR4 chips</a> found that 10 °C more
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">makes retention failures about ten times as frequent</a>
+when refresh is delayed beyond the normal window.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/06-lesson-refresh.svg" alt="Two graphs of the charge in a full cell over 128 ms. At normal temperature a rewrite every 64 ms lifts the weakest cell before it falls below the limit. At 85 °C and above the charge falls faster and the rewrite comes every 32 ms. A dotted line shows the cell falling below the limit if it is left for 64 ms." width="1200" height="565" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Only the window times are from the source. The curves are an illustration, not measurements. Sources: the links in this paragraph.</figcaption></figure>
+<p><strong>Refresh costs time.</strong> While a rank refreshes,
+<a href="https://ar5iv.labs.arxiv.org/html/2209.10198">it accepts no commands</a>. An example figure for
+that pause, in DDR4, is <a href="https://ar5iv.labs.arxiv.org/html/2209.10198">350 ns</a>. Guess, worked out from
+these numbers: 350 ns in every 7.8 µs is 4.5% of the time. If heat halves the window and the
+commands come twice as often, it is 9%.</p>
+<p><strong>The cost grows with the chip,</strong> because
+<a href="https://ar5iv.labs.arxiv.org/html/2209.10198">a denser chip has more rows to renew</a>. In
+simulations published in 2022, ordinary refresh cost a system with 128 Gb chips
+<a href="https://ar5iv.labs.arxiv.org/html/2209.10198">26.3% of its performance</a> on average, compared
+with an ideal one that never refreshes.</p>
+<h2 id="memory-notes-6-why-cells-in-one-chip-differ">Why cells in one chip differ</h2>
+<p>The refresh window is set by
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">the worst cell in the chip</a>. Most cells
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">could wait far longer for a rewrite</a>. Three
+things separate the weak from the strong.</p>
+<ul>
+<li><strong>Manufacture.</strong> Small differences between cells change
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">how much current leaks from the capacitor and through the transistor</a>.</li>
+<li><strong>The neighbours' data.</strong> Different test patterns
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">expose different weak cells</a>. In the LPDDR4
+tests, even the best pattern
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">did not find them all</a> in six days.</li>
+<li><strong>Time.</strong> Some cells
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">have several retention times and change from one to another at random</a>.</li>
+</ul>
+<p>The third point is an old one. A US Air Force laboratory reported in 1991 that most bits it
+watched made <a href="https://archive.org/stream/DTIC_ADA248602/DTIC_ADA248602_djvu.txt">sudden jumps, seconds or hours apart</a>,
+typically by <a href="https://archive.org/stream/DTIC_ADA248602/DTIC_ADA248602_djvu.txt">about 15% of the bit's average</a>.
+It called the cause <a href="https://archive.org/stream/DTIC_ADA248602/DTIC_ADA248602_djvu.txt">uncertain</a> and had tested
+<a href="https://archive.org/stream/DTIC_ADA248602/DTIC_ADA248602_djvu.txt">only a few devices</a>.</p>
+<p>Guess: this is why a memory that passes a test once is not proven.</p>
+<h2 id="memory-notes-6-row-hammer">Row hammer</h2>
+<p>DRAM has a second weakness: the data in a row can be changed by traffic next to it. Open one row again
+and again, and <a href="https://ar5iv.labs.arxiv.org/html/2005.13121">bits flip in rows close by</a> that
+nobody touched. The 2020 study below gives as the cause
+<a href="https://ar5iv.labs.arxiv.org/html/2005.13121">electromagnetic interference between neighbouring cells</a>.
+Refreshing the victim in time
+<a href="https://arxiv.org/html/2406.19094v3">prevents the flip</a>.</p>
+<p><strong>It has become much worse.</strong> A 2020 study of
+<a href="https://ar5iv.labs.arxiv.org/html/2306.16093">1,580 chips</a> counted how often each of the two
+neighbours had to be opened before the first flip. Refresh was
+<a href="https://ar5iv.labs.arxiv.org/html/2005.13121">off</a>, and so was
+<a href="https://ar5iv.labs.arxiv.org/html/2005.13121">every protection that could be disabled</a>. So the
+table shows the weakest chip of each group without its usual defences, not what a module in a
+computer survives. One defence stayed on: the
+<a href="https://ar5iv.labs.arxiv.org/html/2005.13121">error correction inside the LPDDR4 chips</a>, which hides most single flips.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Type</th>
+<th>Older chips</th>
+<th>Newer chips</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDR3</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2005.13121">69,200</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2005.13121">22,400</a></td>
+</tr>
+<tr>
+<td>DDR4</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2005.13121">17,500</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2005.13121">10,000</a></td>
+</tr>
+<tr>
+<td>LPDDR4</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2005.13121">16,800</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2005.13121">4,800</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A related effect needs patience instead of speed. Holding one row open for a long time, called
+RowPress, also disturbs its neighbours. In
+<a href="https://ar5iv.labs.arxiv.org/html/2306.17061">164 DDR4 chips</a>, keeping the row open for
+7.8 µs cut the number of openings needed
+<a href="https://ar5iv.labs.arxiv.org/html/2306.17061">by 17.6 times on average</a>, compared with the best
+row hammer pattern. In an extreme test, with the row held open for 30 ms,
+<a href="https://ar5iv.labs.arxiv.org/html/2306.17061">one opening was enough</a> for some rows. The DDR4
+standard allows <a href="https://ar5iv.labs.arxiv.org/html/2306.17061">at most 70.2 µs</a>.</p>
+<p><strong>The defences kept failing.</strong> By the account of Onur Mutlu, whose group published the 2014
+paper on the effect, makers added a protection called target row refresh and
+<a href="https://ar5iv.labs.arxiv.org/html/2306.16093">claimed that their DDR4 chips were free of the problem</a>.
+His group <a href="https://ar5iv.labs.arxiv.org/html/2306.16093">disproved that in 2020</a>. A paper of
+December 2026 says that later attacks got past this protection on
+<a href="https://arxiv.org/html/2612.19419">all forty DDR4 modules in one test</a>, and
+<a href="https://arxiv.org/html/2612.19419">on DDR5 as well</a>. It is reporting other people's results.</p>
+<p><strong>What DDR5's counters solve.</strong> An update of the DDR5 standard, dated April 2024, describes
+per-row activation counting, or PRAC. Every row gets
+<a href="https://arxiv.org/html/2406.19094v3">its own counter</a>, so the chip no longer has to guess
+which row is being hammered. When a count becomes critical, the chip
+<a href="https://arxiv.org/html/2406.19094v3">raises a back-off signal</a>, and the controller must
+<a href="https://arxiv.org/html/2406.19094v3">give it time for repairs</a>.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/06-lesson-row-hammer.svg" alt="Five DRAM rows. The second and the fourth are opened again and again, and two cells in the row between them have flipped. Each row has a counter. The two high counts lead to a box: back-off signal, the controller gives time for repairs." width="1200" height="570" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Simplified and not to scale. Which cells flip is only an example. Sources: the links in this paragraph and at the start of this section.</figcaption></figure>
+<p>A 2024 analysis from ETH Zürich and TOBB University found limits:</p>
+<ul>
+<li>It can be set up safely only if a chip survives
+<a href="https://arxiv.org/html/2406.19094v3">at least 20 openings</a> of a row.</li>
+<li>Counting takes time. For one DDR5-3200 speed grade the minimum time between two openings in
+a bank <a href="https://arxiv.org/html/2406.19094v3">grows by 5 ns, or 10%</a>.</li>
+<li>In simulation, ordinary programs on today's chips ran
+<a href="https://arxiv.org/html/2406.19094v3">9.9% slower on average</a>.</li>
+<li>By calculation, on a future chip that flips after only 20 openings, a hostile program could take
+<a href="https://arxiv.org/html/2406.19094v3">up to 94% of the memory's throughput</a>.</li>
+</ul>
+<p>Guess: counting turns a data-corruption problem into a speed problem. That is a good trade for
+most machines, but one to check in a system with hard deadlines.</p>
+<h2 id="memory-notes-6-particles-that-flip-bits">Particles that flip bits</h2>
+<p>A particle that crosses silicon leaves
+<a href="https://arxiv.org/pdf/2411.17198">a trail of loose charge</a>. If a memory node collects more
+than its <a href="https://arxiv.org/pdf/2411.17198">critical charge</a>, the bit flips. The part
+<a href="https://arxiv.org/pdf/2411.17198">is not harmed</a>, so this is called a soft error.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Particle</th>
+<th>Where it comes from</th>
+<th>When it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alpha</td>
+<td><a href="https://archive.org/stream/DTIC_ADA392405/DTIC_ADA392405_djvu.txt">Impurities in the chip's own package or materials</a></td>
+<td>Guess: at any height, because the source is in the chip</td>
+</tr>
+<tr>
+<td>Fast neutron</td>
+<td><a href="https://archive.org/stream/DTIC_ADA392405/DTIC_ADA392405_djvu.txt">Cosmic rays hitting the air</a></td>
+<td>Usually taken as <a href="https://arxiv.org/pdf/2411.17198">the main cause at ground level</a></td>
+</tr>
+<tr>
+<td>Slow (thermal) neutron</td>
+<td><a href="https://arxiv.org/pdf/2411.17198">Fast neutrons, slowed by what they hit</a></td>
+<td>Where the chip contains <a href="https://arxiv.org/pdf/2411.17198">boron-10</a>, which gives off an alpha particle when hit</td>
+</tr>
+<tr>
+<td>Muon</td>
+<td><a href="https://arxiv.org/pdf/2411.17198">Cosmic rays</a></td>
+<td>A 2024 paper, citing another study, gives it as the main cause at sea level in technologies <a href="https://arxiv.org/pdf/2411.17198">below 28 nm</a>. It tested only 65 nm cells itself</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Height matters.</strong> At 40,000 feet above 60 degrees latitude, the neutron flux is
+<a href="https://arxiv.org/pdf/2303.08098">roughly 500 times</a> that of New York at sea level, by a paper
+that cites another. A second paper gives <a href="https://arxiv.org/pdf/2411.17198">200 times</a> at
+flight altitudes for all kinds of cosmic-ray particles together, and names no latitude.</p>
+<p><strong>SRAM and DRAM differ in what holds the bit.</strong> In SRAM it is a circuit node. A study of
+65 nm SRAM repeats, from earlier work, that SRAM is
+<a href="https://arxiv.org/pdf/2411.17198">the memory most prone to radiation-induced soft errors</a>. It
+tested no other kind. In DRAM it is a capacitor. A 2022 paper reports that work more than twenty
+years earlier had found neutrons from cosmic rays to be
+<a href="https://arxiv.org/pdf/2212.07770">the leading source of its soft errors</a>. No open source for
+this section compares the two bit for bit on the same terms.</p>
+<p>One strike can also upset
+<a href="https://arxiv.org/pdf/2411.17198">several cells at once</a>, which could defeat a code that repairs
+one bit. One answer is to keep the bits of one word
+<a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">physically apart</a>.</p>
+<p><strong>Worse than a flip.</strong> Kenneth LaBel of NASA said in a talk in 2010 that single flips are not
+the main worry in space. The bigger ones are
+<a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">parts that stop working properly, and errors that cannot be corrected</a>.
+Some may need <a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">a power cycle</a>
+to recover. He also reported latch-up, which can destroy a part, turning up
+<a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">regularly in commercial devices below 90 nm</a>.
+Guess: a board in such a place needs a way to cut the memory's power separately as well as a
+strong code, because a code cannot restart a part that has stopped working.</p>
+<h2 id="memory-notes-6-what-studies-of-real-servers-found">What studies of real servers found</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Study</th>
+<th>Machines</th>
+<th>Main findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google, 2009, as described by Facebook's researchers</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1901.03401">Most of Google's servers</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1901.03401">Permanent faults outweigh passing ones</a>; <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">32.2%</a> had a correctable error within a year</td>
+</tr>
+<tr>
+<td>Facebook, 2013 to 2014</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1901.03401">All its servers, 14 months, DDR3</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1901.03401">9.62%</a> had a correctable error within twelve months; each month <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">0.03%</a> had an uncorrectable one</td>
+</tr>
+<tr>
+<td>AMD with Google authors, 2023, corrected in 2024</td>
+<td>DDR4 from two makers</td>
+<td><a href="https://arxiv.org/pdf/2408.15302">About 77% of faults hit one bit and 23% hit several</a></td>
+</tr>
+<tr>
+<td>Huawei cloud, 2023</td>
+<td><a href="https://arxiv.org/pdf/2406.05354">About 250,000 servers</a>, DDR4</td>
+<td>On one Intel platform <a href="https://arxiv.org/pdf/2406.05354">73%</a> of the modules with uncorrectable errors had shown correctable ones before; on its successor <a href="https://arxiv.org/pdf/2406.05354">42%</a>, and on Huawei's own K920 <a href="https://arxiv.org/pdf/2406.05354">82%</a></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Errors are not spread evenly.</strong> At Facebook, the worst 1% of the servers with errors in a month had
+<a href="https://ar5iv.labs.arxiv.org/html/1901.03401">over 97.8% of the correctable errors</a>. Guess:
+an average error rate therefore says little about any single machine.</li>
+<li><strong>Most errors came from few machines with a fault outside the DRAM chips.</strong> At Facebook,
+faults of the memory controller and the channel gave
+<a href="https://ar5iv.labs.arxiv.org/html/1901.03401">about 85% of the errors</a>, but each was found on
+<a href="https://ar5iv.labs.arxiv.org/html/1901.03401">only about 1% of the servers</a> that had errors in
+a month. Guess: when one server floods its log with errors, suspect the processor's memory
+controller and the channel before the memory cells.</li>
+<li><strong>Denser chips failed more.</strong> With controller and channel faults
+<a href="https://ar5iv.labs.arxiv.org/html/1901.03401">left out</a>, Facebook's 4 Gb chips had, over three
+months of 2013, <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">1.8 times the failure rate of 2 Gb chips</a>,
+although each single cell <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">failed less often</a>.
+The Google study had seen
+<a href="https://ar5iv.labs.arxiv.org/html/1901.03401">no such trend between generations</a>,
+but it compared <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">modules by capacity</a>, not chips by density.</li>
+<li><strong>Retiring bad memory pages helps, up to a point.</strong> Here a page is a piece of memory that
+<a href="https://ar5iv.labs.arxiv.org/html/1901.03401">the operating system hands out</a>, not a row of the chip. On a cluster of thousands of Facebook
+servers it cut errors <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">by 67%</a>. It treats a
+symptom when <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">a socket or channel is the real fault</a>.</li>
+</ol>
+<p>The AMD figures are the corrected ones. After publishing, the authors found
+<a href="https://arxiv.org/pdf/2408.15302">a mistake in how they decoded addresses</a>.</p>
+<h2 id="memory-notes-6-what-each-kind-of-ecc-catches">What each kind of ECC catches</h2>
+<p>An error-correcting code (ECC) stores extra bits from which a damaged word can be rebuilt. Its
+names mix two questions: where the check bits are, and how much the code can repair.</p>
+<p><strong>Where are the check bits?</strong> Definitions from an article by Synopsys, which sells memory controllers:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Kind</th>
+<th>Place of the check bits</th>
+<th>What it guards</th>
+<th>What it misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Side-band</td>
+<td><a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">In extra DRAM chips</a>, sent on extra wires beside the data. In DDR4 <a href="https://arxiv.org/html/2605.02220v2">8 bits for each 64</a>, in DDR5 modules made for high reliability <a href="https://arxiv.org/html/2605.02220v2">8 for each 32</a></td>
+<td><a href="https://arxiv.org/html/2605.02220v2">The stored bits and the transfer</a></td>
+<td>Depends on the code, see the next table</td>
+</tr>
+<tr>
+<td>In-line</td>
+<td><a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">In the same chips as the data</a>, fetched with extra commands. Usual with LPDDR</td>
+<td><a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">The same</a></td>
+<td>The same</td>
+</tr>
+<tr>
+<td>On-die, in DRAM</td>
+<td>Inside the chip. In DDR5 <a href="https://arxiv.org/html/2605.02220v2">8 bits for each 128</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2204.10387">One bit in each word</a></td>
+<td><a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">Errors on the bus</a>. Guess: larger faults in the chip</td>
+</tr>
+<tr>
+<td>Link</td>
+<td><a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">Sent with the data and checked on arrival</a></td>
+<td><a href="https://arxiv.org/html/2605.02220v2">Transmission errors</a></td>
+<td><a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">Bits already wrong in the cell</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How much can the controller's code repair?</strong></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Code</th>
+<th>What it repairs</th>
+<th>What it may not repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEC-DED, the usual one</td>
+<td><a href="https://arxiv.org/html/2605.02220v2">Corrects one wrong bit in a word, detects two</a></td>
+<td><a href="https://arxiv.org/html/2605.02220v2">A chip that fails as a whole</a></td>
+</tr>
+<tr>
+<td>Chipkill, also called SDDC</td>
+<td><a href="https://arxiv.org/pdf/2406.05354">Every wrong bit from one failed chip</a></td>
+<td><a href="https://arxiv.org/pdf/2406.05354">Errors spread over several chips</a> can be too much for it</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>So side-band and chipkill are not rivals.</strong> Side-band is a route for the check bits. Chipkill is
+a stronger code that can use this same route: AMD's version works with
+<a href="https://arxiv.org/html/2605.02220v2">standard ECC modules</a> and fills <a href="https://arxiv.org/html/2605.02220v2">two chips with check data</a>. These are
+<a href="https://arxiv.org/html/2605.02220v2">in use at every write and read</a>, not idle spares. A DDR4 ECC module has
+<a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">either two check chips, each four bits wide, or a single one, eight bits wide</a>. Guess: AMD's
+version needs the four-bit kind, and &quot;ECC&quot; on a module does not promise chipkill, because the
+controller does the work.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/06-lesson-chipkill.svg" alt="Two rows of 18 memory chips, 16 for data and two for check bits, each giving four bits. One wrong bit: SEC-DED and chipkill both repair it. One failed chip with four wrong bits: SEC-DED cannot repair it, and chipkill rebuilds the bits over two or more transfers." width="1200" height="485" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Only one transfer is drawn, and it is no layout of a module. Guess, from counting: chipkill needs at least two transfers when it is not known beforehand which chip failed. Sources: the links in the table and in this paragraph.</figcaption></figure>
+<p><strong>What the stronger code buys.</strong> The AMD study used faults seen in the field to work out how
+often a fault in one DDR4 chip would become an uncorrectable error. With SEC-DED it was
+<a href="https://arxiv.org/pdf/2408.15302">17 to 23 times in a billion hours</a>, depending on the maker.
+With chipkill it was <a href="https://arxiv.org/pdf/2408.15302">zero</a>. The authors conclude that very
+large fleets <a href="https://arxiv.org/pdf/2408.15302">still need chipkill</a>.</p>
+<p><strong>On-die ECC in DRAM is not a substitute.</strong> Makers added it so that chips with
+<a href="https://ar5iv.labs.arxiv.org/html/2109.12697">a few weak cells, spread at random</a>, can still be
+sold. Its corrections are normally
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">hidden from the rest of the system</a>. DDR5 adds
+<a href="https://ar5iv.labs.arxiv.org/html/2204.10387">a limited way to see how the chip is doing</a>.
+Given too many errors, it may
+<a href="https://arxiv.org/html/2605.02220v2">&quot;correct&quot; a good bit</a>. In some NAND flash
+&quot;on-die ECC&quot; means something else: the chip does <a href="https://www.micron.com/products/storage/nand-flash/choosing-the-right-nand">the correction that is otherwise the host's
+task</a> (<a href="memory-notes-3.html">section 3</a>). Guess: a
+DDR5 module sold without the word &quot;ECC&quot; still has the on-die kind, which is why the two are
+easily confused.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/06-lesson-one-read.svg" alt="A DRAM chip, a check chip and a memory controller, joined by a bus. In the chip one cell leaks, one row is hammered and has flipped a cell in the row below, and a particle has flipped another cell. Data passes the on-die ECC on its way out. The check chip sends its check bits to the controller, whose code is SEC-DED or chipkill." width="1200" height="824" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Simplified and not to scale: a real chip has very many more cells, a module has several data chips, and command wires are left out. Sources: the links in the sections above.</figcaption></figure>
+<p><strong>LPDDR and HBM channels cannot use chipkill.</strong> One chip supplies the entire channel, so
+<a href="https://arxiv.org/html/2605.02220v2">there is no second chip to rebuild from</a>. LPDDR6 has a
+<a href="https://arxiv.org/html/2605.02220v2">16-bit link parity, which can correct one bit or only detect errors</a>.</p>
+<p><strong>In-line ECC trades memory for safety.</strong> Its check bits take room in the
+<a href="https://semiengineering.com/what-designers-need-to-know-about-error-correction-code-ecc-in-ddr-memories/">data's own chips</a> instead of extra ones. The example here is
+Nvidia's A6000 card with GDDR6. Its ECC repairs <a href="https://arxiv.org/html/2507.08166v1">single flips</a>, is
+off by default, takes
+<a href="https://arxiv.org/html/2507.08166v1">6.5% of the memory</a>, and in one test cost
+<a href="https://arxiv.org/html/2507.08166v1">up to 12% of the bandwidth</a>. The paper calls this
+&quot;out-of-band&quot;; by the definition above it is in-line.</p>
+<h2 id="memory-notes-6-how-flash-wears-leaks-and-is-disturbed">How flash wears, leaks and is disturbed</h2>
+<p><strong>Wear.</strong> Each cycle of programming and erasing (P/E) leaves damage, and
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">errors rise with the count</a> until the code can no
+longer repair them. A 2017 review shows how far the limit fell as cells shrank and held more:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Flash</th>
+<th>Cycles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Older, one bit per cell</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">150,000</a></td>
+</tr>
+<tr>
+<td>15 to 19 nm, two bits</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">About 3,000</a></td>
+</tr>
+<tr>
+<td>15 to 19 nm, three bits</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">About 1,000</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two are flat (planar) cells. The same review says that endurance rose
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">more than tenfold</a> with 3D cells, most of which
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">store the charge in an insulator</a>. It names no
+flat cell for comparison, so use the part's data sheet and do not multiply the table by ten.</p>
+<p><strong>Leakage.</strong> Loss of charge over time is
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">the largest source of flash errors</a>, says the
+review, which is mainly about flat cells. Wear feeds
+it: charge caught in the worn oxide
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">gives electrons a path out</a>. Guess: a data sheet's
+endurance and retention are not two separate promises. In 3D flash the first hours matter
+most: in blocks worn by <a href="https://ar5iv.labs.arxiv.org/html/1807.05140">10,000 cycles</a>, errors rose
+<a href="https://ar5iv.labs.arxiv.org/html/1807.05140">about tenfold within some 3 hours</a> of writing.</p>
+<p><strong>Heat.</strong> It speeds up leakage <a href="https://arxiv.org/html/1808.04016v1">more than in proportion</a>.
+Tests of 3D chips between 20 and 70 °C fitted an activation energy of
+<a href="https://arxiv.org/html/1808.04016v1">1.04 eV</a>, the number that sets how steep this is. Guess,
+worked out with the usual Arrhenius formula: at 55 °C such a chip loses charge about 40 times as
+fast as at 25 °C, so three months in a hot box count like ten years on a shelf.</p>
+<p><strong>Reading.</strong> To read one cell, the others in its string are held on by
+<a href="https://ar5iv.labs.arxiv.org/html/1805.03283">a voltage that slowly shifts them too</a>. In
+flat two-bit flash, errors grew
+<a href="https://ar5iv.labs.arxiv.org/html/1805.03283">roughly in step with the number of reads</a>, and
+<a href="https://ar5iv.labs.arxiv.org/html/1805.03283">faster in worn blocks</a>. The 2017 review called this
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">no major issue in 3D flash</a> at that time.</p>
+<p><strong>What the controller does about it.</strong> It
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">spreads erases evenly over the blocks</a>. It can
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">rewrite old data before it fades</a>, and
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">move a block's data after too many reads</a>.
+Guess: all of this needs power, so a drive in a drawer has no such help.</p>
+<h2 id="memory-notes-6-when-power-fails-during-a-write">When power fails during a write</h2>
+<p>Programming a flash page is a loop of
+<a href="https://ar5iv.labs.arxiv.org/html/1805.00140">pulse, read back and check</a>. Cut the power
+halfway and <a href="https://ar5iv.labs.arxiv.org/html/1805.00140">the page can be corrupt</a>. Erasing takes
+longer, so the authors of a 2018 test call it
+<a href="https://ar5iv.labs.arxiv.org/html/1805.00140">more exposed still</a>.</p>
+<p>They cut the power to
+<a href="https://ar5iv.labs.arxiv.org/html/1805.00140">six solid-state drives</a> thousands of times, and
+found this:</p>
+<ul>
+<li>Data could be lost
+<a href="https://ar5iv.labs.arxiv.org/html/1805.00140">some 700 ms after the drive had confirmed the write</a>.
+(The summary says &quot;up to&quot;, the results say &quot;on average&quot;.)
+The authors point to <a href="https://ar5iv.labs.arxiv.org/html/1805.00140">the drive's volatile cache</a>
+as one possible reason, but similar failures appeared
+<a href="https://ar5iv.labs.arxiv.org/html/1805.00140">with the cache switched off</a>.</li>
+<li>Data written <a href="https://ar5iv.labs.arxiv.org/html/1805.00140">earlier and completely</a> could be
+damaged too.</li>
+</ul>
+<p>The authors add that stored energy, from
+<a href="https://ar5iv.labs.arxiv.org/html/1805.00140">a battery or a supercapacitor</a>, is found only in some of the dearer drives. Even this saves only the cache and
+<a href="https://ar5iv.labs.arxiv.org/html/1805.00140">may not prevent every failure</a>.</p>
+<p>One mechanism for the second point is plausible. Flat two-bit flash can be programmed
+<a href="https://ar5iv.labs.arxiv.org/html/1805.03291">in two passes</a>, and the two bits belong
+to different pages. Guess: if power fails in the second step, the page written in the first
+can be lost with it.</p>
+<p>Flash inside a microcontroller has the same problem. A 2026 paper on car controllers notes
+that an interrupted write leaves bits
+<a href="https://arxiv.org/html/2605.27804">that nobody can rely on</a>, and that the flash controller's ECC
+then usually <a href="https://arxiv.org/html/2605.27804">answers a read with a bus fault</a>. Its remedy
+is a write order: store the data first, and
+<a href="https://arxiv.org/html/2605.27804">the record that makes it valid second</a>. The authors count on what they call
+<a href="https://arxiv.org/html/2605.27804">the atomicity of flash writes</a>. Yet by their own account a write cut short leaves undefined
+bits, so the order alone is not enough. It also needs
+<a href="https://arxiv.org/html/2605.27804">a check of the records at start-up and a handler for the bus fault</a>.</p>
+<p>For the board, one Micron NAND data sheet gives three concrete rules. A low write-protect pin
+<a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">blocks programming and erasing</a>.
+After power-up the part needs
+<a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">at least 100 µs from the moment its supply reaches 1.5 V</a>,
+and <a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">a reset command</a>. Guess:
+two protections follow. Hold the supply up for longer than one erase, here
+<a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">3 ms at most</a>. That is for this
+one-bit (SLC) part. Use the maximum in your own data sheet: a survey gives
+<a href="https://arxiv.org/html/2507.10573v2">15 to 20 ms for four-bit NAND</a>, and by Micron's note of 2010 a NOR block typically takes
+<a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">1 s</a>. For managed flash or a drive this sum is not enough. When the supply
+monitor warns, send no new command, let the running one finish, and then pull the pin low.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/06-lesson-power-fail.svg" alt="Four lines over time. After the input power is lost, the supply sinks slowly. When the monitor warns, no new commands are sent. The erase that is already running finishes, and then the write-protect pin goes low. The time from the warning until the supply is too low is longer than the longest erase." width="1200" height="615" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Guess: this order is the note's advice. Shapes only: time and voltage are not to scale. Source for what the pin does: the link in this paragraph.</figcaption></figure>
+<h2 id="memory-notes-6-how-long-will-a-flash-part-last-a-worked-example">How long will a flash part last? A worked example</h2>
+<p>The part is Micron's MT29F1GxxABB, a 1 Gb NAND flash, from its
+<a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">data sheet of January 2008</a>.
+The sheet gives:</p>
+<ul>
+<li>pages with <a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">2,048 bytes of data</a>
+and <a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">64 pages in a block</a></li>
+<li>at least <a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">1,004 good blocks out of 1,024</a></li>
+<li><a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">100,000 cycles, if ECC and bad-block management are used</a></li>
+<li><a href="https://archive.org/stream/manuallib-id-2522680/2522680_djvu.txt">10 years</a> of data retention,
+with no temperature given beside it</li>
+</ul>
+<p>Suppose a logger stores one small record each second and uses a new page each time. The
+workload is invented, and the results are guesses worked out from the sheet.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Step</th>
+<th>Sum</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pages a day</td>
+<td>24 × 60 × 60</td>
+<td>86,400</td>
+</tr>
+<tr>
+<td>2. Blocks erased a day</td>
+<td>86,400 ÷ 64</td>
+<td>1,350</td>
+</tr>
+<tr>
+<td>3. All erases available</td>
+<td>1,004 × 100,000</td>
+<td>100.4 million</td>
+</tr>
+<tr>
+<td>4. Life with perfect wear levelling</td>
+<td>100.4 million ÷ 1,350</td>
+<td>74,370 days, about 204 years</td>
+</tr>
+<tr>
+<td>5. The same, if housekeeping triples the writes</td>
+<td>204 ÷ 3</td>
+<td>About 68 years</td>
+</tr>
+<tr>
+<td>6. Life if one block is used again and again</td>
+<td>100,000 ÷ 1,350</td>
+<td>74 days</td>
+</tr>
+<tr>
+<td>7. Step 4 with 1,000 cycles instead of 100,000, same size</td>
+<td>1.004 million ÷ 1,350</td>
+<td>744 days, about 2 years</td>
+</tr>
+<tr>
+<td>8. Step 7, with tripled writes</td>
+<td>744 ÷ 3</td>
+<td>248 days, about 8 months</td>
+</tr>
+</tbody>
+</table></div>
+<p>Steps 4 and 6 differ by a factor of 1,004, the number of blocks, so wear
+levelling matters more than anything else here. Results beyond 10 years mean only that wear is
+unlikely to end the product's life. Retention is counted
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">from the moment of writing</a>, and in step 4 each block
+is rewritten about every 18 hours. The 10 years matter for data that stays put, such as firmware, or
+the last records after the logger is switched off. And the same software that is harmless on this part would
+wear out a part of the same size and block layout with 1,000 cycles in two years. A larger part
+lasts longer, in step with its number of blocks. The extra writes in steps 5 and 8 are called
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">write amplification</a>; the factor of three is
+assumed.</p>
+<p>For a finished drive the maker does the sum. Crucial's MX500 data sheet of 2017 rates the
+250 GB model at <a href="https://archive.org/stream/crucial-mx500-sata-ssd/Crucial%20MX500%20SATA%20SSD%20Datasheet_djvu.txt">100 TB written</a>
+under a stated home-and-office (&quot;client&quot;) workload, and says that
+<a href="https://archive.org/stream/crucial-mx500-sata-ssd/Crucial%20MX500%20SATA%20SSD%20Datasheet_djvu.txt">a different workload can change the result</a>.</p>
+<h2 id="memory-notes-6-what-real-failures-taught">What real failures taught</h2>
+<ul>
+<li><strong>Check the materials.</strong> A US Naval Academy report of 2000 retells two cases. In the late
+1970s, telephone equipment with new 16 Kb chips from Intel
+<a href="https://archive.org/stream/DTIC_ADA392405/DTIC_ADA392405_djvu.txt">crashed after about 20 minutes</a>,
+and <a href="https://archive.org/stream/DTIC_ADA392405/DTIC_ADA392405_djvu.txt">alpha particles from the ceramic</a>
+were blamed. In 1996 Micron traced trouble with its chips to
+<a href="https://archive.org/stream/DTIC_ADA392405/DTIC_ADA392405_djvu.txt">slightly radioactive phosphorus</a>
+used in etching. The report is a student's and is not an original source for either.</li>
+<li><strong>Wear reaches the field.</strong> The trade press reported in January 2021 that Tesla had to recall
+cars because an e.MMC chip <a href="https://semiengineering.com/week-in-review-auto-security-pervasive-computing-50/">could stop the touchscreen on reaching its limit of writes</a>
+(<a href="memory-notes-7.html">section 7</a>).</li>
+<li><strong>A small test can miss a rare fault.</strong> NASA's LaBel described a ground test of three
+samples for a recorder that flew with
+<a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">more than 1,000 of them</a>.
+A fault in flight was traced to
+<a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">an event too unlikely to have shown up</a>.</li>
+<li><strong>A corrected error is a message.</strong> On the older of the two Intel platforms, most modules
+with an uncorrectable error had <a href="https://arxiv.org/pdf/2406.05354">given notice</a>. Guess: a
+product that corrects errors silently and never counts them throws that warning away.</li>
+</ul>
+<h2 id="memory-notes-6-how-this-was-made">How this was made</h2>
+<p>Written with AI help. Most sources are research papers in their authors' own copies, two are
+military or naval reports and one is a NASA talk. The rest are makers' documents and trade articles. Many of the papers on DRAM and
+flash come from one research group, led by Onur Mutlu at ETH Zürich and before that at
+Carnegie Mellon University. Sums and inferences are marked &quot;Guess&quot;.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="memory-read-1.html">The bit that must be written again</a>, 22 minutes</p><p><a href="memory-read-2.html">The price of erasing</a>, 20 minutes</p><p><a href="memory-read-3.html">Wider, closer, stacked: how memory got fast without getting quick</a>, 21 minutes</p><p><a href="memory-read-4.html">What does a lost bit cost?</a>, 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

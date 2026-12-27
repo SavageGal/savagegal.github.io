@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hardware: feeding the multipliers | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Neural networks spend most of their arithmetic on one operation: multiply two numbers and add the result to a running sum. Chips for it existed around 1990, analogue and digital.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Hardware: feeding the multipliers"><meta property="og:description" content="Neural networks spend most of their arithmetic on one operation: multiply two numbers and add the result to a running sum. Chips for it existed around 1990, analogue and digital."><meta property="og:url" content="https://savagegal.github.io/shef-os/ai-notes-6.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/ai-notes-6.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav><h1>Hardware: feeding the multipliers</h1><p class="facts">Full notes, about 21 minutes.</p><p class="made">AI agents wrote this page. A second agent compared its logged claims with quotations from the sources and the text around them. It did not read whole papers. The agents run on models made by Anthropic, one of the companies in this story. <a href="ai.html#ai-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#ai-notes-6-one-operation-repeated">One operation, repeated</a></li><li><a href="#ai-notes-6-around-1990-neural-chips-before-their-time">Around 1990: neural chips before their time</a></li><li><a href="#ai-notes-6-graphics-chips-become-computers">Graphics chips become computers</a></li><li><a href="#ai-notes-6-the-first-tpu-a-pipeline-in-two-directions">The first TPU: a pipeline in two directions</a></li><li><a href="#ai-notes-6-why-the-numbers-shrank">Why the numbers shrank</a></li><li><a href="#ai-notes-6-when-bandwidth-sets-the-speed">When bandwidth sets the speed</a></li><li><a href="#ai-notes-6-training-and-answering-want-different-chips">Training and answering want different chips</a></li><li><a href="#ai-notes-6-a-network-inside-a-microcontroller">A network inside a microcontroller</a></li><li><a href="#ai-notes-6-what-is-current-in-december-2026">What is current in December 2026</a></li><li><a href="#ai-notes-6-brain-like-chips-are-on-sale-analogue-ones-are-sti">Brain-like chips are on sale, analogue ones are still trying</a></li></ol></details></aside><article><p class="see"><a class="btn" href="ai-lesson-6.html" aria-label="Open the visual lesson: Hardware: feeding the multipliers">Open the visual lesson</a> <span><b>Hardware: feeding the multipliers.</b> Neural networks need one sum again and again: multiply two numbers, and add the product to a running total. This lesson follows the chips that were built for that sum, from about 1990 to December 2026. The multiplier turned out to be the easy part. The hard part is to bring it numbers fast enough. A microcontroller meets the same squeeze on a much smaller scale: there, memory decides what fits.</span></p><p><strong>In short:</strong> Neural networks spend most of their arithmetic on one operation: multiply two numbers and add the
+result to a running sum. Chips for it existed around 1990, analogue and digital. Graphics chips became
+practical for it once they could be programmed in ordinary code. Google's first TPU then showed how much a
+processor can leave out. Numbers have shrunk from 32 bits to 16, 8 and 4, because small
+multipliers are cheap and small numbers travel faster. The harder problem is now transport.
+Fetching a number from memory can cost far more energy than using it, and when a language model writes one word at a time,
+memory bandwidth and not arithmetic often sets the speed. The same squeeze, on a much smaller scale, decides what fits into a microcontroller.</p>
+<p>Section 1 described a machine that kept each weight as the position of a motor-driven potentiometer. This is what replaced the motor.</p>
+<h2 id="ai-notes-6-one-operation-repeated">One operation, repeated</h2>
+<p>A layer of a network multiplies each input by a weight and adds up the products. That is a multiply-accumulate,
+or MAC, and it is
+<a href="https://ar5iv.labs.arxiv.org/html/1703.09039">the basic component of both convolutional and fully connected layers</a>.
+Even LeNet-5, a small digit reader, needs
+<a href="https://ar5iv.labs.arxiv.org/html/1703.09039">about 341,000 MACs and 60,000 weights for one image</a>.</p>
+<p>This suits hardware for three reasons, set out by Jeff Dean of Google. The sums
+<a href="https://arxiv.org/pdf/1911.05289">tolerate low precision</a>. Most models are built from
+<a href="https://arxiv.org/pdf/1911.05289">a handful of matrix and vector operations</a>. And much of what makes a
+general processor fast, such as branch prediction and speculative execution, is
+<a href="https://arxiv.org/pdf/1911.05289">not needed</a>.</p>
+<p>The cost is not in the multiplier. For a 45 nm process, one paper lists
+<a href="https://ar5iv.labs.arxiv.org/html/1602.01528">3.7 pJ for a 32-bit floating-point multiplication</a> and
+<a href="https://ar5iv.labs.arxiv.org/html/1602.01528">640 pJ for reading 32 bits from DRAM</a>.</p>
+<p><em>Worked example.</em> 640 ÷ 3.7 ≈ 173. On that process, a weight fetched from DRAM and used once costs about 170 times
+more energy to fetch than to multiply. Newer processes change the numbers, but the aim stays: <strong>bring a value in once, use it often.</strong></p>
+<h2 id="ai-notes-6-around-1990-neural-chips-before-their-time">Around 1990: neural chips before their time</h2>
+<p>Intel's 80170NX, called ETANN, did the sum with physics. It held
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">64 neurons and 10,240 synapses</a>.
+Each synapse multiplied its input voltage by its weight and
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">gave the product as a current</a>, and the currents
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">added up on a shared line</a>.
+The weights sat on <a href="https://archive.org/stream/DTIC_ADA256621/DTIC_ADA256621_djvu.txt">floating gates</a>,
+as in an EEPROM, so they survived without power. A US Air Force thesis of 1992 credits one chip with
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">more than 2 billion MACs per second</a>.</p>
+<p>The price was precision. The same thesis gives
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">about 7.5 bits for a weight</a>, and
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">as few as 4 bits for the processing after ten years</a> in the worst case.
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">Baking the chip at 250 °C for 24 hours</a> and training it again was expected to
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">keep the worst case above 6 bits</a>. To correct for differences between chips, the last round of training ran
+<a href="https://archive.org/stream/DTIC_ADA259077/DTIC_ADA259077_djvu.txt">with the chip in the loop</a>.</p>
+<p>The digital chip CNAPS put
+<a href="https://arxiv.org/pdf/1704.04760">64 multipliers of 16 by 8 bits</a> on a chip, all obeying one instruction at a time.
+The MA-16 chip, built for a system called Synapse-1, did
+<a href="https://arxiv.org/pdf/1704.04760">sixteen 16-bit multiplications at once</a> in a systolic design, explained below.</p>
+<p>Why did such chips not take over? For the analogue chip, a source gives the first reason. That the second one also held these chips back is our guess.</p>
+<ul>
+<li><strong>Analogue lost its lead.</strong> The US Navy's laboratory at China Lake had helped to design ETANN. A later paper by its
+engineers says that whole systems built from digital chips now
+<a href="https://archive.org/stream/NASA_NTRS_Archive_19950018834/NASA_NTRS_Archive_19950018834_djvu.txt">packed in about as much computing</a>,
+while the fixed analogue circuit
+<a href="https://archive.org/stream/NASA_NTRS_Archive_19950018834/NASA_NTRS_Archive_19950018834_djvu.txt">limited which computations were possible</a>.
+Their next system used CNAPS.</li>
+<li><strong>The field turned away.</strong> Computers of the time could train only
+<a href="https://arxiv.org/pdf/1911.05289">very small networks</a>, Dean writes, and most of the field
+<a href="https://arxiv.org/pdf/1911.05289">turned to other methods</a>. Section 3 gives more reasons for that turn.</li>
+</ul>
+<p>Guess, from these two points: few buyers were waiting for a special chip, and it also had to outrun general processors that
+improved every year without any effort from its designers.</p>
+<h2 id="ai-notes-6-graphics-chips-become-computers">Graphics chips become computers</h2>
+<p>Nvidia's timeline of its graphics chips shows <a href="https://www.nvidia.com/content/nvision2008/tech_presentations/Technology_Keynotes/NVISION08-Tech_Keynote-GPU.pdf">programmable vertex processing in 2001</a>
+and <a href="https://www.nvidia.com/content/nvision2008/tech_presentations/Technology_Keynotes/NVISION08-Tech_Keynote-GPU.pdf">unified shaders and CUDA in 2006</a>.
+The G80 chip of November 2006 replaced separate vertex and pixel units with
+<a href="https://www.nvidia.com/content/pdf/fermi_white_papers/nvidiafermicomputearchitecturewhitepaper.pdf">one kind of processor</a>, and CUDA let a programmer
+<a href="https://www.nvidia.com/content/pdf/fermi_white_papers/nvidiafermicomputearchitecturewhitepaper.pdf">write C for it</a>.
+Nvidia calls it <a href="https://www.nvidia.com/content/pdf/fermi_white_papers/nvidiafermicomputearchitecturewhitepaper.pdf">the first GPU to support C</a>.</p>
+<p>Until 2007, one research group recalled, an algorithm had to be
+<a href="https://ar5iv.labs.arxiv.org/html/1003.0358">disguised as graphics operations</a>. A paper of 2004 reported
+<a href="https://ar5iv.labs.arxiv.org/html/1404.7828">a 20-fold speed-up</a> for a plain network, and one of 2006
+<a href="https://ar5iv.labs.arxiv.org/html/1404.7828">up to 4-fold</a> for a convolutional one. In 2010 a Swiss group showed what that was worth. It trained plain networks to read handwritten digits
+on a <a href="https://ar5iv.labs.arxiv.org/html/1003.0358">GTX 280 card</a>. The forward and backward passes ran <a href="https://ar5iv.labs.arxiv.org/html/1003.0358">40 times faster</a>. Faster than what? Than
+<a href="https://ar5iv.labs.arxiv.org/html/1003.0358">&quot;standard microprocessors&quot;</a>, the paper says, without naming a model for the comparison. The best network, with
+<a href="https://ar5iv.labs.arxiv.org/html/1003.0358">12 million weights, took 114.5 hours</a>. Section 3 tells what
+followed in 2012.</p>
+<p><strong>Why a graphics chip is good at this.</strong> By Nvidia's rough estimate of 2008, a processor uses <a href="https://www.nvidia.com/docs/IO/55506/GeForce_GTX_200_GPU_Technical_Brief.pdf">20% of its transistors for computing, a graphics chip 80%</a>. The GTX 280 has <a href="https://www.nvidia.com/docs/IO/55506/GeForce_GTX_200_GPU_Technical_Brief.pdf">240 small cores</a>. They work in groups. In Nvidia's design one instruction goes to
+<a href="https://www.nvidia.com/content/pdf/fermi_white_papers/nvidiafermicomputearchitecturewhitepaper.pdf">a group of 32 threads</a>, each with its own data. A matrix product fits this well, because it is the same multiply-and-add on
+different numbers. The chip's memory also delivers <a href="https://ar5iv.labs.arxiv.org/html/1003.0358">far more data per second than a processor's</a>. The price is traffic. Under such central control, each arithmetic unit gets its numbers <a href="https://ar5iv.labs.arxiv.org/html/1703.09039">from some level of storage and has no direct path to the others</a>. In a systolic array, explained below, neighbours
+<a href="https://arxiv.org/html/2609.26829v1">hand the numbers on</a>. That saves memory reads, but the graphics chip <a href="https://arxiv.org/html/2609.26829v1">can be programmed for far more kinds of work</a>.</p>
+<p>Nvidia's chips then grew towards this one job. A <em>tensor</em> is a block of numbers with any number of dimensions; a matrix is one with two.
+<strong>Tensor Cores</strong> are units inside the graphics chip <a href="https://arxiv.org/html/2609.26829v1">made for matrix arithmetic</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:5">
+<thead>
+<tr>
+<th>Chip</th>
+<th>Year</th>
+<th>Memory</th>
+<th>Bandwidth, GB/s</th>
+<th>Number formats new in this row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GTX 280</td>
+<td><a href="https://www.nvidia.com/docs/IO/55506/GeForce_GTX_200_GPU_Technical_Brief.pdf">2008</a></td>
+<td><a href="https://www.nvidia.com/docs/IO/55506/GeForce_GTX_200_GPU_Technical_Brief.pdf">1 GB</a></td>
+<td><a href="https://www.nvidia.com/docs/IO/55506/GeForce_GTX_200_GPU_Technical_Brief.pdf">142</a></td>
+<td><a href="https://www.nvidia.com/docs/IO/55506/GeForce_GTX_200_GPU_Technical_Brief.pdf">64-bit</a></td>
+</tr>
+<tr>
+<td>P100</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">2016</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">16 GB</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">720</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1703.09039">FP16 at twice the FP32 rate</a></td>
+</tr>
+<tr>
+<td>V100 (Volta)</td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">2017</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">16 or 32 GB</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">900</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">First Tensor Cores, for FP16</a></td>
+</tr>
+<tr>
+<td>A100</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">2020</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">40 GB</a> or <a href="https://arxiv.org/html/2609.26829v1">80 GB</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">1,555</a> or <a href="https://arxiv.org/html/2609.26829v1">about 2,000</a></td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf">BF16 and INT8 in the Tensor Cores</a></td>
+</tr>
+<tr>
+<td>H100</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">2022</a></td>
+<td><a href="https://www.nvidia.com/en-us/data-center/h100/">80 GB</a></td>
+<td><a href="https://www.nvidia.com/en-us/data-center/h100/">3,350</a></td>
+<td><a href="https://arxiv.org/pdf/2608.28048">FP8</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Nvidia's figures, two of the A100's as a survey repeats them.</em> The next chapters explain the formats. The GTX 580 of section 3 had <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">3 GB</a>. The H800 of section 5 is a relative of the H100, cut back to meet regulations: its links to other chips run at
+<a href="https://ar5iv.labs.arxiv.org/html/2505.09343">400 GB/s instead of 900</a>, and its 64-bit arithmetic is slower. In 14 years the bandwidth grew about 24-fold (own arithmetic).</p>
+<h2 id="ai-notes-6-the-first-tpu-a-pipeline-in-two-directions">The first TPU: a pipeline in two directions</h2>
+<p>In 2013 Google estimated that three minutes of voice search per user per day would force it
+<a href="https://arxiv.org/pdf/1704.04760">to double its data centres</a> if ordinary processors did the work.
+Its answer was in service <a href="https://arxiv.org/pdf/1704.04760">in 2015</a>. The core of this Tensor Processing Unit (TPU) is
+<a href="https://arxiv.org/pdf/1704.04760">256 × 256 MACs of 8 bits</a>, clocked at
+<a href="https://arxiv.org/pdf/1704.04760">700 MHz</a>.</p>
+<p><em>Worked example.</em> 256 × 256 = 65,536 MACs. Times 700 million per second is 45.9 trillion MACs, and with two operations in each,
+92 trillion operations per second. That is <a href="https://arxiv.org/pdf/1704.04760">the peak Google gives</a>.</p>
+<p>Reading a large on-chip memory <a href="https://arxiv.org/pdf/1704.04760">takes much more power than arithmetic</a>, so the
+MACs form a <strong>systolic array</strong>. The weights are loaded first and stay in place. Inputs enter
+<a href="https://arxiv.org/pdf/1704.04760">from the left</a> and are passed from cell to cell. In each cell a product is added to a sum that moves down.</p>
+<p><em>Worked example.</em> Take a 2 × 2 array. The top row holds the weights 1 and 2, the bottom row 3 and 4. Two input
+vectors arrive: (5, 6) and then (7, 8). The second number of each vector enters the bottom row one
+clock late, so that it meets the right sum.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:6">
+<thead>
+<tr>
+<th>Clock</th>
+<th>Top left (1)</th>
+<th>Top right (2)</th>
+<th>Bottom left (3)</th>
+<th>Bottom right (4)</th>
+<th>Leaves the array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5 × 1 = 5</td>
+<td>idle</td>
+<td>idle</td>
+<td>idle</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>7 × 1 = 7</td>
+<td>5 × 2 = 10</td>
+<td>5 + 6 × 3 = 23</td>
+<td>idle</td>
+<td><strong>23</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>idle</td>
+<td>7 × 2 = 14</td>
+<td>7 + 8 × 3 = 31</td>
+<td>10 + 6 × 4 = 34</td>
+<td><strong>31, 34</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>idle</td>
+<td>idle</td>
+<td>idle</td>
+<td>14 + 8 × 4 = 46</td>
+<td><strong>46</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Own arithmetic.</em> The results are (23, 34) and (31, 46), as in the matrix product. Each input was read from the buffer once and used twice; in a 256-wide array it is used 256 times. No cell
+needed an address, only its neighbours. But filling and emptying cost time: B vectors
+through an N × N array take B + 2N − 2 clocks. Here that is 4 clocks for 8 MACs, half of what four cells
+could do. With N = 256, a batch of 256 vectors takes 766 clocks. If batches follow each other directly, one is finished every 256 clocks.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/06-lesson-systolic-array.svg" alt="Four cells in two rows, with the weights 1, 2, 3 and 4, in clock 3. The upper left cell is idle. The upper right works out 0 + 7 × 2 = 14, the lower left 7 + 8 × 3 = 31 and the lower right 10 + 6 × 4 = 34. Inputs move right and sums move down; 31 and 34 leave at the bottom." width="900" height="740" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Clock 3 of the table above. Simplified: how the weights are loaded is not drawn. Source of the design: <a href="https://arxiv.org/pdf/1704.04760">Google's paper</a>; the numbers are our own example.</figcaption></figure>
+<p><strong>What Google left out.</strong> The TPU has
+<a href="https://arxiv.org/pdf/1704.04760">no caches, no prefetching, no multithreading, no reordering of instructions</a>. Software manages its
+<a href="https://arxiv.org/pdf/1704.04760">28 MiB of on-chip memory</a>, and control takes
+<a href="https://arxiv.org/pdf/1704.04760">2 per cent of the die</a>. It was built for answering, not training:
+Google <a href="https://arxiv.org/pdf/1704.04760">bought graphics chips for that</a>. Support for skipping zeros was dropped
+<a href="https://arxiv.org/pdf/1704.04760">to save time</a>, and so were <a href="https://arxiv.org/pdf/1704.04760">many features that save energy</a>. At a tenth of its load, on one convolutional network, it still drew
+<a href="https://arxiv.org/pdf/1704.04760">88 per cent of full-load power</a>.
+On its own workload, Google reported
+<a href="https://arxiv.org/pdf/1704.04760">15 to 29 times the speed of a contemporary server processor</a> and
+<a href="https://arxiv.org/pdf/1704.04760">13 to 15 times that of one of the two dies</a> on an Nvidia K80 card with its clock boost off, depending on how the average is taken. The comparison is the maker's.</p>
+<h2 id="ai-notes-6-why-the-numbers-shrank">Why the numbers shrank</h2>
+<p>A multiplier for M mantissa bits needs roughly
+<a href="https://arxiv.org/pdf/1911.05289">(M + 1) × (M + 1) full adders</a>, so half the width needs far less than half
+the adders. Fewer bits also mean <a href="https://ar5iv.labs.arxiv.org/html/1710.03740">less traffic to memory</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Format</th>
+<th>Sign, exponent, mantissa bits</th>
+<th>Full adders for the mantissas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">1, 8, 23</a></td>
+<td><a href="https://arxiv.org/pdf/1911.05289">576</a></td>
+</tr>
+<tr>
+<td>FP16</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">1, 5, 10</a></td>
+<td><a href="https://arxiv.org/pdf/1911.05289">121</a></td>
+</tr>
+<tr>
+<td>BF16</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">1, 8, 7</a></td>
+<td><a href="https://arxiv.org/pdf/1911.05289">64</a></td>
+</tr>
+<tr>
+<td>FP8</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/2209.05433">1, 4, 3 or 1, 5, 2</a></td>
+<td>16 or 9 (own arithmetic, same rule)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>16 bits.</strong> The trouble with FP16 is range. In training, corrections to a weight can be tiny, and anything below
+<a href="https://ar5iv.labs.arxiv.org/html/1710.03740">2⁻²⁴ becomes zero</a>. A paper of 2017 by Nvidia and Baidu gave two cures. Keep
+<a href="https://ar5iv.labs.arxiv.org/html/1710.03740">a master copy of the weights in FP32</a> and add the corrections there. And
+<a href="https://ar5iv.labs.arxiv.org/html/1710.03740">multiply the error signal by a constant</a> before the backward pass, then divide it out.
+Memory use fell <a href="https://ar5iv.labs.arxiv.org/html/1710.03740">by roughly half</a>. Google chose another cut: BF16 keeps
+the exponent of FP32 and gives up precision, because range
+<a href="https://arxiv.org/pdf/2606.15870">mattered more</a>. It needs
+<a href="https://ar5iv.labs.arxiv.org/html/1905.12322">no such scaling</a>, an Intel and Facebook study found.</p>
+<p><strong>8 bits.</strong> For answering, whole numbers often do. An 8-bit integer multiplication can take
+<a href="https://arxiv.org/pdf/1704.04760">6 times less energy than one in FP16</a>. For training, FP8 comes in two
+shapes: more mantissa <a href="https://ar5iv.labs.arxiv.org/html/2209.05433">for weights and activations, more exponent for gradients</a>. Activations are the <a href="https://ar5iv.labs.arxiv.org/html/1703.09039">outputs that one layer passes to the next</a>; the gradients here are <a href="https://ar5iv.labs.arxiv.org/html/2209.05433">those of the activations</a>, the error signals passed back from layer to layer, from which each weight's correction is then worked out.</p>
+<p><strong>4 bits.</strong> So few bits cannot cover a layer, so neighbours share a scale. Nvidia's NVFP4 gives every
+<a href="https://arxiv.org/pdf/2509.25149">16 values one FP8 scale factor</a>.</p>
+<p><em>Worked example.</em> FP4 with two exponent bits and one mantissa bit has <a href="https://arxiv.org/pdf/2509.25149">the sizes 0, 0.5, 1, 1.5, 2, 3, 4 and 6</a>. Suppose the largest weight
+in a block is 0.30. The scale is 0.30 ÷ 6 = 0.05. A weight of 0.11 becomes 2.2, is stored as 2 and returns as 0.10. A weight
+of 0.01 becomes 0.2, is stored as 0 and is gone. The cost is 4 + 8 ÷ 16 = 4.5 bits for each weight.
+This is simplified: the real format <a href="https://arxiv.org/pdf/2509.25149">rounds the scale to FP8</a>, which gives 0.0508 here, and has
+<a href="https://arxiv.org/pdf/2509.25149">one more FP32 scale for the whole tensor</a>.</p>
+<p>Nvidia says it trained a model with 12 billion weights this way and scored
+<a href="https://arxiv.org/pdf/2509.25149">62.58 per cent on one test, against 62.62 per cent with FP8</a>. It also kept
+<a href="https://arxiv.org/pdf/2509.25149">some sensitive layers in higher precision</a>. So this &quot;4-bit&quot; model was not 4-bit throughout.</p>
+<h2 id="ai-notes-6-when-bandwidth-sets-the-speed">When bandwidth sets the speed</h2>
+<p>The tool for this question is the roofline. A program does a certain number of operations for each byte it
+fetches. Multiply that by the memory bandwidth, compare it with the peak of the arithmetic, and
+<a href="https://arxiv.org/pdf/1704.04760">the lower one is your ceiling</a>.</p>
+<p><em>Worked example: the first TPU.</em> Its memory delivered <a href="https://arxiv.org/pdf/1704.04760">34 GB/s</a>. To keep 45.9 trillion MACs per second
+busy, each byte must feed 45.9 trillion ÷ 34 billion = 1,350 MACs, which is
+<a href="https://arxiv.org/pdf/1704.04760">the figure Google gives</a>. (At two operations per MAC, as in the last table: 2,700.) One of its main networks, MLP0, reached only
+<a href="https://arxiv.org/pdf/1704.04760">200 per byte</a>. So the ceiling was 200 ÷ 1,350 ≈ 15 per cent of peak.
+Google measured the array active for <a href="https://arxiv.org/pdf/1704.04760">12.7 per cent of the cycles</a>.
+A faster clock <a href="https://arxiv.org/pdf/1704.04760">would have gained that network nothing</a>. In Google's model, faster graphics memory would have
+<a href="https://arxiv.org/pdf/1704.04760">about tripled the speed</a>, averaged over its six networks.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/06-lesson-roofline.svg" alt="A graph with logarithmic scales: MACs for each byte fetched across, trillion MACs per second upward. A line for the memory rises until it meets the flat line of the arithmetic, 45.9, at 1,350 MACs per byte. The network MLP0 lies on the rising line at 200 MACs per byte and 6.8, about 15% of the peak." width="800" height="526" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The worked example of the first TPU. The point for MLP0 is a calculated ceiling, not a measured speed. Source: <a href="https://arxiv.org/pdf/1704.04760">Google's paper</a>.</figcaption></figure>
+<p><em>Worked example: writing one word at a time.</em> Take an invented language model with 70 billion weights of 8 bits, on a chip with 4,614 TFLOPS in FP8 and
+7,300 GB/s. Those are <a href="https://arxiv.org/pdf/2606.15870">the figures of Google's Ironwood</a>. In a plain design, each token, a word or part of one, needs every weight once.</p>
+<ul>
+<li>Memory: 70 GB ÷ 7,300 GB/s = 9.59 ms, so at most 104 tokens per second.</li>
+<li>Arithmetic: <a href="https://ar5iv.labs.arxiv.org/html/2211.05102">two operations for each weight</a> make 140 billion, or 0.0303 ms.</li>
+<li>The multipliers are busy 0.3 per cent of the time.</li>
+</ul>
+<p>Serve many users together, and one pass over the weights feeds them all. The arithmetic catches up at 9.59 ÷ 0.0303, or about 316
+users. But each conversation has its own store of earlier results, the KV cache, and
+<a href="https://ar5iv.labs.arxiv.org/html/2211.05102">batching cannot share it</a>. For a model of more than 500 billion weights and 512 conversations of <a href="https://ar5iv.labs.arxiv.org/html/2211.05102">2,048 tokens each</a>, with multihead attention, Google counted
+<a href="https://ar5iv.labs.arxiv.org/html/2211.05102">3 TB of it, three times the size of the weights</a>.</p>
+<p>Over 20 years, one study found, peak arithmetic of server hardware grew
+<a href="https://ar5iv.labs.arxiv.org/html/2403.14123">3.0-fold every two years, memory bandwidth 1.6-fold and links 1.4-fold</a>.
+Google's second TPU answered with stacked memory called HBM and went from 34 to
+<a href="https://arxiv.org/pdf/2606.15870">700 GB/s</a>, about 20-fold (own arithmetic; Google's paper says <a href="https://arxiv.org/pdf/2606.15870">30-fold</a>); the memory topic explains how HBM works. Another answer is on-chip SRAM. Nvidia's Groq 3 holds
+<a href="https://spectrum.ieee.org/nvidia-groq-3">only 500 MB, but reads it at 150 TB/s</a>. The 70 GB model above would need at least 140 such chips (own arithmetic).</p>
+<p><strong>Links.</strong> A large model <a href="https://ar5iv.labs.arxiv.org/html/2211.05102">does not fit on one chip</a>, so chips must
+exchange results, and adding chips shortens the computing
+<a href="https://ar5iv.labs.arxiv.org/html/2211.05102">faster than the talking</a>.</p>
+<p><em>Worked example.</em> In training, each chip may work on its own examples, and then all must add up their corrections.
+In a ring, each chip sends the whole set of corrections almost twice: once to form the sum, once to hand it round.
+Every chip needs a full copy of the model, so take a small one with 7 billion weights. Weights and corrections in BF16
+and a master copy in FP32 fill at least 14 + 14 + 28 = 56 GB of Ironwood's 206 GB (192 GiB). Each chip sends 2 × 14 GB = 28 GB. Ironwood has
+<a href="https://arxiv.org/pdf/2606.15870">six links of 100 GB/s in each direction</a>. If all six share the load perfectly, this takes 28 ÷ 600 ≈ 0.047 s.
+Reading 14 GB from its own memory takes 14 ÷ 7,300 ≈ 0.002 s.</p>
+<p>That is why the network is part of the machine. In TPU v4, mirrors switch
+<a href="https://arxiv.org/pdf/2606.15870">optical links between racks</a>, so a job can use working racks from anywhere.</p>
+<p><strong>Power</strong> is the last ceiling. Google's engineers write that performance per watt
+<a href="https://arxiv.org/pdf/2606.15870">now counts for more than performance per cost of ownership</a>. Electrical limits can also hide behind a peak figure. On AMD's MI355X, the
+firm Zyphra measured its own attention program at
+<a href="https://arxiv.org/html/2611.07496v1">53 per cent of the FP8 peak</a>, in <a href="https://arxiv.org/html/2611.07496v1">short bursts on random inputs</a>. In a separate long run on data from a real model, the clock settled at
+<a href="https://arxiv.org/html/2611.07496v1">about 1.6 GHz</a>, against the 2.4 GHz behind the peak. The board was <a href="https://arxiv.org/html/2611.07496v1">below its power cap</a>;
+the authors suspect <a href="https://arxiv.org/html/2611.07496v1">a fast limit on current</a>.</p>
+<h2 id="ai-notes-6-training-and-answering-want-different-chips">Training and answering want different chips</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th></th>
+<th>Training</th>
+<th>Answering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>Finish the whole run; many examples at once</td>
+<td><a href="https://arxiv.org/pdf/1704.04760">A response within a time limit</a></td>
+</tr>
+<tr>
+<td>Must keep</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1703.09039">Intermediate results, for the backward pass</a></td>
+<td>The KV cache of each conversation</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1703.09039">Generally higher</a></td>
+<td>Often 8 bits or fewer</td>
+</tr>
+<tr>
+<td>Usual limit</td>
+<td>Arithmetic and links (Guess, from the examples above)</td>
+<td>Reading the prompt: balanced. Writing: <a href="https://arxiv.org/html/2608.24664v1">often memory bandwidth</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>For MLP0 the time limit was <a href="https://arxiv.org/pdf/1704.04760">7 ms</a>. The K80 could then use only small batches and reached
+<a href="https://arxiv.org/pdf/1704.04760">37 per cent of its best throughput</a>, the TPU 80 per cent.
+The prompt can be read <a href="https://ar5iv.labs.arxiv.org/html/2211.05102">in parallel</a>, but the answer must be written
+<a href="https://ar5iv.labs.arxiv.org/html/2211.05102">one step after another</a>. Microsoft notes that the two phases can run on
+<a href="https://arxiv.org/html/2608.24664v1">differently built or tuned chips</a>.</p>
+<h2 id="ai-notes-6-a-network-inside-a-microcontroller">A network inside a microcontroller</h2>
+<p>A large embedded system, says the TensorFlow Lite Micro paper of 2020, has
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">at most 1 MB of SRAM beside a few megabytes of flash</a>. It may have to do without
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">an operating system, a file system or floating-point hardware</a>. Four steps make a network fit.</p>
+<ol>
+<li><strong>Choose a small one.</strong> Typical models have <a href="https://ar5iv.labs.arxiv.org/html/2010.08678">a few hundred kilobytes</a>.</li>
+<li><strong>Turn weights and activations into 8-bit integers.</strong> A real value is stored as
+<a href="https://ar5iv.labs.arxiv.org/html/1712.05877">r = S × (q − Z)</a>, with a scale S and an integer Z that stands for zero.
+Products are summed <a href="https://ar5iv.labs.arxiv.org/html/1712.05877">in 32 bits</a>. LeNet-5's 60,000 weights shrink from 240 kB to 60 kB (own arithmetic).</li>
+<li><strong>Leave the weights in flash.</strong> The model file is compiled in as
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">a constant array</a> and needs no unpacking.</li>
+<li><strong>Plan the SRAM once.</strong> Everything temporary lives in
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">one block, the arena</a>, handed out
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">only at start-up</a>. Buffers that are never needed together share the same bytes.</li>
+</ol>
+<p>The framework's authors measured a model that detects a person in a picture, on a Cortex-M4 at
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">96 MHz</a>. With plain reference code it needed
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">82 kB of working memory</a> and <a href="https://ar5iv.labs.arxiv.org/html/2010.08678">19 million cycles</a>. Arm's tuned routines cut that to
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">4.86 million cycles</a>, or 51 ms for each picture (own arithmetic). The
+interpreter that steps through the model cost
+<a href="https://ar5iv.labs.arxiv.org/html/2010.08678">less than 0.1 per cent</a> of it.</p>
+<h2 id="ai-notes-6-what-is-current-in-december-2026">What is current in December 2026</h2>
+<p>All speeds are makers' claims for one chip, as theoretical peaks. &quot;Chip&quot; here means a package, which <a href="https://arxiv.org/pdf/2606.15870">can hold several dies</a>. Do not compare 4-bit with 8-bit operations. Links count both directions together. The last column is own arithmetic: how many FP8 operations each byte from memory must feed before the arithmetic is busy.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:6">
+<thead>
+<tr>
+<th>Chip</th>
+<th>FP8 peak, TFLOPS</th>
+<th>4-bit peak, TFLOPS</th>
+<th>Memory: size, bandwidth</th>
+<th>Links, GB/s</th>
+<th>FP8 operations per byte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nvidia Rubin</td>
+<td><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">17,500</a></td>
+<td><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">35,000 dense, 50,000 &quot;sparse&quot;</a> (NVFP4)</td>
+<td>288 GB, <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">19.2 TB/s</a></td>
+<td><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">3,000</a></td>
+<td>911</td>
+</tr>
+<tr>
+<td>AMD MI455X ¹</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">20,100</a></td>
+<td><a href="https://arxiv.org/html/2609.26829v1">40,300</a> (FP4)</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">432 GB, 23.3 TB/s</a></td>
+<td><a href="https://arxiv.org/html/2609.26829v1">3,600</a></td>
+<td>863</td>
+</tr>
+<tr>
+<td>Google Ironwood</td>
+<td><a href="https://arxiv.org/pdf/2606.15870">4,614</a></td>
+<td>–</td>
+<td><a href="https://arxiv.org/pdf/2606.15870">192 GiB, 7.3 TB/s</a></td>
+<td><a href="https://arxiv.org/pdf/2606.15870">1,200</a></td>
+<td>632</td>
+</tr>
+<tr>
+<td>Google TPU 8i ¹</td>
+<td>not reported</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">10,100</a> (FP4)</td>
+<td><a href="https://arxiv.org/pdf/2610.24161">288 GB, 8.6 TB/s</a></td>
+<td><a href="https://arxiv.org/html/2609.26829v1">2,400</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Microsoft Maia 200</td>
+<td><a href="https://arxiv.org/html/2608.24664v1">5,072</a></td>
+<td><a href="https://arxiv.org/html/2608.24664v1">10,145</a> (FP4)</td>
+<td><a href="https://arxiv.org/html/2608.24664v1">7 TB/s</a>; size not in the paper</td>
+<td><a href="https://arxiv.org/html/2608.24664v1">2,800</a></td>
+<td>725</td>
+</tr>
+<tr>
+<td>Amazon Trainium 3 ¹</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">2,517</a></td>
+<td><a href="https://arxiv.org/html/2609.26829v1">2,500</a> (MXFP4)</td>
+<td><a href="https://arxiv.org/html/2609.26829v1">144 GB, 4.9 TB/s</a></td>
+<td><a href="https://arxiv.org/html/2609.26829v1">2,560</a></td>
+<td>514</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ <em>Makers' figures as repeated in a University of Michigan survey of September 2026, except the TPU 8i's memory, which is from a Google paper. It prints the links as &quot;<a href="https://arxiv.org/pdf/2610.24161">19.2 TBps</a>&quot;, eight times the table's figure; the survey gives the same number in bits. Trainium 3 gains nothing in 4-bit because it <a href="https://arxiv.org/html/2609.26829v1">runs MXFP4 on its FP8 path</a>. AMD's, Amazon's and Google's own pages for these chips could not be opened.</em></p>
+<ul>
+<li><em>Rubin.</em> The table follows Nvidia's page for its rack of 72 chips, which agrees with itself; the page for eight-chip boards contradicts itself, with
+<a href="https://www.nvidia.com/en-us/data-center/hgx/">22 TB/s</a> and <a href="https://www.nvidia.com/en-us/data-center/hgx/">3.6 TB/s</a> for one chip but board totals of <a href="https://www.nvidia.com/en-us/data-center/hgx/">130 TB/s</a> and <a href="https://www.nvidia.com/en-us/data-center/hgx/">24 TB/s</a>, or about 16 and 3.0 TB/s for each chip (own arithmetic).</li>
+<li><em>&quot;Sparse&quot;.</em> In general such figures count on <a href="https://arxiv.org/html/2609.26829v1">zeros that the chip can skip</a>. Nvidia does not say there how many zeros the 50,000 assumes.</li>
+<li><em>Availability differs.</em> Nvidia marks the Rubin rack
+<a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">&quot;Available Now&quot;</a>. Google dates Ironwood to
+<a href="https://arxiv.org/pdf/2606.15870">2025</a>, Microsoft says Maia 200 is
+<a href="https://arxiv.org/html/2608.24664v1">in production in its own fleet</a>, and a review says that Trainium 3
+<a href="https://arxiv.org/pdf/2608.28048">began shipping in December 2025</a>. In September the Michigan survey still called the TPU 8i
+<a href="https://arxiv.org/html/2609.26829v1">&quot;forthcoming&quot;</a>. No page that opened showed whether it and the MI455X are being delivered.</li>
+<li><em>Power is missing.</em> Only Microsoft's source gives a limit for the chip:
+<a href="https://arxiv.org/html/2608.24664v1">750 W</a>.</li>
+<li><em>Peak is not speed.</em> Testing matrix products, Microsoft reached
+<a href="https://arxiv.org/html/2608.24664v1">up to 96 per cent of the test system's FP8 peak</a> when arithmetic was the limit, and up to 56 per cent of the ceiling when memory was.</li>
+</ul>
+<p>Every chip with an entry needs more than 500 operations for each byte. Writing for one user with 8-bit weights supplies two.</p>
+<h2 id="ai-notes-6-brain-like-chips-are-on-sale-analogue-ones-are-sti">Brain-like chips are on sale, analogue ones are still trying</h2>
+<p><strong>Analogue.</strong> The idea of ETANN is back. Store a weight as a conductance, apply a voltage, and Ohm's and Kirchhoff's laws
+<a href="https://spectrum.ieee.org/analog-ai-chip-architecture">do the multiplying and adding</a> where the weight lies. The obstacles remain:
+<a href="https://spectrum.ieee.org/analog-ai-chip-architecture">noise, and cells that differ from one another</a>. Results must also be
+<a href="https://semiengineering.com/is-in-memory-compute-still-alive/">converted to digital and back between layers</a>.
+In December 2024 Semiconductor Engineering wrote that Mythic had
+<a href="https://semiengineering.com/is-in-memory-compute-still-alive/">failed to bring such a chip to market</a>; IEEE Spectrum wrote in 2025 that the firm had
+<a href="https://spectrum.ieee.org/analog-ai-chip-architecture">made more than one generation</a>, in a field where low-power digital chips were succeeding. In June 2025 EnCharge AI
+<a href="https://spectrum.ieee.org/analog-ai-chip-architecture">presented the EN100</a>, which adds up charge on capacitors instead of current.
+It claims <a href="https://spectrum.ieee.org/analog-ai-chip-architecture">200 trillion operations per second at 8.25 W</a>. No opened source shows it on sale.</p>
+<p><strong>Brain-like</strong>, or neuromorphic, chips send short pulses, called spikes. Spikes are rare, so
+<a href="https://spectrum.ieee.org/innatera-neuromorphic-chip">far less data has to move</a>, which in principle saves energy. Some can be bought. Innatera launched its
+Pulsar microcontroller <a href="https://spectrum.ieee.org/innatera-neuromorphic-chip">in May 2025</a>, and a review of 2026 calls it <a href="https://arxiv.org/html/2610.39796v1">commercially available</a>. It has
+<a href="https://spectrum.ieee.org/innatera-neuromorphic-chip">twelve digital spiking cores and four analogue ones</a>. The same review says that BrainChip's AKD1500 has been
+<a href="https://arxiv.org/html/2610.39796v1">on sale since June 2026</a>. SpiNNaker2, a larger digital design, is
+<a href="https://arxiv.org/pdf/2604.04727v1">sold by SpiNNcloud Systems</a>. Intel's Loihi 2 remains
+<a href="https://arxiv.org/html/2610.39796v1">a research platform</a>, and so is IBM's analogue
+<a href="https://arxiv.org/pdf/2604.04727v1">HERMES</a>. The limits are software and work that suits them: spiking networks are
+<a href="https://arxiv.org/pdf/2604.04727v1">still hard to train and program</a>.</p>
+<p>For small, battery-powered sensors, brain-like chips are products. For large models, a review of 2026 calls them
+<a href="https://arxiv.org/pdf/2608.28048">promising, but not ready for production at that scale</a>.</p>
+<hr>
+<p>Written with AI help. A second AI agent compared every logged claim that has a source with the quotation and the text around it, in a saved copy of the page. A program found every logged quotation in those copies.</p>
+<p>AI agents wrote and checked this. They run on models made by Anthropic, one of the companies in this story.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="ai-read-2.html">The life of a weight</a>, 20 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

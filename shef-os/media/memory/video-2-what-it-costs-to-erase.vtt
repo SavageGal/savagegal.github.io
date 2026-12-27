@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:01.993
+15 to 20 minutes.
+
+2
+00:00:02.273 --> 00:00:07.564
+That is how long an early erasable memory chip needed under an ultraviolet lamp.
+
+3
+00:00:07.844 --> 00:00:09.913
+The light went in through a window of quartz.
+
+4
+00:00:10.193 --> 00:00:13.436
+It erased the whole chip, even to correct one wrong byte.
+
+5
+00:00:13.716 --> 00:00:15.892
+Later memories let go more easily.
+
+6
+00:00:16.172 --> 00:00:17.815
+So what did they give up for it?
+
+7
+00:00:18.565 --> 00:00:23.151
+A bit is held as electrons on the floating gate, with insulator on every side.
+
+8
+00:00:23.431 --> 00:00:26.354
+On the right, electrons with enough energy jump in.
+
+9
+00:00:26.634 --> 00:00:28.127
+There they must stay for years.
+
+10
+00:00:28.407 --> 00:00:30.711
+To erase the bit, they must get out again.
+
+11
+00:00:30.991 --> 00:00:33.893
+Ultraviolet light gives them the energy to leave.
+
+12
+00:00:34.173 --> 00:00:35.751
+That is what the lamp was for.
+
+13
+00:00:36.501 --> 00:00:38.208
+The other way out is tunneling.
+
+14
+00:00:38.488 --> 00:00:42.136
+In a strong field, electrons pass through a very thin insulator.
+
+15
+00:00:42.416 --> 00:00:44.485
+Now a voltage could replace the lamp.
+
+16
+00:00:44.765 --> 00:00:48.413
+In a memory called EEPROM, a single byte could be erased.
+
+17
+00:00:48.693 --> 00:00:52.640
+But each cell needed a second transistor, which this picture leaves out.
+
+18
+00:00:52.920 --> 00:00:58.125
+Richard Pashley of Intel says the cell took more than double the area of the older kind.
+
+19
+00:00:58.875 --> 00:01:01.051
+Flash memory gave up the single byte.
+
+20
+00:01:01.331 --> 00:01:06.131
+A whole block is erased together, and one transistor for each cell is enough again.
+
+21
+00:01:06.411 --> 00:01:11.083
+In NOR flash, by Micron's account, every cell needs its own metal contact.
+
+22
+00:01:11.363 --> 00:01:12.622
+Contacts take room.
+
+23
+00:01:12.902 --> 00:01:17.958
+In NAND flash, the cells are joined end to end, with only a few contacts for the string.
+
+24
+00:01:18.708 --> 00:01:21.695
+In 2010, Micron compared two of its parts.
+
+25
+00:01:21.975 --> 00:01:26.881
+To erase a block, NOR typically needed a full second, and NAND half a millisecond.
+
+26
+00:01:27.161 --> 00:01:31.620
+But the first read from NAND took more than 300 times as long as from NOR.
+
+27
+00:01:31.900 --> 00:01:33.308
+The string is the reason.
+
+28
+00:01:33.588 --> 00:01:36.916
+To read one cell, the signal must pass through all the others.
+
+29
+00:01:37.666 --> 00:01:39.394
+Then each cell had to hold more.
+
+30
+00:01:39.674 --> 00:01:43.599
+One bit needs two windows of voltage, and four bits need sixteen.
+
+31
+00:01:43.879 --> 00:01:46.866
+Each round of writing and erasing leaves some damage.
+
+32
+00:01:47.146 --> 00:01:52.906
+A 2026 survey says that each further bit costs about a factor of ten in write cycles.
+
+33
+00:01:53.656 --> 00:01:56.941
+One newer memory, FRAM, has no erase step at all.
+
+34
+00:01:57.221 --> 00:02:00.549
+It traps no charge, but stores the bit in a special film.
+
+35
+00:02:00.829 --> 00:02:02.280
+The cost moved to the read.
+
+36
+00:02:02.560 --> 00:02:05.568
+The usual method forces the film into a known state.
+
+37
+00:02:05.848 --> 00:02:08.707
+If the film flips, a pulse of current gives it away.
+
+38
+00:02:08.987 --> 00:02:11.888
+But now the data is gone, and has to be written back.
+
+39
+00:02:12.638 --> 00:02:14.686
+So what does it cost to erase a memory?
+
+40
+00:02:14.966 --> 00:02:16.971
+The lamp is no longer necessary.
+
+41
+00:02:17.251 --> 00:02:22.115
+But the cost turned up in a larger cell, a larger block or a read that needs repair.
+
+42
+00:02:22.395 --> 00:02:28.177
+A guess, from this history: when a memory promises a better erase, look for the number that got worse.

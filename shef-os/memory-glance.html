@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quick glance: memory | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An overview drawing and seven short blocks, one for each section.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Quick glance: memory"><meta property="og:description" content="An overview drawing and seven short blocks, one for each section."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-glance.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-glance.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>Quick glance: memory</h1><p class="big">An overview drawing and seven short blocks, one for each section.</p><p class="facts">About 5 minutes.</p><p class="made">AI agents wrote this page from the full notes. It was compared with them, not with the sources again. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#memory-glance-1-before-silicon">1. Before silicon</a></li><li><a href="#memory-glance-2-sram-and-dram">2. SRAM and DRAM</a></li><li><a href="#memory-glance-3-flash-and-its-ancestors">3. Flash and its ancestors</a></li><li><a href="#memory-glance-4-newer-memories">4. Newer memories</a></li><li><a href="#memory-glance-5-interfaces-and-board-design">5. Interfaces and board design</a></li><li><a href="#memory-glance-6-failure-and-reliability">6. Failure and reliability</a></li><li><a href="#memory-glance-7-which-industry-uses-which">7. Which industry uses which</a></li></ol></details></aside><article><p>Each block sums up one detailed section.</p>
+<figure class="tall"><img src="media/memory/00-overview.svg" alt="Overview: memories that forget without power, memories that keep their bits, and four newer kinds" width="720" height="1440" data-size="tall" loading="lazy"><figcaption>Follow the thick arrows for main memory. Years mark a first use, sale or announcement found, or the newest standard: <a href="https://www.computerhistory.org/storageengine/williams-demonstrates-crt-storage/">tube</a>, <a href="https://www.computerhistory.org/storageengine/edsac-computer-employs-delay-line-storage/">delay line</a>, <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">drum</a>, <a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">core</a>, <a href="https://www.computerhistory.org/siliconengine/semiconductor-rams-serve-high-speed-storage-needs/">SRAM</a>, <a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">DRAM</a>, <a href="https://www.jedec.org/news/pressreleases/jedec-publishes-new-ddr5-standard-advancing-next-generation-high-performance">DDR5</a>, <a href="https://www.jedec.org/news/pressreleases/jedec%C2%AE-releases-new-lpddr6-standard-enhance-mobile-and-ai-memory-performance">LPDDR6</a>, <a href="https://www.jedec.org/news/pressreleases/jedec-publishes-gddr7-graphics-memory-standard">GDDR7</a>, <a href="https://arxiv.org/pdf/2601.05047v1">HBM</a>, <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">PROM</a>, <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">EPROM</a>, <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">EEPROM</a>, <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">NOR</a>, <a href="https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory">NAND</a>, <a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">3D NAND</a>, <a href="https://arxiv.org/pdf/2501.04993">Optane</a>. Uses and limits come from the detailed sections linked below.</figcaption></figure>
+<h2 id="memory-glance-1-before-silicon">1. Before silicon</h2>
+<ul>
+<li><strong>Delay line:</strong> Bits circled as <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">sound in mercury</a>. A program had to <a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">wait for its bit</a>.</li>
+<li><strong>Williams tube:</strong> Charge on a screen gave <a href="https://www.computerhistory.org/storageengine/williams-demonstrates-crt-storage/">direct access to any spot</a>, but faded within <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">tenths of a second</a>.</li>
+<li><strong>Drum:</strong> Magnetic marks <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">survived power loss</a>. On IBM's 650, a word was <a href="https://archive.org/stream/bitsavers_ibm6502450_5454279/24-5000-0_GeneralInfo_djvu.txt">2.4 ms away on average</a>.</li>
+<li><strong>Core:</strong> Tiny magnetic rings were <a href="https://www.computerhistory.org/tdih/march/4/">the usual main memory</a> from the mid-1950s to the mid-1970s. <a href="https://patents.google.com/patent/US2736880">Reading erased them</a>, so each read ended by <a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">writing the word back</a>.</li>
+<li><strong>Turning point:</strong> Intel's 1103 chip of <a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">1970</a> needed <a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">refreshing every 2 ms</a>, yet it was <a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">the first chip to challenge core seriously</a>, says the Computer History Museum. A guess: price and the prospect of denser chips decided.</li>
+</ul>
+<p class="on"><a href="memory-notes-1.html">Full notes</a> <a href="memory-lesson-1.html">Visual lesson</a></p>
+<h2 id="memory-glance-2-sram-and-dram">2. SRAM and DRAM</h2>
+<ul>
+<li><strong>SRAM:</strong> <a href="https://semiengineering.com/sram-scaling-issues-and-what-comes-next/">Six transistors</a> hold a bit <a href="https://archive.org/stream/bitsavers_hitachidatMemoryDataBook_68690344/1990_Hitachi_IC_Memory_Data_Book_djvu.txt">while power lasts</a>. It needs no refreshing, but takes <a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">more chip area</a> than DRAM.</li>
+<li><strong>DRAM:</strong> <a href="https://ar5iv.labs.arxiv.org/html/1712.08304">One capacitor and one transistor</a> hold a bit. Reading <a href="https://ar5iv.labs.arxiv.org/html/1712.08304">empties the cell</a>, and the chip <a href="https://arxiv.org/pdf/1604.08041">restores it</a>.</li>
+<li><strong>Slow start:</strong> From 1999 to 2017, by one thesis, capacity grew <a href="https://ar5iv.labs.arxiv.org/html/1712.08304">128 times and bandwidth 20 times</a>. The first wait improved <a href="https://ar5iv.labs.arxiv.org/html/1712.08304">only 1.3 times</a>.</li>
+<li><strong>HBM:</strong> High-bandwidth memory <a href="https://arxiv.org/html/2611.10930">stacks DRAM dies</a> for more data at once. The arrays inside have sped up <a href="https://arxiv.org/html/2512.01541v1">only modestly</a>; stacking alone does not shorten the first wait.</li>
+<li><strong>Next:</strong> Upright transistors and layered cells are <a href="https://news.skhynix.com/en/sk-hynix-presents-future-dram-technology-roadmap-at-ieee-vlsi-2025/">announced</a> or <a href="https://semiengineering.com/baby-steps-towards-3d-dram/">in research</a>; none was found on sale as of December 2026.</li>
+</ul>
+<p class="on"><a href="memory-notes-2.html">Full notes</a> <a href="memory-lesson-2.html">Visual lesson</a></p>
+<h2 id="memory-glance-3-flash-and-its-ancestors">3. Flash and its ancestors</h2>
+<ul>
+<li><strong>Fixed:</strong> Mask ROM was <a href="https://www.computerhistory.org/siliconengine/semiconductor-read-only-memory-chips-appear/">set in the factory</a>; PROM was <a href="https://archive.org/stream/bitsavers_fairchilddldBipolarMemoryDataBook_20047853/1977_Fairchild_Bipolar_Memory_Data_Book_djvu.txt">burned once</a> by the user.</li>
+<li><strong>Erasable:</strong> EPROM traps charge on <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">a gate connected to nothing</a>. Ultraviolet light cleared it in <a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">15 to 20 minutes</a>.</li>
+<li><strong>EEPROM:</strong> A voltage erases <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">a single byte</a>, but Intel's cell took <a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">over twice the area</a> of an EPROM cell, an Intel engineer recalled.</li>
+<li><strong>Flash:</strong> Erasing whole blocks allowed <a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">one transistor per cell</a>. The inventor is disputed: IEEE Spectrum credits <a href="https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory">Toshiba's Fujio Masuoka</a>, while a rival credits <a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">two engineers at Exel as well</a>.</li>
+<li><strong>NOR or NAND:</strong> In Micron's 2010 comparison of two parts, parallel NOR's first read took <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.075 µs</a> and NAND's <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">25 µs</a>. Erasing a block typically took NAND <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.5 ms</a> and NOR <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">1 s</a>.</li>
+<li><strong>More bits:</strong> Two to four bits per cell add capacity, but <a href="https://arxiv.org/html/2507.10573v2">slow reading</a> and <a href="https://arxiv.org/html/2507.10573v2">cut endurance</a>.</li>
+</ul>
+<p class="on"><a href="memory-notes-3.html">Full notes</a> <a href="memory-lesson-3.html">Visual lesson</a></p>
+<h2 id="memory-glance-4-newer-memories">4. Newer memories</h2>
+<ul>
+<li><strong>FRAM:</strong> An <a href="https://arxiv.org/pdf/2504.09713">electric polarization</a> holds the bit. The usual read <a href="https://arxiv.org/pdf/2105.06401">destroys it</a>, so it is rewritten.</li>
+<li><strong>MRAM:</strong> The <a href="https://arxiv.org/pdf/2409.05584">direction of a magnet</a> holds the bit. Magnetic fields <a href="https://arxiv.org/pdf/2409.05584">can disturb it</a>.</li>
+<li><strong>Phase change:</strong> Heat switches an alloy between <a href="https://ar5iv.labs.arxiv.org/html/1001.1164">glass and crystal</a>.</li>
+<li><strong>ReRAM:</strong> A <a href="https://semiengineering.com/reram-seeks-to-replace-nor/">conducting thread</a> forms and breaks in an insulator.</li>
+<li><strong>Endurance:</strong> Check each part. One toggle MRAM was <a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">specified as unlimited</a> in a 2013 report; the MRAM inside Ambiq's Apollo4 microcontroller is rated for <a href="https://arxiv.org/pdf/2612.37948">100,000 cycles</a>.</li>
+<li><strong>Place:</strong> FRAM and toggle MRAM serve <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">data logging</a>; <a href="https://arxiv.org/pdf/2111.03128">FRAM</a>, <a href="https://arxiv.org/pdf/2612.37948">MRAM</a> and <a href="https://semiengineering.com/reram-seeks-to-replace-nor/">ReRAM</a> sit inside some microcontrollers. Building flash into those became <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">a serious concern from 28 nm on</a>, says an Infineon engineer. None has replaced DRAM or NAND; FRAM, ReRAM and one MRAM type cost <a href="https://arxiv.org/pdf/2502.10167">far more per bit</a> in 2024 listings.</li>
+</ul>
+<p class="on"><a href="memory-notes-4.html">Full notes</a> <a href="memory-lesson-4.html">Visual lesson</a></p>
+<h2 id="memory-glance-5-interfaces-and-board-design">5. Interfaces and board design</h2>
+<ul>
+<li><strong>Standards:</strong> JEDEC fixes <a href="https://spectrum.ieee.org/chinese-memory-industry">how a chip talks, not how it is built</a>, says analyst Jim Handy.</li>
+<li><strong>Speed:</strong> DDR5 fetches <a href="https://www.micron.com/products/memory/dram-components/ddr5-sdram">16 bits per pin</a> at once; the first DDR fetched <a href="https://archive.org/stream/bitsavers_microndataryDataBook_36042423/1999_Micron_Memory_Data_Book_djvu.txt">2</a>.</li>
+<li><strong>Families:</strong> LPDDR saves <a href="https://arxiv.org/pdf/1902.07609">energy</a>, GDDR speeds up <a href="https://www.jedec.org/news/pressreleases/jedec-publishes-gddr7-graphics-memory-standard">each pin</a>, and HBM adds <a href="https://www.jedec.org/node/9533">wires</a>.</li>
+<li><strong>Status, December 2026:</strong> DDR6 is <a href="https://www.jedec.org/news/pressreleases/jedec%C2%AE-previews-next-generation-ddr6-dram-higher-performance-greater-capacity">previewed, not published</a>.</li>
+<li><strong>Board:</strong> On DDR3 modules, fly-by routing <a href="https://arxiv.org/pdf/2204.05107">removes long stubs but delays the clock</a> from chip to chip; training <a href="https://arxiv.org/pdf/2204.05107">corrects that</a>. A guess that applies widely: take layout numbers from your processor's current guide.</li>
+</ul>
+<p class="on"><a href="memory-notes-5.html">Full notes</a> <a href="memory-lesson-5.html">Visual lesson</a></p>
+<h2 id="memory-glance-6-failure-and-reliability">6. Failure and reliability</h2>
+<ul>
+<li><strong>DRAM:</strong> Cells leak, so each is typically rewritten <a href="https://arxiv.org/html/2406.19094v3">every 64 or 32 ms</a>. Opening one row repeatedly can <a href="https://ar5iv.labs.arxiv.org/html/2005.13121">flip bits nearby</a>.</li>
+<li><strong>Particles:</strong> They can <a href="https://arxiv.org/pdf/2411.17198">flip a bit</a> without <a href="https://arxiv.org/pdf/2411.17198">harming the chip</a>.</li>
+<li><strong>Flash:</strong> Writing and erasing <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">wear it out</a>, <a href="https://arxiv.org/html/1808.04016v1">heat speeds leakage</a>, and lost power can <a href="https://ar5iv.labs.arxiv.org/html/1805.00140">corrupt a write</a>.</li>
+<li><strong>Error correction:</strong> The usual code <a href="https://arxiv.org/html/2605.02220v2">repairs one bit per word</a>. Chipkill repairs <a href="https://arxiv.org/pdf/2406.05354">one failed chip</a>, but LPDDR and HBM channels <a href="https://arxiv.org/html/2605.02220v2">cannot use it</a>.</li>
+</ul>
+<p class="on"><a href="memory-notes-6.html">Full notes</a> <a href="memory-lesson-6.html">Visual lesson</a></p>
+<h2 id="memory-glance-7-which-industry-uses-which">7. Which industry uses which</h2>
+<p>&quot;Seen&quot; means found in at least one product or mission, not usual or current. &quot;Offered&quot; means only that a maker of memory, or of parts that work with it, says it is for this use. A dash means nothing was found. The table is a selection.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Industry</th>
+<th>Seen</th>
+<th>Offered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cars</td>
+<td><a href="https://semiengineering.com/week-in-review-auto-security-pervasive-computing-50/">e.MMC</a> (managed NAND, cars of 2012 to 2018), <a href="https://arxiv.org/pdf/2608.10152">EEPROM</a> (2021)</td>
+<td><a href="https://www.micron.com/products/storage/nor-flash">NOR</a>, <a href="https://www.micron.com/markets-industries/automotive">LPDDR4</a></td>
+</tr>
+<tr>
+<td>Phones</td>
+<td><a href="https://arxiv.org/html/2612.27983">LPDDR5X</a>, <a href="https://arxiv.org/html/2612.36185">UFS</a> (managed NAND), both 2026</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Servers, AI</td>
+<td><a href="https://arxiv.org/pdf/2406.05354">DDR4</a>, <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">LPDDR5X</a> (NVIDIA's specification), <a href="https://arxiv.org/html/2503.11901v4">HBM</a>, <a href="https://arxiv.org/html/2003.11267v1">NVMe drives</a></td>
+<td><a href="https://semiengineering.com/gddr7-momentum-accelerates-as-a-key-solution-for-ai-inference/">GDDR7</a></td>
+</tr>
+<tr>
+<td>Industrial</td>
+<td>None found</td>
+<td><a href="https://www.micron.com/markets-industries/industrial">DRAM</a>, <a href="https://www.micron.com/markets-industries/industrial">NAND</a>, <a href="https://www.micron.com/products/storage/nor-flash">NOR</a></td>
+</tr>
+<tr>
+<td>Medical, 2008 to 2016</td>
+<td><a href="https://archive.org/stream/manual_Mindray_Datascope_Passport_2_2LT_Service_Manual/Mindray_Datascope_Passport_2_2LT_Service_Manual_djvu.txt">Flash</a>, <a href="https://archive.org/stream/manual_Zoll_R_Series_Service_Manual/Zoll_R_Series_Service_Manual_djvu.txt">SDRAM</a>, <a href="https://archive.org/stream/manual_Mindray_Datascope_Passport_2_2LT_Service_Manual/Mindray_Datascope_Passport_2_2LT_Service_Manual_djvu.txt">battery-backed SRAM</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Spacecraft</td>
+<td><a href="https://spectrum.ieee.org/curiosity-rover-jpl-mars-science">NAND</a>, <a href="https://spectrum.ieee.org/curiosity-rover-jpl-mars-science">NOR</a>, <a href="https://arxiv.org/html/2604.24255v1">SDRAM and MRAM</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Aircraft</td>
+<td>None in an airliner in service</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Consumer</td>
+<td><a href="https://arxiv.org/html/2408.15768v1">LPDDR4</a>, <a href="https://arxiv.org/html/2408.15768v1">e.MMC</a>, <a href="https://arxiv.org/pdf/2201.07462">serial flash</a>, <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/">GDDR7</a></td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>A rule of thumb from a trade article: <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">DRAM for computing, NAND for data, NOR for code</a>.</p>
+<p class="on"><a href="memory-notes-7.html">Full notes</a> <a href="memory-lesson-7.html">Visual lesson</a></p>
+<p>Looked up December 26, 2026.</p>
+
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

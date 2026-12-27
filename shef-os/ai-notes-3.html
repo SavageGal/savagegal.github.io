@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Learning from data | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A network with many layers learns by sending its error backwards, so that every weight finds out how much of the mistake was its own. The method was worked out several times before it became famous in 1986.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Learning from data"><meta property="og:description" content="A network with many layers learns by sending its error backwards, so that every weight finds out how much of the mistake was its own. The method was worked out several times before it became famous in 1986."><meta property="og:url" content="https://savagegal.github.io/shef-os/ai-notes-3.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/ai-notes-3.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav><h1>Learning from data</h1><p class="facts">Full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its logged claims with quotations from the sources and the text around them. It did not read whole papers. The agents run on models made by Anthropic, one of the companies in this story. <a href="ai.html#ai-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#ai-notes-3-sending-the-error-backwards">Sending the error backwards</a></li><li><a href="#ai-notes-3-reading-digits-with-shared-weights">Reading digits with shared weights</a></li><li><a href="#ai-notes-3-probability-replaces-rules-in-speech-and-translati">Probability replaces rules in speech and translation</a></li><li><a href="#ai-notes-3-why-neural-networks-fell-out-of-favour">Why neural networks fell out of favour</a></li><li><a href="#ai-notes-3-learning-from-reward">Learning from reward</a></li><li><a href="#ai-notes-3-a-million-labelled-pictures">A million labelled pictures</a></li><li><a href="#ai-notes-3-what-alexnet-combined">What AlexNet combined</a></li><li><a href="#ai-notes-3-how-depth-became-trainable">How depth became trainable</a></li><li><a href="#ai-notes-3-networks-enter-speech-and-language">Networks enter speech and language</a></li><li><a href="#ai-notes-3-atari-and-go">Atari and Go</a></li></ol></details></aside><article><p class="see"><a class="btn" href="ai-lesson-3.html" aria-label="Open the visual lesson: Learning from data">Open the visual lesson</a> <span><b>Learning from data.</b> A network with many layers learns by sending its error backward, so that every weight finds out how much of the mistake was its own. The method became famous in 1986. Around 2012, more than a million labeled pictures and graphics cards changed what it could do. This lesson follows it from a few numbers on paper to a program that beat a champion at Go.</span></p><p><strong>In short:</strong> A network with many layers learns by sending its error backwards, so that
+every weight finds out how much of the mistake was its own. The method was worked out
+several times before it became famous in 1986. It read handwritten digits by 1989, yet for
+more than a decade many researchers preferred simpler methods with safer mathematics.
+Around 2012 two things changed that: more than a million labelled pictures, and graphics
+cards. By 2015 a set of small fixes had made much deeper networks trainable. The same
+recipe also moved into speech, translation and games. The game programs learned from
+their own play, and they needed a very large amount of computing to do so.</p>
+<h2 id="ai-notes-3-sending-the-error-backwards">Sending the error backwards</h2>
+<p>A single layer of adjustable weights has a simple learning rule, described in section 1. The
+trouble starts with a layer in the middle, a &quot;hidden&quot; layer. The training data say what the
+output should be, but nobody says what a hidden unit should do. David Rumelhart, Geoffrey
+Hinton and Ronald Williams wrote in 1985 that, for such networks,
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">no rule of equal strength was known</a>.</p>
+<p>Their answer, backpropagation, has two passes.</p>
+<ol>
+<li><strong>Forward.</strong> The input runs through the network, and
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">the result is compared with the target</a>.</li>
+<li><strong>Backward.</strong> Each output unit gets an error signal. A hidden unit's signal is
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">built from the signals of the units it feeds</a>,
+weighted by the connections between them.</li>
+</ol>
+<p>Each weight then moves in proportion to
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">the error signal at its far end times the activity at its near end</a>.</p>
+<p>For this to work, the unit needs a slope. The perceptron's hard threshold
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">jumps, so it has none to offer</a>.
+The 1985 report mostly used a smooth S-shaped curve,
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">the logistic function</a>,
+whose slope is simply <a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">output × (1 − output)</a>.</p>
+<p><strong>Worked example.</strong> One input, one hidden unit, one output, no bias. The input is 1, both
+weights are 0.5, the target is 1 and the learning rate is 0.5.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Step</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hidden output</td>
+<td>logistic(0.5 × 1)</td>
+<td>0.622</td>
+</tr>
+<tr>
+<td>Final output</td>
+<td>logistic(0.5 × 0.622)</td>
+<td>0.577</td>
+</tr>
+<tr>
+<td>Output signal</td>
+<td>(1 − 0.577) × 0.577 × 0.423</td>
+<td>0.103</td>
+</tr>
+<tr>
+<td>Hidden signal</td>
+<td>0.622 × 0.378 × 0.103 × 0.5</td>
+<td>0.0121</td>
+</tr>
+<tr>
+<td>Second weight</td>
+<td>0.5 + 0.5 × 0.103 × 0.622</td>
+<td>0.532</td>
+</tr>
+<tr>
+<td>First weight</td>
+<td>0.5 + 0.5 × 0.0121 × 1</td>
+<td>0.506</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run it forward again and the output is 0.582. Notice the hidden signal: it is eight to nine
+times weaker than the output signal after one layer.</p>
+<p>Two properties explain why the method lasted. First, when there is one number to minimise,
+<a href="https://ar5iv.labs.arxiv.org/html/1502.05767">a single backward pass gives the slope for every weight</a>.
+The full list of these slopes is called <a href="https://ar5iv.labs.arxiv.org/html/1502.05767">the gradient</a>.
+Nudging the weights one at a time would need at least one run for each. Second, there is a bill in
+memory: the values of the forward pass must be kept, so storage can
+<a href="https://ar5iv.labs.arxiv.org/html/1502.05767">grow with the number of operations</a>.
+Guess: this is one reason why training asks for much more memory than running a finished
+network.</p>
+<p>The method follows the slope downhill, so it can stop in a dip that is not the lowest. The
+authors met this
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">only twice in hundreds of runs</a>
+on their classic test problem, exclusive-or.</p>
+<h3>Who had it first?</h3>
+<p>Not the 1986 authors. Their 1985 report says that
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">David Parker had reached a similar rule on his own</a>,
+and that Yann LeCun had <a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">studied one too</a>.
+It names nobody earlier. Others had come close, or got there first.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>When</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1960s</td>
+<td>Control engineers such as Kelley and Bryson</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1404.7828">Slopes passed back through multi-stage systems</a></td>
+</tr>
+<tr>
+<td>1961</td>
+<td>Frank Rosenblatt (section 1)</td>
+<td><a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">Corrections passed back to an earlier layer</a>, but <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">assigned partly by chance</a>, not by slopes</td>
+</tr>
+<tr>
+<td>1970</td>
+<td>Seppo Linnainmaa</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1404.7828">The efficient general method, without mention of neural networks</a></td>
+</tr>
+<tr>
+<td>1974, 1981</td>
+<td>Paul Werbos</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1404.7828">An early discussion for networks</a>, then <a href="https://ar5iv.labs.arxiv.org/html/1404.7828">the first use of the efficient method for networks that Schmidhuber knows of</a></td>
+</tr>
+<tr>
+<td>1985</td>
+<td>Parker; LeCun</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1404.7828">Related work</a></td>
+</tr>
+<tr>
+<td>1986</td>
+<td>Rumelhart, Hinton, Williams</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1404.7828">Made it popular, and showed useful features forming in hidden layers</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rosenblatt's row comes from his own report. The others follow a 2014 survey by Jürgen Schmidhuber, who
+<a href="https://ar5iv.labs.arxiv.org/html/1404.7828">warns of bias towards his own group's work</a>.
+A review of automatic differentiation, which <a href="https://ar5iv.labs.arxiv.org/html/1502.05767">refers its readers to him</a>,
+also says that Linnainmaa is <a href="https://ar5iv.labs.arxiv.org/html/1502.05767">often named as the first to publish it</a>.
+But it notes another author's answer:
+<a href="https://ar5iv.labs.arxiv.org/html/1502.05767">Bryson and Ho in 1969, and Werbos in 1974</a>.
+&quot;Invented in 1986&quot; is therefore wrong; &quot;became known in 1986&quot; is fair.</p>
+<h2 id="ai-notes-3-reading-digits-with-shared-weights">Reading digits with shared weights</h2>
+<p>LeCun and colleagues at AT&amp;T Bell Laboratories showed in 1989 what the method could do
+on real data: <a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">9,298 handwritten digits</a>
+from envelopes that had passed through the post office in Buffalo, New York.</p>
+<p>Their main idea was to give the network fewer freedoms. A stroke that matters in one corner
+matters elsewhere too, so one small detector
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">is slid across the whole image</a>.
+This is a convolution. A hardware engineer would call it a filter with learned coefficients.
+The map of its responses then goes to a layer that
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">averages neighbours and lowers the resolution</a>,
+so that a slightly shifted digit still looks similar.</p>
+<p><strong>Worked example.</strong> The first layer has
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">four maps of 24 × 24 units</a>
+on a 28 × 28 input. Every unit in a map uses
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">the same 26 weights</a>:
+a 5 × 5 patch and a bias. Four maps need 4 × 26 = 104 weights. Were each of the 2,304 units
+wired to all 784 inputs with a bias of its own, the count would be 2,304 × 785 = 1,808,640.</p>
+<figure class="tall"><img src="media/ai/03-lesson-sliding-filter.svg" alt="A 7 in an image of 28 by 28 points, with two small frames on it. An arrow leads from each frame to the same filter of 5 by 5 weights, and from there to one point each in a map of 24 by 24 points. The map is darkest along the slanted stroke." width="660" height="380" data-size="tall" loading="lazy"><figcaption>One filter serves every position, so one map needs only 26 weights. The digit and the filter are invented. Source of the sizes: <a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">LeCun and colleagues, 1989</a>.</figcaption></figure>
+<p>The whole network had
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">98,442 connections but only 2,578 free parameters</a>.
+To bring its error down to 1%, it had to
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">refuse 9% of the handwritten digits</a>,
+and the thresholds for refusing were
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">tuned on the test set itself</a>.
+Training took
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">about three days on a Sun workstation</a>.</p>
+<p>The finished network ran on
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">a signal processor rated at 12.5 million multiply-adds a second</a>.
+At one multiply-add for each connection, that allows at most about 127 digits a second
+(12,500,000 ÷ 98,442). The team measured
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">more than 30</a>.</p>
+<p>The layout was not new. The authors say it
+<a href="https://proceedings.neurips.cc/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf">recalls Kunihiko Fukushima's Neocognitron</a>;
+the difference was training it with backpropagation. By 2015, IEEE Spectrum wrote, the approach was
+<a href="https://spectrum.ieee.org/facebook-ai-director-yann-lecun-on-deep-learning">reading many of the cheques in the United States</a>.</p>
+<h2 id="ai-notes-3-probability-replaces-rules-in-speech-and-translati">Probability replaces rules in speech and translation</h2>
+<p>Learning from data did not need neural networks. At IBM, Frederick Jelinek's group treated
+speech as a message sent through
+<a href="https://aclanthology.org/J09-4004.pdf">a noisy channel</a>, a problem from information theory.
+Given a sound, the program looks for the words that make the product of two numbers largest:</p>
+<ul>
+<li><strong>the acoustic model:</strong> how likely this sound is, if those words were spoken;</li>
+<li><strong>the language model:</strong> how likely those words are at all.</li>
+</ul>
+<p>The acoustic
+part was a chain of
+<a href="https://aclanthology.org/J09-4004.pdf">hidden Markov models, one for each word</a>. Such a model
+steps through states that nobody sees, and each step gives off a sound with a certain
+probability. The language part came from
+<a href="https://aclanthology.org/J09-4004.pdf">counting groups of three words</a> in text. A group that
+never occurred would get probability zero, so the counts
+<a href="https://aclanthology.org/J09-4004.pdf">had to be smoothed</a>.</p>
+<p>From 1987 the group <a href="https://aclanthology.org/J09-4004.pdf">applied the same formula to translation</a>.
+To turn French into English, find the English sentence for which &quot;likely English&quot; times
+&quot;likely to have produced this French&quot; is largest.</p>
+<p><strong>Worked example, with invented numbers.</strong> For <em>la maison bleue</em>, suppose that &quot;the blue
+house&quot; and &quot;the house blue&quot; explain the French equally well, at 0.01. If the language model
+gives them 0.000 1 and 0.000 000 1, the products differ by a factor of 1,000. Word order has been
+settled without a rule of grammar.</p>
+<p>The training data were
+<a href="https://aclanthology.org/J93-2003.pdf">1,778,620 sentence pairs</a> from the Canadian parliament,
+which keeps its records in both languages. Nobody had marked which word matches which. The
+program began in complete ignorance, with
+<a href="https://aclanthology.org/J93-2003.pdf">the same probability for every possible pair of words</a>:
+2,437,020,096 of them. After twelve rounds of re-estimating them,
+<a href="https://aclanthology.org/J93-2003.pdf">1,658,364 were left</a> above the cut-off.</p>
+<h2 id="ai-notes-3-why-neural-networks-fell-out-of-favour">Why neural networks fell out of favour</h2>
+<p>IEEE Spectrum puts the lean years
+<a href="https://spectrum.ieee.org/facebook-ai-director-yann-lecun-on-deep-learning">between the mid-1990s and the late 2000s</a>.
+Sources give several reasons.</p>
+<ul>
+<li><strong>They seemed unreliable.</strong> The small networks of the time did not always settle. That
+reputation pushed people towards
+<a href="https://ar5iv.labs.arxiv.org/html/1412.0233">methods whose error surface has no false dips</a>,
+wrote a team that included LeCun.</li>
+<li><strong>There was a good alternative.</strong> A support vector machine draws the boundary between two
+classes with
+<a href="https://proceedings.neurips.cc/paper/1996/file/b495ce63ede0f4efc9eec62cb947c162-Paper.pdf">the widest possible margin</a>.
+Around 2000 such methods
+<a href="https://ar5iv.labs.arxiv.org/html/1404.7828">led in many practical applications</a>.</li>
+<li><strong>Depth did not pay.</strong> As late as 2006, Yoshua Bengio's group wrote that going beyond one or
+two hidden layers
+<a href="https://proceedings.neurips.cc/paper/2006/file/5da713a690c067105aeb2fae32403405-Paper.pdf">seldom helped and frequently hurt</a>.</li>
+<li><strong>Computers were too weak.</strong> Around 1990, Jeff Dean of Google writes, they could handle
+<a href="https://arxiv.org/pdf/1911.05289">only very small problems</a> in this way.</li>
+</ul>
+<p>The preference was not simply a matter of better results. In a 1996 comparison on digits,
+two developers of support vector machines reported 1.1% error for their fast version, against
+<a href="https://proceedings.neurips.cc/paper/1996/file/b495ce63ede0f4efc9eec62cb947c162-Paper.pdf">0.9% for a LeCun network that needed little more than half the arithmetic</a>.
+They conceded that their machines were
+<a href="https://proceedings.neurips.cc/paper/1996/file/b495ce63ede0f4efc9eec62cb947c162-Paper.pdf">&quot;not in this league yet&quot;</a>,
+and added that a newer version had reached
+<a href="https://proceedings.neurips.cc/paper/1996/file/b495ce63ede0f4efc9eec62cb947c162-Paper.pdf">0.8%</a>.</p>
+<p>One way back began in 2006, with a method that
+<a href="https://proceedings.neurips.cc/paper/2006/file/5da713a690c067105aeb2fae32403405-Paper.pdf">trained one layer at a time without labels</a>
+before the usual training. In 2010 a Swiss group showed that even this was not always needed.
+Plain backpropagation, many altered copies of the training digits and a graphics card, whose part section 6 describes, gave
+<a href="https://ar5iv.labs.arxiv.org/html/1003.0358">0.35% error</a>.</p>
+<h2 id="ai-notes-3-learning-from-reward">Learning from reward</h2>
+<p>In reinforcement learning no teacher gives the right answer. The program acts and receives
+a reward, <a href="https://ar5iv.labs.arxiv.org/html/1312.5602">often rarely and late</a>. The hard question is which of many earlier actions earned it.</p>
+<p>Gerald Tesauro of IBM took this up with backgammon in 1991. His network looked at a position
+and gave <a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">White's chance of winning</a>.
+It chose its moves by that estimate, for both sides, and so learned from its own games. The
+method is temporal-difference learning. In its simplest form, each estimate is
+<a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">pulled towards the next one</a>, as <a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">Samuel's checkers program had done</a>
+in the 1950s (section 1).</p>
+<p><strong>Worked example, simplest form.</strong> The network says 0.50. One move later it says 0.60. With a
+step of 0.1, the first estimate becomes 0.50 + 0.1 × (0.60 − 0.50) = 0.51. Only the last
+position is compared with the real result. Over many games that result works its way back
+to the opening. This is a special case. At the other extreme, every position is
+<a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">compared with the final result</a>.
+Tesauro <a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">chose a setting in between</a>:
+part of each later correction was also passed back to earlier positions.</p>
+<p>With no backgammon knowledge built in, the best network beat Sun's Gammontool program in
+<a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">66.2% of games</a>.
+A similar one, trained on more than 15,000 positions judged by experts, managed
+<a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">59.4%</a>.
+The strongest version, which used hand-made features, trained for
+<a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">over a month on a workstation</a>
+and then lost to Bill Robertie, twice world champion,
+<a href="https://proceedings.neurips.cc/paper/1991/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf">by 13 games to 18</a>.
+Later versions are said to have
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">passed human level</a>. But early attempts to repeat
+the trick in chess, Go and checkers went less well, and many concluded that
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">backgammon was a special case</a>, perhaps because
+its dice make the program explore.</p>
+<h2 id="ai-notes-3-a-million-labelled-pictures">A million labelled pictures</h2>
+<p>Caltech 101, an early standard set for sorting pictures by object, had
+<a href="https://ar5iv.labs.arxiv.org/html/1409.0575">101 classes, usually with 15 to 30 training pictures each</a>.
+ImageNet, a project <a href="https://spectrum.ieee.org/alexnet-source-code">started by Fei-Fei Li</a>, was built on
+another scale: <a href="https://ar5iv.labs.arxiv.org/html/1409.0575">14,197,122 pictures in 21,841 categories</a>
+by the count in a 2014 paper of its makers. Pictures came from web searches, and
+<a href="https://ar5iv.labs.arxiv.org/html/1409.0575">paid workers online confirmed each label</a>, several
+to a picture. A sample check found
+<a href="https://ar5iv.labs.arxiv.org/html/1409.0575">99.7% of the labels right</a>.</p>
+<p>A yearly contest from 2010 used
+<a href="https://ar5iv.labs.arxiv.org/html/1409.0575">1,000 classes and about 1.2 million training pictures</a>.
+Its main score is the top-5 error: how often the right label is
+<a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">missing from a program's five best guesses</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Year</th>
+<th>Winner in classification</th>
+<th>Top-5 error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1409.0575">Hand-designed features and a support vector machine</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1409.0575">28.2%</a></td>
+</tr>
+<tr>
+<td>2012</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1409.0575">AlexNet, a convolutional network</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1409.0575">16.4%</a>, or <a href="https://ar5iv.labs.arxiv.org/html/1409.0575">15.3% with extra training data</a></td>
+</tr>
+<tr>
+<td>2014</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1502.01852">GoogLeNet</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1409.0575">6.7%</a></td>
+</tr>
+<tr>
+<td>2015</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1512.03385">Residual networks, several combined</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1512.03385">3.57%</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>This changed two things. With this much data, <a href="https://ar5iv.labs.arxiv.org/html/1409.0575">efficient programs and graphics cards</a>, networks could
+<a href="https://ar5iv.labs.arxiv.org/html/1409.0575">learn straight from the pixels</a>, so nobody had to
+design the features. And every group was measured on the same test, with
+<a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">the answers for 2012 kept back</a>.</p>
+<p>&quot;Better than humans&quot; needs care. The often quoted human error of 5.1% belongs to
+<a href="https://ar5iv.labs.arxiv.org/html/1409.0575">one trained person and 1,500 pictures</a>. A second
+person, with less practice and only 258 pictures, <a href="https://ar5iv.labs.arxiv.org/html/1409.0575">made about 12% errors</a>.</p>
+<h2 id="ai-notes-3-what-alexnet-combined">What AlexNet combined</h2>
+<p>Alex Krizhevsky, Ilya Sutskever and Hinton entered the 2012 contest with a network of
+<a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">60 million parameters</a>
+in eight layers. The runner-up had
+<a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">26.2% errors</a>.
+Most of the parts already existed.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Part</th>
+<th>New in 2012?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Convolution and backpropagation</td>
+<td>No. See the digit reader of 1989</td>
+</tr>
+<tr>
+<td>Rectified units, max(0, x), instead of an S-curve</td>
+<td>No. The paper <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">credits Nair and Hinton</a>. In one test they <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">trained six times faster</a></td>
+</tr>
+<tr>
+<td>Shifted, mirrored and recoloured copies of the pictures</td>
+<td><a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">Common practice</a> in its basic form</td>
+</tr>
+<tr>
+<td>Dropout: switch off half of the hidden units at random during training, so that <a href="https://ar5iv.labs.arxiv.org/html/1207.0580">none can lean on another</a></td>
+<td><a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">Recent</a>, from the same group</td>
+</tr>
+<tr>
+<td>Training on graphics cards</td>
+<td>No. A Swiss network trained this way had <a href="https://spectrum.ieee.org/alexnet-source-code">won four image contests</a>, on smaller data</td>
+</tr>
+<tr>
+<td>One network split over two cards that <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">exchange data only at certain layers</a></td>
+<td>Presented as the authors' own scheme, <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">similar to earlier work</a></td>
+</tr>
+<tr>
+<td>Normalising across neighbouring filters</td>
+<td>Their own variant of <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">an earlier scheme</a>. They reported <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">a gain of just over 1 point</a>; a 2014 test at Oxford <a href="https://ar5iv.labs.arxiv.org/html/1409.1556">found none</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>What was new, a museum historian writes, was
+<a href="https://spectrum.ieee.org/alexnet-source-code">the combination of deep networks, large data and graphics cards</a>.</p>
+<p><strong>The machine and its limit.</strong> AlexNet trained for
+<a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">five to six days on two Nvidia GTX 580 cards</a>.
+Each had <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">3 GB of memory, which capped the size of the network</a>;
+hence the split. Worked example: about
+<a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">90 passes</a>
+over 1.2 million pictures make 108 million pictures, or roughly 210 to 250 a second.
+Section 6 explains the chips.</p>
+<h2 id="ai-notes-3-how-depth-became-trainable">How depth became trainable</h2>
+<p>More layers should help, but the backward signal has to survive them. In the worked example,
+one layer cut it by a factor of eight to nine. The slope of the logistic curve is
+<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">largest in the middle</a>, where it is
+0.5 × 0.5 = 0.25. With weights of 1, ten such layers leave at most 0.25¹⁰, or about one
+millionth. Sepp Hochreiter
+<a href="https://ar5iv.labs.arxiv.org/html/1404.7828">analysed this in his thesis of 1991</a>: the signal
+usually shrinks or grows exponentially with the number of layers.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/03-lesson-fading-signal.svg" alt="On the left, an S-shaped curve with a slope of at most 0.25, and the line of a rectified unit with a slope of 1 for any input above 0. On the right, bars for the signal left after 0 to 4 layers: 1, 0.25, 0.063, 0.016 and 0.004 for the S-curve, and always 1 for the rectified unit." width="800" height="430" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The S-curve at its best against the rectified unit of the table below, with all weights taken as 1. Own calculation from the slopes in this chapter.</figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Fix</th>
+<th>What it does</th>
+<th>What was shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rectified units</td>
+<td>The slope is exactly 1 for any positive input</td>
+<td>Faster training, as above</td>
+</tr>
+<tr>
+<td>Scaled starting weights, 2015</td>
+<td>Chooses the random starting weights so that <a href="https://ar5iv.labs.arxiv.org/html/1502.01852">signals neither fade nor swell</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1502.01852">A 30-layer network trained; with an older recipe it did not</a></td>
+</tr>
+<tr>
+<td>Batch normalisation, 2015</td>
+<td>Re-centres and rescales <a href="https://ar5iv.labs.arxiv.org/html/1502.03167">each layer's inputs for every small batch</a></td>
+<td>Google reported the same accuracy in <a href="https://ar5iv.labs.arxiv.org/html/1502.03167">less than half the steps</a>, and in <a href="https://ar5iv.labs.arxiv.org/html/1502.03167">14 times fewer</a> once the learning rate and other settings were changed</td>
+</tr>
+<tr>
+<td>Residual connections, 2015</td>
+<td>Adds the input of a block of layers <a href="https://ar5iv.labs.arxiv.org/html/1512.03385">to its output</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1512.03385">152 layers</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Batch normalisation works, but perhaps not for the stated reason.</strong> Its inventors at Google
+said that it steadies
+<a href="https://ar5iv.labs.arxiv.org/html/1502.03167">the shifting inputs of each layer</a>. In 2018 a
+group at MIT disturbed those inputs on purpose, and the network
+<a href="https://ar5iv.labs.arxiv.org/html/1805.11604">trained almost as well</a>. They argue that the method
+makes <a href="https://ar5iv.labs.arxiv.org/html/1805.11604">the error surface smoother</a>.</p>
+<p><strong>Residual connections, their authors argue, solve a problem other than fading.</strong> Kaiming He
+and colleagues at Microsoft
+had a plain 34-layer network that did worse than an 18-layer one, 28.54% against
+<a href="https://ar5iv.labs.arxiv.org/html/1512.03385">27.94% top-1 error</a> (how often <a href="https://ar5iv.labs.arxiv.org/html/1409.1556">the first guess is wrong</a>), and it was worse
+<a href="https://ar5iv.labs.arxiv.org/html/1512.03385">even on its training data</a>. These networks already used batch normalisation, and with it the backward signals
+<a href="https://ar5iv.labs.arxiv.org/html/1512.03385">were healthy</a>. So the authors argue that fading was
+<a href="https://ar5iv.labs.arxiv.org/html/1512.03385">probably not the cause</a>. Their hypothesis is that a correction is easier to
+learn than a whole new output. With a bypass, a block does nothing as soon as
+<a href="https://ar5iv.labs.arxiv.org/html/1512.03385">its correction is zero</a>. The bypass needs
+<a href="https://ar5iv.labs.arxiv.org/html/1512.03385">no extra parameters</a>, and with it the 34-layer
+network <a href="https://ar5iv.labs.arxiv.org/html/1512.03385">reached 25.03%</a>.</p>
+<p>Bypasses were not new either: <a href="https://ar5iv.labs.arxiv.org/html/1512.03385">much older networks had some</a>, and
+&quot;highway networks&quot; of the same year had
+<a href="https://ar5iv.labs.arxiv.org/html/1505.00387">bypasses with learned gates</a>.</p>
+<h2 id="ai-notes-3-networks-enter-speech-and-language">Networks enter speech and language</h2>
+<p>Speech changed first, and by halves. Around 2011 and 2012 deep networks replaced only the
+acoustic model, <a href="https://ar5iv.labs.arxiv.org/html/1207.0580">inside the old Markov system</a>. A Microsoft team
+<a href="https://ar5iv.labs.arxiv.org/html/1206.5538">cut word errors by about 30%</a> on four tests with
+the same training data. At Baidu, the Deep Speech system of 2014 let one network learn
+<a href="https://ar5iv.labs.arxiv.org/html/1412.5567">without a hand-made dictionary of sounds</a>, though
+<a href="https://ar5iv.labs.arxiv.org/html/1412.5567">a separate language model</a> still helped it.</p>
+<p>Language needed two more ideas.</p>
+<ul>
+<li><strong>Words as lists of numbers.</strong> Yoshua Bengio's group showed in 2000 that a network can learn
+<a href="https://proceedings.neurips.cc/paper/2000/file/728f206c2a01bf572b5940d7d9a8fa4c-Paper.pdf">a set of numbers for each word</a>,
+so that what it learns about &quot;cat&quot; helps with &quot;dog&quot;.</li>
+<li><strong>Memory.</strong> A recurrent network feeds its state back into itself at each word, so a long
+sentence is a deep network and the signal fades. The long short-term memory (LSTM) of 1997 adds a cell
+whose feedback has
+<a href="https://ar5iv.labs.arxiv.org/html/1404.7828">a fixed weight of 1</a>. The error passes through
+unchanged, and <a href="https://ar5iv.labs.arxiv.org/html/1303.5778">learned gates</a> decide what goes in and out.</li>
+</ul>
+<p>In 2014 Sutskever and two colleagues at Google joined two such networks. One squeezed a
+sentence into <a href="https://ar5iv.labs.arxiv.org/html/1409.3215">a vector of fixed size</a>; the other
+unrolled it in another language. On a test from English to French, the team reported, five such
+systems combined scored
+<a href="https://ar5iv.labs.arxiv.org/html/1409.3215">34.8, against 33.3</a> for a system of the older,
+statistical kind, on the BLEU scale, where higher is better. The best single one reached
+<a href="https://ar5iv.labs.arxiv.org/html/1409.3215">30.6</a>. Google said in 2016 that its production system made
+<a href="https://ar5iv.labs.arxiv.org/html/1609.08144">60% fewer translation errors</a> than its old one.
+That is the company's own test, on
+<a href="https://ar5iv.labs.arxiv.org/html/1609.08144">isolated simple sentences</a>. One vector for a whole
+sentence is a tight squeeze; section 4 begins there.</p>
+<h2 id="ai-notes-3-atari-and-go">Atari and Go</h2>
+<p><strong>Atari, 2013.</strong> DeepMind joined a convolutional network to reinforcement learning. The input
+was the screen and the score, and the output was
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">the expected future reward of each joystick action</a>.
+Successive frames are nearly alike, which upsets training. So the program stored its experience
+and <a href="https://ar5iv.labs.arxiv.org/html/1312.5602">practised on random samples of it</a>. DeepMind
+reported that one design <a href="https://ar5iv.labs.arxiv.org/html/1312.5602">beat an expert player in three of seven games</a>.
+In three others, which need plans over a longer time, it was
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">far from human level</a>. It learned from
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">10 million frames</a> for each game. At
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">60 frames a second</a> that is at least 46 hours of play
+(10,000,000 ÷ 60 ÷ 3,600), or up to four times that if
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">skipped frames</a> were not counted; the human had
+<a href="https://ar5iv.labs.arxiv.org/html/1312.5602">about two</a>.</p>
+<p>A later study asked what such scores prove. The simulated console
+<a href="https://ar5iv.labs.arxiv.org/html/1709.06009">always starts and reacts in the same way</a>, so a
+program that ignores the screen and memorises key presses can do well. A 2015 study, with its
+own test rules, reported that such a program
+<a href="https://ar5iv.labs.arxiv.org/html/1709.06009">beat the best learning method of the time in 45 of 55 games</a>.
+In the later study it failed when
+<a href="https://ar5iv.labs.arxiv.org/html/1709.06009">small random disturbances</a> were added.</p>
+<p><strong>Go, 2015 to 2017.</strong> The usual explanation for the difficulty of Go is that it is hard to write
+<a href="https://ar5iv.labs.arxiv.org/html/1412.6564">a formula that tells a good position from a bad one</a>.
+AlphaGo learned it, says DeepMind. One network
+<a href="https://deepmind.google/research/alphago/">proposes moves and another predicts the winner</a>, and a
+search through possible continuations uses both. It first
+<a href="https://deepmind.google/research/alphago/">learned from human games, then played itself</a>. In
+October 2015 it beat the European champion Fan Hui 5–0,
+<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">the first win by a program over a professional in full-size Go without a handicap</a>.
+<a href="https://spectrum.ieee.org/alphago-wins-game-one-against-world-go-champion">IEEE Spectrum</a> and
+<a href="https://arxiv.org/pdf/2206.14007">a later study</a> also call it a first.
+In March 2016 it beat Lee Sedol, winner of 18 world titles,
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">by four games to one</a>.</p>
+<p>AlphaGo Zero, in October 2017, used
+<a href="https://deepmind.google/blog/alphago-zero-starting-from-scratch/">no human games at all</a>.
+DeepMind says that after three days it beat the version that had beaten Lee
+<a href="https://deepmind.google/blog/alphago-zero-starting-from-scratch/">by 100 games to 0</a>, playing on
+<a href="https://spectrum.ieee.org/alphago-zero-goes-from-blank-slate-to-grandmaster-in-three-dayswithout-any-help-at-all">one machine with 4 of Google's TPU chips, where the older version used 48</a>.
+A TPU, or Tensor Processing Unit, is <a href="https://arxiv.org/pdf/1704.04760">Google's own chip for neural networks</a>; section 6 describes it.</p>
+<p>How many machines generated the practice games for AlphaGo Zero is unclear: a team at Facebook
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">found no number in the paper</a>. For its successor AlphaZero,
+DeepMind named
+<a href="https://ar5iv.labs.arxiv.org/html/1712.01815">5,000 TPUs to play and 64 newer ones to learn</a>.
+Facebook rebuilt it on 2,000 graphics processors. It reports superhuman play
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">after 9 days</a>, and
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">20 million games</a> in the full run of
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">about 16 days</a>. It also reports that an earlier prototype,
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">trained somewhat differently</a>, won
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">all 20 games against four top professionals</a>. KataGo, described
+in 2019 with more efficient methods, passed Facebook's program on
+<a href="https://ar5iv.labs.arxiv.org/html/1902.10565">fewer than 30 graphics processors in 19 days</a>, its author reports.</p>
+<p>So the approach also worked in other hands, but its limits are clear. The rules of Go are
+fixed and known, a win is easy to judge, and millions of practice games cost only computing. Guess: this
+makes Go better suited to such learning than most tasks outside games. Long practice did not cure every weakness: near the
+end of its training, Facebook's program could
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">misread &quot;ladders&quot;</a>, one of
+<a href="https://ar5iv.labs.arxiv.org/html/1902.04522">the first patterns that people learn</a>.</p>
+<p>Written with AI help. A second AI agent compared every logged claim that has a source with the quotation and the text around it, in a saved copy of the page. A program found every logged quotation in those copies.</p>
+<p>AI agents wrote and checked this. They run on models made by Anthropic, one of the companies in this story.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="ai-read-2.html">The life of a weight</a>, 20 minutes</p><p><a href="ai-read-3.html">Guess what is missing: one exercise behind text, pictures and answers</a>, 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

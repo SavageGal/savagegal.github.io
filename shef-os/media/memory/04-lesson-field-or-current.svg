@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" role="img" aria-labelledby="m4-field-or-current-title m4-field-or-current-desc"><title id="m4-field-or-current-title">Two ways to turn the free layer of MRAM</title><desc id="m4-field-or-current-desc">Two magnetic junctions, each with a free layer, a thin barrier and a fixed layer. On the left, toggle MRAM: one metal line runs above the junction and another runs below it, seen from its end. A dashed arc marks the magnetic field around the line below. The line above adds a field of its own, which is not drawn. Together they turn the free layer, drawn here as one magnet. On the right, spin-transfer torque MRAM, marked STT: a wire leads through the junction, and arrows up and down show that a current in one direction sets one state and in the other direction the opposite state. The picture is simplified and not to scale.</desc>
+<rect x="0" y="0" width="900" height="490" rx="14" fill="#43235a" />
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="24" y="24" width="414" height="376" rx="10" fill="#24142f" />
+<rect x="462" y="24" width="414" height="376" rx="10" fill="#24142f" />
+<text x="231" y="62" font-size="26" fill="#e8b441" text-anchor="middle" font-weight="700">Toggle: a field</text>
+<text x="669" y="62" font-size="26" fill="#e8b441" text-anchor="middle" font-weight="700">STT: the current itself</text>
+<rect x="60" y="92" width="342" height="34" rx="4" fill="#ff8fb8" />
+<text x="76" y="116" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">line above</text>
+<path d="M200 109L380 109M368.4 101.1L380 109L368.4 116.9" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="140" y="146" width="182" height="72" rx="4" fill="#e8b441" />
+<rect x="140" y="218" width="182" height="28" rx="0" fill="#f3ecf8" />
+<rect x="140" y="246" width="182" height="76" rx="4" fill="#cfd6de" />
+<text x="231.0" y="239" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">barrier</text>
+<text x="154" y="205" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">free</text>
+<text x="154" y="291" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">fixed</text>
+<path d="M224 198L302 198M285.8 186.9L302 198L285.8 209.1" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M224 284L302 284M285.8 272.9L302 284L285.8 295.1" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="174" y="342" width="114" height="40" rx="4" fill="#ff8fb8" />
+<circle cx="231" cy="362" r="13" fill="#24142f" />
+<path d="M224 355L238 369M238 355L224 369" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="162" y="368" font-size="20" fill="#f3ecf8" text-anchor="end" font-weight="700">line below</text>
+<path d="M56 255A205 205 0 0 1 406 255" fill="none" stroke="#24142f" stroke-width="10"/>
+<path d="M56 255A205 205 0 0 1 406 255" fill="none" stroke="#f8e6b8" stroke-width="4" stroke-dasharray="11 7"/>
+<path d="M243 157L223 146V168Z" fill="#f8e6b8" stroke="#24142f" stroke-width="3" stroke-linejoin="round"/>
+<text x="402" y="280" font-size="20" fill="#f8e6b8" text-anchor="middle" font-weight="700">field</text>
+<rect x="578" y="146" width="182" height="72" rx="4" fill="#e8b441" />
+<rect x="578" y="218" width="182" height="28" rx="0" fill="#f3ecf8" />
+<rect x="578" y="246" width="182" height="76" rx="4" fill="#cfd6de" />
+<text x="669.0" y="239" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">barrier</text>
+<text x="592" y="205" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">free</text>
+<text x="592" y="291" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">fixed</text>
+<path d="M662 198L740 198M723.8 186.9L740 198L723.8 209.1" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M662 284L740 284M723.8 272.9L740 284L723.8 295.1" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M669 92V146M669 322V382" fill="none" stroke="#ff8fb8" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M540 330L540 140M528.9 156.2L540 140L551.1 156.2" fill="none" stroke="#ff8fb8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M798 140L798 330M809.1 313.8L798 330L786.9 313.8" fill="none" stroke="#ff8fb8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text x="231" y="434" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">currents in both lines together</text>
+<text x="231" y="462" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">turn the free layer</text>
+<text x="669" y="434" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">one direction sets one state,</text>
+<text x="669" y="462" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">the other sets the opposite</text>
+</g></svg>

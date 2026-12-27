@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530" width="800" height="530" role="img" aria-labelledby="two-ends-title two-ends-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="two-ends-title">Why small windows cannot see connectedness</title>
+<desc id="two-ends-desc">Four panels show three long bars that are joined at their ends. A pale yellow circle at each end marks all that one unit can see. Unchanged, both links join the upper two bars and the lowest bar is alone: two pieces, score minus 1, right. With the left link moved down, all bars hang together: one piece, score plus 1, right. With the right link moved down instead: one piece, score plus 1, right. With both moved, the top bar is alone: two pieces, but the score is plus 3, so the perceptron says connected and is wrong. A bar that is on its own is drawn in a lighter purple. The figure and the scores are made up for this example.</desc>
+<rect x="0" y="0" width="800" height="530" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="400" y="34" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">Each circle is all that one unit can see</text>
+<rect x="20" y="55" width="370" height="220" rx="8" fill="#ffffff" stroke="#b98ad4" stroke-width="2"/>
+<circle cx="87" cy="135" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<circle cx="323" cy="135" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<path d="M85 97L325 97" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M85 135L325 135" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M85 173L325 173" stroke="#b98ad4" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M85 97L85 135" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M325 97L325 135" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<text x="205" y="231" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Unchanged: two pieces</text>
+<text x="205" y="258" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Score −1, right</text>
+<rect x="410" y="55" width="370" height="220" rx="8" fill="#ffffff" stroke="#b98ad4" stroke-width="2"/>
+<circle cx="477" cy="135" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<circle cx="713" cy="135" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<path d="M475 97L715 97" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M475 135L715 135" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M475 173L715 173" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M475 135L475 173" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M715 97L715 135" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<text x="595" y="231" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Left end changed: one piece</text>
+<text x="595" y="258" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Score +1, right</text>
+<rect x="20" y="290" width="370" height="220" rx="8" fill="#ffffff" stroke="#b98ad4" stroke-width="2"/>
+<circle cx="87" cy="370" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<circle cx="323" cy="370" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<path d="M85 332L325 332" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M85 370L325 370" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M85 408L325 408" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M85 332L85 370" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M325 370L325 408" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<text x="205" y="466" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Right end changed: one piece</text>
+<text x="205" y="493" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Score +1, right</text>
+<rect x="410" y="290" width="370" height="220" rx="8" fill="#ffffff" stroke="#b98ad4" stroke-width="2"/>
+<circle cx="477" cy="370" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<circle cx="713" cy="370" r="54" fill="#fbe9bd" stroke="#e8b441" stroke-width="2.5"/>
+<path d="M475 332L715 332" stroke="#b98ad4" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M475 370L715 370" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M475 408L715 408" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M475 370L475 408" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M715 370L715 408" stroke="#43235a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<text x="595" y="466" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Both changed: two pieces</text>
+<text x="595" y="493" font-size="18" text-anchor="middle" fill="#c4175c" font-weight="700">Score +3, wrong</text>
+</svg>

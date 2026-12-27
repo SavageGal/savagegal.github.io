@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="sliding-filter-title sliding-filter-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="sliding-filter-title">One filter visits every position of an image</title>
+<desc id="sliding-filter-desc">On the left, a 7 in an image of 28 by 28 points, with two frames of 5 by 5 points: a pink one at the top and a black one on the slanted stroke. An arrow leads from each frame to the same small filter of 5 by 5 weights in the middle, and from there to one point each in a map of 24 by 24 points on the right. The place of the point in the map matches the place of the frame in the image. The map is darkest along the slanted stroke, because the filter was made for such strokes. The digit and the filter are made up for this drawing, and the map is calculated from them without the bias.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0" />
+<text x="330" y="42" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">One filter visits every position</text>
+<text x="330" y="70" font-size="20" text-anchor="middle" fill="#24142f" font-weight="400">The digit and the weights are made up</text>
+<rect x="30" y="85" width="196" height="196" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2" />
+<path d="M72 120h112v7h-112zM72 127h112v7h-112zM72 134h112v7h-112zM163 141h21v7h-21zM156 148h21v7h-21zM156 155h21v7h-21zM149 162h21v7h-21zM149 169h21v7h-21zM142 176h21v7h-21zM135 183h21v7h-21zM135 190h21v7h-21zM128 197h21v7h-21zM121 204h21v7h-21zM121 211h21v7h-21zM114 218h21v7h-21zM114 225h21v7h-21zM107 232h21v7h-21zM100 239h21v7h-21zM100 246h21v7h-21z" fill="#43235a"/>
+<rect x="86" y="106" width="35" height="35" rx="0" fill="none" stroke="#c4175c" stroke-width="4" />
+<path d="M123 123.5L278.2 168.9" stroke="#c4175c" stroke-width="3.5" fill="none" stroke-linejoin="round" /><path d="M289 172L277.9 160.0L273.2 176.1Z" fill="#c4175c"/>
+<rect x="107" y="204" width="35" height="35" rx="0" fill="none" stroke="#24142f" stroke-width="4" />
+<path d="M144 221.5L277.8 212.7" stroke="#24142f" stroke-width="3.5" fill="none" stroke-linejoin="round" /><path d="M289 212L274.5 204.5L275.6 221.3Z" fill="#24142f"/>
+<rect x="293" y="152" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="309" y="152" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="325" y="152" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="341" y="152" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="357" y="152" width="16" height="16" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="293" y="168" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="309" y="168" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="325" y="168" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="341" y="168" width="16" height="16" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="357" y="168" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="293" y="184" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="309" y="184" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="325" y="184" width="16" height="16" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="341" y="184" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="357" y="184" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="293" y="200" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="309" y="200" width="16" height="16" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="325" y="200" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="341" y="200" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="357" y="200" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="293" y="216" width="16" height="16" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="309" y="216" width="16" height="16" rx="0" fill="#f6dfa8" stroke="#24142f" stroke-width="1" />
+<rect x="325" y="216" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="341" y="216" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="357" y="216" width="16" height="16" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="1" />
+<rect x="446" y="99" width="168" height="168" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2" />
+<path d="M572 106h28v7h-28zM488 113h91v7h-91zM593 113h7v7h-7zM481 120h91v7h-91zM593 120h7v7h-7zM467 127h7v7h-7zM551 127h21v7h-21zM586 127h14v7h-14zM460 134h7v7h-7zM488 134h63v7h-63zM579 134h7v7h-7zM460 141h7v7h-7zM481 141h63v7h-63zM565 141h7v7h-7zM579 141h7v7h-7zM460 148h28v7h-28zM558 148h7v7h-7zM544 169h7v7h-7zM558 183h7v7h-7zM530 190h7v7h-7zM544 204h7v7h-7zM509 225h7v7h-7zM488 253h7v7h-7zM509 253h7v7h-7zM488 260h21v7h-21z" fill="#d9c4e8"/>
+<path d="M579 113h14v7h-14zM572 120h21v7h-21zM474 127h77v7h-77zM572 127h14v7h-14zM467 134h21v7h-21zM572 134h7v7h-7zM467 141h14v7h-14zM572 141h7v7h-7zM572 155h7v7h-7zM551 162h7v7h-7zM565 169h7v7h-7zM537 183h7v7h-7zM551 190h7v7h-7zM523 204h7v7h-7zM537 211h7v7h-7zM516 218h7v7h-7zM530 225h7v7h-7zM502 239h7v7h-7zM495 246h7v7h-7zM509 246h7v7h-7zM495 253h14v7h-14z" fill="#b98ad4"/>
+<path d="M565 148h14v7h-14zM558 155h7v7h-7zM565 162h7v7h-7zM544 176h7v7h-7zM558 176h7v7h-7zM530 197h7v7h-7zM544 197h7v7h-7zM523 211h7v7h-7zM530 218h7v7h-7zM509 232h7v7h-7zM523 232h7v7h-7zM516 239h7v7h-7zM502 246h7v7h-7z" fill="#7d4a9e"/>
+<path d="M565 155h7v7h-7zM558 162h7v7h-7zM551 169h14v7h-14zM551 176h7v7h-7zM544 183h14v7h-14zM537 190h14v7h-14zM537 197h7v7h-7zM530 204h14v7h-14zM530 211h7v7h-7zM523 218h7v7h-7zM516 225h14v7h-14zM516 232h7v7h-7zM509 239h7v7h-7z" fill="#43235a"/>
+<rect x="500" y="118" width="11" height="11" rx="0" fill="#e8b441" stroke="#c4175c" stroke-width="3" />
+<path d="M377 172L486.6 127.7" stroke="#c4175c" stroke-width="3.5" fill="none" stroke-linejoin="round" /><path d="M497 123.5L480.9 121.0L487.2 136.5Z" fill="#c4175c"/>
+<rect x="521" y="216" width="11" height="11" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="3" />
+<path d="M377 212L506.8 220.7" stroke="#24142f" stroke-width="3.5" fill="none" stroke-linejoin="round" /><path d="M518 221.5L504.6 212.2L503.5 228.9Z" fill="#24142f"/>
+<text x="128" y="318" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">image</text>
+<text x="128" y="350" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">28 × 28</text>
+<text x="530" y="318" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">map</text>
+<text x="530" y="350" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">24 × 24</text>
+<text x="333" y="318" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">5 × 5 weights</text>
+<text x="333" y="350" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">and a bias</text>
+</svg>

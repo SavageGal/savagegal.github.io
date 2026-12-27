@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Flash and its ancestors: memory that keeps trapped charge | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Some memories keep their data with the power off. The oldest chips of this kind were fixed in the factory or by burning a fuse, so a mistake meant a new chip.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Flash and its ancestors: memory that keeps trapped charge"><meta property="og:description" content="Some memories keep their data with the power off. The oldest chips of this kind were fixed in the factory or by burning a fuse, so a mistake meant a new chip."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-notes-3.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-notes-3.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>Flash and its ancestors: memory that keeps trapped charge</h1><p class="facts">Full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. Other AI agents compared its claims with quotations from the sources, and read the words around those quotations. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#memory-notes-3-fixed-in-the-factory-mask-rom">Fixed in the factory: mask ROM</a></li><li><a href="#memory-notes-3-fixed-by-the-user-fuse-prom">Fixed by the user: fuse PROM</a></li><li><a href="#memory-notes-3-the-floating-gate-and-the-ultraviolet-window">The floating gate and the ultraviolet window</a></li><li><a href="#memory-notes-3-erasing-with-a-voltage-eeprom">Erasing with a voltage: EEPROM</a></li><li><a href="#memory-notes-3-flash-give-up-the-byte">Flash: give up the byte</a></li><li><a href="#memory-notes-3-nand-cells-in-a-string">NAND: cells in a string</a></li><li><a href="#memory-notes-3-two-three-or-four-bits-in-a-cell">Two, three or four bits in a cell</a></li><li><a href="#memory-notes-3-why-nand-went-upwards">Why NAND went upwards</a></li><li><a href="#memory-notes-3-what-the-controller-does">What the controller does</a></li><li><a href="#memory-notes-3-choosing-one-for-a-board">Choosing one for a board</a></li><li><a href="#memory-notes-3-how-this-was-made">How this was made</a></li></ol></details></aside><article><p class="see"><a class="btn" href="memory-lesson-3.html" aria-label="Open the visual lesson: Flash and its ancestors">Open the visual lesson</a> <span><b>Flash and its ancestors.</b> Some memories keep their data with the power off. The first chips of this kind could not be changed at all. Then engineers learned to trap charge on a gate that is connected to nothing, and the question became how to get it out again. This lesson opens one such cell, then follows each new way to erase it and what was given up in return.</span></p><p><strong>In short:</strong> Some memories keep their data with the power off. The oldest chips of this kind were fixed
+in the factory or by burning a fuse, so a mistake meant a new chip. The floating gate, an electrode with
+insulator all around it, made the contents changeable: first with ultraviolet light, then with a voltage.
+The usual EEPROM can change one byte but needs a second transistor in each cell. Flash dropped that
+transistor and erases many cells together. NOR flash reads any address quickly. NAND flash joins cells
+into strings, which makes them smaller and slower to reach, and it needs a controller or software to
+handle its errors. Since 2013 NAND has grown upwards, mostly with cells that hold charge in an insulator.
+Who invented EEPROM and flash is disputed.</p>
+<h2 id="memory-notes-3-fixed-in-the-factory-mask-rom">Fixed in the factory: mask ROM</h2>
+<p>ROM means read-only memory. In its simplest form it is a grid of wires with <a href="https://www.computerhistory.org/siliconengine/semiconductor-read-only-memory-chips-appear/">a diode at chosen
+crossings</a>. A diode lets current pass one way, so a crossing with a connected diode reads differently
+from one without. The connections were made by <a href="https://www.computerhistory.org/siliconengine/semiconductor-read-only-memory-chips-appear/">the last mask step in the factory</a>, and a mask is the
+pattern plate for one layer of a chip. By the Computer History Museum's account a diode is the smallest
+possible cell, which gave ROM <a href="https://www.computerhistory.org/siliconengine/semiconductor-read-only-memory-chips-appear/">the highest density and lowest cost per bit</a> of the chip memories of its
+time.</p>
+<p>The customer was tied in several ways:</p>
+<ul>
+<li><strong>To the contents.</strong> The data was <a href="https://www.computerhistory.org/siliconengine/semiconductor-read-only-memory-chips-appear/">permanent</a> once the chip was made.</li>
+<li><strong>To the maker's factory.</strong> The buyer had to <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">send the program to the chip maker</a>, and often
+<a href="https://www.computerhistory.org/siliconengine/semiconductor-read-only-memory-chips-appear/">waited a long time for delivery</a>.</li>
+<li><strong>To a large order.</strong> Set-up charges were <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">too high for small volumes</a>, by Intel's 1984 handbook.</li>
+</ul>
+<h2 id="memory-notes-3-fixed-by-the-user-fuse-prom">Fixed by the user: fuse PROM</h2>
+<p>A programmable ROM (PROM) leaves the factory blank, and the user writes it once. Fairchild's 1977 data
+book shows how. Each cell has <a href="https://archive.org/stream/bitsavers_fairchilddldBipolarMemoryDataBook_20047853/1977_Fairchild_Bipolar_Memory_Data_Book_djvu.txt">a fuse of nichrome</a>, a nickel and chromium alloy, with
+<a href="https://archive.org/stream/bitsavers_fairchilddldBipolarMemoryDataBook_20047853/1977_Fairchild_Bipolar_Memory_Data_Book_djvu.txt">a notch in the middle</a> so that it breaks cleanly. A current pulse opens it, and the bit
+<a href="https://archive.org/stream/bitsavers_fairchilddldBipolarMemoryDataBook_20047853/1977_Fairchild_Bipolar_Memory_Data_Book_djvu.txt">can never be changed back</a>. If the burn went wrong,
+<a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">the chip was thrown away</a>.</p>
+<p>The idea is older than the chip. A patent filed in December 1957 by Wen Tsing Chow and William Henrich
+of American Bosch Arma describes a board with a diode at every crossing, whose unwanted parts are
+<a href="https://patents.google.com/patent/US3028659A/en">removed in the field, for example by burning them out</a>. The Computer History Museum's working
+notes credit the first chip of the kind to Radiation Inc., <a href="https://archive.computerhistory.org/resources/access/text/2017/03/102770854-05-01-acc.pdf">under 1969</a>. Its web page only has the company introducing one <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">in 1970</a>.</p>
+<p>PROM freed the buyer from the mask, not from mistakes. Fairchild advised
+<a href="https://archive.org/stream/bitsavers_fairchilddldBipolarMemoryDataBook_20047853/1977_Fairchild_Bipolar_Memory_Data_Book_djvu.txt">ROM for large volumes</a> and <a href="https://archive.org/stream/bitsavers_fairchilddldBipolarMemoryDataBook_20047853/1977_Fairchild_Bipolar_Memory_Data_Book_djvu.txt">PROM for small ones and for prototypes</a>.</p>
+<h2 id="memory-notes-3-the-floating-gate-and-the-ultraviolet-window">The floating gate and the ultraviolet window</h2>
+<p>A MOS transistor is switched by a voltage on its gate. In 1967 Dawon Kahng and Simon Sze of Bell Labs
+described how a gate connected to nothing, a <strong>floating gate</strong>, could serve <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">as the cell of a
+reprogrammable ROM</a>. Charge placed on it stays, because there is insulator on every side, and it changes
+the voltage at which the transistor turns on. Kahng's patented version moved charge through <a href="https://patents.google.com/patent/US4203158A/en">an oxide of
+about 50 ångströms</a>, which is 5 nm. According to a later Intel patent, such thin layers were too hard to
+make over a large area, so the device was <a href="https://patents.google.com/patent/US4203158A/en">never commercially feasible</a>.</p>
+<p>By his own account, Dov Frohman at Intel came to the idea by another road. He was studying unwanted charge that
+<a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">upset an early Intel memory chip</a>, and wondered if it could be put to use. He recalled in 2009
+that he was <a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">not aware of the Bell Labs work</a> at first, although it was published in 1967, two years before he <a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">joined Intel in 1969</a>. The museum's working notes call his chip
+<a href="https://archive.computerhistory.org/resources/access/text/2017/03/102770854-05-01-acc.pdf">the first commercial use of the Bell Labs technique</a>. His cell, he says, kept the
+<a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">thick oxide of 1,000 ångströms</a> that Intel's factory already made. He got electrons across it by
+<a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">avalanche injection</a>: a strong field gives some electrons
+<a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">enough energy to jump the barrier</a>.</p>
+<p>That worked in one direction only. In this cell,
+<a href="https://patents.google.com/patent/US4115914A/en">only ultraviolet light or X-rays could empty the gate</a>. Eli Harari's patent for Hughes describes two ways round that: a
+<a href="https://patents.google.com/patent/US4115914A/en">second gate that drives the charge out</a>, and an oxide <a href="https://patents.google.com/patent/US4115914A/en">thin enough to tunnel through</a>.
+Frohman's chip used ultraviolet light. It
+gives the trapped electrons <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">enough energy to enter the oxide</a>, and they flow away. The price was
+a <a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">quartz window in the package</a>.</p>
+<p>Intel announced the result, the 2,048-bit 1702, <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">in 1971</a>. This is the EPROM, the erasable PROM.
+Frohman recalls that Intel meant it <a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">for prototypes</a>, after which the program would go into cheaper mask ROM. One
+customer, he says, <a href="https://archive.computerhistory.org/resources/text/Oral_History/Frohman_Dov/102702214.05.01.acc.pdf">saw no reason to switch</a>. EPROMs then found
+<a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">wide use for the programs of microprocessor systems</a>.</p>
+<p>To be erased, the chip had to come <a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">out of the board and under a lamp</a> for
+<a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">15 to 20 minutes</a>, and <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">the whole chip was erased</a>, not one byte.</p>
+<figure class="small"><img src="media/memory/03-lesson-eprom-window.svg" alt="A chip package cut open and seen from the side. A quartz window closes the top, and three rays of ultraviolet light point down through it at the chip." width="330" height="190" data-size="small" loading="lazy"><figcaption>Simplified and not to scale. Sources: the links in this section.</figcaption></figure>
+<h2 id="memory-notes-3-erasing-with-a-voltage-eeprom">Erasing with a voltage: EEPROM</h2>
+<p>To erase electrically, electrons must cross the insulator in both directions. The way that Hughes and
+Intel took is <strong>tunnelling</strong>. In a strong field, some electrons can <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">cross a thin enough layer</a> of
+insulator. Harari says that he thinned it to about <a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">100 ångströms</a>, a tenth of Frohman's.
+Others tunnelled through <a href="https://patents.google.com/patent/US4203158A/en">thicker oxide, sometimes from a textured gate</a> that strengthens the field;
+<a href="https://patents.google.com/patent/US4203158A/en">none was yet in a commercial memory</a>, said Intel's 1980 patent. The
+insulator must let charge through in milliseconds and then <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">hold it for years</a>. Intel's 1980 article put
+the ratio of the two currents at about <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">1 to 100 billion</a>. The current rises so steeply with voltage that
+this is possible: <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">ten times for every 0.8 V</a> in Intel's cell.</p>
+<p>Intel's patent limits the thin oxide to
+<a href="https://patents.google.com/patent/US4203158A/en">a small part of the cell</a>, and Harari's patent says that this
+<a href="https://patents.google.com/patent/US4115914A/en">gives fewer defects</a>.</p>
+<p>Why is the cell larger? In Intel's design it needs a second transistor, called the select transistor. Intel gave
+two reasons. A discharged cell conducts even with no voltage on its gate, and would then
+<a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">let current leak through rows that nobody is reading</a>. The second transistor
+blocks that path. It also <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">protects cells in other rows</a> from the high voltage on a shared
+column. In return, a <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">single byte could be erased</a> in the socket.</p>
+<p>Richard Pashley of Intel recalled what this cost. The cell took
+<a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">more than double the area of an EPROM cell</a>, and each bit cost
+<a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">almost ten times as much</a>.</p>
+<h3>Who made the first one?</h3>
+<p>At least four answers can be defended.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>View</th>
+<th>What supports it</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kahng and Sze, 1967</td>
+<td>Charge <a href="https://patents.google.com/patent/US4203158A/en">tunnels onto a floating gate</a> through a thin layer, as Intel's later patent describes the device</td>
+<td>Intel's patent says that it was <a href="https://patents.google.com/patent/US4203158A/en">never commercially feasible</a></td>
+</tr>
+<tr>
+<td>General Instrument, early 1970s</td>
+<td>Built <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">small electrically alterable ROMs for TV tuners</a></td>
+<td>It trapped charge in <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">nitride</a>, not on a floating gate</td>
+</tr>
+<tr>
+<td>Eli Harari, Hughes, 1976 to 1978</td>
+<td>A patent claim dating from <a href="https://patents.google.com/patent/US4115914A/en">March 1976</a>. He says that his was <a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">the industry's first floating-gate EEPROM chip</a>, in production <a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">around 1980 or 1981</a></td>
+<td>The word &quot;first&quot; is his own</td>
+</tr>
+<tr>
+<td>George Perlegos and others, Intel</td>
+<td>He says that work began <a href="https://archive.computerhistory.org/resources/access/text/2013/11/102746703-05-01-acc.pdf">about 1976</a>. A patent claim dates from <a href="https://patents.google.com/patent/US4203158A/en">February 1978</a>, and Intel's 2816 was <a href="https://archive.org/stream/bitsavers_inteldataBComponentsHandbook_61162164/1984_Intel_Memory_Components_Handbook_djvu.txt">introduced in 1980</a></td>
+<td>Harari's claim is older. The museum dates Intel's first EEPROM to <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">1978</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The museum credits <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">Harari with the thin-oxide cell</a> and says that
+<a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">Perlegos used the technique at Intel</a>. Perlegos tells it differently: others had
+<a href="https://archive.computerhistory.org/resources/access/text/2013/11/102746703-05-01-acc.pdf">made such oxides, but not reliably</a>. Guess: both can be true, since a working cell and a chip
+that can be produced are separate steps.</p>
+<h2 id="memory-notes-3-flash-give-up-the-byte">Flash: give up the byte</h2>
+<p>Flash starts from a trade. If a whole block is erased at once, no cell needs its own select transistor,
+and the cell shrinks to <a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">one transistor</a>. Three things were given up:</p>
+<ul>
+<li><strong>Erasing one byte.</strong> By Harari's account, the first chips erased <a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">everything at once</a>. Erasing by sector came later:
+a 1992 AMD chip had <a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">eight sectors of 16 KB</a>.</li>
+<li><strong>Safety from over-erasing.</strong> With no select transistor, a cell erased too far conducts all the time,
+and the chip <a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">can no longer pick out one address</a>. With early parts the system had to
+<a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">check after every erase pulse</a>. The sector-erase chip above
+<a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">did this itself</a>.</li>
+<li><strong>A gentle write.</strong> NOR flash of this kind is written with
+<a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">hot electrons, like an EPROM</a>, and only erased <a href="https://archive.org/stream/bitsavers_amddataBooyProductsDataBook_18998658/1992_AMD_Flash_Memory_Products_Data_Book_djvu.txt">by tunnelling</a>. George Perlegos says that
+this <a href="https://archive.computerhistory.org/resources/access/text/2013/11/102746703-05-01-acc.pdf">needs a lot of power</a>, and tunnelling almost none.</li>
+</ul>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/03-lesson-floating-gate-cell.svg" alt="A side view of one cell. The floating gate, with four electrons in it, lies in insulator between the control gate above and the channel below, which joins source and drain. Arrows show three ways for charge: hot electrons in, tunnelling out and ultraviolet light out." width="900" height="640" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Not to scale: the insulator is drawn much too thick. The three ways are shown together to compare them, and no single chip needs all three. Sources: the links in this list and in the two sections before it.</figcaption></figure>
+<h3>Who developed it?</h3>
+<p><strong>Toshiba.</strong> Fujio Masuoka and Hisakazu Iizuka applied in Japan <a href="https://patents.google.com/patent/US4531203A/en">in December 1980</a> for a patent on a cell
+with <a href="https://patents.google.com/patent/US4531203A/en">an extra gate for erasing</a>. Masuoka presented his design at a conference <a href="https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory">in 1984</a>. <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">The museum</a>
+and <a href="https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory">IEEE Spectrum</a> both credit him with flash. His own patent calls itself <a href="https://patents.google.com/patent/US4531203A/en">an improvement on another
+one-transistor EEPROM</a>, shown that same month by J. Kupec and colleagues.</p>
+<p><strong>Exel.</strong> Satyen Mukherjee and Thomas Chang of this small company applied in
+<a href="https://patents.google.com/patent/US4698787A/en">November 1984</a> for a patent on a cell
+<a href="https://patents.google.com/patent/US4698787A/en">written like an EPROM and erased like an EEPROM</a>. Harari, who later
+<a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">co-founded SanDisk</a>, places the breakthrough in 1984 and
+<a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">credits both Masuoka and the Exel pair</a>. He adds that Masuoka's first device
+<a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">never worked</a>, and that the Exel cell was
+<a href="https://archive.computerhistory.org/resources/access/text/2012/03/102745933-05-01-acc.pdf">the basis of Intel's flash</a>.</p>
+<p><strong>Intel.</strong> Two accounts of the start conflict. IEEE Spectrum says that Masuoka's 1984 paper
+<a href="https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory">prompted Intel to begin</a>. Stefan Lai, who joined after a talk in 1982, says that he and his colleagues
+<a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">had the idea within about a year</a> of his arrival, which would be about 1983. Their step was to
+<a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">add electrical erasing to an existing EPROM</a>, so that EPROM factories could make it. His colleague
+Pashley granted that Toshiba's cell was <a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">a breakthrough</a>, but said that it was
+hard to use and <a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">not fit for manufacture, with poor yields</a>.</p>
+<p>The engineers' accounts are competitors' memories, and none is neutral. The dates of sale differ too. The museum's page
+has Toshiba selling flash <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">in 1987 and Intel in 1988</a>. Its older notes say
+<a href="https://archive.computerhistory.org/resources/access/text/2017/03/102770854-05-01-acc.pdf">1985</a> and <a href="https://archive.computerhistory.org/resources/access/text/2017/03/102770854-05-01-acc.pdf">1986</a>. Intel's team remembers the launch of its
+256-kilobit chip <a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">in April 1988</a>. Guess: the fairest short version is that
+of these three Toshiba applied for a patent first, and Intel made NOR flash a business.</p>
+<h2 id="memory-notes-3-nand-cells-in-a-string">NAND: cells in a string</h2>
+<p>By Micron's account, <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">each NOR cell needs its own metal contact</a>. In NAND flash the cells of one column
+are <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">connected in series</a>, typically <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">128 to 512 rows</a> of them in a 2017 review. Micron credits NAND's savings partly to the <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">small number of contacts in a string</a>. Micron's 2010 note gives a cell of <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">4F² for
+NAND and 10F² for NOR</a>, where F is the smallest feature that can be printed.</p>
+<figure class="small"><img src="media/memory/03-lesson-nor-nand.svg" alt="Two small circuits. On the left, NOR: three cells side by side between two lines, each with its own metal contact. On the right, NAND: four cells joined end to end in one string, with a metal contact only at each end." width="330" height="190" data-size="small" loading="lazy"><figcaption>Simplified: real strings are much longer, and other parts of the circuit are left out. Sources: the links in this paragraph.</figcaption></figure>
+<p>The string sets the price as well. To read one cell,
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">every other cell in its string must be switched on</a>, so the signal has to pass through all of
+them. Micron's note compares two of its era's parts:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th></th>
+<th><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">NAND MT29F2G08A</a>, one bit per cell</th>
+<th><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">Parallel NOR TE28F128J3</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First random read</td>
+<td><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">25 µs</a></td>
+<td><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.075 µs</a></td>
+</tr>
+<tr>
+<td>Sustained write</td>
+<td><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">7.5 MB/s</a></td>
+<td><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.25 MB/s</a></td>
+</tr>
+<tr>
+<td>Erase one 128 KB block, typical</td>
+<td><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.5 ms</a></td>
+<td><a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">1 s</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A serial NOR chip must also
+<a href="https://semiengineering.com/what-happened-to-execute-in-place/">receive its address over the wires that carry the data</a>, so take its first-read time from its own data sheet.</p>
+<p>NAND waits once for each page of 2,112 bytes. Here a page is <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">the unit in which NAND is normally read and written</a>, not the DRAM page
+of <a href="memory-notes-2.html">section 2</a>. The rest follow at <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.025 µs each</a>. With that wait
+included, Micron gives <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">26 MB/s for sustained reading</a>, against 31 MB/s for this NOR chip, both on an 8-bit bus.</p>
+<p>NAND may also leave the factory
+<a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">with bad blocks</a>, and it <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">needs error correction</a>. Lai admits that he once said NAND
+<a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">would never work</a>. It succeeded, he says, when customers accepted an unreliable chip
+<a href="https://archive.computerhistory.org/resources/access/text/2012/04/102658199-05-01-acc.pdf">behind a controller that corrects it</a>.</p>
+<p>The invention is dated in two ways even by Masuoka. In one interview he says
+<a href="https://archive.computerhistory.org/resources/access/text/2013/01/102746492-05-01-acc.pdf">1987</a>, but also that he wrote the patents <a href="https://archive.computerhistory.org/resources/access/text/2013/01/102746492-05-01-acc.pdf">in Washington in 1986</a> and that NAND was presented at
+a conference <a href="https://archive.computerhistory.org/resources/access/text/2013/01/102746492-05-01-acc.pdf">that year</a>. The museum says <a href="https://www.computerhistory.org/siliconengine/reusable-programmable-rom-introduces-iterative-design-flexibility/">1987</a>. IEEE Spectrum puts the first product
+<a href="https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory">in 1989</a>.</p>
+<h2 id="memory-notes-3-two-three-or-four-bits-in-a-cell">Two, three or four bits in a cell</h2>
+<p>A floating gate can hold more than &quot;full&quot; and &quot;empty&quot;. The range of voltages is
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">divided into windows</a>, and a cell that stores <em>n</em> bits needs <a href="https://arxiv.org/html/2610.06363v1">2ⁿ of them</a>. Each window is
+therefore narrower. A 2026 survey gives these ranges:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:6">
+<thead>
+<tr>
+<th>Bits per cell</th>
+<th>Name</th>
+<th>Windows</th>
+<th>Page read</th>
+<th>Page write</th>
+<th>Block erase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SLC</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">2</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">20 to 25 µs</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">50 to 200 µs</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">2 to 5 ms</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MLC</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">4</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">40 to 110 µs</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">0.4 to 1.5 ms</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">5 to 10 ms</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>TLC</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">8</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">66 to 170 µs</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">0.8 to 2 ms</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">10 to 15 ms</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>QLC</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1807.05140">16</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">120 to 200 µs</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">2 to 3 ms</a></td>
+<td><a href="https://arxiv.org/html/2507.10573v2">15 to 20 ms</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are one survey's ranges, not limits for a part. Micron's 2010 SLC chip falls outside them: it erases a block in
+<a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.5 ms (typical)</a> and writes a page in <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">220 µs (typical), or up to 600 µs</a>.
+Design with the maximum in the data sheet.</p>
+<figure class="small"><img src="media/memory/03-lesson-windows.svg" alt="Four rows on one scale of threshold voltage. The row for 1 bit has 2 wide humps, for 2 bits 4, for 3 bits 8, and for 4 bits 16 narrow ones." width="330" height="190" data-size="small" loading="lazy"><figcaption>Each hump stands for the cells that hold one value. The shapes are an illustration, not measurements. Sources: the links at the start of this section and under Windows in the table.</figcaption></figure>
+<p>Reading slows because the chip must <a href="https://arxiv.org/html/2507.10573v2">compare against more levels</a>. One of the three pages in a TLC row
+needs <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">four comparisons</a>, where an SLC page needs <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">one</a>. Writing slows because charge is added
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">in small pulses with a check after each</a>, and <a href="https://arxiv.org/html/2507.10573v2">more pulses take longer</a>. Endurance falls too.
+The survey says that each further bit costs <a href="https://arxiv.org/html/2507.10573v2">about a factor of ten in write cycles</a>. The 2017 review
+shows a smaller step for flat NAND made at 15 to 19 nm, from
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">about 3,000 cycles with two bits to 1,000 with three</a>.</p>
+<p>Guess, from arithmetic: the second bit adds 100% to the capacity of the same cells, the third 50% and the
+fourth 33%. Yet by one review the space between levels is
+<a href="https://arxiv.org/html/2610.06363v1">halved each time</a>.</p>
+<h2 id="memory-notes-3-why-nand-went-upwards">Why NAND went upwards</h2>
+<p>Making flat cells smaller left <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">fewer electrons on each gate</a> and
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">more disturbance between neighbours</a>. According to a 2020 trade article, flat NAND reached its limit
+<a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">at about 14 nm</a>. Samsung was the first to
+sell one: <a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">a 24-layer chip in 2013</a>, as
+<a href="https://arxiv.org/html/2610.06363v1">a 2026 review also says</a>. A 2026 survey puts the launch <a href="https://arxiv.org/html/2507.10573v2">in 2014</a>.</p>
+<p>The string now stands on end. Layers are deposited first, then
+<a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">holes are drilled through the stack</a>, in one go or in parts
+(<a href="https://news.skhynix.com/en/sk-hynix-starts-mass-production-of-world-first-321-high-nand/">three for SK hynix's 321 layers</a>), and a cell forms
+<a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">wherever a hole crosses a layer</a>. Capacity comes from more layers, so cells can be large again:
+<a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">30 to 50 nm processes</a> were typical in 2020.</p>
+<figure class="small"><img src="media/memory/03-lesson-vertical-string.svg" alt="A cut through a stack of five gate layers with insulator between them. One hole runs down through the stack. The channel fills its middle, and a layer that holds charge runs along both sides. A frame marks one cell, where the hole crosses a gate layer." width="330" height="190" data-size="small" loading="lazy"><figcaption>Simplified and not to scale: real chips have far more layers. The thin insulator between channel and charge layer rests on general knowledge. Sources for the rest: the links in this section.</figcaption></figure>
+<p>By 2020 <a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">most makers</a> had also changed the storage layer.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th></th>
+<th>Floating gate</th>
+<th>Charge trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holds charge in</td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">A conductor</a></td>
+<td><a href="https://ar5iv.labs.arxiv.org/html/1711.11427">An insulator</a>, usually <a href="https://arxiv.org/html/2610.06363v1">silicon nitride</a></td>
+</tr>
+<tr>
+<td>Between neighbours</td>
+<td>Each gate is <a href="https://arxiv.org/html/2610.06363v1">separate</a></td>
+<td>One nitride layer <a href="https://arxiv.org/html/2610.06363v1">runs through the whole string</a></td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Charge is <a href="https://arxiv.org/html/2610.06363v1">physically isolated</a></td>
+<td><a href="https://arxiv.org/html/2610.06363v1">Less interference between cells</a>, and it <a href="https://arxiv.org/html/2610.06363v1">suits deep, narrow holes</a></td>
+</tr>
+<tr>
+<td>Weakness</td>
+<td><a href="https://arxiv.org/html/2507.10573v2">More interference between cells</a></td>
+<td>Charge can <a href="https://arxiv.org/html/2610.06363v1">creep sideways</a>, and some is <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">lost soon after writing</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Guess: because charge <a href="https://arxiv.org/html/2507.10573v2">moves freely in a conductor</a>, one flaw in the oxide can drain a whole floating
+gate, while in an insulator it drains only the charge beside it.</p>
+<p>Micron and Intel <a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">built 3D NAND with floating gates</a> for years, and Micron
+<a href="https://semiengineering.com/3d-nands-vertical-scaling-race/">changed to charge trap at 128 layers</a>. The 2026 survey still lists
+<a href="https://arxiv.org/html/2507.10573v2">Solidigm and Micron</a> as users of floating gates, which conflicts with that for Micron, while
+a 2026 review calls charge trap <a href="https://arxiv.org/html/2610.06363v1">dominant in all modern 3D NAND</a>. This is unsettled.</p>
+<p>SK hynix says that it began <a href="https://news.skhynix.com/en/sk-hynix-starts-mass-production-of-world-first-321-high-nand/">mass production of a 321-layer chip</a> in November 2024, and in April 2026
+that it was <a href="https://news.skhynix.com/en/begin-supply-321-layer-qlc-nand-cssd/">supplying a drive with 321-layer NAND</a>. A review of October 2026 with authors from Samsung
+reports that Samsung has <a href="https://arxiv.org/html/2610.06363v1">announced 430</a>, which does not mean &quot;on sale&quot;. The same review names <a href="https://arxiv.org/html/2610.06363v1">sideways
+creep</a> as the main reliability limit of today's 3D NAND.</p>
+<h2 id="memory-notes-3-what-the-controller-does">What the controller does</h2>
+<p>NAND cannot be used as a plain memory. A written page can normally be written again only
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">after its whole block has been erased</a>, and blocks <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">wear out</a>. A controller hides this. With a bare NAND chip, <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">software on the host</a> does such work. The main jobs are:</p>
+<ol>
+<li><strong>Translate addresses.</strong> New data goes to a fresh page, the old page is
+<a href="https://ar5iv.labs.arxiv.org/html/1711.11427">marked invalid</a>, and <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">a map</a> records the move.</li>
+<li><strong>Collect garbage.</strong> It <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">moves the valid pages out of a block</a> that is mostly invalid, then
+erases the block. This writes data <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">that the user never sent</a>.</li>
+<li><strong>Level the wear.</strong> It <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">spreads writes over all blocks</a>.</li>
+<li><strong>Correct errors.</strong> It <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">stores a check code beside the data</a> and repairs what it can.</li>
+<li><strong>Retire bad blocks.</strong> It <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">keeps a table</a> of them and uses spares.</li>
+<li><strong>Scramble.</strong> It <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">mixes the bits</a>, so that no regular pattern makes errors worse.</li>
+</ol>
+<h2 id="memory-notes-3-choosing-one-for-a-board">Choosing one for a board</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Choice</th>
+<th>Use it when</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Serial NOR</strong></td>
+<td>The code must start fast or run from the chip. Micron recommends its NOR for <a href="https://www.micron.com/products/storage/nor-flash">boot, program code and small data</a></td>
+<td>Erasing and writing are <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">slow</a>. A Winbond director put its cost per bit at <a href="https://semiengineering.com/what-happened-to-execute-in-place/">about twice that of NAND</a> in 2020, but <a href="https://semiengineering.com/what-happened-to-execute-in-place/">a small NOR can be the cheaper chip</a></td>
+</tr>
+<tr>
+<td><strong>Raw NAND</strong></td>
+<td>You need hundreds of megabytes, and the processor or its software can manage it. Some processors can <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">start from it without a NOR chip</a></td>
+<td>You supply <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">error correction</a>, unless the chip has it on the die, and <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">wear levelling and bad-block handling</a>. One 2 Gbit part of 2010 may have <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">up to 40 bad blocks</a> over its life</td>
+</tr>
+<tr>
+<td><strong>Serial NAND, or NAND with on-die ECC</strong></td>
+<td>The data has outgrown serial NOR but needs no gigabytes. Micron describes serial NAND as <a href="https://www.micron.com/products/storage/nand-flash/choosing-the-right-nand">low-density, one bit per cell, with an interface like NOR's</a>, and claims, on an undated page, <a href="https://www.micron.com/products/storage/nand-flash/slc-nand">the lowest cost per megabit of any serial flash</a></td>
+<td>With on-die ECC the chip corrects errors, but <a href="https://www.micron.com/products/storage/nand-flash/choosing-the-right-nand">wear levelling and bad blocks stay with the host</a>. Check whether a serial part has it. Copy code to RAM</td>
+</tr>
+<tr>
+<td><strong>EEPROM</strong></td>
+<td>A few bytes change now and then: settings, calibration, slow counters</td>
+<td>Small. A 2 Mbit part from ST, by its 2012 data sheet, is rated for <a href="https://archive.org/stream/manuallib-id-2720199/2720199_djvu.txt">a million write cycles at 25 °C</a>, <a href="https://archive.org/stream/manuallib-id-2720199/2720199_djvu.txt">written in four-byte words</a>: check the rating at your temperature. A write takes <a href="https://archive.org/stream/manuallib-id-2720199/2720199_djvu.txt">up to 10 ms</a>. For a value written every second or minute, spread the writes over many addresses or look at FRAM or toggle MRAM, and check the endurance (<a href="memory-notes-4.html">section 4</a>)</td>
+</tr>
+<tr>
+<td><strong>Managed NAND</strong> (e.MMC, UFS)</td>
+<td>You need gigabytes and a normal block interface</td>
+<td>Its controller handles <a href="https://www.micron.com/products/storage/nand-flash/choosing-the-right-nand">wear levelling, bad blocks and error correction</a>. One maker's e.MMC supports <a href="https://archive.org/stream/loongtion-e-mmc-5-1-industrial-wide-temp-tlc-p-slc-replacement-datasheet/Loongtion_eMMC_5_1_Industrial_Wide_Temp_TLC_pSLC_Replacement_Datasheet_djvu.txt">clean-up between requests</a> but lists it as <a href="https://archive.org/stream/loongtion-e-mmc-5-1-industrial-wide-temp-tlc-p-slc-replacement-datasheet/Loongtion_eMMC_5_1_Industrial_Wide_Temp_TLC_pSLC_Replacement_Datasheet_djvu.txt">not enabled</a>: check whether your software must turn it on. The controller <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">spreads the wear</a> but does not remove it: the cells still <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">wear out with use</a>. Estimate your writes first (<a href="memory-notes-6.html">section 6</a>). <a href="memory-notes-7.html">Section 7</a> has <a href="https://semiengineering.com/week-in-review-auto-security-pervasive-computing-50/">a car recall</a> over a managed chip at its limit of writes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Guess: the advice is this note's judgement, except where a link is given.</p>
+<p>Three details behind the table:</p>
+<ul>
+<li><strong>Running code from serial NOR.</strong> The address goes over the same few wires as the data, so
+<a href="https://semiengineering.com/what-happened-to-execute-in-place/">a jump outside the stream restarts the transfer</a>. A 2020 article says that most new
+microcontrollers therefore
+<a href="https://semiengineering.com/what-happened-to-execute-in-place/">use a cache</a>. The <a href="microprocessors-notes-5.html">first topic</a>
+explains how.</li>
+<li><strong>Running code from NAND.</strong> It is usually copied to RAM first, <a href="https://semiengineering.com/what-happened-to-execute-in-place/">DRAM in a phone</a>. That adds
+<a href="https://semiengineering.com/what-happened-to-execute-in-place/">time at start-up</a>, and needs the RAM.</li>
+<li><strong>EEPROM and small writes.</strong> In the ST part, writing one byte
+<a href="https://archive.org/stream/manuallib-id-2720199/2720199_djvu.txt">wears the three beside it</a>, because error correction covers four together. ST advises
+<a href="https://archive.org/stream/manuallib-id-2720199/2720199_djvu.txt">writing four bytes at a time, from an address that divides by four</a>.</li>
+</ul>
+<p>Guess: a simple order works. For a few kilobytes that change daily, take EEPROM, or the kind inside the
+microcontroller, if it has one. For code of up to some tens of megabytes, take serial NOR. Above that, up to some
+hundreds of megabytes, look at serial NAND or other one-bit NAND, preferably with on-die ECC, if your
+software can handle bad blocks and wear. For gigabytes, or if it cannot, take managed NAND, and still estimate the writes. The sizes are
+rules of thumb: compare them with today's catalogues and prices.</p>
+<p>Section 5 covers the buses of these parts, and section 6 how long they last.</p>
+<h2 id="memory-notes-3-how-this-was-made">How this was made</h2>
+<p>Written with AI help. Sources are linked beside the statements they support. Sentences that begin with
+&quot;Guess:&quot; are conclusions drawn for this note, not statements from a source. Interviews give the speaker's
+memory of events, and data books describe the maker's own products.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="memory-read-2.html">The price of erasing</a>, 20 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

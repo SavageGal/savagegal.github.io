@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ions, atoms, light and Majoranas | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Four kinds of quantum machine need very different things from a chip. An ion-trap chip is a set of electrodes that holds charged atoms tens of micrometres above its surface.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Ions, atoms, light and Majoranas"><meta property="og:description" content="Four kinds of quantum machine need very different things from a chip. An ion-trap chip is a set of electrodes that holds charged atoms tens of micrometres above its surface."><meta property="og:url" content="https://savagegal.github.io/shef-os/quantum-chips-notes-5.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/quantum-chips-notes-5.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav><h1>Ions, atoms, light and Majoranas</h1><p class="facts">Full notes, about 20 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its claims with quotations from the sources and the words around them, not with each paper from start to end. <a href="quantum-chips.html#quantum-chips-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#quantum-chips-notes-5-the-ion-trap-chip-a-layout-of-electrodes">The ion-trap chip: a layout of electrodes</a></li><li><a href="#quantum-chips-notes-5-how-the-trap-is-made-and-how-signals-reach-the-ion">How the trap is made, and how signals reach the ions</a></li><li><a href="#quantum-chips-notes-5-the-neutral-atom-machine-optics-in-place-of-a-chip">The neutral-atom machine: optics in place of a chip</a></li><li><a href="#quantum-chips-notes-5-the-photonic-chip-a-budget-of-light">The photonic chip: a budget of light</a></li><li><a href="#quantum-chips-notes-5-majorana-states-the-idea-the-device-and-the-disput">Majorana states: the idea, the device and the dispute</a></li><li><a href="#quantum-chips-notes-5-all-six-kinds-side-by-side">All six kinds side by side</a></li></ol></details></aside><article><p class="see"><a class="btn" href="quantum-chips-lesson-5.html" aria-label="Open the visual lesson: Ions, atoms, light and Majoranas">Open the visual lesson</a> <span><b>Ions, atoms, light and Majoranas.</b> Four kinds of quantum machine ask very different things of a chip, and one has no qubit chip at all. This lesson shows what a designer decides in each case. A qubit is the unit of quantum data, and a two-qubit gate makes the state of one qubit depend on another.</span></p><p><strong>In short:</strong> four kinds of quantum machine need very different things from a chip. An ion-trap chip is a set of electrodes that
+holds charged atoms tens of micrometres above its surface. A neutral-atom machine has no qubit chip at all: lenses, light
+modulators and a glass cell do that job. A photonic chip is an optical circuit in which every joint costs some of the light, and
+the light is the data. Microsoft's Majorana device is a cold semiconductor and superconductor chip whose key physical claim is
+still disputed. A table near the end sets these four beside superconducting and silicon-spin qubits.</p>
+<p>A <strong>qubit</strong> is the unit of quantum data: a system with two usable states that can also hold a weighted mix of both. The first
+topic's <a href="microprocessors-notes-9.html">section on quantum chips</a>
+explains that from the start. A <strong>two-qubit gate</strong> is an operation that makes the state of one qubit depend on another.</p>
+<p>† marks a paper for which we found no journal version.</p>
+<h2 id="quantum-chips-notes-5-the-ion-trap-chip-a-layout-of-electrodes">The ion-trap chip: a layout of electrodes</h2>
+<p>An <strong>ion</strong> is an atom with an electric charge, so voltages can hold it. In the common chip form,
+<a href="https://arxiv.org/abs/1904.04178">the electrodes are a flat pattern on the surface</a> and the ions float above it. The qubit is the
+ion itself, not anything on the chip. One ion of an isotope is
+<a href="https://arxiv.org/abs/1904.04178">exactly like the next</a>, so the qubit has no manufacturing tolerance. The electrodes around
+it still do.</p>
+<p>Fixed voltages cannot do the job alone: whatever their pattern, the ion
+<a href="https://arxiv.org/abs/1904.04178">can escape in some direction</a>. So the designer adds a radio-frequency (rf) field, which on average
+pushes the ion towards the line where that field is zero. For ions 30 µm to 1 mm from the metal, the 2019 review from MIT Lincoln
+Laboratory gives <a href="https://arxiv.org/abs/1904.04178">10 to 1,000 V at 10 to 100 MHz</a>.</p>
+<p>So the drawing has two families of electrodes:</p>
+<ul>
+<li><strong>Rf rails</strong>, long strips that make the zero-field line above the chip.</li>
+<li><strong>Control electrodes</strong>, short segments with slowly changing voltages. They place the ions along that line, split groups and move
+them.</li>
+</ul>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/05-lesson-ion-trap.svg" alt="A grey chip with two long yellow strips, the rf rails. Seven blue circles, the ions, float in a row above a dark slot between them. White rectangles, the control electrodes, stand above and below, with dashed lines for wiring under the surface that lead to package connections and to a capacitor. A pink laser beam crosses the row." width="900" height="700" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The picture joins features of several traps, explained below. Not to scale, and only an illustration. Sources: <a href="https://arxiv.org/abs/1904.04178">the 2019 review</a> and <a href="https://arxiv.org/abs/2009.02398">Sandia's trap manual</a>†.</figcaption></figure>
+<h3>A worked example</h3>
+<p>The <a href="https://arxiv.org/abs/2009.02398">manual for Sandia's Phoenix and Peregrine traps</a>† (2020) reads like a data sheet. All of
+these are the laboratory's own figures:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central region for quantum operations</td>
+<td><a href="https://arxiv.org/abs/2009.02398">1.54 mm long</a>†</td>
+</tr>
+<tr>
+<td>Control electrodes there</td>
+<td><a href="https://arxiv.org/abs/2009.02398">22 inner pairs at 70 µm pitch, 11 outer pairs at 140 µm</a>†</td>
+</tr>
+<tr>
+<td>Height of the ion above the top metal, Phoenix</td>
+<td><a href="https://arxiv.org/abs/2009.02398">about 68 µm</a>†</td>
+</tr>
+<tr>
+<td>Metal levels</td>
+<td><a href="https://arxiv.org/abs/2009.02398">six: most electrodes on top, routing below; Phoenix's inner control electrodes sit about 10 µm lower</a>†</td>
+</tr>
+<tr>
+<td>Control voltages</td>
+<td><a href="https://arxiv.org/abs/2009.02398">94, on a package with 100 signal connections</a>†</td>
+</tr>
+<tr>
+<td>Rf voltage for safe long-term use</td>
+<td><a href="https://arxiv.org/abs/2009.02398">about 150 V; rf breakdown near 250 V (amplitude), both for thin gold</a>†</td>
+</tr>
+</tbody>
+</table></div>
+<p>Familiar work:</p>
+<ul>
+<li><strong>Decoupling.</strong> Rf leaks from the rails into the control electrodes. Each control channel therefore has
+<a href="https://arxiv.org/abs/2009.02398">at least one 0.8 nF capacitor to ground, built into the chip</a>†. At 50 MHz its reactance is about
+4 Ω (our own calculation: 1 / (2π × 50 MHz × 0.8 nF) = 3.98 Ω). <a href="https://arxiv.org/abs/2009.02398">Another 4 Ω of series
+resistance</a>† brings the total to about 5.6 Ω (ours: √(3.98² + 4²)).</li>
+<li><strong>Field simulation.</strong> Each electrode's charge comes from <a href="https://arxiv.org/abs/2009.02398">a boundary-element model</a>†. Electrode
+widths are then chosen so that the ion is <a href="https://arxiv.org/abs/2009.02398">both hard to lose and stiffly held</a>†. Stiffly held
+means a high <strong>trap frequency</strong>: how fast the ion swings if pushed, like a mass on a spring.</li>
+<li><strong>Pin count.</strong> The package has too few pins for every electrode, so <a href="https://arxiv.org/abs/2009.02398">some are driven in
+common</a>†.</li>
+</ul>
+<p>The height of the ion is the main trade. It <a href="https://arxiv.org/abs/1904.04178">follows from the width of the electrodes</a>. Bring the
+ion lower and the same voltage <a href="https://arxiv.org/abs/1904.04178">holds it more stiffly</a>, but electrical noise from the surface
+<a href="https://arxiv.org/abs/1904.04178">heats it far more</a>. By 2019 that had
+<a href="https://arxiv.org/abs/1904.04178">kept designers above a few tens of micrometres</a>.</p>
+<h3>Bigger traps, fewer wires for each ion</h3>
+<p>Larger machines <a href="https://arxiv.org/abs/1009.2267">store ions in one part of the chip</a>, run gates in another, and carry them between the two. Quantinuum's papers
+show how the wiring changed. These are the company's own figures:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Machine</th>
+<th>Electrodes</th>
+<th>Separate signals</th>
+<th>Signals for each qubit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.05465">H1</a></td>
+<td>198</td>
+<td>198</td>
+<td>9.9</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2305.03828">H2, 2023</a></td>
+<td>376</td>
+<td>268</td>
+<td>8.4 with the 32 qubits of 2023 (our own calculation: 268 / 32); <a href="https://arxiv.org/abs/2511.05465">4.8</a> in the 2025 table</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.05465">Helios, 2025</a></td>
+<td>1,228</td>
+<td>273</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 4.8 implies about 56 qubits (ours: 268 / 4.8). So part of the fall comes from loading more ions, not from the wiring.</p>
+<p>Some electrodes are wired in
+<a href="https://arxiv.org/abs/2511.05465">groups of three that repeat along the track</a>, so in H2
+<a href="https://arxiv.org/abs/2305.03828">20 storage places on either side run from three signals</a>.
+Helios holds <a href="https://arxiv.org/abs/2511.05465">98 barium ions</a> and has <a href="https://arxiv.org/abs/2511.05465">eight gate zones</a>.</p>
+<h2 id="quantum-chips-notes-5-how-the-trap-is-made-and-how-signals-reach-the-ion">How the trap is made, and how signals reach the ions</h2>
+<p>The base is <a href="https://arxiv.org/abs/1904.04178">silicon, quartz or sapphire</a>. The simplest trap has a single metal layer, a few
+micrometres deep, <a href="https://arxiv.org/abs/1904.04178">shaped by ordinary photolithography and etching</a>.
+Sandia's traps use a fuller silicon process: <a href="https://arxiv.org/abs/2009.02398">aluminium-copper wiring with tungsten vias</a>†, and
+<a href="https://arxiv.org/abs/2009.02398">gold on top</a>†. Two details are peculiar to ions:</p>
+<ul>
+<li><strong>The metal overhangs the insulator.</strong> <a href="https://arxiv.org/abs/2009.02398">The oxide is cut back under each electrode</a>†. Metal
+from the atom source is then less likely to <a href="https://arxiv.org/abs/1904.04178">bridge neighbouring electrodes</a>.</li>
+<li><strong>The chip can have holes.</strong> One lets <a href="https://arxiv.org/abs/2009.02398">atoms arrive from the back</a>†. A long slot lets
+<a href="https://arxiv.org/abs/2009.02398">a laser beam pass straight through</a>†. It has a cost: ions must cross the join between slotted
+and solid parts, <a href="https://arxiv.org/abs/2009.02398">which is hard, and charge builds up more easily</a>†.</li>
+</ul>
+<p>The trap <a href="https://arxiv.org/abs/1904.04178">does not have to be cold</a>. Cooling reduces the noise that shakes the ions, but going
+below <a href="https://arxiv.org/abs/1904.04178">50 to 100 K</a> adds comparatively little.</p>
+<h3>Three ways in</h3>
+<ol>
+<li><strong>Laser beams through open space.</strong> An ion machine needs
+<a href="https://arxiv.org/abs/1904.04178">about five wavelengths</a>, in beams that usually <a href="https://arxiv.org/abs/1904.04178">skim over the
+chip</a>. Light that hits the chip can <a href="https://arxiv.org/abs/1904.04178">charge its surface</a> by
+freeing electrons. A focused beam widens again with distance, so <a href="https://arxiv.org/abs/1904.04178">the chip under it cannot be too
+long</a>.</li>
+<li><strong>Light guided inside the chip.</strong> Waveguides are strips of one clear material inside another, which <a href="https://arxiv.org/abs/1904.04178">keep light in as a fibre
+does</a>. They lead light under the electrodes, and gratings send it up through
+<a href="https://arxiv.org/abs/1904.04178">holes in the metal</a>. Open problems in 2019 were
+<a href="https://arxiv.org/abs/1904.04178">many wavelengths at once</a> and loss, which grows
+<a href="https://arxiv.org/abs/1904.04178">steeply towards short wavelengths</a>.</li>
+<li><strong>Current in the chip.</strong> Oxford Ionics drives gates with the magnetic field of a current in the trap itself. One shared
+conductor <a href="https://arxiv.org/abs/2407.07694">carries the drive for the whole chip</a>. Small voltages of
+<a href="https://arxiv.org/abs/2407.07694">about 0.1 V</a> then shift each ion to where the field is weaker or stronger, so local tuning
+needs no local rf source. The company reports <a href="https://arxiv.org/abs/2407.07694">99.97% for the two-qubit gate</a>, over 12 hours in one zone
+and corrected for preparation and reading errors. The <a href="https://arxiv.org/abs/2407.07694">trap has seven zones and runs at about 5
+K</a>. The price is current: <a href="https://arxiv.org/abs/2407.07694">about 0.7 A</a> for that gate. Lasers
+have not gone: <a href="https://arxiv.org/abs/2407.07694">reading, preparing and cooling the ions still need them</a>.</li>
+</ol>
+<h2 id="quantum-chips-notes-5-the-neutral-atom-machine-optics-in-place-of-a-chip">The neutral-atom machine: optics in place of a chip</h2>
+<p>A neutral atom has no charge, so electrodes cannot hold it. Light can. An <strong>optical tweezer</strong> is a tightly focused laser beam that
+keeps one atom at its bright centre. The atoms sit in a <a href="https://arxiv.org/abs/2312.03982">glass vacuum cell</a>, and the part of the
+chip is shared out:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Job on a chip</th>
+<th>What does it here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed layout of sites</td>
+<td>A <a href="https://arxiv.org/abs/2312.03982">spatial light modulator</a>, a panel of pixels that shapes one laser beam into many spots</td>
+</tr>
+<tr>
+<td>Wiring between qubits</td>
+<td><a href="https://arxiv.org/abs/2312.03982">Crossed acousto-optic deflectors</a>, crystals in which sound steers light. They carry atoms from place to place</td>
+</tr>
+<tr>
+<td>Pads and package</td>
+<td><a href="https://arxiv.org/abs/2312.03982">A microscope objective</a> and the vacuum cell</td>
+</tr>
+<tr>
+<td>Sense amplifiers</td>
+<td><a href="https://arxiv.org/abs/2403.12021">A camera</a> that sees which atoms glow</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pairing of jobs and the short explanations are ours. The designer works to an optical power budget. Caltech's array had <a href="https://arxiv.org/abs/2403.12021">about
+12,000 sites, of which over 6,100 held an atom</a>, <a href="https://arxiv.org/abs/2403.12021">7.2 µm apart</a>, in a
+<a href="https://arxiv.org/abs/2403.12021">room-temperature vacuum chamber</a>. It started from
+<a href="https://arxiv.org/abs/2403.12021">130 W of laser light</a>, of which
+<a href="https://arxiv.org/abs/2403.12021">35 to 40 W was left at the objective</a> and
+<a href="https://arxiv.org/abs/2403.12021">about 1.4 mW each trap, by the authors' estimate</a>. That makes about 17 W in the traps, or 13% of the start (our own
+calculation: 12,000 × 1.4 mW = 16.8 W; 16.8 / 130 = 0.13).
+<a href="https://arxiv.org/abs/2403.12021">The experiment did not show two-qubit gates</a>.</p>
+<h3>How gates, movement and reloading shape it</h3>
+<p><strong>Gates need neighbours, briefly.</strong> A laser lifts atoms to a <strong>Rydberg state</strong>, in which an atom is
+<a href="https://arxiv.org/abs/1009.2267">a dipole strong enough to disturb its neighbours</a>. If two atoms are close enough,
+<a href="https://arxiv.org/abs/1009.2267">only one of them can be lifted</a>. That &quot;blockade&quot; makes the gate. In the Harvard group's 2023
+processor, made with the company QuEra, a pair sits <a href="https://arxiv.org/abs/2312.03982">2 µm apart or less</a>, and pairs are
+<a href="https://arxiv.org/abs/2312.03982">at least 10 µm from one another</a>, a spacing rule against crosstalk. The gate takes
+<a href="https://arxiv.org/abs/2312.03982">270 ns</a>.</p>
+<p><strong>One beam serves many gates.</strong> The gate light covers a whole zone, and a related experiment ran the gate at
+<a href="https://arxiv.org/abs/2304.05420">99.5% with as many as 60 atoms lit together</a>. The machine is therefore divided into
+<a href="https://arxiv.org/abs/2312.03982">zones for storage, gates and reading</a>.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/05-lesson-atom-zones.svg" alt="Three dark boxes side by side. Storage holds a grid of blue dots, the waiting atoms. Gates holds six pairs of blue dots under one pink sheet of light. Reading holds yellow dots, atoms that glow for a camera. Double arrows show atoms being carried between the zones." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The three zones, after the Harvard and QuEra processor of 2023. The number of atoms and all distances are only an illustration. Source: <a href="https://arxiv.org/abs/2312.03982">its paper</a>.</figcaption></figure>
+<p><strong>Movement is the wiring, and it is slow.</strong> Two waveforms, <a href="https://arxiv.org/abs/2312.03982">for x and for y</a>, move a whole grid
+of atoms at once. That saves channels, but it brings a layout rule: <a href="https://arxiv.org/abs/2312.03982">rows must keep their order, and so must
+columns</a>. A move takes <a href="https://arxiv.org/abs/2312.03982">roughly 200 µs</a>, not counting pick-up and
+set-down. That is some 740 gate times (our own calculation: 200 / 0.27). Reading a zone needs <a href="https://arxiv.org/abs/2312.03982">another 500 µs of
+imaging</a>. Atoms in storage must keep their state through all of this. Caltech measured
+<a href="https://arxiv.org/abs/2403.12021">12.6 seconds</a> for its atoms, with weakened traps and regular correcting pulses.</p>
+<p><strong>Atoms vanish, so the machine must refill.</strong> A tweezer catches an atom only
+<a href="https://arxiv.org/abs/2608.05010">about half the time</a>†, and <a href="https://arxiv.org/abs/2608.05010">no trap keeps its atom for
+ever</a>†. The authors of the 2023 processor expected long computations to need
+<a href="https://arxiv.org/abs/2312.03982">a store of spare atoms and a constant supply from it</a>. A 2025 experiment
+<a href="https://arxiv.org/abs/2506.20660">kept more than 3,000 places filled for over two hours</a>. Conveyors of light brought up a cloud of
+cold atoms, and tweezers took <a href="https://arxiv.org/abs/2506.20660">300,000 a second</a> from it. About
+<a href="https://arxiv.org/abs/2506.20660">30,000 a second became ready qubits</a>, or half that when sorted. It <a href="https://arxiv.org/abs/2506.20660">ran no two-qubit gates</a>. That adds one zone: a place to prepare atoms,
+<a href="https://arxiv.org/abs/2506.20660">apart from those in storage</a>.</p>
+<h2 id="quantum-chips-notes-5-the-photonic-chip-a-budget-of-light">The photonic chip: a budget of light</h2>
+<p>Here the qubit is a <strong>photon</strong>, a single particle of light. Often it is one photon in <a href="https://arxiv.org/abs/quant-ph/0006088">one of two
+paths</a>: upper guide for 0, lower guide for 1. Photons hardly disturb one another, which makes gates difficult. <a href="https://arxiv.org/abs/quant-ph/0006088">Two weak beams barely interact</a>.</p>
+<p>In 2000 Knill, Laflamme and Milburn showed a way round this. <a href="https://arxiv.org/abs/quant-ph/0006088">Detectors, beam splitters and phase shifters can do the work if the light
+comes one photon at a time</a>, and if
+<a href="https://arxiv.org/abs/quant-ph/0006088">the detector results steer the optics that follow</a>. The gates succeed only sometimes. Their
+first one works <a href="https://arxiv.org/abs/quant-ph/0006088">once in sixteen tries on average</a>. But the detectors tell you <a href="https://arxiv.org/abs/quant-ph/0006088">when it
+failed</a>, so <a href="https://arxiv.org/abs/2404.17570">fast switches can work round it</a>.</p>
+<h3>The parts, as PsiQuantum builds them</h3>
+<p>PsiQuantum's 2024 paper describes a flow on <a href="https://arxiv.org/abs/2404.17570">300 mm wafers at GlobalFoundries</a>, with
+<a href="https://arxiv.org/abs/2404.17570">more than 20 lithography levels</a>. All results here are the company's own:</p>
+<ul>
+<li><strong>Sources.</strong> Laser pulses in a ring-shaped guide sometimes make a pair of photons.
+<a href="https://arxiv.org/abs/2404.17570">Seeing one announces the other</a>.</li>
+<li><strong>Filters.</strong> The pump light must be cut by <a href="https://arxiv.org/abs/2404.17570">about 100 dB</a> so that single photons can be seen.</li>
+<li><strong>Detectors.</strong> Superconducting wires <a href="https://arxiv.org/abs/2404.17570">about 5 nm thick and 90 nm wide</a>, run at
+<a href="https://arxiv.org/abs/2404.17570">about 2 K</a>.</li>
+<li><strong>Switches.</strong> Sources and gates succeed by chance, so <a href="https://arxiv.org/abs/2404.17570">the design cannot do without fast
+switches</a>. The company adds a new material for them, <a href="https://arxiv.org/abs/2404.17570">barium titanate</a>.</li>
+</ul>
+<h3>The loss budget</h3>
+<p>A radio engineer adds up decibels along a chain. The same sum applies here, with one large difference. Lost radio power can be
+amplified again. A lost photon is a lost qubit, and <a href="microprocessors-notes-9.html">an unknown quantum state cannot be
+copied</a>, so there is no
+amplifier.</p>
+<p>PsiQuantum writes of schemes that still work when <a href="https://arxiv.org/abs/2404.17570">about one photon in ten is lost on the
+way</a>. In decibels that is 0.46 dB, or about 460 mdB (our own calculation: −10 × log10(0.90) =
+0.458). Now compare the company's measured parts:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Part</th>
+<th>Loss, measured by the company</th>
+<th>Share of a 458 mdB budget (ours)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.17570">Joint from chip to standard fibre</a></td>
+<td>120 mdB</td>
+<td>26%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.17570">Joint to a special fibre</a></td>
+<td>53 mdB</td>
+<td>12%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.17570">Fast phase shifter, the core of a switch</a></td>
+<td>about 100 mdB</td>
+<td>22%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.17570">One metre of the best waveguide</a></td>
+<td>390 mdB</td>
+<td>85%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.17570">Detector, first version, median 93.4% efficient</a></td>
+<td>297 mdB, converted by us</td>
+<td>65%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.17570">Detector, newer version, median 98.9%</a></td>
+<td>48 mdB, converted by us</td>
+<td>10%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.17570">Filter network of the first version</a></td>
+<td>about 1,000 mdB</td>
+<td>218%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The joints and detectors are <a href="https://arxiv.org/abs/2404.17570">best designs or selected parts</a>, not typical ones. On average the detectors were
+<a href="https://arxiv.org/abs/2404.17570">88.9%</a> and <a href="https://arxiv.org/abs/2404.17570">96.3%</a> efficient, or 511 and 164 mdB (converted by
+us). The best waveguide carries several modes; the single-mode one loses <a href="https://arxiv.org/abs/2404.17570">1,580 mdB a metre</a>.</p>
+<p>An invented path shows how tight the budget is. Take two joints to special fibre, one phase shifter and the newer detector: 106 + 100 +
+48 = 254 mdB, a little over half the budget. With the first detector it is 503 mdB, and the budget is gone. Guess: a real photon would
+pass more parts than that. The sum is ours and mixes parts from different process flows.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/05-lesson-light-budget.svg" alt="Three bars. The budget is 458 millidecibels. The path with the newer detector adds up to 254, a little over half of it. The same path with the first detector adds up to 503 and passes the dashed line where the budget ends." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The invented path against the budget. The three bars share one scale. The part losses are PsiQuantum's own figures; the path and the sums are ours. Source: <a href="https://arxiv.org/abs/2404.17570">PsiQuantum, 2024</a>.</figcaption></figure>
+<p>The paper says that <a href="https://arxiv.org/abs/2404.17570">useful computing needs better parts than its first version has</a>. Its
+fidelities, such as <a href="https://arxiv.org/abs/2404.17570">99.22% for the two-qubit &quot;fusion&quot; measurement</a>,
+<a href="https://arxiv.org/abs/2404.17570">leave loss out</a>.</p>
+<h2 id="quantum-chips-notes-5-majorana-states-the-idea-the-device-and-the-disput">Majorana states: the idea, the device and the dispute</h2>
+<h3>The idea</h3>
+<p>In 2000 Alexei Kitaev described a superconducting wire with an odd property. One electron's worth of state is
+<a href="https://arxiv.org/abs/cond-mat/0010440">shared between the two ends</a>, and each half is called a <strong>Majorana state</strong> (also
+&quot;Majorana zero mode&quot;). The data is the <strong>parity</strong>: whether the number of electrons is even or odd. The two answers have almost
+the same energy, and the difference <a href="https://arxiv.org/abs/cond-mat/0010440">shrinks exponentially as the wire gets longer</a>.</p>
+<p>Our comparison: a secret cut in two and kept on two boards, so noise on one board can neither read nor change it. It breaks down
+when a stray electron enters the wire, which <a href="https://arxiv.org/abs/2606.03884">flips the parity directly</a>†. Kitaev himself noted
+that it protects
+<a href="https://arxiv.org/abs/cond-mat/0010440">stored data, not the gates</a>.</p>
+<h3>The device</h3>
+<p>Microsoft builds the wire from two materials. In the devices of its <em>Nature</em> paper of 2025, by the company's own figures:</p>
+<ul>
+<li>A sheet of indium arsenide, a semiconductor, <a href="https://arxiv.org/abs/2401.09549">9.1 nm thick</a>, carries the electrons.</li>
+<li>A strip of aluminium <a href="https://arxiv.org/abs/2401.09549">60 nm wide and 6.5 nm thick</a> on top lends it superconductivity.</li>
+<li>Metal gates in <a href="https://arxiv.org/abs/2401.09549">two layers, drawn with an electron beam</a>, clear electrons everywhere else and tune the wire.</li>
+<li>A magnetic field of <a href="https://arxiv.org/abs/2401.09549">about 2 T</a> lies in the plane of the chip.</li>
+</ul>
+<p>Reading works by <strong>quantum capacitance</strong>. A small island of electrons, a <strong>quantum dot</strong>, is joined to both ends of the wire, and
+its capacitance changes by <a href="https://arxiv.org/abs/2401.09549">up to 1 fF</a> with the parity. A
+<a href="https://arxiv.org/abs/2401.09549">resonator off the chip</a> senses that as a shift. A signal equal to the noise took <a href="https://arxiv.org/abs/2401.09549">3.7 µs</a> to collect.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/05-lesson-majorana-device.svg" alt="A grey chip seen from above. A long white strip of aluminium marks the wire, with a pink circle at each end. A blue oval below, the quantum dot, is joined to both ends. A line leads from it off the chip to a yellow meander line, the resonator." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The pink circles mark where the company claims that Majorana states are, which is disputed. The metal gates are not drawn, and nothing is to scale. Source: <a href="https://arxiv.org/abs/2401.09549">Microsoft's paper of 2025</a>.</figcaption></figure>
+<p>The planned qubit, the <strong>tetron</strong>, has <a href="https://arxiv.org/abs/2502.12252">four Majorana states</a>† on wires <a href="https://arxiv.org/abs/2606.03884">joined in an H</a>†. Their <a href="https://arxiv.org/abs/2502.12252">length of 3 to 5 µm</a>†, for materials like those above, is a trade. Longer protects better, but
+leaves less of the <a href="https://arxiv.org/abs/2502.12252">charging energy that the design needs</a>†,
+the <a href="https://arxiv.org/abs/1904.06560">energy cost of adding an electron</a>. Operations would be
+measurements, with <a href="https://arxiv.org/abs/2502.12252">control pulses that are closer to on and off</a>†. One of the gates, the T gate,
+<a href="https://arxiv.org/abs/2502.12252">would not be protected</a>†.</p>
+<p>In June 2026 the company reported a second version,
+<a href="https://arxiv.org/abs/2606.03884">with lead in place of aluminium</a>†. It says that one of the qubit's two parities held for
+<a href="https://arxiv.org/abs/2606.03884">about 20 seconds</a>†, against
+<a href="https://arxiv.org/abs/2606.03884">1 to 12 ms in its aluminium devices</a>†. The company says this carries over directly to the qubit's lifetime. Our reading is narrower: for this version the other parity was left for later. A 2025 preprint had reported <a href="https://arxiv.org/abs/2507.08795">both for an aluminium device, the other lasting only 14.5 µs</a>†.</p>
+<h3>What is disputed</h3>
+<p>The question is whether these are Majorana states at all. <a href="https://arxiv.org/abs/2207.02472">Disorder in the material</a> can make
+ordinary low-energy states, called <strong>Andreev states</strong>, that <a href="https://arxiv.org/abs/2401.09549">look much the same in a
+measurement</a>.</p>
+<ul>
+<li><strong>Early signs did not settle it.</strong> In 2012 a Delft group saw a peak in conductance at zero voltage that
+<a href="https://arxiv.org/abs/1204.2792">supported the Majorana idea</a>. A later, stronger result, a 2018 <em>Nature</em> paper, was
+<a href="https://arxiv.org/abs/2101.11456">withdrawn by its own authors</a>†. They wrote that such peaks
+<a href="https://arxiv.org/abs/2101.11456">must be there, but do not prove it</a>†.</li>
+<li><strong>Microsoft's test is statistical.</strong> Its &quot;topological gap protocol&quot; is a pass or fail test, which the company says <a href="https://arxiv.org/abs/2207.02472">several of its devices passed</a>. By the company's own simulations, a
+device that passes has <a href="https://arxiv.org/abs/2207.02472">less than an 8% chance of being a false one</a>, at 95% confidence. The
+test is <a href="https://arxiv.org/abs/2207.02472">indirect, by the paper's own account</a>.</li>
+<li><strong>A physicist disputes the test.</strong> Henry Legg took the published data for one device and narrowed the range of magnetic field. With
+that window, which still held the region claimed to be topological, the device <a href="https://arxiv.org/abs/2502.19560">no longer
+passed</a>†. He also reports <a href="https://arxiv.org/abs/2502.19560">two versions of the code</a>†, one for
+simulated data and one for measured. Microsoft answered his first version in 2025 that this
+<a href="https://arxiv.org/abs/2504.13240">does not shift the results beyond chance</a>†, and that such a test
+<a href="https://arxiv.org/abs/2504.13240">naturally reacts somewhat to the window chosen</a>†.</li>
+<li><strong>The <em>Nature</em> paper of 2025 left it open.</strong> Its data fit a Majorana model well, it reports, but <a href="https://arxiv.org/abs/2401.09549">more evidence than its own readings is
+needed</a> to call the states topological. The June 2026 preprint calls its own devices topological, though its model of the reading <a href="https://arxiv.org/abs/2606.03884">fits a state of either kind</a>†.</li>
+<li><strong>It is not settled.</strong> <em>Nature</em> printed a critique by Legg in June 2026, with Microsoft's reply: see the first topic's
+<a href="microprocessors-notes-9.html">section</a>.</li>
+</ul>
+<h2 id="quantum-chips-notes-5-all-six-kinds-side-by-side">All six kinds side by side</h2>
+<p>Each figure belongs to the device or paper named, not to the whole kind. <strong>M</strong> means measured or set on that device, <strong>D</strong> a dimension, count or fixed feature of a device that was built, <strong>T</strong> a typical value given by a review, and <strong>P</strong> planned.
+Figures for a company's device are the company's own.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:6">
+<thead>
+<tr>
+<th>Kind, and device</th>
+<th>Size</th>
+<th>Temperature</th>
+<th>Two-qubit gate time</th>
+<th>Links between qubits</th>
+<th>Wiring (more in <a href="quantum-chips-notes-6.html">section 6</a>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Superconducting:</strong> <a href="https://arxiv.org/abs/1910.11333">Google Sycamore, 2019</a>; newer gate time from <a href="https://arxiv.org/abs/2408.13687">Google's 105-qubit chip, 2024</a></td>
+<td><a href="https://arxiv.org/abs/2009.00781">Capacitor of 0.50 × 0.32 mm</a> in an IBM transmon (D)</td>
+<td><a href="https://arxiv.org/abs/1910.11333">10 mK stage</a> (D)</td>
+<td><a href="https://arxiv.org/abs/1910.11333">12 ns in 2019</a>, <a href="https://arxiv.org/abs/2408.13687">42 ns in 2024</a> (M)</td>
+<td><a href="https://arxiv.org/abs/1910.11333">Nearest neighbours only, through couplers that can be switched off</a> (D)</td>
+<td><a href="https://arxiv.org/abs/1910.11333">196 control lines for 54 qubits</a>, 3.6 each, before reading (D, sum ours)</td>
+</tr>
+<tr>
+<td><strong>Silicon spin:</strong> <a href="https://arxiv.org/abs/2410.15590">Diraq and imec, two qubits, 2024</a></td>
+<td><a href="https://arxiv.org/abs/2410.15590">Gate pitch under 100 nm</a> (D); <a href="https://arxiv.org/abs/2112.08863">dot about 100 nm</a> (T)</td>
+<td><a href="https://arxiv.org/abs/2410.15590">10 mK</a> (M, refrigerator base)</td>
+<td><a href="https://arxiv.org/abs/2410.15590">212 ns</a> (M)</td>
+<td><a href="https://arxiv.org/abs/2410.15590">Neighbouring dots, with a gate between them that sets the coupling</a> (D)</td>
+<td>No count found. A UNSW Sydney device of 2014 had <a href="https://arxiv.org/abs/1411.5760">nine gates and one microwave line for two qubits</a> (D)</td>
+</tr>
+<tr>
+<td><strong>Trapped ion, lasers:</strong> <a href="https://arxiv.org/abs/2511.05465">Quantinuum Helios, 2025</a></td>
+<td><a href="https://arxiv.org/abs/2511.05465">Gate zones 750 µm apart</a> (D)</td>
+<td>We did not find it in the paper</td>
+<td><a href="https://arxiv.org/abs/2511.05465">About 70 µs</a> (M)</td>
+<td><a href="https://arxiv.org/abs/2511.05465">Any pair, by moving ions</a> (D); <a href="https://arxiv.org/abs/2511.05465">about 55 ms for each layer of random pairs</a> (company estimate)</td>
+<td><a href="https://arxiv.org/abs/2511.05465">273 signals for 98 qubits</a>, 2.8 each, plus lasers (D)</td>
+</tr>
+<tr>
+<td><strong>Trapped ion, current in the chip:</strong> <a href="https://arxiv.org/abs/2407.07694">Oxford Ionics, 2024</a></td>
+<td><a href="https://arxiv.org/abs/2407.07694">Zones about 350 µm long</a> (D)</td>
+<td><a href="https://arxiv.org/abs/2407.07694">About 5 K</a> (M)</td>
+<td><a href="https://arxiv.org/abs/2407.07694">About 120 µs, two pulses of 60</a> (M)</td>
+<td><a href="https://arxiv.org/abs/2407.07694">Any pair, by moving ions</a> (P)</td>
+<td><a href="https://arxiv.org/abs/2407.07694">6 to 10 electrodes for each zone</a> (D)</td>
+</tr>
+<tr>
+<td><strong>Neutral atom:</strong> <a href="https://arxiv.org/abs/2312.03982">Harvard and QuEra, 2023</a></td>
+<td><a href="https://arxiv.org/abs/2312.03982">Pairs 2 µm apart or less, sites at least 10 µm</a> (D)</td>
+<td>We did not find it for this machine. At Caltech: <a href="https://arxiv.org/abs/2403.12021">room-temperature chamber</a> (D), <a href="https://arxiv.org/abs/2403.12021">atoms at about 4 µK</a> (that paper's estimate)</td>
+<td><a href="https://arxiv.org/abs/2312.03982">270 ns</a> (M)</td>
+<td>Any pair within reach, by moving atoms; <a href="https://arxiv.org/abs/2312.03982">about 200 µs a move</a> (M)</td>
+<td><a href="https://arxiv.org/abs/2312.03982">Two waveforms move a grid</a>, plus lasers (D)</td>
+</tr>
+<tr>
+<td><strong>Photonic:</strong> <a href="https://arxiv.org/abs/2404.17570">PsiQuantum, 2024</a></td>
+<td>No fixed qubit. <a href="https://arxiv.org/abs/2404.17570">Switch section 2 mm long</a> (D)</td>
+<td><a href="https://arxiv.org/abs/2404.17570">About 2 K</a> (M)</td>
+<td>No like-for-like figure. <a href="https://arxiv.org/abs/2404.17570">Pulses at 125 MHz</a>, one each 8 ns (M)</td>
+<td>Guides, and fibre <a href="https://arxiv.org/abs/2404.17570">shown over 42 m</a> (M)</td>
+<td><a href="https://arxiv.org/abs/2404.17570">Over 1,000 electrical and up to 200 optical connections a package</a>, in its most complex systems (D)</td>
+</tr>
+<tr>
+<td><strong>Majorana:</strong> <a href="https://arxiv.org/abs/2502.12252">Microsoft, 2025</a>† and <a href="https://arxiv.org/abs/2606.03884">2026</a>†</td>
+<td><a href="https://arxiv.org/abs/2606.03884">Wires 3.5 µm long</a>† (D); <a href="https://arxiv.org/abs/2502.12252">qubit about 5 × 3 µm</a>† (P)</td>
+<td><a href="https://arxiv.org/abs/2401.09549">About 50 mK, of the electrons</a> (M, 2025 device)</td>
+<td><a href="https://arxiv.org/abs/2606.03884">About 1 µs</a>† for operations in general (P)</td>
+<td><a href="https://arxiv.org/abs/2502.12252">By joint measurements</a>† (P)</td>
+<td><a href="https://arxiv.org/abs/2606.03884">Three gate layers</a>† (D)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How to read it</h3>
+<ul>
+<li><strong>Gate time alone misleads.</strong> Helios's gate is about 5,800 times slower than Google's of 2019 and 1,670 times slower than that of
+2024 (our own calculation: 70 µs / 12 ns and 70 µs / 42 ns). But transport sets the pace:
+<a href="https://arxiv.org/abs/2511.05465">about 41 ms</a> of each 55 ms layer (our sum of parts timed on the company's simulator).</li>
+<li><strong>Slow kinds buy reach.</strong> The superconducting and silicon devices in this table link neighbours only. Movable qubits can meet
+<a href="https://arxiv.org/abs/2608.05010">almost any partner</a>†. Which is better depends
+on the error-correcting code, the subject of <a href="quantum-chips-notes-7.html">section 7</a>.</li>
+</ul>
+<h3>Plans to keep apart from results</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Plan</th>
+<th>Whose</th>
+<th>What had been shown in the same paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.07694">10,000 ion qubits on about 3.5 × 3.5 cm</a>, with <a href="https://arxiv.org/abs/2407.07694">50 to 100 analogue inputs</a> for moving them</td>
+<td>Oxford Ionics</td>
+<td>Seven zones, probed one at a time</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2312.03982">Arrays of more than 10,000 atoms</a>, given stronger lasers and finer control</td>
+<td>Harvard and QuEra</td>
+<td>Up to 280 atoms in use</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2403.12021">More than 500 two-atom gates at once</a> in a large array</td>
+<td>Caltech</td>
+<td>6,100 atoms held, no two-qubit gates</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.12252">A wafer that holds qubits by the million</a>†</td>
+<td>Microsoft</td>
+<td>None: the paper is a roadmap</td>
+</tr>
+</tbody>
+</table></div>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="quantum-chips-read-1.html">Found or drawn: two ways to get a qubit</a>, 22 minutes</p><p><a href="quantum-chips-read-4.html">The code draws the chip</a>, 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

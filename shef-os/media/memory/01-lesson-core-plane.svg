@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 816" width="1200" height="816" role="img" aria-labelledby="plane-title plane-desc"><title id="plane-title">A core memory plane with one ring chosen</title><desc id="plane-desc">Sixteen magnetic rings stand in four rows and four columns, seen from above. A thin row wire and a thin column wire cross in each ring. One row wire and one column wire are thick and yellow, each with an arrow and the words half current. The ring where they cross is yellow: it gets both halves and can flip. The other six rings on these two wires are pale: they get one half and stay as they are. The remaining nine are purple and get no current. A dashed pink inhibit wire runs through all sixteen rings, row by row, always from left to right, and comes back between the rows. A dotted green sense wire runs through all of them on the slant. A key on the right names the wires and the rings. Four by four is only an example. The routes at the edges are simplified, crossing wires do not touch, and nothing is to scale.</desc>
+<rect width="1200" height="816" fill="#43235a"/>
+<g transform="translate(290 170) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(440 170) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(590 170) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(740 170) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(290 320) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(440 320) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(590 320) rotate(45)" fill="none" stroke="#e8b441" stroke-width="14"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(740 320) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(290 470) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(440 470) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(590 470) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(740 470) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(290 620) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(440 620) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(590 620) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<g transform="translate(740 620) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><ellipse rx="46" ry="20"/></g>
+<path d="M150 179H868V236H195V329H868V386H195V479H868V536H195V629H890" fill="none" stroke="#43235a" stroke-width="7" stroke-linejoin="round"/><path d="M150 179H868V236H195V329H868V386H195V479H868V536H195V629H890" fill="none" stroke="#f59ac0" stroke-width="4" stroke-linejoin="round" stroke-dasharray="16 6"/>
+<path d="M150 250H240L385 105L535 105L225 415L225 565L685 105L835 105L225 715L375 715L835 255L835 405L525 715L675 715L810 580L820 570H890" fill="none" stroke="#43235a" stroke-width="7" stroke-linejoin="round"/><path d="M150 250H240L385 105L535 105L225 415L225 565L685 105L835 105L225 715L375 715L835 255L835 405L525 715L675 715L810 580L820 570H890" fill="none" stroke="#7fe0d0" stroke-width="4" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M150 161H890" fill="none" stroke="#43235a" stroke-width="6" stroke-linejoin="round"/><path d="M150 161H890" fill="none" stroke="#d9cbe3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 461H890" fill="none" stroke="#43235a" stroke-width="6" stroke-linejoin="round"/><path d="M150 461H890" fill="none" stroke="#d9cbe3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 611H890" fill="none" stroke="#43235a" stroke-width="6" stroke-linejoin="round"/><path d="M150 611H890" fill="none" stroke="#d9cbe3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M290 60V768" fill="none" stroke="#43235a" stroke-width="6" stroke-linejoin="round"/><path d="M290 60V768" fill="none" stroke="#d9cbe3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M440 60V768" fill="none" stroke="#43235a" stroke-width="6" stroke-linejoin="round"/><path d="M440 60V768" fill="none" stroke="#d9cbe3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M740 60V768" fill="none" stroke="#43235a" stroke-width="6" stroke-linejoin="round"/><path d="M740 60V768" fill="none" stroke="#d9cbe3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 311H890" fill="none" stroke="#43235a" stroke-width="10" stroke-linejoin="round"/><path d="M150 311H890" fill="none" stroke="#e8b441" stroke-width="7" stroke-linejoin="round"/>
+<path d="M590 60V768" fill="none" stroke="#43235a" stroke-width="10" stroke-linejoin="round"/><path d="M590 60V768" fill="none" stroke="#e8b441" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(290 170) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(440 170) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(590 170) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(740 170) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(290 320) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(440 320) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(590 320) rotate(45)" fill="none" stroke="#e8b441" stroke-width="14"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(740 320) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(290 470) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(440 470) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(590 470) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(740 470) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(290 620) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(440 620) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(590 620) rotate(45)" fill="none" stroke="#f8e6b8" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<g transform="translate(740 620) rotate(45)" fill="none" stroke="#9a82ad" stroke-width="11"><path d="M-46 0A46 20 0 0 1 46 0"/></g>
+<path d="M160 298L184 311L160 324Z M577 758L590 734L603 758Z" fill="#e8b441"/>
+<text x="138" y="186" font-size="22" fill="#f59ac0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700">inhibit</text>
+<text x="138" y="258" font-size="22" fill="#7fe0d0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700">sense</text>
+<text x="138" y="305" font-size="22" fill="#e8b441" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700">half</text>
+<text x="138" y="331" font-size="22" fill="#e8b441" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700">current</text>
+<text x="590" y="796" font-size="22" fill="#e8b441" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700">half current</text>
+<rect x="915" y="60" width="270" height="670" rx="10" fill="#2f1840"/>
+<text x="935" y="98" font-size="24" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">Four wires</text>
+<path d="M935 135h42" stroke="#e8b441" stroke-width="7"/><text x="988" y="142" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">chosen drive wire</text>
+<path d="M935 175h42" stroke="#d9cbe3" stroke-width="3"/><text x="988" y="182" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">other drive wire</text>
+<path d="M935 215h42" stroke="#f59ac0" stroke-width="4" stroke-dasharray="16 6"/><text x="988" y="222" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">inhibit wire</text>
+<path d="M935 255h42" stroke="#7fe0d0" stroke-width="4" stroke-dasharray="4 5"/><text x="988" y="262" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">sense wire</text>
+<text x="935" y="325" font-size="24" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">The rings</text>
+<ellipse cx="972" cy="385" rx="34" ry="15" transform="rotate(45 972 385)" fill="none" stroke="#e8b441" stroke-width="14"/><text x="1025" y="380" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">two halves:</text><text x="1025" y="407" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">it can flip</text>
+<ellipse cx="972" cy="490" rx="34" ry="15" transform="rotate(45 972 490)" fill="none" stroke="#f8e6b8" stroke-width="11"/><text x="1025" y="485" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">one half:</text><text x="1025" y="512" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">it stays</text>
+<ellipse cx="972" cy="595" rx="34" ry="15" transform="rotate(45 972 595)" fill="none" stroke="#9a82ad" stroke-width="11"/><text x="1025" y="590" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">no current:</text><text x="1025" y="617" font-size="20" fill="#f3ecf8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">it stays</text>
+<text x="935" y="690" font-size="20" fill="#d9cbe3" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700">Not to scale</text>
+</svg>

@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.017
+DRAM is the memory a computer works in.
+
+2
+00:00:03.297 --> 00:00:09.100
+From 1999 to 2017, it learned to deliver 20 times as much each second.
+
+3
+00:00:09.380 --> 00:00:13.135
+The wait for the first data got only 1.3 times better.
+
+4
+00:00:13.415 --> 00:00:15.335
+Those figures are from a thesis.
+
+5
+00:00:15.615 --> 00:00:18.175
+So why did memory get fast, but not quick?
+
+6
+00:00:18.925 --> 00:00:23.426
+The yellow line is the voltage on the bit line, a wire that many cells share.
+
+7
+00:00:23.706 --> 00:00:26.202
+Before a read, it waits at half the supply.
+
+8
+00:00:26.482 --> 00:00:29.362
+Then the cell connects, and the wire moves only a little.
+
+9
+00:00:29.642 --> 00:00:32.863
+An amplifier senses which way, and pushes it further.
+
+10
+00:00:33.143 --> 00:00:34.935
+The same push refills the cell.
+
+11
+00:00:35.215 --> 00:00:37.498
+Opening a row always takes these steps.
+
+12
+00:00:38.248 --> 00:00:40.531
+So engineers worked around the slow cells.
+
+13
+00:00:40.811 --> 00:00:43.499
+A chip has several grids of cells, called banks.
+
+14
+00:00:43.779 --> 00:00:46.744
+Each can hold one whole row open, shown in yellow.
+
+15
+00:00:47.024 --> 00:00:49.157
+The next request there is answered sooner.
+
+16
+00:00:49.437 --> 00:00:52.211
+While one bank opens a row, another can deliver.
+
+17
+00:00:52.491 --> 00:00:54.133
+But all share one data bus.
+
+18
+00:00:54.883 --> 00:00:56.377
+The next trick is prefetch.
+
+19
+00:00:56.657 --> 00:00:59.259
+On the left are the bits fetched together for each pin.
+
+20
+00:00:59.539 --> 00:01:02.441
+The oldest kind here fetched 1, the newest 16.
+
+21
+00:01:02.721 --> 00:01:04.918
+On the right, they leave one after another.
+
+22
+00:01:05.198 --> 00:01:09.977
+In industry examples from DDR to DDR4, the pins speed up.
+
+23
+00:01:10.257 --> 00:01:11.878
+The clock of the cells does not.
+
+24
+00:01:12.628 --> 00:01:14.975
+Faster pins make trouble on the circuit board.
+
+25
+00:01:15.255 --> 00:01:20.247
+On DDR3 modules, the yellow clock line passes one chip after another.
+
+26
+00:01:20.527 --> 00:01:23.044
+So the last chip hears the clock later than the first.
+
+27
+00:01:23.324 --> 00:01:27.079
+One paper puts the difference at up to 1.6 nanoseconds.
+
+28
+00:01:27.359 --> 00:01:30.943
+At a clock of 800 MHz, that can be over one tick.
+
+29
+00:01:31.693 --> 00:01:35.341
+At start-up, the memory controller measures how late each chip is.
+
+30
+00:01:35.621 --> 00:01:38.714
+The pink lines are strobes, which tell a chip when to look.
+
+31
+00:01:38.994 --> 00:01:42.130
+The upper one leaves at once, and misses the gray window.
+
+32
+00:01:42.410 --> 00:01:45.759
+The lower one leaves later, and meets the clock at its own chip.
+
+33
+00:01:46.039 --> 00:01:48.557
+This timing is no longer drawn in copper.
+
+34
+00:01:49.307 --> 00:01:53.061
+High-bandwidth memory, or HBM, leaves the circuit board.
+
+35
+00:01:53.341 --> 00:01:54.579
+Its chips are stacked.
+
+36
+00:01:54.859 --> 00:01:59.403
+The stack normally sits beside the processor, on silicon that holds the wires.
+
+37
+00:01:59.683 --> 00:02:00.707
+One is drawn.
+
+38
+00:02:00.987 --> 00:02:05.467
+The HBM4 standard has 2,048 data lines a stack.
+
+39
+00:02:05.747 --> 00:02:10.717
+On paper, each is slower than a pin of the fastest DDR5 Micron lists.
+
+40
+00:02:10.997 --> 00:02:12.192
+But there are far more.
+
+41
+00:02:12.942 --> 00:02:15.374
+Most of the change happened around the cell.
+
+42
+00:02:15.654 --> 00:02:17.638
+A shorter bit line would cut the wait.
+
+43
+00:02:17.918 --> 00:02:21.097
+But it needs more large amplifiers, so the chip grows.
+
+44
+00:02:21.377 --> 00:02:24.705
+Even in a stack, a small charge still moves a long wire.
+
+45
+00:02:24.985 --> 00:02:27.545
+Wider and closer memory answers how much.
+
+46
+00:02:27.825 --> 00:02:29.275
+How soon is still open.

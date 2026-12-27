@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 362" width="900" height="362" role="img" aria-labelledby="m4-fram-read-title m4-fram-read-desc"><title id="m4-fram-read-title">Reading an FRAM cell forces it to a known state</title><desc id="m4-fram-read-desc">Two graphs of current against time and one cell. When the cell is already in the state that the circuit forces, little happens and the trace is almost flat. When it is in the other state, the film flips and a short pulse of current appears. An arrow then leads to a cell between two metal plates, marked then write it back, because that read destroyed the old value. The shapes show the idea and are not to scale.</desc>
+<rect x="0" y="0" width="900" height="362" rx="14" fill="#43235a" />
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="24" y="24" width="256" height="276" rx="10" fill="#24142f" />
+<text x="152" y="60" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">Already in that state</text>
+<path d="M50 262L50 84M41.3 96.7L50 84L58.7 96.7" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50 262L264 262M251.3 253.3L264 262L251.3 270.7" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="66" y="98" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">current</text>
+<text x="262" y="290" font-size="20" fill="#f3ecf8" text-anchor="end" font-weight="700">time</text>
+<path d="M66 248H112C132 248 136 226 148 226S164 248 180 248H240" fill="none" stroke="#f3ecf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text x="152" y="336" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">little happens</text>
+<rect x="296" y="24" width="256" height="276" rx="10" fill="#24142f" />
+<text x="424" y="60" font-size="22" fill="#ff8fb8" text-anchor="middle" font-weight="700">In the other state</text>
+<path d="M322 262L322 84M313.3 96.7L322 84L330.7 96.7" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M322 262L536 262M523.3 253.3L536 262L523.3 270.7" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="338" y="98" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">current</text>
+<text x="534" y="290" font-size="20" fill="#f3ecf8" text-anchor="end" font-weight="700">time</text>
+<path d="M338 248H384C400 248 406 112 420 112S440 248 456 248H512" fill="none" stroke="#ff5c96" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text x="424" y="336" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">the film flips: a pulse</text>
+<path d="M562 162L606 162M593.3 153.3L606 162L593.3 170.7" fill="none" stroke="#e8b441" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="616" y="24" width="260" height="276" rx="10" fill="#24142f" />
+<text x="746" y="60" font-size="22" fill="#e8b441" text-anchor="middle" font-weight="700">Then write it back</text>
+<rect x="656" y="100" width="180" height="36" rx="4" fill="#cfd6de" />
+<text x="746" y="125" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">plate</text>
+<rect x="656" y="136" width="180" height="90" rx="0" fill="#f8e6b8" />
+<rect x="656" y="226" width="180" height="36" rx="4" fill="#cfd6de" />
+<text x="746" y="251" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">plate</text>
+<text x="746" y="336" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">the old value returns</text>
+<path d="M696 208L696 156M688.1 167.6L696 156L703.9 167.6" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M746 208L746 156M738.1 167.6L746 156L753.9 167.6" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M796 208L796 156M788.1 167.6L796 156L803.9 167.6" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g></svg>

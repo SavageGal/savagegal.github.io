@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Package, cryostat, control and calibration | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Around a superconducting quantum chip sits a system a board engineer will partly recognise: a copper box with matched lines, coaxial cables, attenuators, a chain of amplifiers and a rack of fast converters. Three things are new.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Package, cryostat, control and calibration"><meta property="og:description" content="Around a superconducting quantum chip sits a system a board engineer will partly recognise: a copper box with matched lines, coaxial cables, attenuators, a chain of amplifiers and a rack of fast converters. Three things are new."><meta property="og:url" content="https://savagegal.github.io/shef-os/quantum-chips-notes-6.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/quantum-chips-notes-6.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav><h1>Package, cryostat, control and calibration</h1><p class="facts">Full notes, about 19 minutes.</p><p class="made">AI agents wrote this page. A second agent compared its claims with quotations from the sources and the words around them, not with each paper from start to end. <a href="quantum-chips.html#quantum-chips-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#quantum-chips-notes-6-what-the-package-has-to-do">What the package has to do</a></li><li><a href="#quantum-chips-notes-6-how-heat-decides-the-cables-and-attenuators">How heat decides the cables and attenuators</a></li><li><a href="#quantum-chips-notes-6-how-the-faint-reply-reaches-the-rack">How the faint reply reaches the rack</a></li><li><a href="#quantum-chips-notes-6-which-electronics-make-the-pulses">Which electronics make the pulses</a></li><li><a href="#quantum-chips-notes-6-in-which-order-a-new-chip-is-brought-up">In which order a new chip is brought up</a></li><li><a href="#quantum-chips-notes-6-how-calibration-is-automated-and-how-fast-it-goes-">How calibration is automated, and how fast it goes stale</a></li><li><a href="#quantum-chips-notes-6-how-gates-readout-and-crosstalk-are-measured">How gates, readout and crosstalk are measured</a></li><li><a href="#quantum-chips-notes-6-what-changes-for-ions-atoms-and-spins">What changes for ions, atoms and spins</a></li><li><a href="#quantum-chips-notes-6-what-a-board-engineer-can-take-from-this">What a board engineer can take from this</a></li></ol></details></aside><article><p class="see"><a class="btn" href="quantum-chips-lesson-6.html" aria-label="Open the visual lesson: Package, cryostat, control and calibration">Open the visual lesson</a> <span><b>Package, cryostat, control and calibration.</b> A bare quantum chip does nothing until it has a box, a very cold refrigerator and a rack of electronics. Much of that system will look familiar: matched lines, attenuators, amplifiers and fast converters. Three things are new. The box can shorten the life of a qubit, the circuit that holds one quantum bit. Every loss has a temperature. And the settings go stale, so the machine must keep measuring itself.</span></p><p><strong>In short:</strong> Around a superconducting quantum chip sits a system a board engineer will partly recognise: a copper box with matched lines, coaxial cables, attenuators, a chain of amplifiers and a rack of fast converters. Three things are new. The box itself can shorten the qubit's life through a resonance several gigahertz away. Every decibel of loss has a temperature, so where an attenuator sits matters as much as its value. And the settings go stale, so the machine must keep measuring itself. In our worked example a reply of about -117 dBm leaves the chip, and even a good chain delivers only half of what a perfect amplifier of its kind would.</p>
+<p><a href="quantum-chips-notes-2.html">Section 2</a> covers the readout circuit on the chip. This section starts at the edge of the chip and goes out to the rack. Decoders are left to <a href="quantum-chips-notes-7.html">section 7</a>.</p>
+<p>The sources are research papers, linked to their free arXiv copies. Results that a company reports about its own machine are named as its claim. Calculations marked as ours use the numbers beside them and were not measured. A † marks a paper for which we found no journal version.</p>
+<h2 id="quantum-chips-notes-6-what-the-package-has-to-do">What the package has to do</h2>
+<p>A package has <a href="https://arxiv.org/abs/2012.01438">three jobs</a>: keep outside noise away from the qubits, carry the control lines in and out, and take heat away. Most numbers in this part come from a 24-port package by MIT, published in 2021.</p>
+<p><strong>Walls.</strong> The chip hangs <a href="https://arxiv.org/abs/2012.01438">at least 3 mm from the metal above and below</a>, because the qubit's electric field drives small currents in any normal metal nearby. The choice of metal shows in the simulated limit on the lifetime of a 5 GHz qubit: <a href="https://arxiv.org/abs/2012.01438">6 ms with gold plating, 20 ms with bare copper and 5.8 s with a thin film of aluminium</a>, which is a superconductor when cold.</p>
+<p><strong>Bonds.</strong> A wire bond 1 mm long has <a href="https://arxiv.org/abs/2012.01438">about 1 nH and a characteristic impedance near 223 ohms</a> (not its reactance: 33 ohms at 5.2 GHz, <a href="quantum-chips-notes-3.html">section 3</a>). About five in parallel are needed to come near 50 ohms, and each extra bond helps less, because neighbouring bonds share magnetic field. Bonds to ground matter as much. In simulation, crosstalk between signal bonds <a href="https://arxiv.org/abs/2012.01438">peaked at -8 dB near 5.5 GHz with no ground bonds, and stayed below -40 dB up to 8 GHz with four between signal lines</a>.</p>
+<p><strong>Lines.</strong> The board inside the package uses buried striplines with fences of vias, spaced at <a href="https://arxiv.org/abs/2012.01438">no more than a twentieth of a wavelength</a>. Measured crosstalk stayed <a href="https://arxiv.org/abs/2012.01438">below -40 dB between neighbouring lines up to 10 GHz</a>.</p>
+<p><strong>Modes.</strong> Any closed metal box rings at certain frequencies, and so does the slab of silicon itself. A qubit that couples to such a <strong>mode</strong> leaks its energy into it even when the two are gigahertz apart.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Structure</th>
+<th>Lowest resonance</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silicon chip, 5 by 5 mm</td>
+<td><a href="https://arxiv.org/abs/2012.01438">12.41 GHz</a></td>
+<td>Safe for a 5 GHz qubit</td>
+</tr>
+<tr>
+<td>Silicon chip, 10 by 10 mm</td>
+<td><a href="https://arxiv.org/abs/2012.01438">6.20 GHz</a></td>
+<td>Too low</td>
+</tr>
+<tr>
+<td>Silicon chip, 20 by 5 mm, the same area</td>
+<td><a href="https://arxiv.org/abs/2012.01438">9.04 GHz</a></td>
+<td>Better, only by shape, but still under 10 GHz</td>
+</tr>
+<tr>
+<td>Unused line left open in the package</td>
+<td><a href="https://arxiv.org/abs/2012.01438">1.15 to 1.38 GHz</a></td>
+<td>Ground its pads</td>
+</tr>
+</tbody>
+</table></div>
+<p>The MIT authors advise keeping the lowest modes of box and chip <a href="https://arxiv.org/abs/2012.01438">above twice the highest qubit frequency</a>. For a 5 GHz qubit that is 10 GHz.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/06-lesson-chip-modes.svg" alt="A line of frequency with a blue mark for the qubit at 5 gigahertz and a dashed line at 10. A chip of 10 by 10 millimetres stands at 6.20 gigahertz and one of 20 by 5 at 9.04, both pink and left of the dashed line. A chip of 5 by 5 stands at 12.41, yellow and right of it." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The three chips of the table. They share one scale, and the positions along the line are to scale. Source: <a href="https://arxiv.org/abs/2012.01438">MIT's package paper</a>.</figcaption></figure>
+<p>The group also swept a probe tone and used one qubit as the sensor. It found <a href="https://arxiv.org/abs/2012.01438">four modes between 11.65 and 17.18 GHz, which together would limit a qubit to 384 µs</a>. A network analyser can find package modes before a chip is mounted, with the box in liquid nitrogen. But it can miss modes of the chip, and <a href="https://arxiv.org/abs/2012.01438">cannot show accurately how strongly each mode couples to a qubit</a>.</p>
+<p><strong>Shields.</strong> The package also needs magnetic and infrared shielding. Magnetic shields are made of <a href="https://arxiv.org/abs/2106.06173">high-permeability nickel alloy or of superconductor</a>.</p>
+<h2 id="quantum-chips-notes-6-how-heat-decides-the-cables-and-attenuators">How heat decides the cables and attenuators</h2>
+<p>The refrigerator is a tower of plates, each colder than the one above. The coldest, the <strong>mixing chamber</strong>, reaches <a href="https://arxiv.org/abs/2012.01438">about 10 mK</a> in commercial machines. A 5 GHz photon carries the energy of <a href="https://arxiv.org/abs/2012.01438">about 240 mK</a>, so at 10 mK the qubit should sit quietly in its lowest state. The cables are what spoil this. Each brings heat by conduction, and also noise: the thermal noise of a 50 ohm resistor at room temperature.</p>
+<p>ETH Zurich measured both sides of this account in a commercial refrigerator, in a paper published in 2019. <a href="https://arxiv.org/abs/1806.07862">The first three columns</a> and <a href="https://arxiv.org/abs/1806.07862">the fourth</a> are its figures; the last is our own division.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:5">
+<thead>
+<tr>
+<th>Plate</th>
+<th>Temperature, empty</th>
+<th>Heat it can remove</th>
+<th>Heat conducted by one steel drive cable</th>
+<th>Cables until that is used up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 K</td>
+<td>35 K</td>
+<td>30 W at 45 K</td>
+<td>45 mW</td>
+<td>about 670</td>
+</tr>
+<tr>
+<td>4 K</td>
+<td>2.85 K</td>
+<td>1.5 W at 4.2 K</td>
+<td>1.0 mW</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td>Still</td>
+<td>0.88 K</td>
+<td>40 mW at 1.2 K</td>
+<td>4 µW</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>Cold plate</td>
+<td>82 mK</td>
+<td>200 µW at 140 mK</td>
+<td>0.4 µW</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Mixing chamber</td>
+<td>6 mK</td>
+<td>19 µW at 20 mK</td>
+<td>0.013 µW</td>
+<td>about 1,500</td>
+</tr>
+</tbody>
+</table></div>
+<p>The measured heat per cable is uncertain, by a fifth at 4 K and by about half or more elsewhere. On these figures the cold plate fills first, not the coldest one, though the 50 K plate is within the uncertainty. The table counts conduction only. With signals and bias currents added, ETH predicted that <a href="https://arxiv.org/abs/1806.07862">50 qubits need 124 high-frequency lines and use about 30% of the power at the two coldest plates</a>.</p>
+<p><strong>Why attenuators.</strong> On a board, an attenuator wastes signal. Here it is the filter. It cuts the noise from above and adds the noise of its own temperature, so it has to be cold. It <a href="https://arxiv.org/abs/2106.06173">works better on a colder plate, but its heat lands there too</a>. One practical guide gives <a href="https://arxiv.org/abs/2106.06173">20 dB at 4 K and 20 dB at 20 mK, plus the loss of the cables</a>, as the usual wiring, and says this keeps thermal photons below one in a thousand. It also takes <a href="https://arxiv.org/abs/2106.06173">about 60 dB as the typical total</a>.</p>
+<p><strong>A noise budget, by our own calculation.</strong> We count average noise in photons at 5 GHz, for plates at 4 K, 100 mK and 20 mK. Each attenuator is taken to be as cold as its plate. Loss in cables and filters is left out.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Step</th>
+<th>Calculation</th>
+<th>Photons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room temperature, 300 K</td>
+<td>thermal noise at 5 GHz</td>
+<td>1,250</td>
+</tr>
+<tr>
+<td>After 20 dB at 4 K</td>
+<td>1,250/100 + 0.99 × 16.2</td>
+<td>28.5</td>
+</tr>
+<tr>
+<td>After 20 dB at 100 mK</td>
+<td>28.5/100 + 0.99 × 0.10</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>After 20 dB at 20 mK</td>
+<td>0.38/100 + almost nothing</td>
+<td>0.004</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/06-lesson-noise-steps.svg" alt="Four boxes go down like stairs. The first, at room temperature, says 1,250 photons. After 20 decibels at 4 kelvin the next says 28.5, after 20 decibels at 100 millikelvin 0.38, and after 20 decibels at 20 millikelvin 0.004." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The same calculation as a picture: ours, not a measurement. The heights of the stairs are only an illustration. Source for the choice of 20, 20 and 20 dB: <a href="https://arxiv.org/abs/1806.07862">ETH Zurich</a>.</figcaption></figure>
+<p>ETH chose the same 20, 20 and 20 dB and calculated <a href="https://arxiv.org/abs/1806.07862">0.0024 photons at 6 GHz with its colder plates, or about 0.001 with some 9 dB of cable loss</a>. Without the middle attenuator, which is the guide's usual wiring, our answer is 0.29 photons. By our own calculation the cables and filters below 4 K would have to lose about 25 dB more to reach the guide's one in a thousand, and ETH counts only <a href="https://arxiv.org/abs/1806.07862">about 9 dB for its whole cable</a>.</p>
+<p><strong>The heat, by our own calculation.</strong> The guide takes a drive of <a href="https://arxiv.org/abs/2106.06173">-66 dBm at the qubit, so about -6 dBm at the top</a>. We put all 60 dB in the attenuators, none in the cables, and show the peak during a pulse, not the average.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Plate</th>
+<th>Power arriving</th>
+<th>Heat left there during a pulse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 K</td>
+<td>-6 dBm</td>
+<td>0.25 mW</td>
+</tr>
+<tr>
+<td>100 mK</td>
+<td>-26 dBm</td>
+<td>2.5 µW</td>
+</tr>
+<tr>
+<td>20 mK</td>
+<td>-46 dBm</td>
+<td>25 nW</td>
+</tr>
+</tbody>
+</table></div>
+<p>With 9 dB of cable loss on top, the source must supply more, and the plates above the coldest take up to eight times as much.</p>
+<p>Put 40 dB on the coldest plate instead of 20, with none in the middle, and the noise improves a little, from 0.004 to 0.003 photons. But each driven qubit would then leave 2.5 µW there during a pulse. The average is lower: ETH reckons with <a href="https://arxiv.org/abs/1806.07862">-78 dBm at the chip against a peak of -66: pulses are rounded, half of them are weaker, and they are on for at most a third of the time</a>. That is about 16 times less, or 0.16 µW. Even so, 50 qubits would take 8 of the 19 µW the machine can remove. That is why the attenuation is spread out. Spread out, a drive line leaves under 0.002 µW at the coldest plate on average. A line with a steady current leaves more: in a bad case ETH expects <a href="https://arxiv.org/abs/1806.07862">0.05 µW there from one flux line</a>, about four times what the drive cable conducts.</p>
+<p>Real qubits stay warmer than the plate. The MIT paper quotes <a href="https://arxiv.org/abs/2012.01438">an effective 35 mK, or 0.1% in the excited state at 5 GHz</a>, as achieved.</p>
+<h2 id="quantum-chips-notes-6-how-the-faint-reply-reaches-the-rack">How the faint reply reaches the rack</h2>
+<p>On the way out an attenuator is no help, because it would weaken the reply too. The usual path, from <a href="https://arxiv.org/abs/2106.06173">the same guide</a>, is:</p>
+<ol>
+<li>Filters and cable, losing less than 2 dB.</li>
+<li>Two <strong>circulators</strong>, which pass a signal one way and block about 20 dB the other way, for 0.3 dB of loss. They keep amplifier noise off the chip.</li>
+<li>A <strong>parametric amplifier</strong> at the coldest plate, with about 20 dB of gain. It takes its energy from a strong pump tone instead of a direct supply.</li>
+<li>One or two isolators.</li>
+<li>A low-noise transistor amplifier (a <strong>HEMT</strong>) at 4 K, with <a href="https://arxiv.org/abs/2005.12667">30 to 40 dB</a>.</li>
+<li>More gain and a mixer or converter at room temperature.</li>
+</ol>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/06-lesson-signal-chain.svg" alt="Four bands: room temperature, 4 kelvin, 100 millikelvin and 20 millikelvin. On the left a yellow line leads from the rack down through three attenuators to the chip in its package. On the right a blue line leads back up through two circulators, an amplifier in the coldest band and another at 4 kelvin." width="900" height="700" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The way down, with the attenuators of our noise budget, and the way back up. Nothing is to scale. The 50 K plate, the still, the filters and the isolators are left out. Sources: <a href="https://arxiv.org/abs/2106.06173">the practical guide</a> and <a href="https://arxiv.org/abs/1806.07862">ETH Zurich</a>.</figcaption></figure>
+<p><strong>How faint.</strong> ETH Zurich read a qubit with <a href="https://arxiv.org/abs/1701.06933">about 2.5 photons in a resonator at 4.754 GHz with a linewidth of 37.5 MHz</a>. By our own calculation the power that leaves is 2.5 × 2π × 37.5 MHz × one photon's energy, or 1.9 × 10⁻¹⁵ W. That is about -117 dBm. This assumes a steady signal, all of it leaving by the output port, before any loss.</p>
+<p><strong>Why the first amplifier decides.</strong> As in any receiver, <a href="https://arxiv.org/abs/1904.06560">the first stage sets the noise, and its gain hides the noise of the second</a>. An amplifier that keeps both phases of a signal <a href="https://arxiv.org/abs/2106.06173">must add half a photon</a>. A good transistor amplifier has a noise temperature of <a href="https://arxiv.org/abs/1904.06560">about 2 K</a>. Used as the first stage it leaves the whole system at <a href="https://arxiv.org/abs/1904.06560">7 to 10 K</a>, generally too noisy to tell 0 from 1 in one try. By our own calculation that is about 29 to 42 photons at 5 GHz, although the paper prints 10 to 20.</p>
+<p><strong>A worked chain, by our own calculation</strong>, with <a href="https://arxiv.org/abs/2005.12667">the usual formula for two amplifiers with losses</a>:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss before the first amplifier</td>
+<td>2.3 dB, so 59% gets through</td>
+</tr>
+<tr>
+<td>First amplifier</td>
+<td>20 dB of gain, taken as ideal</td>
+</tr>
+<tr>
+<td>Loss between amplifiers</td>
+<td>3 dB, our assumption</td>
+</tr>
+<tr>
+<td>Second amplifier</td>
+<td>2 K, or 8.3 photons at 5 GHz</td>
+</tr>
+<tr>
+<td>Its noise seen from the first</td>
+<td>8.3/(0.50 × 100) = 0.17 photon</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>0.59/(1 + 0.17) = 0.50</td>
+</tr>
+<tr>
+<td>Without the first amplifier</td>
+<td>0.30/(1 + 8.3) = 0.03</td>
+</tr>
+</tbody>
+</table></div>
+<p>Later stages are left out. An efficiency of 1 here means a perfect amplifier that keeps both phases, with no loss. On the guide's stricter scale such an amplifier reaches <a href="https://arxiv.org/abs/2106.06173">at most 0.5</a>, and our chain 0.25. Of the 3 dB lost, 2.3 dB go before the first amplifier, where no later gain can repair them. A chain measured in 2014 lost <a href="https://arxiv.org/abs/1401.0257">2 dB in its infrared filters alone, and more in switches, circulators and connectors</a>. The guide of 2021 gives <a href="https://arxiv.org/abs/2106.06173">0.1 to 0.6</a> as what good chains reach, and warns that papers use different scales.</p>
+<p><strong>The other limit is power.</strong> That 2014 amplifier compressed at <a href="https://arxiv.org/abs/1401.0257">about -107 dBm</a>. Six replies like the one above would average about -109.5 dBm, by our own calculation, only 2.5 dB below that. When their peaks line up the total briefly reaches about -102 dBm, which is above it, even after 2.3 dB of loss on the way. Bandwidth is limited too: a resonant amplifier typically covers <a href="https://arxiv.org/abs/1904.06560">10 to 50 MHz</a>, though the 2014 amplifier worked over <a href="https://arxiv.org/abs/1401.0257">600 MHz</a>. The <strong>travelling-wave</strong> kind spreads the gain along a long line to relieve both limits. The US institute NIST read the same eight-qubit chip with the transistor amplifier first, then with a travelling-wave one in front, and <a href="https://arxiv.org/abs/2501.01185">for one qubit the share of correct readings rose from 96.2% to 97.8%</a>.</p>
+<h2 id="quantum-chips-notes-6-which-electronics-make-the-pulses">Which electronics make the pulses</h2>
+<p>Commercial systems, says the guide, offer <a href="https://arxiv.org/abs/2106.06173">at least 0.5 to 1 gigasample per second and typically 16 bits, a finer resolution than good pulses need</a>. The classic method makes a pulse at a low frequency, <a href="https://arxiv.org/abs/2106.06173">typically 50 to 100 MHz</a>, and shifts it up with an IQ mixer. The faults of the mixer, carrier leakage and a mirror image, must be tuned out. Leaked carrier can <a href="https://arxiv.org/abs/2106.06173">drive the qubit all the time, shift its frequency or warm it</a>.</p>
+<p>Google describes its 2019 system as <a href="https://arxiv.org/abs/1910.11333">54 microwave drives, 54 qubit flux lines, 88 coupler lines and 9 readout signals, from 14-bit converters at 1 GS/s in four chassis</a>. By our own calculation that is 3.8 control and readout signals for each qubit, before return and pump lines.</p>
+<p>Newer systems use one chip that holds converters and programmable logic together. Two designs are open. <strong>QubiC</strong> makes pulses <a href="https://arxiv.org/abs/2309.17233">directly up to 10 GHz, in the second Nyquist zone</a>, with no mixer. <strong>QICK</strong> had reached <a href="https://arxiv.org/abs/2309.17233">over 40 laboratories</a> by early 2024.</p>
+<p><strong>What can move into the cold?</strong> The reason to move is the cable count; the limit is heat. A 2026 review sorts the options by <a href="https://arxiv.org/abs/2601.03922">the power each needs per qubit</a>. The figures are from different groups and cover different functions, so compare only their size.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Option</th>
+<th>Where</th>
+<th>Power per qubit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary transistor chips, IBM's test on real qubits</td>
+<td>4 K</td>
+<td><a href="https://arxiv.org/abs/2302.11538">23 mW</a>, its own measurement</td>
+</tr>
+<tr>
+<td>Google's 2019 cold controller chip (not its Sycamore processor), drive pulses only</td>
+<td>3 K</td>
+<td><a href="https://arxiv.org/abs/1902.10864">under 2 mW</a>, its own claim</td>
+</tr>
+<tr>
+<td>Ordinary transistor chips, the review's hopeful value</td>
+<td>4 K</td>
+<td><a href="https://arxiv.org/abs/2601.03922">5 mW</a></td>
+</tr>
+<tr>
+<td>Superconducting pulse logic, pulses only</td>
+<td>about 3 K</td>
+<td><a href="https://arxiv.org/abs/2601.03922">1.6 µW</a>, estimate</td>
+</tr>
+</tbody>
+</table></div>
+<p>By our own calculation, 1.5 W at 4 K would serve about 65 qubits at 23 mW, or 300 at 5 mW, before counting any cable or amplifier. So transistor chips belong at 4 K, and must share their channels among qubits.</p>
+<h2 id="quantum-chips-notes-6-in-which-order-a-new-chip-is-brought-up">In which order a new chip is brought up</h2>
+<p>Board bring-up goes from power rails to clocks to functions. This is similar, in that each step uses the one before. But at first nothing is known exactly, not even the qubit's frequency. Steps 2 to 8 are our simplified reading of <a href="https://arxiv.org/abs/2106.06173">the guide's graph of calibration steps</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Step</th>
+<th>What is done</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://arxiv.org/abs/1910.11333">Tune the parametric amplifiers</a></td>
+<td>A usable reply</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://arxiv.org/abs/2106.06173">Find the readout resonator</a>, then sweep its power</td>
+<td>A shift with power shows that a working qubit is attached</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://arxiv.org/abs/2106.06173">Hold a tone on the resonator and sweep a second one</a></td>
+<td>The qubit's frequency, roughly</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Vary the length or height of a pulse at that frequency (<strong>Rabi</strong>)</td>
+<td>The pulse that turns 0 into 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Vary the wait after a pulse</td>
+<td>The lifetime, T1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Two half pulses with a wait between (<strong>Ramsey</strong>)</td>
+<td>The phase memory, and the frequency exactly</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Fine tuning: <a href="https://arxiv.org/abs/2106.06173">frequency, then pulse shape, then height</a></td>
+<td>A good single-qubit gate</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Readout power, length and threshold</td>
+<td>A good measurement</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Two-qubit gates</td>
+<td>A working grid</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/06-lesson-three-tests.svg" alt="Three rows of pulses with time running to the right. Rabi: one pulse and a reading, with the length of the pulse varied. T1 lifetime: a full pulse, a wait and a reading, with the wait varied. Ramsey: a half pulse, a wait, a second half pulse and a reading, with the wait varied." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Steps 4, 5 and 6 of the table. Not to scale: the lengths are only an illustration. Source: <a href="https://arxiv.org/abs/2106.06173">the practical guide</a>.</figcaption></figure>
+<p>In 2019 Google added one idea. After a coarse look at every part, it measured <a href="https://arxiv.org/abs/1910.11333">each qubit alone, with all others parked near zero frequency</a>, then used those data to choose frequencies for the whole grid, and only then tuned the gates.</p>
+<h2 id="quantum-chips-notes-6-how-calibration-is-automated-and-how-fast-it-goes-">How calibration is automated, and how fast it goes stale</h2>
+<p>Google stored <a href="https://arxiv.org/abs/1910.11333">more than 100 settings per qubit</a>. Its answer was a dependency graph: <a href="https://arxiv.org/abs/1910.11333">each calibration is a node, and arrows show which results it needs</a>. When one is redone, only the steps that depend on it must be checked again, much as a build tool rebuilds only what changed. Each step also has <a href="https://arxiv.org/abs/1803.03226">a time after which it is no longer trusted, and a quick check that takes little data before a full calibration is run</a>†. In 2019 Google reported <a href="https://arxiv.org/abs/1910.11333">about 36 hours for a new processor after its first cooling, and 4 hours a day after that</a>.</p>
+<p>Choosing frequencies is hard, since every choice limits the neighbours. For 68 qubits there are <a href="https://arxiv.org/abs/2308.02321">177 frequencies to set</a>. In a 2024 paper Google reports that its optimiser finds a good set in <a href="https://arxiv.org/abs/2308.02321">about 130 seconds</a> and cuts errors by <a href="https://arxiv.org/abs/2308.02321">about 3.7 times compared with no optimisation</a>.</p>
+<p><strong>How fast do settings drift?</strong> Google reports outliers appearing <a href="https://arxiv.org/abs/2308.02321">after anything from seconds to months; defects cause the worst</a>. These defects are tiny two-level systems in the materials (<a href="quantum-chips-notes-4.html">section 4</a>). One that wanders onto a qubit's frequency drains it. In 2018 Google saw lifetimes change <a href="https://arxiv.org/abs/1809.01043">by up to ten times, sometimes within 15 minutes</a>.</p>
+<p>A Fraunhofer group in Munich watched eight simple qubits <a href="https://arxiv.org/abs/2512.18037">for 95 hours in one cooldown</a>†. Their frequencies stayed <a href="https://arxiv.org/abs/2512.18037">within 100 kHz</a>†. By our own calculation an uncorrected error of that size turns the qubit's phase once around in 10 µs. Warming up changes more. Over ten cooldowns in more than a year, two of the qubits moved down by <a href="https://arxiv.org/abs/2512.18037">about 61 MHz on average, probably because the junctions aged</a>†. We conclude, though the paper does not say it, that a chip that has been warm must be calibrated again much as at first.</p>
+<h2 id="quantum-chips-notes-6-how-gates-readout-and-crosstalk-are-measured">How gates, readout and crosstalk are measured</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+<th>What it misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process tomography</td>
+<td>Rebuilds the full action of a gate</td>
+<td><a href="https://arxiv.org/abs/2106.06173">Mixes in errors of preparation and measurement</a></td>
+</tr>
+<tr>
+<td>Gate set tomography</td>
+<td>Fits gates, preparation and measurement together</td>
+<td>Accurate, but <a href="https://arxiv.org/abs/2106.06173">demanding and slow</a>, so drift can spoil it</td>
+</tr>
+<tr>
+<td>Randomised benchmarking</td>
+<td>Runs random gates of growing length and fits the decay</td>
+<td>One number, and <a href="https://arxiv.org/abs/2106.06173">little about the cause</a></td>
+</tr>
+<tr>
+<td>Interleaved benchmarking</td>
+<td>Puts one chosen gate between the random ones</td>
+<td>Steady errors can add up to <a href="https://arxiv.org/abs/2106.06173">a false fidelity</a></td>
+</tr>
+<tr>
+<td>Cross-entropy benchmarking</td>
+<td>Compares random circuits with a simulation</td>
+<td><a href="https://arxiv.org/abs/1910.11333">Needs the ideal answer from an ordinary computer, so it cannot be used directly on the largest circuits</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both kinds of tomography and randomised benchmarking share a deeper weakness. They assume that <a href="https://arxiv.org/abs/2106.06173">errors have no memory and that a qubit has only two levels, which is untrue of most real devices</a>. A qubit that escapes to its third level breaks the model.</p>
+<p><strong>Test everything at once.</strong> A gate measured alone flatters the chip. Google's median readout error rose from <a href="https://arxiv.org/abs/1910.11333">0.97% to 1.8% for a 0, and from 4.5% to 5.1% for a 1</a>, when all qubits were read together.</p>
+<p><strong>Crosstalk</strong> is measured with the qubits themselves:</p>
+<ul>
+<li><strong>Of drives.</strong> Drive one line and <a href="https://arxiv.org/abs/2606.02440">compare how fast the target and the neighbour rotate</a>†.</li>
+<li><strong>Of coupling.</strong> Measure one qubit's frequency by Ramsey <a href="https://arxiv.org/abs/2106.06173">with its neighbour in 0 and then in 1</a>. The difference is the unwanted coupling.</li>
+</ul>
+<p>ETH Zurich showed in June 2026 how much layout matters. Where a drive line crossed a coupler on an air bridge, the neighbour received <a href="https://arxiv.org/abs/2606.02440">between 2 dB more and 9 dB less than the target</a>† in its test structures. The group also found that part of the crosstalk <a href="https://arxiv.org/abs/2606.02440">travels through the package, and falls off more slowly with distance</a>† than the direct part.</p>
+<h2 id="quantum-chips-notes-6-what-changes-for-ions-atoms-and-spins">What changes for ions, atoms and spins</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th></th>
+<th>Where it runs</th>
+<th>What takes the place of coaxial lines</th>
+<th>Main upkeep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trapped ions</td>
+<td>Vacuum, sometimes cooled</td>
+<td>Many slow electrode voltages, and lasers</td>
+<td>Fields, beams</td>
+</tr>
+<tr>
+<td>Neutral atoms</td>
+<td><a href="https://arxiv.org/abs/2403.12021">Room-temperature vacuum chamber</a></td>
+<td>Light, shaped and steered</td>
+<td>Beams, and lost atoms</td>
+</tr>
+<tr>
+<td>Silicon spins</td>
+<td><a href="https://arxiv.org/abs/2410.15590">10 mK</a> in the example we read</td>
+<td>Direct voltages, pulses and one shared microwave drive</td>
+<td>Charge around each dot</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ions.</strong> The wiring problem is one of count, and of <a href="https://arxiv.org/abs/1904.04178">noise picked up by long leads</a>, rather than of single microwave photons. Quantinuum reports <a href="https://arxiv.org/abs/2511.05465">1,228 electrodes driven by 273 signals for 98 ions</a> in its Helios machine, or 2.8 signals per qubit, by sharing voltages between electrodes. Drift exists here too: Helios corrects for a magnetic field that moves by <a href="https://arxiv.org/abs/2511.05465">about 200 microgauss in a day</a>.</p>
+<p><strong>Atoms.</strong> The power budget moves from the refrigerator to the laser table. Caltech's array of 6,100 atoms used <a href="https://arxiv.org/abs/2403.12021">130 W of laser light, of which 35 to 40 W reached the objective</a>. In a Harvard array one atom stays only <a href="https://arxiv.org/abs/2506.20660">about 60 s</a>, so lost atoms must be replaced.</p>
+<p><strong>Spins.</strong> They need the same kind of refrigerator. HRL Laboratories reports <a href="https://arxiv.org/abs/2604.16216">a controller chip at 4 K for up to 18 qubits</a> of a type driven by voltage pulses alone. It draws <a href="https://arxiv.org/abs/2604.16216">up to 3.5 W in typical use</a>, more than twice what the 4 K plate in our table can remove, though HRL says that <a href="https://arxiv.org/abs/2604.16216">commercial refrigerators typically have room for it</a>. Its superconducting ribbon cable conducts <a href="https://arxiv.org/abs/2604.16216">less than 10 µW to the coldest plate</a>, which could still be half of the 19 µW in our table. Diraq and imec report <a href="https://arxiv.org/abs/2410.15590">feedback that keeps correcting the sensor and two frequencies of each qubit</a>, and say that tuning qubits this well <a href="https://arxiv.org/abs/2410.15590">still takes much work by hand</a>. <a href="quantum-chips-notes-5.html">Section 5</a> covers these families as chips.</p>
+<h2 id="quantum-chips-notes-6-what-a-board-engineer-can-take-from-this">What a board engineer can take from this</h2>
+<p>These points are our own reading, not a finding of any one source.</p>
+<ul>
+<li>Spend effort on the few connectors between the chip and the first amplifier. Loss there cannot be bought back.</li>
+<li>Simulate the box with the chip inside it, before the chip is laid out.</li>
+<li>Design for test from the start: spare ports, grounded unused lines, and a way to measure one qubit alone.</li>
+</ul>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="quantum-chips-read-2.html">One number&#39;s journey: how a qubit gets its frequency</a>, 21 minutes</p><p><a href="quantum-chips-read-3.html">There and back: one signal&#39;s trip to a quantum chip</a>, 22 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

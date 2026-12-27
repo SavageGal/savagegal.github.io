@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 934" width="1200" height="934" role="img" aria-labelledby="m7-map-title m7-map-desc"><title id="m7-map-title">Eight industries and the evidence for each memory</title><desc id="m7-map-desc">A grid with eight industries down the side and nine kinds of memory along the top. A filled yellow disc with a check mark means seen in a product or mission, with the year below. A white ring means offered by a maker. A pink question mark means a guess. A short gray line means that nothing was found. Cars: seen, NAND, card or drive 2012 to 2018, EEPROM 2021; offered, SDRAM and DDR, LPDDR, code flash; guess, SRAM chip, GDDR, FRAM or MRAM chip. Phones: seen, LPDDR 2026, NAND, card or drive 2016 and 2026. Servers and AI: seen, SDRAM and DDR 2013 to 2023, LPDDR 2026, HBM 2025, NAND, card or drive 2019, FRAM or MRAM chip 2025; offered, GDDR. Industrial: offered, SDRAM and DDR, LPDDR, code flash, NAND, card or drive, EEPROM 1997; guess, FRAM or MRAM chip. Medical: seen, SRAM chip 2008, SDRAM and DDR 2016, code flash 2008 and 2016, NAND, card or drive 2008 and 2016, EEPROM 2008. Spacecraft: seen, SRAM chip 2012, SDRAM and DDR 2024, code flash 2012, NAND, card or drive 2012, EEPROM 2010, FRAM or MRAM chip 2024. Aircraft: guess, SRAM chip, SDRAM and DDR, code flash, EEPROM. Consumer: seen, SDRAM and DDR 2021, LPDDR 2021, GDDR 2026, code flash 2022 and 2026, NAND, card or drive 2021, EEPROM 2026. Aircraft has guesses only. Industrial has nothing seen. Memory inside processors and microcontrollers is left out.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect width="1200" height="934" rx="14" fill="#43235a"/>
+<text x="316" y="64" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">SRAM</text>
+<text x="418" y="50" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">SDRAM,</text>
+<text x="418" y="76" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">DDR</text>
+<text x="520" y="64" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">LPDDR</text>
+<text x="622" y="64" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">GDDR</text>
+<text x="724" y="64" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">HBM</text>
+<text x="826" y="50" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">code</text>
+<text x="826" y="76" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">flash</text>
+<text x="928" y="50" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">NAND,</text>
+<text x="928" y="76" font-size="18" fill="#e8b441" text-anchor="middle" font-weight="700">card, drive</text>
+<text x="1030" y="64" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">EEPROM</text>
+<text x="1132" y="50" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">FRAM,</text>
+<text x="1132" y="76" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">MRAM</text>
+<rect x="16" y="96" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="146" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Cars</text>
+<text x="316" y="151" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<circle cx="418" cy="138" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<circle cx="520" cy="138" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<text x="622" y="151" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<path d="M715 138H733" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="826" cy="138" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<circle cx="928" cy="128" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M919 128L926 136L938 120" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928" y="169" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2012–2018</text>
+<circle cx="1030" cy="128" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M1021 128L1028 136L1040 120" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1030" y="169" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2021</text>
+<text x="1132" y="151" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<rect x="16" y="188" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="238" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Phones</text>
+<path d="M307 230H325" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M409 230H427" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="220" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M511 220L518 228L530 212" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="261" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2026</text>
+<path d="M613 230H631" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M715 230H733" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M817 230H835" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="928" cy="220" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M919 220L926 228L938 212" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928" y="261" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2016, 2026</text>
+<path d="M1021 230H1039" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1123 230H1141" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="16" y="280" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="330" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Servers, AI</text>
+<path d="M307 322H325" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="418" cy="312" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M409 312L416 320L428 304" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="418" y="353" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2013–2023</text>
+<circle cx="520" cy="312" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M511 312L518 320L530 304" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="353" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2026</text>
+<circle cx="622" cy="322" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<circle cx="724" cy="312" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M715 312L722 320L734 304" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="724" y="353" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2025</text>
+<path d="M817 322H835" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="928" cy="312" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M919 312L926 320L938 304" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928" y="353" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2019</text>
+<path d="M1021 322H1039" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1132" cy="312" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M1123 312L1130 320L1142 304" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1132" y="353" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2025</text>
+<rect x="16" y="372" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="422" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Industrial</text>
+<path d="M307 414H325" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="418" cy="414" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<circle cx="520" cy="414" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<path d="M613 414H631" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M715 414H733" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="826" cy="414" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<circle cx="928" cy="414" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<circle cx="1030" cy="404" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<text x="1030" y="445" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">1997</text>
+<text x="1132" y="427" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<rect x="16" y="464" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="514" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Medical</text>
+<circle cx="316" cy="496" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M307 496L314 504L326 488" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="316" y="537" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2008</text>
+<circle cx="418" cy="496" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M409 496L416 504L428 488" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="418" y="537" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2016</text>
+<path d="M511 506H529" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M613 506H631" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M715 506H733" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="826" cy="496" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M817 496L824 504L836 488" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="826" y="537" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2008, 2016</text>
+<circle cx="928" cy="496" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M919 496L926 504L938 488" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928" y="537" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2008, 2016</text>
+<circle cx="1030" cy="496" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M1021 496L1028 504L1040 488" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1030" y="537" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2008</text>
+<path d="M1123 506H1141" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="16" y="556" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="606" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Spacecraft</text>
+<circle cx="316" cy="588" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M307 588L314 596L326 580" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="316" y="629" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2012</text>
+<circle cx="418" cy="588" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M409 588L416 596L428 580" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="418" y="629" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2024</text>
+<path d="M511 598H529" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M613 598H631" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M715 598H733" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="826" cy="588" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M817 588L824 596L836 580" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="826" y="629" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2012</text>
+<circle cx="928" cy="588" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M919 588L926 596L938 580" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928" y="629" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2012</text>
+<circle cx="1030" cy="588" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M1021 588L1028 596L1040 580" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1030" y="629" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2010</text>
+<circle cx="1132" cy="588" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M1123 588L1130 596L1142 580" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1132" y="629" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2024</text>
+<rect x="16" y="648" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="698" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Aircraft</text>
+<text x="316" y="703" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<text x="418" y="703" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<path d="M511 690H529" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M613 690H631" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M715 690H733" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="826" y="703" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<path d="M919 690H937" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1030" y="703" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<path d="M1123 690H1141" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="16" y="740" width="1168" height="84" rx="10" fill="#24142f"/>
+<text x="106" y="790" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Consumer</text>
+<path d="M307 782H325" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="418" cy="772" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M409 772L416 780L428 764" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="418" y="813" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2021</text>
+<circle cx="520" cy="772" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M511 772L518 780L530 764" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="813" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2021</text>
+<circle cx="622" cy="772" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M613 772L620 780L632 764" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622" y="813" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2026</text>
+<path d="M715 782H733" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="826" cy="772" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M817 772L824 780L836 764" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="826" y="813" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2022, 2026</text>
+<circle cx="928" cy="772" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M919 772L926 780L938 764" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928" y="813" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2021</text>
+<circle cx="1030" cy="772" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M1021 772L1028 780L1040 764" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1030" y="813" font-size="18" fill="#f3ecf8" text-anchor="middle" font-weight="700">2026</text>
+<path d="M1123 782H1141" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46" cy="884" r="19" fill="#e8b441" stroke="none" stroke-width="0"/>
+<path d="M37 884L44 892L56 876" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74" y="891" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">Seen in a product or mission</text>
+<circle cx="410" cy="884" r="16" fill="none" stroke="#f3ecf8" stroke-width="5"/>
+<text x="436" y="891" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">Offered by a maker</text>
+<text x="676" y="897" font-size="38" fill="#ff8fb8" text-anchor="middle" font-weight="700">?</text>
+<text x="700" y="891" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">Guess</text>
+<path d="M810 884h18" fill="none" stroke="#8c7a9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="842" y="891" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">Nothing found, may still be used</text>
+</g></svg>

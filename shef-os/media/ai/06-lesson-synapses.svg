@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="synapses-title synapses-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="synapses-title">Three synapses, one sum</title>
+<desc id="synapses-desc">Three yellow boxes, one above the other. A pink arrow brings an input voltage into each from the left. Each box multiplies it by its stored weight and sends the product as a current to the right, onto one shared vertical line. The line gets thicker with each current and ends in an arrow marked sum. The drawing is simplified. It shows 3 of the 10,240 synapses, and neither the circuit inside a synapse nor how a weight becomes negative.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="330" y="42" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">Three synapses, one sum</text>
+<text x="20" y="98" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">voltages in</text>
+<path d="M24 118L190 118" stroke="#c4175c" stroke-width="5" fill="none"/><path d="M206 118L190 126.8L190 109.2Z" fill="#c4175c"/>
+<rect x="208" y="90" width="160" height="56" rx="8" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<text x="288" y="127" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">× weight</text>
+<path d="M370 118H446" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M380 118L406 118" stroke="#24142f" stroke-width="4" fill="none"/><path d="M420 118L406 125.7L406 110.3Z" fill="#24142f"/>
+<circle cx="446" cy="118" r="7" fill="#24142f" stroke="#24142f" stroke-width="3"/>
+<path d="M24 194L190 194" stroke="#c4175c" stroke-width="5" fill="none"/><path d="M206 194L190 202.8L190 185.2Z" fill="#c4175c"/>
+<rect x="208" y="166" width="160" height="56" rx="8" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<text x="288" y="203" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">× weight</text>
+<path d="M370 194H446" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M380 194L406 194" stroke="#24142f" stroke-width="4" fill="none"/><path d="M420 194L406 201.7L406 186.3Z" fill="#24142f"/>
+<circle cx="446" cy="194" r="7" fill="#24142f" stroke="#24142f" stroke-width="3"/>
+<path d="M24 270L190 270" stroke="#c4175c" stroke-width="5" fill="none"/><path d="M206 270L190 278.8L190 261.2Z" fill="#c4175c"/>
+<rect x="208" y="242" width="160" height="56" rx="8" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<text x="288" y="279" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">× weight</text>
+<path d="M370 270H446" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M380 270L406 270" stroke="#24142f" stroke-width="4" fill="none"/><path d="M420 270L406 277.7L406 262.3Z" fill="#24142f"/>
+<circle cx="446" cy="270" r="7" fill="#24142f" stroke="#24142f" stroke-width="3"/>
+<path d="M446 118V194" stroke="#24142f" stroke-width="6" fill="none"/>
+<path d="M446 194V270" stroke="#24142f" stroke-width="10" fill="none"/>
+<path d="M446 270V318" stroke="#24142f" stroke-width="14" fill="none"/>
+<path d="M446 354L422 314H470Z" fill="#24142f"/>
+<text x="480" y="190" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">currents</text>
+<text x="480" y="222" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">add up</text>
+<text x="484" y="342" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">sum</text>
+</svg>

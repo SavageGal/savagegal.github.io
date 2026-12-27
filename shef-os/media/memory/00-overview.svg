@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1440" width="720" height="1440" role="img" aria-labelledby="overview-title overview-desc"><title id="overview-title">Memory: what came when, and what it is good for</title><desc id="overview-desc">A map in two columns, read from top to bottom. The left column, in yellow, holds memories that forget without power: Williams tube 1946, delay line 1949, SRAM 1960s, DRAM 1970, and then four kinds of DRAM: DDR, LPDDR, GDDR and HBM. The right column, in purple, holds memories that keep their bits without power: magnetic drum by 1950, magnetic core 1953, fuse PROM by 1970, EPROM 1971, EEPROM by 1980, NOR flash 1988, NAND flash 1989 and 3D NAND 2013. Each box gives a use and a limit or feature. Thick pink arrows show main memory passing from the Williams tube, delay line and drum to core, and from core to DRAM. Thin pale arrows show later steps: from DRAM to its four kinds, and from fuse PROM down to 3D NAND. SRAM stands apart, with no arrow. A wide pale band below holds four newer memories that keep their bits without power: FRAM, MRAM, ReRAM and phase change. None has replaced DRAM or NAND flash. The years are for a first use, sale or announcement found in the sources, or for the newest standard where a name stands beside the year. Boxes are evenly spaced, so distances do not show time.</desc>
+<rect width="720" height="1440" rx="14" fill="#43235a"/>
+<text x="360" y="44" font-size="28" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f3ecf8" text-anchor="middle">Memory: what came when,</text>
+<text x="360" y="78" font-size="28" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f3ecf8" text-anchor="middle">and what it is good for</text>
+<text x="177.5" y="124" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#e8b441" text-anchor="middle">Forgets without power</text>
+<text x="542.5" y="124" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#d3b0e8" text-anchor="middle">Keeps bits without power</text>
+<rect x="20" y="166" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="196" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">Williams tube</text>
+<text x="323" y="196" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1946</text>
+<text x="32" y="223" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Main memory: any bit directly</text>
+<text x="32" y="248" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Fades in tenths of a second</text>
+<rect x="20" y="288" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="318" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">Delay line</text>
+<text x="323" y="318" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1949</text>
+<text x="32" y="345" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Main memory: bits in a queue</text>
+<text x="32" y="370" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Must resend them, and wait</text>
+<rect x="20" y="410" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="440" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">SRAM</text>
+<text x="323" y="440" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1960s</text>
+<text x="32" y="467" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Caches: quick, needs no refresh</text>
+<text x="32" y="492" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Large: six transistors a bit</text>
+<rect x="20" y="532" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="562" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">DRAM</text>
+<text x="323" y="562" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1970</text>
+<text x="32" y="589" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Main memory: dense and cheap</text>
+<text x="32" y="614" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Must be refreshed</text>
+<rect x="20" y="654" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="684" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">DDR</text>
+<text x="323" y="684" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">DDR5: 2020</text>
+<text x="32" y="711" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Computers and servers</text>
+<text x="32" y="736" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Flexible width, on modules</text>
+<rect x="20" y="776" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="806" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">LPDDR</text>
+<text x="323" y="806" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">LPDDR6: 2025</text>
+<text x="32" y="833" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Phones: less energy</text>
+<text x="32" y="858" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Low voltage, sleep modes</text>
+<rect x="20" y="898" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="928" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">GDDR</text>
+<text x="323" y="928" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">GDDR7: 2024</text>
+<text x="32" y="955" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Graphics cards</text>
+<text x="32" y="980" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Fast on every pin</text>
+<rect x="20" y="1020" width="315" height="96" rx="8" fill="#e8b441"/>
+<text x="32" y="1050" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">HBM</text>
+<text x="323" y="1050" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">2013</text>
+<text x="32" y="1077" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">AI chips: very many wires</text>
+<text x="32" y="1102" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Stacked dies, costly</text>
+<rect x="385" y="166" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="196" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">Magnetic drum</text>
+<text x="688" y="196" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">by 1950</text>
+<text x="397" y="223" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Main memory, later second store</text>
+<text x="397" y="248" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Waits for the drum to turn</text>
+<rect x="385" y="288" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="318" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">Magnetic core</text>
+<text x="688" y="318" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1953</text>
+<text x="397" y="345" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Main memory until the 1970s</text>
+<text x="397" y="370" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Reading wipes, so write back</text>
+<rect x="385" y="410" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="440" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">Fuse PROM</text>
+<text x="688" y="440" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">by 1970</text>
+<text x="397" y="467" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Programs, written once</text>
+<text x="397" y="492" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">A mistake costs a chip</text>
+<rect x="385" y="532" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="562" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">EPROM</text>
+<text x="688" y="562" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1971</text>
+<text x="397" y="589" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Programs, for prototypes first</text>
+<text x="397" y="614" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Ultraviolet light erases it</text>
+<rect x="385" y="654" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="684" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">EEPROM</text>
+<text x="688" y="684" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">by 1980</text>
+<text x="397" y="711" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Settings: changes one byte</text>
+<text x="397" y="736" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Larger cell, costlier bit</text>
+<rect x="385" y="776" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="806" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">NOR flash</text>
+<text x="688" y="806" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1988</text>
+<text x="397" y="833" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Program code: quick first read</text>
+<text x="397" y="858" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Erases slowly, in blocks</text>
+<rect x="385" y="898" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="928" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">NAND flash</text>
+<text x="688" y="928" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">1989</text>
+<text x="397" y="955" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Bulk data: smaller cells</text>
+<text x="397" y="980" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Needs error correction</text>
+<rect x="385" y="1020" width="315" height="96" rx="8" fill="#c9a2e0"/>
+<text x="397" y="1050" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">3D NAND</text>
+<text x="688" y="1050" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="end">2013</text>
+<text x="397" y="1077" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Bulk data: more bits per chip</text>
+<text x="397" y="1102" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">Cells stacked upward</text>
+<path d="M335 214H360V324" stroke="#ff7aa9" stroke-width="6" fill="none"/>
+<path d="M335 324H371" stroke="#ff7aa9" stroke-width="6" fill="none"/>
+<path d="M384 324L367 312.1V335.9Z" fill="#ff7aa9"/>
+<path d="M542.5 262V276" stroke="#ff7aa9" stroke-width="6" fill="none"/>
+<path d="M542.5 287L531.3 271H553.7Z" fill="#ff7aa9"/>
+<path d="M385 362H360V562H349" stroke="#ff7aa9" stroke-width="6" fill="none"/>
+<path d="M336 562L353 550.1V573.9Z" fill="#ff7aa9"/>
+<path d="M335 604H360V1068H345" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M360 702H345" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M360 824H345" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M360 946H345" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M336 702L349 692.9V711.1Z" fill="#f3ecf8"/>
+<path d="M336 824L349 814.9V833.1Z" fill="#f3ecf8"/>
+<path d="M336 946L349 936.9V955.1Z" fill="#f3ecf8"/>
+<path d="M336 1068L349 1058.9V1077.1Z" fill="#f3ecf8"/>
+<path d="M542.5 506V522" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M542.5 531L533.4 518H551.6Z" fill="#f3ecf8"/>
+<path d="M542.5 628V644" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M542.5 653L533.4 640H551.6Z" fill="#f3ecf8"/>
+<path d="M542.5 750V766" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M542.5 775L533.4 762H551.6Z" fill="#f3ecf8"/>
+<path d="M542.5 872V888" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M542.5 897L533.4 884H551.6Z" fill="#f3ecf8"/>
+<path d="M542.5 994V1010" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M542.5 1019L533.4 1006H551.6Z" fill="#f3ecf8"/>
+<rect x="20" y="1146" width="680" height="202" rx="8" fill="#f8d3e3"/>
+<text x="36" y="1178" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">Newer: bits kept without power, in other ways</text>
+<text x="36" y="1212" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">FRAM</text>
+<text x="36" y="1237" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">small logs and settings</text>
+<text x="385" y="1212" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">MRAM</text>
+<text x="385" y="1237" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">logs, some controllers</text>
+<text x="36" y="1268" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">ReRAM</text>
+<text x="36" y="1293" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">inside microcontrollers</text>
+<text x="385" y="1268" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">Phase change</text>
+<text x="385" y="1293" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#24142f" text-anchor="start">likely in Optane, ended 2022</text>
+<text x="36" y="1331" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#24142f" text-anchor="start">None has replaced DRAM or NAND flash.</text>
+<path d="M24 1377H60" stroke="#ff7aa9" stroke-width="6" fill="none"/>
+<path d="M74 1377L57 1365.1V1388.9Z" fill="#ff7aa9"/>
+<text x="84" y="1384" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#f3ecf8" text-anchor="start">took over as main memory</text>
+<path d="M389 1377H428" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<path d="M439 1377L426 1367.9V1386.1Z" fill="#f3ecf8"/>
+<text x="449" y="1384" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#f3ecf8" text-anchor="start">later step or special kind</text>
+<text x="360" y="1418" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#f3ecf8" text-anchor="middle">Even spacing: distances do not show time</text>
+</svg>

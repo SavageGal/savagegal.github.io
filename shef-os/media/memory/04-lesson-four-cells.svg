@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="m4-four-cells-title m4-four-cells-desc"><title id="m4-four-cells-title">Four cells, each in its two states</title><desc id="m4-four-cells-desc">Four memory cells stand side by side, each drawn twice, one state above the other. The FRAM cell is a film between two metal plates: its atoms sit up in one state and down in the other. The MRAM cell is a free magnetic layer, a thin barrier and a fixed magnetic layer: arrows in the two magnets agree for low resistance and oppose for high. The phase change cell, marked PCM, is an alloy between two contacts: dots in even rows show crystal, with low resistance, and a dark band of scattered dots shows glass in the middle, with high resistance. The ReRAM cell is an oxide between two metals: a thread of rings reaches from one metal to the other for low resistance, and lacks its tip for high. Side views, simplified. Layers and atoms are not to scale.</desc>
+<rect x="0" y="0" width="1200" height="750" rx="14" fill="#43235a" />
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="24" y="20" width="276" height="674" rx="12" fill="#24142f" />
+<text x="132" y="56" font-size="28" fill="#e8b441" text-anchor="start" font-weight="700">FRAM</text>
+<text x="132" y="86" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">ferroelectric</text>
+<text x="132" y="112" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">capacitor</text>
+<rect x="52" y="146" width="220" height="36" rx="4" fill="#cfd6de" />
+<rect x="52" y="182" width="220" height="104" rx="0" fill="#f8e6b8" />
+<rect x="52" y="286" width="220" height="36" rx="4" fill="#cfd6de" />
+<text x="162" y="172" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal plate</text>
+<text x="162" y="312" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal plate</text>
+<path d="M69 234H103" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="86" cy="208" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M86 270L86 228M79.7 237.2L86 228L92.3 237.2" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M119 234H153" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="136" cy="208" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M136 270L136 228M129.7 237.2L136 228L142.3 237.2" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M169 234H203" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="186" cy="208" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M186 270L186 228M179.7 237.2L186 228L192.3 237.2" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M219 234H253" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="236" cy="208" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M236 270L236 228M229.7 237.2L236 228L242.3 237.2" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="162" y="354" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">atoms up</text>
+<text x="162" y="382" font-size="22" fill="#e8b441" text-anchor="middle" font-weight="700">one value</text>
+<rect x="52" y="432" width="220" height="36" rx="4" fill="#cfd6de" />
+<rect x="52" y="468" width="220" height="104" rx="0" fill="#f8e6b8" />
+<rect x="52" y="572" width="220" height="36" rx="4" fill="#cfd6de" />
+<text x="162" y="458" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal plate</text>
+<text x="162" y="598" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal plate</text>
+<path d="M69 520H103" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="86" cy="546" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M86 484L86 526M92.3 516.8L86 526L79.7 516.8" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M119 520H153" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="136" cy="546" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M136 484L136 526M142.3 516.8L136 526L129.7 516.8" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M169 520H203" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="186" cy="546" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M186 484L186 526M192.3 516.8L186 526L179.7 516.8" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M219 520H253" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="236" cy="546" r="11" fill="#ff5c96" stroke="#24142f" stroke-width="2"/>
+<path d="M236 484L236 526M242.3 516.8L236 526L229.7 516.8" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="162" y="640" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">atoms down</text>
+<text x="162" y="668" font-size="22" fill="#ff8fb8" text-anchor="middle" font-weight="700">the other value</text>
+<path d="M44 406H280" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="316" y="20" width="276" height="674" rx="12" fill="#24142f" />
+<text x="424" y="56" font-size="28" fill="#e8b441" text-anchor="start" font-weight="700">MRAM</text>
+<text x="424" y="86" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">magnetic</text>
+<text x="424" y="112" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">junction</text>
+<rect x="344" y="146" width="220" height="72" rx="4" fill="#e8b441" />
+<rect x="344" y="218" width="220" height="28" rx="0" fill="#f3ecf8" />
+<rect x="344" y="246" width="220" height="76" rx="4" fill="#cfd6de" />
+<text x="454.0" y="239" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">barrier</text>
+<text x="358" y="190" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">free</text>
+<text x="358" y="291" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">fixed</text>
+<path d="M444 183L544 183M527.8 171.9L544 183L527.8 194.1" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444 284L544 284M527.8 272.9L544 284L527.8 295.1" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text x="454" y="354" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">arrows agree</text>
+<text x="454" y="382" font-size="22" fill="#e8b441" text-anchor="middle" font-weight="700">low resistance</text>
+<rect x="344" y="432" width="220" height="72" rx="4" fill="#e8b441" />
+<rect x="344" y="504" width="220" height="28" rx="0" fill="#f3ecf8" />
+<rect x="344" y="532" width="220" height="76" rx="4" fill="#cfd6de" />
+<text x="454.0" y="525" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">barrier</text>
+<text x="358" y="476" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">free</text>
+<text x="358" y="577" font-size="20" fill="#24142f" text-anchor="start" font-weight="700">fixed</text>
+<path d="M544 469L444 469M460.2 480.1L444 469L460.2 457.9" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444 570L544 570M527.8 558.9L544 570L527.8 581.1" fill="none" stroke="#24142f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text x="454" y="640" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">arrows oppose</text>
+<text x="454" y="668" font-size="22" fill="#ff8fb8" text-anchor="middle" font-weight="700">high resistance</text>
+<path d="M336 406H572" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="608" y="20" width="276" height="674" rx="12" fill="#24142f" />
+<text x="716" y="56" font-size="28" fill="#e8b441" text-anchor="start" font-weight="700">PCM</text>
+<text x="716" y="86" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">phase</text>
+<text x="716" y="112" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">change</text>
+<rect x="636" y="146" width="220" height="36" rx="4" fill="#cfd6de" />
+<rect x="636" y="182" width="220" height="104" rx="0" fill="#8a55aa" />
+<rect x="636" y="286" width="220" height="36" rx="4" fill="#cfd6de" />
+<text x="746" y="172" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">contact</text>
+<text x="746" y="312" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">contact</text>
+<circle cx="646" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="666" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="686" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="706" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="726" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="746" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="766" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="786" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="806" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="826" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="846" cy="196" r="4.5" fill="#f3ecf8" />
+<circle cx="646" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="666" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="686" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="706" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="726" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="746" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="766" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="786" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="806" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="826" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="846" cy="221" r="4.5" fill="#f3ecf8" />
+<circle cx="646" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="666" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="686" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="706" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="726" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="746" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="766" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="786" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="806" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="826" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="846" cy="246" r="4.5" fill="#f3ecf8" />
+<circle cx="646" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="666" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="686" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="706" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="726" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="746" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="766" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="786" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="806" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="826" cy="271" r="4.5" fill="#f3ecf8" />
+<circle cx="846" cy="271" r="4.5" fill="#f3ecf8" />
+<text x="746" y="354" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">crystal</text>
+<text x="746" y="382" font-size="22" fill="#e8b441" text-anchor="middle" font-weight="700">low resistance</text>
+<rect x="636" y="432" width="220" height="36" rx="4" fill="#cfd6de" />
+<rect x="636" y="468" width="220" height="104" rx="0" fill="#8a55aa" />
+<rect x="636" y="572" width="220" height="36" rx="4" fill="#cfd6de" />
+<text x="746" y="458" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">contact</text>
+<text x="746" y="598" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">contact</text>
+<rect x="636" y="482" width="220" height="76" rx="0" fill="#24142f" />
+<circle cx="646" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="646" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="666" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="666" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="686" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="686" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="706" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="706" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="726" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="726" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="746" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="746" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="766" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="766" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="786" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="786" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="806" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="806" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="826" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="826" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="846" cy="475" r="4" fill="#f3ecf8" />
+<circle cx="846" cy="565" r="4" fill="#f3ecf8" />
+<circle cx="650" cy="490" r="4.5" fill="#ff8fb8" />
+<circle cx="673" cy="506" r="4.5" fill="#ff8fb8" />
+<circle cx="688" cy="487" r="4.5" fill="#ff8fb8" />
+<circle cx="706" cy="512" r="4.5" fill="#ff8fb8" />
+<circle cx="724" cy="492" r="4.5" fill="#ff8fb8" />
+<circle cx="743" cy="505" r="4.5" fill="#ff8fb8" />
+<circle cx="762" cy="486" r="4.5" fill="#ff8fb8" />
+<circle cx="777" cy="510" r="4.5" fill="#ff8fb8" />
+<circle cx="799" cy="494" r="4.5" fill="#ff8fb8" />
+<circle cx="816" cy="514" r="4.5" fill="#ff8fb8" />
+<circle cx="840" cy="490" r="4.5" fill="#ff8fb8" />
+<circle cx="656" cy="524" r="4.5" fill="#ff8fb8" />
+<circle cx="683" cy="531" r="4.5" fill="#ff8fb8" />
+<circle cx="712" cy="536" r="4.5" fill="#ff8fb8" />
+<circle cx="733" cy="522" r="4.5" fill="#ff8fb8" />
+<circle cx="756" cy="533" r="4.5" fill="#ff8fb8" />
+<circle cx="787" cy="529" r="4.5" fill="#ff8fb8" />
+<circle cx="808" cy="539" r="4.5" fill="#ff8fb8" />
+<circle cx="836" cy="528" r="4.5" fill="#ff8fb8" />
+<circle cx="666" cy="546" r="4.5" fill="#ff8fb8" />
+<circle cx="696" cy="553" r="4.5" fill="#ff8fb8" />
+<circle cx="746" cy="551" r="4.5" fill="#ff8fb8" />
+<circle cx="774" cy="549" r="4.5" fill="#ff8fb8" />
+<circle cx="826" cy="550" r="4.5" fill="#ff8fb8" />
+<text x="746" y="640" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">glass in the middle</text>
+<text x="746" y="668" font-size="22" fill="#ff8fb8" text-anchor="middle" font-weight="700">high resistance</text>
+<path d="M628 406H864" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="900" y="20" width="276" height="674" rx="12" fill="#24142f" />
+<text x="1008" y="56" font-size="28" fill="#e8b441" text-anchor="start" font-weight="700">ReRAM</text>
+<text x="1008" y="86" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">filament in</text>
+<text x="1008" y="112" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">an oxide</text>
+<rect x="928" y="146" width="220" height="36" rx="4" fill="#cfd6de" />
+<rect x="928" y="182" width="220" height="104" rx="0" fill="#24142f" stroke="#cfd6de" stroke-width="2"/>
+<rect x="928" y="286" width="220" height="36" rx="4" fill="#cfd6de" />
+<text x="1038" y="172" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal</text>
+<text x="1038" y="312" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal</text>
+<text x="944" y="240" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">oxide</text>
+<circle cx="1044.0" cy="279.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1062.0" cy="279.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1050.0" cy="264.3333333333333" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1068.0" cy="264.3333333333333" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1039.0" cy="249.66666666666666" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1057.0" cy="249.66666666666666" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1047.0" cy="235.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1065.0" cy="235.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1046.0" cy="220.33333333333334" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1057.0" cy="205.66666666666669" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1051.0" cy="191.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<text x="1038" y="354" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">thread whole</text>
+<text x="1038" y="382" font-size="22" fill="#e8b441" text-anchor="middle" font-weight="700">low resistance</text>
+<rect x="928" y="432" width="220" height="36" rx="4" fill="#cfd6de" />
+<rect x="928" y="468" width="220" height="104" rx="0" fill="#24142f" stroke="#cfd6de" stroke-width="2"/>
+<rect x="928" y="572" width="220" height="36" rx="4" fill="#cfd6de" />
+<text x="1038" y="458" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal</text>
+<text x="1038" y="598" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">metal</text>
+<text x="944" y="526" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">oxide</text>
+<circle cx="1044.0" cy="565.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1062.0" cy="565.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1050.0" cy="550.3333333333334" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1068.0" cy="550.3333333333334" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1039.0" cy="535.6666666666666" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1057.0" cy="535.6666666666666" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1047.0" cy="521.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<circle cx="1065.0" cy="521.0" r="6" fill="#f3ecf8" stroke="#ff5c96" stroke-width="3"/>
+<text x="1038" y="640" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">tip broken</text>
+<text x="1038" y="668" font-size="22" fill="#ff8fb8" text-anchor="middle" font-weight="700">high resistance</text>
+<path d="M920 406H1156" fill="none" stroke="#8a55aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="600" y="726" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="400">Side views, simplified. Layers and atoms are not to scale.</text>
+</g></svg>

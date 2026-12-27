@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="motor-weight-title motor-weight-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="motor-weight-title">A weight as a motor on a potentiometer</title>
+<desc id="motor-weight-desc">Two views of one weight. On the left, from the side: a yellow motor turns a gray shaft that enters the back of a flat potentiometer. On the right, the same potentiometer from the front, with the shaft pointing at the viewer as a black dot in the middle. A pink arrow, the wiper, points at a ring-shaped resistive track. A dashed line shows where the wiper stood before, and a curved black arrow shows the one step it has turned. Three wires leave at the bottom: one from each end of the track, and between them a pink one from the wiper. The drawing is simplified and not to scale, and the size of the step is exaggerated.</desc>
+<rect x="0" y="0" width="660" height="380" fill="#f3ecf8"/>
+<text x="330" y="42" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">One weight of the Mark I</text>
+<rect x="24" y="145" width="102" height="90" rx="12" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<text x="75" y="199" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">motor</text>
+<rect x="128" y="181" width="83" height="18" fill="#8a7a96" stroke="#24142f" stroke-width="2"/>
+<text x="169" y="166" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">shaft</text>
+<rect x="212" y="85" width="24" height="210" rx="4" fill="#b98ad4" stroke="#24142f" stroke-width="3"/>
+<text x="130" y="345" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">from the side</text>
+<circle cx="400" cy="190" r="105" fill="#ffffff" stroke="#8a7a96" stroke-width="2"/>
+<path d="M356.5 265.3A87 87 0 1 1 443.5 265.3" stroke="#b98ad4" stroke-width="18" fill="none"/>
+<path d="M400 190L424 124" stroke="#8a7a96" stroke-width="8" fill="none" stroke-dasharray="7 6"/>
+<path d="M400 190L470.6 152.4" stroke="#c4175c" stroke-width="8" fill="none"/>
+<path d="M475 150L447 148.6L460.6 174Z" fill="#c4175c"/>
+<path d="M400 190V312" stroke="#c4175c" stroke-width="5" fill="none"/>
+<circle cx="400" cy="190" r="14" fill="#24142f"/>
+<path d="M447.6 83.1A117 117 0 0 1 493 118" stroke="#24142f" stroke-width="5" fill="none"/>
+<path d="M501.6 130.3L502.7 109.3L483.6 119.5Z" fill="#24142f"/>
+<text x="520" y="112" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">one step</text>
+<path d="M356.5 265.3V312" stroke="#24142f" stroke-width="5" fill="none"/>
+<path d="M443.5 265.3V312" stroke="#24142f" stroke-width="5" fill="none"/>
+<text x="534" y="196" font-size="26" text-anchor="start" fill="#c4175c" font-weight="700">wiper</text>
+<path d="M526 186L456 164" stroke="#c4175c" stroke-width="2.5" fill="none"/>
+<text x="534" y="262" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">track</text>
+<path d="M526 252L484 222" stroke="#24142f" stroke-width="2.5" fill="none"/>
+<text x="400" y="345" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">from the front</text>
+</svg>

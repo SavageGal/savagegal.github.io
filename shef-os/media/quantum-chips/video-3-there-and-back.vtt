@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.001
+A rack of electronics in a warm room talks to a chip close to absolute zero.
+
+2
+00:00:05.281 --> 00:00:08.076
+The numbers in this video come from several machines.
+
+3
+00:00:08.356 --> 00:00:13.177
+The yellow line carries pulses down to the chip, and the blue line brings the answer back.
+
+4
+00:00:13.457 --> 00:00:17.703
+Going down, a pulse is made about a million times weaker, on purpose.
+
+5
+00:00:17.983 --> 00:00:20.201
+Coming up, every bit of the answer counts.
+
+6
+00:00:20.481 --> 00:00:22.401
+So why weaken a signal on purpose?
+
+7
+00:00:23.151 --> 00:00:26.970
+The cable that carries the pulse also carries noise from the warm room.
+
+8
+00:00:27.250 --> 00:00:31.559
+At room temperature, that averages 1,250 photons.
+
+9
+00:00:31.839 --> 00:00:36.383
+A photon is the smallest packet of energy that a microwave signal can carry.
+
+10
+00:00:36.663 --> 00:00:40.589
+Each step is an attenuator, which turns most of a signal into heat.
+
+11
+00:00:40.869 --> 00:00:44.858
+After three cold ones, about 0.004 of a photon is left.
+
+12
+00:00:45.138 --> 00:00:47.570
+These values are calculated, not measured.
+
+13
+00:00:48.320 --> 00:00:50.773
+The pulse is cut just as hard as the noise.
+
+14
+00:00:51.053 --> 00:00:54.829
+But it starts out strong enough to survive that, and the noise does not.
+
+15
+00:00:55.109 --> 00:00:59.824
+An attenuator adds the noise of its own temperature, so each one has to be cold.
+
+16
+00:01:00.104 --> 00:01:03.389
+The cuts also make heat, so they are spread over several plates.
+
+17
+00:01:03.669 --> 00:01:05.717
+The coldest plate can remove the least.
+
+18
+00:01:06.467 --> 00:01:11.566
+At the chip, a pulse reaches a qubit, the basic part of a quantum computer, in yellow.
+
+19
+00:01:11.846 --> 00:01:15.195
+The drive line on the left pushes it and changes its state.
+
+20
+00:01:15.475 --> 00:01:18.334
+A second pulse, the probe, comes in at the top right.
+
+21
+00:01:18.614 --> 00:01:22.923
+It goes to the resonator, a small circuit that rings at its own frequency.
+
+22
+00:01:23.203 --> 00:01:27.513
+The qubit shifts that frequency a little, one way for 0, the other for 1.
+
+23
+00:01:28.263 --> 00:01:30.460
+The reply that comes back is very faint.
+
+24
+00:01:30.740 --> 00:01:35.092
+By a calculation, it carries about two millionths of a billionth of a watt.
+
+25
+00:01:35.372 --> 00:01:40.449
+Two circulators, which are one-way parts, keep amplifier noise away from the chip.
+
+26
+00:01:40.729 --> 00:01:44.996
+Then the first amplifier makes the reply about 100 times stronger.
+
+27
+00:01:45.276 --> 00:01:48.839
+After that, the noise of the next amplifier matters much less.
+
+28
+00:01:49.589 --> 00:01:52.703
+To correct errors, some qubits are read again and again.
+
+29
+00:01:52.983 --> 00:01:57.101
+An ordinary computer, the decoder, works out what probably went wrong.
+
+30
+00:01:57.381 --> 00:01:58.895
+In the upper pair it keeps up.
+
+31
+00:01:59.175 --> 00:02:03.229
+In the lower pair each job takes a little too long, and the delay grows.
+
+32
+00:02:03.509 --> 00:02:07.903
+Google reports new checks every 1.1 microseconds on its own chip.
+
+33
+00:02:08.653 --> 00:02:10.573
+So why weaken a signal on purpose?
+
+34
+00:02:10.853 --> 00:02:14.651
+Because the noise is weakened with it, and the pulse can start out stronger.
+
+35
+00:02:14.931 --> 00:02:16.723
+The reply has no such choice.
+
+36
+00:02:17.003 --> 00:02:19.328
+A louder question could disturb the qubit.
+
+37
+00:02:19.608 --> 00:02:23.512
+And what is lost before the first amplifier, no later one can repair.
+
+38
+00:02:23.792 --> 00:02:26.437
+So going down, nearly all of it is thrown away.
+
+39
+00:02:26.717 --> 00:02:29.171
+Coming up, nearly every bit is worth a fight.
