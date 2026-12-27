@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Newer memories: FRAM, MRAM, ReRAM and phase change | Shef OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Four kinds of memory keep their data without power and do not store it as trapped charge. FRAM keeps it in the polarisation of a crystal, MRAM in the direction of a magnet, phase change memory in the structure of a glassy alloy, and ReRAM in a thin conducting path through an oxide.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Newer memories: FRAM, MRAM, ReRAM and phase change"><meta property="og:description" content="Four kinds of memory keep their data without power and do not store it as trapped charge. FRAM keeps it in the polarisation of a crystal, MRAM in the direction of a magnet, phase change memory in the structure of a glassy alloy, and ReRAM in a thin conducting path through an oxide."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-notes-4.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>Newer memories: FRAM, MRAM, ReRAM and phase change</h1><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><p class="facts">Source-linked full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. Other AI agents compared its claims with quotations from the sources, and read the words around those quotations. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#memory-notes-4-the-gap-they-were-meant-to-fill">The gap they were meant to fill</a></li><li><a href="#memory-notes-4-fram-a-capacitor-that-remembers-its-direction">FRAM: a capacitor that remembers its direction</a></li><li><a href="#memory-notes-4-mram-two-magnets-and-a-barrier">MRAM: two magnets and a barrier</a></li><li><a href="#memory-notes-4-phase-change-writing-with-heat">Phase change: writing with heat</a></li><li><a href="#memory-notes-4-reram-a-path-that-forms-and-breaks">ReRAM: a path that forms and breaks</a></li><li><a href="#memory-notes-4-why-optane-ended">Why Optane ended</a></li><li><a href="#memory-notes-4-what-you-can-buy-as-a-separate-chip">What you can buy as a separate chip</a></li><li><a href="#memory-notes-4-which-microcontrollers-carry-one-inside">Which microcontrollers carry one inside</a></li><li><a href="#memory-notes-4-what-can-go-wrong-in-a-design">What can go wrong in a design</a></li><li><a href="#memory-notes-4-why-none-replaced-dram-or-flash">Why none replaced DRAM or flash</a></li><li><a href="#memory-notes-4-how-this-was-made">How this was made</a></li></ol></details></aside><article><p><strong>In short:</strong> Four kinds of memory keep their data without power and do not store it as
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Newer memories: FRAM, MRAM, ReRAM and phase change"><meta property="og:description" content="Four kinds of memory keep their data without power and do not store it as trapped charge. FRAM keeps it in the polarisation of a crystal, MRAM in the direction of a magnet, phase change memory in the structure of a glassy alloy, and ReRAM in a thin conducting path through an oxide."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share-memory.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shef OS: Memory"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-notes-4.html">
+<meta data-pagefind-meta="title[content]" content="Newer memories: FRAM, MRAM, ReRAM and phase change"><meta data-pagefind-filter="topic[content]" content="Memory"><meta data-pagefind-filter="kind[content]" content="Full notes">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body id="top"><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" data-pagefind-ignore aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>Newer memories: FRAM, MRAM, ReRAM and phase change</h1><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><p class="facts">Source-linked full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. Other AI agents compared its claims with quotations from the sources, and read the words around those quotations. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside class="toc"><details open><summary>On this page</summary><ol><li><a href="#memory-notes-4-the-gap-they-were-meant-to-fill">The gap they were meant to fill</a></li><li><a href="#memory-notes-4-fram-a-capacitor-that-remembers-its-direction">FRAM: a capacitor that remembers its direction</a></li><li><a href="#memory-notes-4-mram-two-magnets-and-a-barrier">MRAM: two magnets and a barrier</a></li><li><a href="#memory-notes-4-phase-change-writing-with-heat">Phase change: writing with heat</a></li><li><a href="#memory-notes-4-reram-a-path-that-forms-and-breaks">ReRAM: a path that forms and breaks</a></li><li><a href="#memory-notes-4-why-optane-ended">Why Optane ended</a></li><li><a href="#memory-notes-4-what-you-can-buy-as-a-separate-chip">What you can buy as a separate chip</a></li><li><a href="#memory-notes-4-which-microcontrollers-carry-one-inside">Which microcontrollers carry one inside</a></li><li><a href="#memory-notes-4-what-can-go-wrong-in-a-design">What can go wrong in a design</a></li><li><a href="#memory-notes-4-why-none-replaced-dram-or-flash">Why none replaced DRAM or flash</a></li><li><a href="#memory-notes-4-how-this-was-made">How this was made</a></li><li><a href="#memory-notes-4-sources">Sources for this section</a></li></ol></details><a class="totop" href="#top">Top</a></aside><article data-pagefind-body><p><strong>In short:</strong> Four kinds of memory keep their data without power and do not store it as
 trapped charge. FRAM keeps it in the polarisation of a crystal, MRAM in the direction of a
 magnet, phase change memory in the structure of a glassy alloy, and ReRAM in a
 thin conducting path through an oxide. They were meant to fill the space between fast, forgetful
@@ -18,80 +19,80 @@ many powers of ten between parts with the same name.</p>
 <h2 id="memory-notes-4-the-gap-they-were-meant-to-fill">The gap they were meant to fill</h2>
 <p>A 2010 review of phase change memory put numbers on the problem. Reaching off-chip DRAM took about
 60 ns, and writing flash about 1 ms:
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">more than a thousandfold apart</a>. Its authors described a layer in between, storage-class memory. One version would sit on the memory bus and
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">answer within 300 ns</a>. A slower one would behave like a
+<span class="cite">more than a thousandfold apart<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>. Its authors described a layer in between, storage-class memory. One version would sit on the memory bus and
+<span class="cite">answer within 300 ns<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>. A slower one would behave like a
 better solid-state drive, with
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">access times of 1 to 3 µs</a>.</p>
+<span class="cite">access times of 1 to 3 µs<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>.</p>
 <p>There was a second motive. Flash cells were becoming hard to shrink, and the same review said that flash developers were
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">struggling just to hold on to endurance and retention</a>.
-Endurance is <a href="https://arxiv.org/pdf/2602.04035">how many write cycles a cell takes before it degrades or fails</a>. Retention is
-<a href="https://arxiv.org/pdf/2602.04035">how long it keeps its data</a>, and it
+<span class="cite">struggling just to hold on to endurance and retention<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>.
+Endurance is <span class="cite">how many write cycles a cell takes before it degrades or fails<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-2" aria-label="Source 2: A Comparative Study of Digital Memristor-Based Processing-In-Memory from a Device and Reliability Perspective">[2]</a></span>. Retention is
+<span class="cite">how long it keeps its data<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-2" aria-label="Source 2: A Comparative Study of Digital Memristor-Based Processing-In-Memory from a Device and Reliability Perspective">[2]</a></span>, and it
 means little without a temperature. The review's typical target is
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">ten years at 85 °C</a>.</p>
+<span class="cite">ten years at 85 °C<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>.</p>
 <h2 id="memory-notes-4-fram-a-capacitor-that-remembers-its-direction">FRAM: a capacitor that remembers its direction</h2>
 <p>An FRAM cell looks like a DRAM cell:
-<a href="https://arxiv.org/pdf/2504.09713">one transistor and one capacitor</a>. The difference is the material
+<span class="cite">one transistor and one capacitor<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-3" aria-label="Source 3: A Full Spectrum of 3D Ferroelectric Memory Architectures Shaped by Polarization Sensing">[3]</a></span>. The difference is the material
 between the plates. A ferroelectric film has a built-in electric polarisation that
-<a href="https://arxiv.org/pdf/2504.09713">stays when the voltage is gone</a>, so the cell needs no power to remember.</p>
+<span class="cite">stays when the voltage is gone<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-3" aria-label="Source 3: A Full Spectrum of 3D Ferroelectric Memory Architectures Shaped by Polarization Sensing">[3]</a></span>, so the cell needs no power to remember.</p>
 <p><strong>Writing.</strong> A voltage across the capacitor
-<a href="https://arxiv.org/pdf/2105.06401">pushes atoms in the film &quot;up&quot; or &quot;down&quot;</a>, depending on its polarity. Those are the 1 and
+<span class="cite">pushes atoms in the film &quot;up&quot; or &quot;down&quot;<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-4" aria-label="Source 4: Comprehensive Study of Security and Privacy of Emerging Non-Volatile Memories">[4]</a></span>, depending on its polarity. Those are the 1 and
 the 0. A researcher at the French institute CEA-Leti said in 2026 that this takes
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">almost no current</a>, while resistive memories, which must pass one, typically use
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">about 100 times more energy</a>. A 2021 security survey lists
-<a href="https://arxiv.org/pdf/2105.06401">a high write current</a> among FRAM's weaknesses, but gives no figure.</p>
+<span class="cite">almost no current<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, while resistive memories, which must pass one, typically use
+<span class="cite">about 100 times more energy<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>. A 2021 security survey lists
+<span class="cite">a high write current<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-4" aria-label="Source 4: Comprehensive Study of Security and Privacy of Emerging Non-Volatile Memories">[4]</a></span> among FRAM's weaknesses, but gives no figure.</p>
 <p><strong>Reading.</strong> In the usual method the circuit forces the cell to a known state and watches. If the cell was
 already there, little happens. If it was not, the film flips and
-<a href="https://arxiv.org/pdf/2105.06401">a short pulse of current gives it away</a>. The read has then destroyed the data, so
-<a href="https://arxiv.org/pdf/2105.06401">the cell must be written again</a>. Magnetic core had the same habit (section 1).
+<span class="cite">a short pulse of current gives it away<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-4" aria-label="Source 4: Comprehensive Study of Security and Privacy of Emerging Non-Volatile Memories">[4]</a></span>. The read has then destroyed the data, so
+<span class="cite">the cell must be written again<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-4" aria-label="Source 4: Comprehensive Study of Security and Privacy of Emerging Non-Volatile Memories">[4]</a></span>. Magnetic core had the same habit (section 1).
 Gentler methods that sense capacitance exist, but their signal is weak:
-<a href="https://arxiv.org/pdf/2504.09713">typically less than a factor of two</a> between the states.</p>
+<span class="cite">typically less than a factor of two<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-3" aria-label="Source 3: A Full Spectrum of 3D Ferroelectric Memory Architectures Shaped by Polarization Sensing">[3]</a></span> between the states.</p>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/04-lesson-fram-read.svg" alt="Two graphs of current against time. When the cell is already in the state that the circuit forces, the trace is almost flat. When it is in the other state, the film flips and a short pulse appears. An arrow then leads to a cell marked then write it back." width="900" height="362" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>This is the usual method. The shapes show the idea and are not to scale. Sources: the links in this paragraph.</figcaption></figure>
 <ul>
 <li><strong>Reads can count as wear.</strong> One Fujitsu data sheet from the 2000s states its limit in
-<a href="https://archive.org/stream/manuallib-id-2603071/2603071_djvu.txt">&quot;read/writes&quot;</a>, not in writes alone.</li>
+<span class="cite">&quot;read/writes&quot;<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-6" aria-label="Source 6: FUJITSU Memory FRAM CMOS 256 K (32 K × 8) Bit SPI MB85RS256">[6]</a></span>, not in writes alone.</li>
 <li><strong>The cell is hard to shrink.</strong> The signal grows with
-<a href="https://arxiv.org/pdf/2504.09713">the area of the capacitor</a>. The traditional material,
-<a href="https://arxiv.org/pdf/2504.09713">lead zirconate titanate</a> or PZT, has also held products
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">at 130 nm</a>, the CEA-Leti researcher said in 2026.
+<span class="cite">the area of the capacitor<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-3" aria-label="Source 3: A Full Spectrum of 3D Ferroelectric Memory Architectures Shaped by Polarization Sensing">[3]</a></span>. The traditional material,
+<span class="cite">lead zirconate titanate<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-3" aria-label="Source 3: A Full Spectrum of 3D Ferroelectric Memory Architectures Shaped by Polarization Sensing">[3]</a></span> or PZT, has also held products
+<span class="cite">at 130 nm<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, the CEA-Leti researcher said in 2026.
 Hafnium-based films may change that. CEA-Leti reported
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">a version at 22 nm</a>. A July 2026 article says that it was
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">still thinning the film</a>, and names no product made this way.</li>
+<span class="cite">a version at 22 nm<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>. A July 2026 article says that it was
+<span class="cite">still thinning the film<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, and names no product made this way.</li>
 </ul>
 <h2 id="memory-notes-4-mram-two-magnets-and-a-barrier">MRAM: two magnets and a barrier</h2>
 <p>The storage element is a magnetic tunnel junction:
-<a href="https://arxiv.org/pdf/2409.05584">two magnetic layers with an oxide barrier between them</a>. One layer is fixed. The other,
+<span class="cite">two magnetic layers with an oxide barrier between them<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. One layer is fixed. The other,
 the free layer, can point either way. Electrons cross the oxide by tunnelling, and they do so more easily when both
 layers point the same way, so
-<a href="https://arxiv.org/pdf/2409.05584">parallel means low resistance and opposite means high</a>.
+<span class="cite">parallel means low resistance and opposite means high<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>.
 In present junctions with a magnesium oxide barrier, the high state is
-<a href="https://arxiv.org/pdf/2409.05584">about three times the low one</a>. Reading measures that resistance.</p>
-<p>The <a href="https://semiengineering.com/mram-getting-more-attention-at-smallest-nodes/">two kinds that Everspin sold as separate chips in 2023</a> differ in how they turn the free layer.</p>
+<span class="cite">about three times the low one<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. Reading measures that resistance.</p>
+<p>The <span class="cite">two kinds that Everspin sold as separate chips in 2023<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-8" aria-label="Source 8: MRAM Getting More Attention At Smallest Nodes">[8]</a></span> differ in how they turn the free layer.</p>
 <p><strong>Toggle MRAM uses a magnetic field.</strong> Metal lines typically run above and below each junction, and
-<a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">currents in both lines together make the field</a>.
+<span class="cite">currents in both lines together make the field<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>.
 In early designs, cells that shared only one of the active lines
-<a href="https://arxiv.org/pdf/2001.05463">could flip by accident</a>. The remedy, named after its inventor
-<a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">Leonid Savtchenko</a>, <a href="https://arxiv.org/pdf/2001.05463">makes such flips less likely</a>.
+<span class="cite">could flip by accident<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-10" aria-label="Source 10: Survey on STT-MRAM Testing: Failure Mechanisms, Fault Models, and Tests">[10]</a></span>. The remedy, named after its inventor
+<span class="cite">Leonid Savtchenko<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>, <span class="cite">makes such flips less likely<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-10" aria-label="Source 10: Survey on STT-MRAM Testing: Failure Mechanisms, Fault Models, and Tests">[10]</a></span>.
 It uses a free layer of two opposed magnets and a fixed order of pulses. Yet a 2013 NASA/JPL report says that
-the makers it covers <a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">still built in error correction</a>. The pulses always turn the bit over,
-<a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">whatever it held before</a>.
+the makers it covers <span class="cite">still built in error correction<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>. The pulses always turn the bit over,
+<span class="cite">whatever it held before<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>.
 Guess, from that behaviour: the chip has to know the old value before it writes, so that it toggles
 only the bits that must change.</p>
 <p><strong>Spin-transfer torque (STT) MRAM uses the current itself.</strong> Electrons that pass the fixed layer
-<a href="https://arxiv.org/pdf/2409.05584">line up their spins with it</a>, and then push the free layer round.
+<span class="cite">line up their spins with it<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>, and then push the free layer round.
 Sending the current the other way sets the opposite state. Reading uses
-<a href="https://arxiv.org/pdf/2409.05584">less than a third of the write current</a>, so that the bit stays as it was.
+<span class="cite">less than a third of the write current<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>, so that the bit stays as it was.
 No field lines are needed, so the cell can in principle be scaled down
-<a href="https://arxiv.org/pdf/2001.05463">to 4 to 6 F², against 20 to 30 F² for field-written cells</a>. F is <a href="https://ar5iv.labs.arxiv.org/html/1001.1164">the feature size of the process</a>.</p>
+<span class="cite">to 4 to 6 F², against 20 to 30 F² for field-written cells<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-10" aria-label="Source 10: Survey on STT-MRAM Testing: Failure Mechanisms, Fault Models, and Tests">[10]</a></span>. F is <span class="cite">the feature size of the process<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>.</p>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/04-lesson-field-or-current.svg" alt="Two magnetic junctions, each with a free layer, a barrier and a fixed layer. On the left, toggle MRAM: one line runs above the junction and one below, and their field turns the free layer. On the right, STT MRAM: a wire leads through the junction, and each direction of current sets one of the two states." width="900" height="490" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Simplified and not to scale. Only the field of the line below is drawn, and the toggle free layer is shown as one magnet instead of two. Sources: the links in this and the paragraph on toggle MRAM.</figcaption></figure>
 <p>The price is wear. The write current now crosses the barrier. Products of 2024 write with about 0.5 V for some tens of nanoseconds, and can then last for
-<a href="https://arxiv.org/pdf/2409.05584">around 10¹² cycles</a>. Faster writing needs more voltage, which
-<a href="https://arxiv.org/pdf/2409.05584">shortens it</a>. An IBM researcher explained in 2023 that a bit
+<span class="cite">around 10¹² cycles<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. Faster writing needs more voltage, which
+<span class="cite">shortens it<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. An IBM researcher explained in 2023 that a bit
 held firmly enough to survive soldering is also harder to write. It needs a higher voltage, which
-<a href="https://semiengineering.com/mram-getting-more-attention-at-smallest-nodes/">slowly damages the barrier</a>.
+<span class="cite">slowly damages the barrier<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-8" aria-label="Source 8: MRAM Getting More Attention At Smallest Nodes">[8]</a></span>.
 &quot;MRAM&quot; therefore covers parts specified for unlimited writes and parts with a modest limit, as the examples below show.</p>
 <h2 id="memory-notes-4-phase-change-writing-with-heat">Phase change: writing with heat</h2>
-<p>Phase change memory uses alloys of elements such as <a href="https://ar5iv.labs.arxiv.org/html/1001.1164">germanium, antimony and tellurium</a>. The same material
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">resists strongly when glassy and conducts well when crystalline</a>.
+<p>Phase change memory uses alloys of elements such as <span class="cite">germanium, antimony and tellurium<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>. The same material
+<span class="cite">resists strongly when glassy and conducts well when crystalline<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>.
 Heat from a current moves it between the two.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
@@ -104,89 +105,89 @@ Heat from a current moves it between the two.</p>
 <tbody>
 <tr>
 <td>RESET</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1001.1164">Melts the middle of the cell, then stops abruptly</a></td>
+<td><span class="cite">Melts the middle of the cell, then stops abruptly<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span></td>
 <td>Glass, high resistance</td>
 </tr>
 <tr>
 <td>SET</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1001.1164">Holds it hot, but below melting, long enough to crystallise</a></td>
+<td><span class="cite">Holds it hot, but below melting, long enough to crystallise<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span></td>
 <td>Crystal, low resistance</td>
 </tr>
 <tr>
 <td>Read</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1001.1164">A low voltage measures the resistance</a></td>
+<td><span class="cite">A low voltage measures the resistance<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span></td>
 <td>State unchanged</td>
 </tr>
 </tbody>
 </table></div>
 <p>The common alloy melts at
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">about 630 °C</a>. RESET therefore needs a larger current, and the
+<span class="cite">about 630 °C<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>. RESET therefore needs a larger current, and the
 transistor or diode that supplies it
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">can end up setting the size of the cell</a>. SET
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">tends to set the writing speed</a>, because crystals need time to grow.</p>
+<span class="cite">can end up setting the size of the cell<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>. SET
+<span class="cite">tends to set the writing speed<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>, because crystals need time to grow.</p>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/04-lesson-heat-pulses.svg" alt="Temperature against time with three pulses. RESET is short, rises above the melting point of about 630 °C and drops abruptly. SET is long and stays below it. Read is a small bump that changes nothing." width="900" height="476" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The shapes show the idea. Heights and lengths are not to scale. Sources: the links in the table and in this paragraph.</figcaption></figure>
 <p>One effect makes this workable. A glassy cell should need a very high voltage before enough current flows to heat it.
 But above a certain threshold, its
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">conductivity rises steeply</a>, and
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">a few volts are enough</a>.</p>
+<span class="cite">conductivity rises steeply<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>, and
+<span class="cite">a few volts are enough<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>.</p>
 <p>The weaknesses come from the same physics.</p>
 <ul>
 <li>The glass wants to crystallise. Any significant time above roughly
-150 °C <a href="https://ar5iv.labs.arxiv.org/html/1001.1164">loses the data</a> in the common alloy, said the 2010 review.</li>
-<li>Its resistance <a href="https://ar5iv.labs.arxiv.org/html/1001.1164">creeps upwards with time</a>, which makes it harder to
+150 °C <span class="cite">loses the data<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span> in the common alloy, said the 2010 review.</li>
+<li>Its resistance <span class="cite">creeps upwards with time<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>, which makes it harder to
 store several bits in one cell.</li>
 <li>Repeated melting wears the cell out. It can fail open, typically blamed on
-<a href="https://ar5iv.labs.arxiv.org/html/1001.1164">a void or a layer coming loose</a>, or become stuck in the conducting state.
-A stronger RESET pulse <a href="https://ar5iv.labs.arxiv.org/html/1001.1164">typically frees a stuck cell</a>, but hastens the final failure.</li>
+<span class="cite">a void or a layer coming loose<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>, or become stuck in the conducting state.
+A stronger RESET pulse <span class="cite">typically frees a stuck cell<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-1" aria-label="Source 1: Phase change memory technology">[1]</a></span>, but hastens the final failure.</li>
 </ul>
 <h2 id="memory-notes-4-reram-a-path-that-forms-and-breaks">ReRAM: a path that forms and breaks</h2>
 <p>A resistive memory cell is usually
-<a href="https://arxiv.org/pdf/2411.12369">an insulator between two metal electrodes</a>. In the common type, the insulator is a metal oxide
+<span class="cite">an insulator between two metal electrodes<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>. In the common type, the insulator is a metal oxide
 such as hafnium oxide. The bit is a conducting thread through it, called a filament, made where
-<a href="https://semiengineering.com/reram-seeks-to-replace-nor/">oxygen atoms are missing</a>.</p>
+<span class="cite">oxygen atoms are missing<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-12" aria-label="Source 12: ReRAM Seeks To Replace NOR">[12]</a></span>.</p>
 <ol>
 <li><strong>Form.</strong> Many new cells must first be given a filament. A rising voltage is applied until
-<a href="https://arxiv.org/pdf/2411.12369">the current jumps</a>. The circuit
-<a href="https://arxiv.org/pdf/2411.12369">caps that current</a>, because otherwise the oxide would break down for good.</li>
+<span class="cite">the current jumps<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>. The circuit
+<span class="cite">caps that current<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>, because otherwise the oxide would break down for good.</li>
 <li><strong>Reset.</strong> The opposite voltage drives oxygen back. It
-<a href="https://arxiv.org/pdf/2411.12369">fills the empty places at the tip of the filament</a>, which breaks the path there. Resistance goes up. The filament is
-<a href="https://arxiv.org/pdf/2411.12369">only partly broken</a>.</li>
-<li><strong>Set.</strong> The first polarity <a href="https://arxiv.org/pdf/2411.12369">restores the thread</a>, and resistance goes down.</li>
+<span class="cite">fills the empty places at the tip of the filament<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>, which breaks the path there. Resistance goes up. The filament is
+<span class="cite">only partly broken<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>.</li>
+<li><strong>Set.</strong> The first polarity <span class="cite">restores the thread<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>, and resistance goes down.</li>
 </ol>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/04-lesson-filament.svg" alt="Four side views of an oxide between two metal layers. New: a few scattered rings and no thread. Form: rings join into a thread from metal to metal. Reset: the tip of the thread is broken. Set: the thread is restored." width="900" height="450" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Rings mark places in the oxide where oxygen is missing. Not to scale. Sources: the links in these steps.</figcaption></figure>
 <p>A second type, conductive-bridge RAM, grows its thread from
-<a href="https://semiengineering.com/reram-seeks-to-replace-nor/">copper or silver</a>.</p>
-<p>The state depends on <a href="https://semiengineering.com/reram-seeks-to-replace-nor/">a few metal atoms or missing oxygen atoms</a>, a Synopsys engineer said in 2023, and chance decides
-how they move. Resistance therefore <a href="https://arxiv.org/pdf/2411.12369">varies from one cycle to the next</a>. In tests of hafnium oxide cells, it varied
-<a href="https://arxiv.org/pdf/2411.12369">more in the broken state</a>.</p>
+<span class="cite">copper or silver<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-12" aria-label="Source 12: ReRAM Seeks To Replace NOR">[12]</a></span>.</p>
+<p>The state depends on <span class="cite">a few metal atoms or missing oxygen atoms<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-12" aria-label="Source 12: ReRAM Seeks To Replace NOR">[12]</a></span>, a Synopsys engineer said in 2023, and chance decides
+how they move. Resistance therefore <span class="cite">varies from one cycle to the next<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>. In tests of hafnium oxide cells, it varied
+<span class="cite">more in the broken state<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-11" aria-label="Source 11: Variability in Resistive Memories">[11]</a></span>.</p>
 <p>A memory technologist at Siemens EDA said in 2023 that products typically aim for
-<a href="https://semiengineering.com/reram-seeks-to-replace-nor/">about 100,000 writes</a>. A 2022 review cites a report of
-<a href="https://arxiv.org/pdf/2203.06147">10¹² cycles</a>. An Infineon engineer, whose company chose ReRAM, called the process simple in 2026:
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">the storage element sits in the wiring layers</a>, and an ordinary transistor selects it.</p>
+<span class="cite">about 100,000 writes<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-12" aria-label="Source 12: ReRAM Seeks To Replace NOR">[12]</a></span>. A 2022 review cites a report of
+<span class="cite">10¹² cycles<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-13" aria-label="Source 13: Memristive, Spintronic, and 2D-Materials-Based Devices to Improve and Complement Computing Hardware">[13]</a></span>. An Infineon engineer, whose company chose ReRAM, called the process simple in 2026:
+<span class="cite">the storage element sits in the wiring layers<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, and an ordinary transistor selects it.</p>
 <h2 id="memory-notes-4-why-optane-ended">Why Optane ended</h2>
 <p>One product came close to filling the gap: 3D XPoint. Intel and Micron
-<a href="https://arxiv.org/pdf/2210.07929">began work on it in 2006</a>, and Intel sold it as Optane. The companies said little about the
+<span class="cite">began work on it in 2006<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-14" aria-label="Source 14: Object Storage, Persistent Memory, and Data Infrastructure for HPC Materials Informatics">[14]</a></span>, and Intel sold it as Optane. The companies said little about the
 material. The trade press
-<a href="https://semiengineering.com/week-in-review-manufacturing-test-140/">describes it as phase change memory</a>, and a 2022 paper reports
-<a href="https://arxiv.org/pdf/2210.07929">a broad consensus</a> on that, though neither company would confirm it.</p>
+<span class="cite">describes it as phase change memory<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-15" aria-label="Source 15: Week In Review: Manufacturing, Test">[15]</a></span>, and a 2022 paper reports
+<span class="cite">a broad consensus<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-14" aria-label="Source 14: Object Storage, Persistent Memory, and Data Infrastructure for HPC Materials Informatics">[14]</a></span> on that, though neither company would confirm it.</p>
 <p>A group that tested the memory modules in 2019 measured random reads at
-<a href="https://ar5iv.labs.arxiv.org/html/1903.05714">305 ns, against 81 ns for DRAM</a> in the same machine. That is close to the 2010 target. But in sequential access, six modules together took in data at
-<a href="https://ar5iv.labs.arxiv.org/html/1903.05714">about a third of the peak rate</a> at which they gave it out. They worked internally in
-<a href="https://ar5iv.labs.arxiv.org/html/1903.05714">blocks of 256 bytes</a>, so small scattered writes wasted effort.</p>
+<span class="cite">305 ns, against 81 ns for DRAM<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-16" aria-label="Source 16: Basic Performance Measurements of the Intel Optane DC Persistent Memory Module">[16]</a></span> in the same machine. That is close to the 2010 target. But in sequential access, six modules together took in data at
+<span class="cite">about a third of the peak rate<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-16" aria-label="Source 16: Basic Performance Measurements of the Intel Optane DC Persistent Memory Module">[16]</a></span> at which they gave it out. They worked internally in
+<span class="cite">blocks of 256 bytes<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-16" aria-label="Source 16: Basic Performance Measurements of the Intel Optane DC Persistent Memory Module">[16]</a></span>, so small scattered writes wasted effort.</p>
 <p>It did not last.</p>
 <ul>
-<li><strong>March 2021:</strong> Micron said that it would <a href="https://semiengineering.com/week-in-review-manufacturing-test-140/">stop developing 3D XPoint</a> and
+<li><strong>March 2021:</strong> Micron said that it would <span class="cite">stop developing 3D XPoint<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-15" aria-label="Source 15: Week In Review: Manufacturing, Test">[15]</a></span> and
 sell the factory in Utah. That factory made the chips
-<a href="https://semiengineering.com/week-in-review-manufacturing-test-140/">for Intel as well</a>. The trade press gave <a href="https://semiengineering.com/week-in-review-manufacturing-test-140/">weak sales</a> as the reason.</li>
-<li><strong>2022:</strong> Intel <a href="https://arxiv.org/pdf/2501.04993">ended Optane</a>.</li>
+<span class="cite">for Intel as well<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-15" aria-label="Source 15: Week In Review: Manufacturing, Test">[15]</a></span>. The trade press gave <span class="cite">weak sales<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-15" aria-label="Source 15: Week In Review: Manufacturing, Test">[15]</a></span> as the reason.</li>
+<li><strong>2022:</strong> Intel <span class="cite">ended Optane<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-17" aria-label="Source 17: ByteFS: System Support for (CXL-based) Memory-Semantic Solid-State Drives">[17]</a></span>.</li>
 </ul>
 <p>Intel's own statement could not be opened, so these are the views of others. A 2025 tutorial blames
-<a href="https://arxiv.org/pdf/2502.10167">low profits</a> and says that Optane
-<a href="https://arxiv.org/pdf/2502.10167">could not compete with DRAM on cost</a>. The authors of a December 2026 paper point to
-<a href="https://arxiv.org/pdf/2612.24477">a closed ecosystem and a tight tie to the DDR bus</a>.</p>
+<span class="cite">low profits<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-18" aria-label="Source 18: Modeling and Simulating Emerging Memory Technologies: A Tutorial">[18]</a></span> and says that Optane
+<span class="cite">could not compete with DRAM on cost<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-18" aria-label="Source 18: Modeling and Simulating Emerging Memory Technologies: A Tutorial">[18]</a></span>. The authors of a December 2026 paper point to
+<span class="cite">a closed ecosystem and a tight tie to the DDR bus<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-19" aria-label="Source 19: Reviving Persistent Memory in the AI Era: Characterization and Guidelines for CXL-PCM">[19]</a></span>.</p>
 <p>The idea is not dead. The same 2026 paper tests phase change memory behind CXL, a link that lets memory sit apart from
 the processor's DDR channels (section 5). It cites reports of
-<a href="https://arxiv.org/pdf/2612.24477">a limited production use at Alibaba Cloud</a>.</p>
+<span class="cite">a limited production use at Alibaba Cloud<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-19" aria-label="Source 19: Reviving Persistent Memory in the AI Era: Characterization and Guidelines for CXL-PCM">[19]</a></span>.</p>
 <h2 id="memory-notes-4-what-you-can-buy-as-a-separate-chip">What you can buy as a separate chip</h2>
 <p>This table is a sample: parts for which an open source gives figures. Makers' current
 data sheets were closed to this note, so <strong>check stock, status and every figure before designing one in</strong>.</p>
@@ -208,7 +209,7 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>15 MHz</td>
 <td>At least 10¹⁰ reads and writes</td>
 <td>10 years at 55 °C</td>
-<td><a href="https://archive.org/stream/manuallib-id-2603071/2603071_djvu.txt">Fujitsu data sheet, 2000s</a></td>
+<td><span class="cite">Fujitsu data sheet, 2000s<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-6" aria-label="Source 6: FUJITSU Memory FRAM CMOS 256 K (32 K × 8) Bit SPI MB85RS256">[6]</a></span></td>
 </tr>
 <tr>
 <td>Fujitsu MB85RS64V, FRAM</td>
@@ -216,7 +217,7 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>Not given</td>
 <td>10¹² cycles per byte</td>
 <td>Over 10 years, temperature not given</td>
-<td><a href="https://arxiv.org/pdf/2610.26724">Paper quoting the data sheet, October 2026</a></td>
+<td><span class="cite">Paper quoting the data sheet, October 2026<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-20" aria-label="Source 20: Injection of Space Radiation Errors on Low-power NVM using Generative Deep Learning">[20]</a></span></td>
 </tr>
 <tr>
 <td>Infineon FM28V202A, FRAM</td>
@@ -224,7 +225,7 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>61 ns read, 86 ns write per byte, measured</td>
 <td>Not given</td>
 <td>Not given</td>
-<td><a href="https://arxiv.org/pdf/2608.06725">Paper, August 2026</a></td>
+<td><span class="cite">Paper, August 2026<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-21" aria-label="Source 21: Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM">[21]</a></span></td>
 </tr>
 <tr>
 <td>Everspin MR4A16B, toggle MRAM</td>
@@ -232,7 +233,7 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>35 ns</td>
 <td>Specified as unlimited</td>
 <td>20 years at 125 °C, for the maker's junctions</td>
-<td><a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">NASA/JPL report, 2013</a></td>
+<td><span class="cite">NASA/JPL report, 2013<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span></td>
 </tr>
 <tr>
 <td>Everspin MR25H40, toggle MRAM</td>
@@ -240,7 +241,7 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>40 MHz</td>
 <td>As above, for the family</td>
 <td>As above</td>
-<td><a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">Same report</a></td>
+<td><span class="cite">Same report<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span></td>
 </tr>
 <tr>
 <td>Avalanche AS3004316, STT-MRAM</td>
@@ -248,7 +249,7 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>41 ns read, 66 ns write per byte, measured</td>
 <td>Not given</td>
 <td>Not given</td>
-<td><a href="https://arxiv.org/pdf/2608.06725">Paper, August 2026</a></td>
+<td><span class="cite">Paper, August 2026<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-21" aria-label="Source 21: Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM">[21]</a></span></td>
 </tr>
 <tr>
 <td>Everspin STT-MRAM</td>
@@ -256,7 +257,7 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>Not given</td>
 <td>Not given</td>
 <td>Not given</td>
-<td><a href="https://arxiv.org/pdf/2502.10167">Distributor listing of November 2024, in a paper</a></td>
+<td><span class="cite">Distributor listing of November 2024, in a paper<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-18" aria-label="Source 18: Modeling and Simulating Emerging Memory Technologies: A Tutorial">[18]</a></span></td>
 </tr>
 <tr>
 <td>Fujitsu MB85AS8MT, ReRAM</td>
@@ -264,15 +265,15 @@ data sheets were closed to this note, so <strong>check stock, status and every f
 <td>1.6 µs read, 15 µs write per byte, measured</td>
 <td>Rated for 1 million rewrites (500,000 set and reset pairs)</td>
 <td>Not given</td>
-<td>Speed: <a href="https://arxiv.org/pdf/2608.06725">paper, August 2026</a>. Size and endurance: <a href="https://arxiv.org/html/2204.02104">paper, April 2022</a></td>
+<td>Speed: <span class="cite">paper, August 2026<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-21" aria-label="Source 21: Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM">[21]</a></span>. Size and endurance: <span class="cite">paper, April 2022<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-22" aria-label="Source 22: Watermarked ReRAM: A Technique to Prevent Counterfeit Memory Chips">[22]</a></span></td>
 </tr>
 </tbody>
 </table></div>
 <p>The measured times belong to one test set-up with 64-byte transfers. The ReRAM had a serial interface and the others a parallel
 one, so they do not compare the cells fairly. The August 2026 paper prints 2 Mbit for the ReRAM,
-but <a href="https://arxiv.org/pdf/2209.09197">a second group</a> that tested the part in 2022 also says 8 Mbit.</p>
+but <span class="cite">a second group<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-23" aria-label="Source 23: Exploiting Nanoelectronic Properties of Memory Chips for Prevention of IC Counterfeiting">[23]</a></span> that tested the part in 2022 also says 8 Mbit.</p>
 <p>No phase change chip in a package of its own turned up. One existed: a small satellite launched in 2011 carried
-<a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">a 128 Mbit part from Numonyx</a>.</p>
+<span class="cite">a 128 Mbit part from Numonyx<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>.</p>
 <p><strong>Turn endurance into time.</strong> These are guesses worked out from the figures above, for one address with no wear levelling:</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
@@ -302,8 +303,8 @@ but <a href="https://arxiv.org/pdf/2209.09197">a second group</a> that tested th
 </table></div>
 <p>Guess, from this table: a log pointer that is updated constantly suits toggle MRAM, or an FRAM rated for 10¹² cycles or more. The 10¹⁰ FRAM
 above would last months at 1,000 writes a second, and a 10⁵ part under two minutes. Count the reads as well if the data sheet does. A
-July 2026 article says that toggle MRAM is <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">largely used for data logging</a>, and the CEA-Leti researcher names
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">the same use for FRAM</a>.</p>
+July 2026 article says that toggle MRAM is <span class="cite">largely used for data logging<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, and the CEA-Leti researcher names
+<span class="cite">the same use for FRAM<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>.</p>
 <h2 id="memory-notes-4-which-microcontrollers-carry-one-inside">Which microcontrollers carry one inside</h2>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
@@ -316,32 +317,32 @@ July 2026 article says that toggle MRAM is <a href="https://semiengineering.com/
 <tbody>
 <tr>
 <td>FRAM</td>
-<td>Texas Instruments <a href="https://arxiv.org/pdf/2111.03128">MSP430FR5994</a>, with 256 kB</td>
-<td>In use, 2021 and <a href="https://arxiv.org/pdf/2612.37948">2026</a></td>
+<td>Texas Instruments <span class="cite">MSP430FR5994<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-24" aria-label="Source 24: Embedded Firmware Development for a Novel CubeSat Gamma-Ray Detector">[24]</a></span>, with 256 kB</td>
+<td>In use, 2021 and <span class="cite">2026<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-25" aria-label="Source 25: SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence">[25]</a></span></td>
 </tr>
 <tr>
 <td>MRAM</td>
-<td><a href="https://arxiv.org/pdf/2612.37948">Ambiq Apollo4</a>, an Arm Cortex-M4</td>
+<td><span class="cite">Ambiq Apollo4<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-25" aria-label="Source 25: SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence">[25]</a></span>, an Arm Cortex-M4</td>
 <td>In use, December 2026</td>
 </tr>
 <tr>
 <td>MRAM</td>
-<td>NXP and TSMC, <a href="https://semiengineering.com/mram-getting-more-attention-at-smallest-nodes/">16 nm, for cars</a></td>
+<td>NXP and TSMC, <span class="cite">16 nm, for cars<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-8" aria-label="Source 8: MRAM Getting More Attention At Smallest Nodes">[8]</a></span></td>
 <td>Announced May 2023. Later status not found</td>
 </tr>
 <tr>
 <td>MRAM</td>
-<td>Renesas RX74M, <a href="https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and">made on a 22 nm process</a></td>
-<td><a href="https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and">On sale</a>, says the company, October 2026</td>
+<td>Renesas RX74M, <span class="cite">made on a 22 nm process<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-26" aria-label="Source 26: renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus…">[26]</a></span></td>
+<td><span class="cite">On sale<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-26" aria-label="Source 26: renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus…">[26]</a></span>, says the company, October 2026</td>
 </tr>
 <tr>
 <td>ReRAM</td>
-<td><a href="https://arxiv.org/pdf/2203.06147">Panasonic, 2013</a></td>
+<td><span class="cite">Panasonic, 2013<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-13" aria-label="Source 13: Memristive, Spintronic, and 2D-Materials-Based Devices to Improve and Complement Computing Hardware">[13]</a></span></td>
 <td>Described as the first</td>
 </tr>
 <tr>
 <td>ReRAM</td>
-<td><a href="https://semiengineering.com/reram-seeks-to-replace-nor/">Infineon, made with TSMC, for cars</a></td>
+<td><span class="cite">Infineon, made with TSMC, for cars<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-12" aria-label="Source 12: ReRAM Seeks To Replace NOR">[12]</a></span></td>
 <td>In its automotive parts, reported in 2023</td>
 </tr>
 <tr>
@@ -352,38 +353,38 @@ July 2026 article says that toggle MRAM is <a href="https://semiengineering.com/
 </tbody>
 </table></div>
 <p><strong>Two different reasons explain most of this list.</strong></p>
-<p><em>FRAM is there for its writing.</em> It needs <a href="https://arxiv.org/pdf/2511.00316">no erase step</a>, which flash does. One team that built a
+<p><em>FRAM is there for its writing.</em> It needs <span class="cite">no erase step<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-27" aria-label="Source 27: PEARL: Power- and Energy-Aware Multicore Intermittent Computing">[27]</a></span>, which flash does. One team that built a
 satellite instrument around the MSP430 lists access at close to
-<a href="https://arxiv.org/pdf/2111.03128">8 MB/s against 14 kB/s for flash</a>, and 10¹⁵ cycles against 10⁵. Another paper gives this FRAM
-<a href="https://arxiv.org/pdf/2511.00316">10¹³ reads and writes</a>. That suits devices that live on harvested
+<span class="cite">8 MB/s against 14 kB/s for flash<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-24" aria-label="Source 24: Embedded Firmware Development for a Novel CubeSat Gamma-Ray Detector">[24]</a></span>, and 10¹⁵ cycles against 10⁵. Another paper gives this FRAM
+<span class="cite">10¹³ reads and writes<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-27" aria-label="Source 27: PEARL: Power- and Energy-Aware Multicore Intermittent Computing">[27]</a></span>. That suits devices that live on harvested
 energy and must save their work before each power loss. A 2025 paper calls this family
-<a href="https://arxiv.org/pdf/2511.00316">the usual choice</a> for them.</p>
-<p><em>The newer MRAM and ReRAM parts are there largely because <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">flash stopped shrinking</a>.</em> An Infineon engineer said in 2026 that building flash into modern logic became
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">a serious concern from 28 nm on</a>. It could take
-<a href="https://semiengineering.com/mram-getting-more-attention-at-smallest-nodes/">a dozen or so extra masks</a>, a 2023 article said. The newer two are made mainly in the wiring layers,
+<span class="cite">the usual choice<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-27" aria-label="Source 27: PEARL: Power- and Energy-Aware Multicore Intermittent Computing">[27]</a></span> for them.</p>
+<p><em>The newer MRAM and ReRAM parts are there largely because <span class="cite">flash stopped shrinking<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>.</em> An Infineon engineer said in 2026 that building flash into modern logic became
+<span class="cite">a serious concern from 28 nm on<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>. It could take
+<span class="cite">a dozen or so extra masks<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-8" aria-label="Source 8: MRAM Getting More Attention At Smallest Nodes">[8]</a></span>, a 2023 article said. The newer two are made mainly in the wiring layers,
 above the transistors, with
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">few extra masks</a>, according to the chip foundry UMC. A maker who wants a microcontroller on
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">a single FinFET die cannot build NOR flash into it</a>, the July 2026 article says.</p>
+<span class="cite">few extra masks<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, according to the chip foundry UMC. A maker who wants a microcontroller on
+<span class="cite">a single FinFET die cannot build NOR flash into it<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, the July 2026 article says.</p>
 <p>Everspin's head, who sells MRAM, says that customers take
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">ReRAM for commercial products and MRAM for industrial and automotive ones</a>. Infineon <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">chose ReRAM</a> for its
+<span class="cite">ReRAM for commercial products and MRAM for industrial and automotive ones<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>. Infineon <span class="cite">chose ReRAM<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span> for its
 controllers beyond 28 nm. It says that its version stands
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">250,000 code changes</a> and <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">keeps its data for over 1,000 hours at 175 °C</a>, which it equates to
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">about eight years at 125 °C</a>. Its operating range <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">ends at 160 °C</a>.</p>
+<span class="cite">250,000 code changes<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span> and <span class="cite">keeps its data for over 1,000 hours at 175 °C<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, which it equates to
+<span class="cite">about eight years at 125 °C<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>. Its operating range <span class="cite">ends at 160 °C<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>.</p>
 <p>For phase change, one July 2026 article contradicts itself. Its text says that
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">nobody sells it yet</a>, while the Infineon engineer it quotes says that it
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">is on the market in older, planar processes</a>. A page by STMicroelectronics about the technology
+<span class="cite">nobody sells it yet<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, while the Infineon engineer it quotes says that it
+<span class="cite">is on the market in older, planar processes<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>. A page by STMicroelectronics about the technology
 could not be opened, so this question stays open.</p>
 <p><strong>Do not assume that &quot;MRAM inside&quot; means unlimited writes.</strong> The Apollo4's is rated for
-<a href="https://arxiv.org/pdf/2612.37948">10⁵ program cycles</a>, says a December 2026 paper. Its authors found that, with some software written for FRAM, the busiest word would
-<a href="https://arxiv.org/pdf/2612.37948">pass that limit within two runs</a> of a small neural network.</p>
+<span class="cite">10⁵ program cycles<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-25" aria-label="Source 25: SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence">[25]</a></span>, says a December 2026 paper. Its authors found that, with some software written for FRAM, the busiest word would
+<span class="cite">pass that limit within two runs<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-25" aria-label="Source 25: SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence">[25]</a></span> of a small neural network.</p>
 <h2 id="memory-notes-4-what-can-go-wrong-in-a-design">What can go wrong in a design</h2>
 <p><strong>Solder heat.</strong> Fujitsu's data sheet for the MB85RS256 warns that infrared reflow
-<a href="https://archive.org/stream/manuallib-id-2603071/2603071_djvu.txt">may cost you whatever was stored beforehand</a>. Phase change material of the kind reviewed in 2010 loses its data
+<span class="cite">may cost you whatever was stored beforehand<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-6" aria-label="Source 6: FUJITSU Memory FRAM CMOS 256 K (32 K × 8) Bit SPI MB85RS256">[6]</a></span>. Phase change material of the kind reviewed in 2010 loses its data
 well below the
-<a href="https://arxiv.org/pdf/2608.20850">260 °C or so</a> of soldering. Some embedded MRAM is
-<a href="https://semiengineering.com/mram-getting-more-attention-at-smallest-nodes/">built to keep data through it</a>, at a cost in endurance. The safe habit is to program the part, or at
+<span class="cite">260 °C or so<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-28" aria-label="Source 28: Towards Ultra Scalability of Non-Volatile Magnetic Tunnel Junctions with a 3D Storage Layer">[28]</a></span> of soldering. Some embedded MRAM is
+<span class="cite">built to keep data through it<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-8" aria-label="Source 8: MRAM Getting More Attention At Smallest Nodes">[8]</a></span>, at a cost in endurance. The safe habit is to program the part, or at
 least to verify it, after assembly, unless its data sheet promises more. That advice is a guess built on these three facts.</p>
-<p><strong>Magnetic fields.</strong> This is about MRAM, the one that stores data in magnets. The unit is the millitesla (mT), and <a href="https://arxiv.org/pdf/2409.05584">10 oersted equal 1 mT</a> in air.</p>
+<p><strong>Magnetic fields.</strong> This is about MRAM, the one that stores data in magnets. The unit is the millitesla (mT), and <span class="cite">10 oersted equal 1 mT<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span> in air.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
 <tr>
@@ -395,56 +396,56 @@ least to verify it, after assembly, unless its data sheet promises more. That ad
 <tbody>
 <tr>
 <td>Toggle MRAM</td>
-<td><a href="https://arxiv.org/pdf/2409.05584">2.5 to 15 mT at most, depending on the product</a></td>
+<td><span class="cite">2.5 to 15 mT at most, depending on the product<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span></td>
 <td>Researchers and makers together, 2024</td>
 </tr>
 <tr>
 <td>STT-MRAM, working</td>
-<td><a href="https://arxiv.org/pdf/2409.05584">A few tens of mT to 100 mT, depending on the intended use</a></td>
+<td><span class="cite">A few tens of mT to 100 mT, depending on the intended use<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span></td>
 <td>The same</td>
 </tr>
 <tr>
 <td>STT-MRAM, in standby</td>
-<td><a href="https://arxiv.org/pdf/2409.05584">Up to a few hundred mT, depending on the type of chip</a></td>
+<td><span class="cite">Up to a few hundred mT, depending on the type of chip<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span></td>
 <td>The same</td>
 </tr>
 </tbody>
 </table></div>
-<p>Toggle chips are <a href="https://arxiv.org/pdf/2409.05584">shielded in their package</a>, but still have a field limit. For STT-MRAM, writing is the sensitive moment,
-<a href="https://arxiv.org/pdf/2409.05584">in most cases at the lowest temperature</a> of its range. In toggle parts a strong field can also
-<a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">harm the magnetic cladding around the wires</a>, and the 2013 report advises replacing such a chip.</p>
+<p>Toggle chips are <span class="cite">shielded in their package<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>, but still have a field limit. For STT-MRAM, writing is the sensitive moment,
+<span class="cite">in most cases at the lowest temperature<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span> of its range. In toggle parts a strong field can also
+<span class="cite">harm the magnetic cladding around the wires<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>, and the 2013 report advises replacing such a chip.</p>
 <p>The tip of a magnetic screwdriver
-<a href="https://arxiv.org/pdf/2409.05584">can reach 100 mT</a>, though <a href="https://arxiv.org/pdf/2409.05584">under 25 mT at 1 mm</a>. At the tip that was
-<a href="https://arxiv.org/pdf/2409.05584">more than most separate chips tolerated</a> in 2024. Pick-and-place machines
-<a href="https://arxiv.org/pdf/2409.05584">may contain strong magnets</a>. If a tool's field exceeds the maker's limit, the advice is to keep it at least
-<a href="https://arxiv.org/pdf/2409.05584">a few millimetres away</a>, or to use <a href="https://arxiv.org/pdf/2409.05584">a non-magnetic version</a>. A few millimetres are
-not enough for every magnet: a strong one still gave <a href="https://arxiv.org/pdf/2409.05584">over 100 mT within 1 cm</a>. The 2013 report calls distance
-<a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">the best protection</a>. For a long straight conductor, the field is
-<a href="https://arxiv.org/pdf/2409.05584">the magnetic constant times the current, divided by 2πr</a>.</p>
+<span class="cite">can reach 100 mT<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>, though <span class="cite">under 25 mT at 1 mm<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. At the tip that was
+<span class="cite">more than most separate chips tolerated<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span> in 2024. Pick-and-place machines
+<span class="cite">may contain strong magnets<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. If a tool's field exceeds the maker's limit, the advice is to keep it at least
+<span class="cite">a few millimetres away<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>, or to use <span class="cite">a non-magnetic version<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. A few millimetres are
+not enough for every magnet: a strong one still gave <span class="cite">over 100 mT within 1 cm<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. The 2013 report calls distance
+<span class="cite">the best protection<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>. For a long straight conductor, the field is
+<span class="cite">the magnetic constant times the current, divided by 2πr<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>.</p>
 <p>Guess, from that formula: 20 A at 1 mm gives 4 mT. That is below the range given for STT-MRAM and above the limit of the
 most sensitive toggle parts. Keep power inductors and high-current copper away from a toggle MRAM, and read the field limit in its data sheet.</p>
 <p>How much this matters is disputed. The authors of the 2024 paper, several of whom work for MRAM makers, call the immunity of STT-MRAM
-<a href="https://arxiv.org/pdf/2409.05584">good enough for most uses once the chip is on its board</a>. An Infineon engineer sees
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">a serious concern in some applications</a>. Infineon chose ReRAM, so neither side is neutral.</p>
+<span class="cite">good enough for most uses once the chip is on its board<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>. An Infineon engineer sees
+<span class="cite">a serious concern in some applications<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>. Infineon chose ReRAM, so neither side is neutral.</p>
 <p><strong>Price.</strong> A paper that compared distributor prices of November 2024 found FRAM, ReRAM and STT-MRAM
-<a href="https://arxiv.org/pdf/2502.10167">far dearer for each bit</a> than DRAM or NAND flash. Section 7 has prices. Guess: they suit kilobits and megabits that
+<span class="cite">far dearer for each bit<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-18" aria-label="Source 18: Modeling and Simulating Emerging Memory Technologies: A Tutorial">[18]</a></span> than DRAM or NAND flash. Section 7 has prices. Guess: they suit kilobits and megabits that
 must be written often, not bulk storage.</p>
 <p><strong>A single supplier.</strong> The sources differ on MRAM. A July 2026 article calls Everspin
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">the only provider of separate MRAM chips</a>, while the 2024 paper
-<a href="https://arxiv.org/pdf/2409.05584">names Avalanche too</a>, and an Avalanche chip was tested in a 2026 paper. Everspin's parallel toggle MRAM uses the
-<a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">same signals and bus cycles as a static RAM</a>, but it is <a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">slower, at 35 or 45 ns</a> in the 2013 report.
+<span class="cite">the only provider of separate MRAM chips<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, while the 2024 paper
+<span class="cite">names Avalanche too<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-7" aria-label="Source 7: Impact of external magnetic fields on STT-MRAM">[7]</a></span>, and an Avalanche chip was tested in a 2026 paper. Everspin's parallel toggle MRAM uses the
+<span class="cite">same signals and bus cycles as a static RAM<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span>, but it is <span class="cite">slower, at 35 or 45 ns<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-9" aria-label="Source 9: NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status">[9]</a></span> in the 2013 report.
 Guess: a layout that also accepts another non-volatile part with the same pins is cheap insurance, but compare
 speed, supply voltage and command set first.</p>
-<p>Separate FRAM chips share this problem. This topic confirmed only Infineon as maker, from <a href="https://arxiv.org/pdf/2502.10167">a distributor list of November 2024</a>.
+<p>Separate FRAM chips share this problem. This topic confirmed only Infineon as maker, from <span class="cite">a distributor list of November 2024<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-18" aria-label="Source 18: Modeling and Simulating Emerging Memory Technologies: A Tutorial">[18]</a></span>.
 Whether Fujitsu still makes FRAM was not looked up. In September 2026 Infineon agreed
-<a href="https://evertiq.com/design/2026-09-17-infineon-to-sell-nor-flash-and-f-ram-business-to-winbond">to sell its FRAM line to Winbond</a>, and <a href="https://evertiq.com/design/2026-09-17-infineon-to-sell-nor-flash-and-f-ram-business-to-winbond">regulators must still approve</a>.
+<span class="cite">to sell its FRAM line to Winbond<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-29" aria-label="Source 29: evertiq.com/design/2026-09-17-infineon-to-sell-nor-flash-and-f-ram-business-to-winb…">[29]</a></span>, and <span class="cite">regulators must still approve<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-29" aria-label="Source 29: evertiq.com/design/2026-09-17-infineon-to-sell-nor-flash-and-f-ram-business-to-winb…">[29]</a></span>.
 Guess: before designing one in, ask who will make it after the sale, and for how long.</p>
 <h2 id="memory-notes-4-why-none-replaced-dram-or-flash">Why none replaced DRAM or flash</h2>
 <ul>
 <li><strong>Against DRAM,</strong> a Rambus executive said in a 2023 article that
-<a href="https://semiengineering.com/mram-getting-more-attention-at-smallest-nodes/">no newcomer had yet matched its speed at a lower cost</a>.</li>
+<span class="cite">no newcomer had yet matched its speed at a lower cost<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-8" aria-label="Source 8: MRAM Getting More Attention At Smallest Nodes">[8]</a></span>.</li>
 <li><strong>Against NAND flash,</strong> cost decides, says the July 2026 article. Stacking cells upwards gives flash
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">a price that no rival comes near</a>, and the newcomers <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">do not aim at that market</a>.</li>
+<span class="cite">a price that no rival comes near<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>, and the newcomers <span class="cite">do not aim at that market<a class="ref" data-pagefind-ignore href="#memory-notes-4-source-5" aria-label="Source 5: New Nonvolatile Memory Winners Emerge">[5]</a></span>.</li>
 <li><strong>Against embedded NOR flash</strong> they have an opening, because there the rival has stopped shrinking. That is a guess
 drawn from the section on microcontrollers.</li>
 </ul>
@@ -456,8 +457,9 @@ be opened. Current part lists, and most figures from current data sheets, are th
 The RX74M and the sale to Winbond come from <a href="microprocessors-notes-8.html">the first topic</a>, looked up on 24 December 2026.</p>
 <p>Looked up 2026-12-26.</p>
 
-<section class="more"><h2>Told as a story</h2><p><a href="memory-read-2.html">The price of erasing</a>, a guided essay, 20 minutes</p></section>
-<div class="onward"><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="memory-notes-3.html"><small>Previous full notes</small> <b>Flash and its ancestors: memory that keeps trapped charge</b></a><a rel="next" class="next" href="memory-notes-5.html"><small>Next full notes</small> <b>Interfaces and board design: connecting a memory to a processor</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/computer-memory/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
+<section class="more" data-pagefind-ignore><h2>Told as a story</h2><p><a href="memory-read-2.html">The price of erasing</a>, a guided essay, 20 minutes</p></section>
+<section class="refs" data-pagefind-ignore><h2 id="memory-notes-4-sources">Sources for this section</h2><ol><li id="memory-notes-4-source-1"><a href="https://ar5iv.labs.arxiv.org/html/1001.1164">Phase change memory technology</a> <small>arXiv, as a web page</small></li><li id="memory-notes-4-source-2"><a href="https://arxiv.org/pdf/2602.04035">A Comparative Study of Digital Memristor-Based Processing-In-Memory from a Device and Reliability Perspective</a> <small>arXiv</small></li><li id="memory-notes-4-source-3"><a href="https://arxiv.org/pdf/2504.09713">A Full Spectrum of 3D Ferroelectric Memory Architectures Shaped by Polarization Sensing</a> <small>arXiv</small></li><li id="memory-notes-4-source-4"><a href="https://arxiv.org/pdf/2105.06401">Comprehensive Study of Security and Privacy of Emerging Non-Volatile Memories</a> <small>arXiv</small></li><li id="memory-notes-4-source-5"><a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">New Nonvolatile Memory Winners Emerge</a> <small>semiengineering.com</small></li><li id="memory-notes-4-source-6"><a href="https://archive.org/stream/manuallib-id-2603071/2603071_djvu.txt">FUJITSU Memory FRAM CMOS 256 K (32 K × 8) Bit SPI MB85RS256</a> <small>archive.org</small></li><li id="memory-notes-4-source-7"><a href="https://arxiv.org/pdf/2409.05584">Impact of external magnetic fields on STT-MRAM</a> <small>arXiv</small></li><li id="memory-notes-4-source-8"><a href="https://semiengineering.com/mram-getting-more-attention-at-smallest-nodes/">MRAM Getting More Attention At Smallest Nodes</a> <small>semiengineering.com</small></li><li id="memory-notes-4-source-9"><a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">NASA Technical Reports Server (NTRS) 20140000668: MRAM Technology Status</a> <small>archive.org</small></li><li id="memory-notes-4-source-10"><a href="https://arxiv.org/pdf/2001.05463">Survey on STT-MRAM Testing: Failure Mechanisms, Fault Models, and Tests</a> <small>arXiv</small></li><li id="memory-notes-4-source-11"><a href="https://arxiv.org/pdf/2411.12369">Variability in Resistive Memories</a> <small>arXiv</small></li><li id="memory-notes-4-source-12"><a href="https://semiengineering.com/reram-seeks-to-replace-nor/">ReRAM Seeks To Replace NOR</a> <small>semiengineering.com</small></li><li id="memory-notes-4-source-13"><a href="https://arxiv.org/pdf/2203.06147">Memristive, Spintronic, and 2D-Materials-Based Devices to Improve and Complement Computing Hardware</a> <small>arXiv</small></li><li id="memory-notes-4-source-14"><a href="https://arxiv.org/pdf/2210.07929">Object Storage, Persistent Memory, and Data Infrastructure for HPC Materials Informatics</a> <small>arXiv</small></li><li id="memory-notes-4-source-15"><a href="https://semiengineering.com/week-in-review-manufacturing-test-140/">Week In Review: Manufacturing, Test</a> <small>semiengineering.com</small></li><li id="memory-notes-4-source-16"><a href="https://ar5iv.labs.arxiv.org/html/1903.05714">Basic Performance Measurements of the Intel Optane DC Persistent Memory Module</a> <small>arXiv, as a web page</small></li><li id="memory-notes-4-source-17"><a href="https://arxiv.org/pdf/2501.04993">ByteFS: System Support for (CXL-based) Memory-Semantic Solid-State Drives</a> <small>arXiv</small></li><li id="memory-notes-4-source-18"><a href="https://arxiv.org/pdf/2502.10167">Modeling and Simulating Emerging Memory Technologies: A Tutorial</a> <small>arXiv</small></li><li id="memory-notes-4-source-19"><a href="https://arxiv.org/pdf/2612.24477">Reviving Persistent Memory in the AI Era: Characterization and Guidelines for CXL-PCM</a> <small>arXiv</small></li><li id="memory-notes-4-source-20"><a href="https://arxiv.org/pdf/2610.26724">Injection of Space Radiation Errors on Low-power NVM using Generative Deep Learning</a> <small>arXiv</small></li><li id="memory-notes-4-source-21"><a href="https://arxiv.org/pdf/2608.06725">Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM</a> <small>arXiv</small></li><li id="memory-notes-4-source-22"><a href="https://arxiv.org/html/2204.02104">Watermarked ReRAM: A Technique to Prevent Counterfeit Memory Chips</a> <small>arXiv</small></li><li id="memory-notes-4-source-23"><a href="https://arxiv.org/pdf/2209.09197">Exploiting Nanoelectronic Properties of Memory Chips for Prevention of IC Counterfeiting</a> <small>arXiv</small></li><li id="memory-notes-4-source-24"><a href="https://arxiv.org/pdf/2111.03128">Embedded Firmware Development for a Novel CubeSat Gamma-Ray Detector</a> <small>arXiv</small></li><li id="memory-notes-4-source-25"><a href="https://arxiv.org/pdf/2612.37948">SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence</a> <small>arXiv</small></li><li id="memory-notes-4-source-26"><a href="https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and">renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus…</a></li><li id="memory-notes-4-source-27"><a href="https://arxiv.org/pdf/2511.00316">PEARL: Power- and Energy-Aware Multicore Intermittent Computing</a> <small>arXiv</small></li><li id="memory-notes-4-source-28"><a href="https://arxiv.org/pdf/2608.20850">Towards Ultra Scalability of Non-Volatile Magnetic Tunnel Junctions with a 3D Storage Layer</a> <small>arXiv</small></li><li id="memory-notes-4-source-29"><a href="https://evertiq.com/design/2026-09-17-infineon-to-sell-nor-flash-and-f-ram-business-to-winbond">evertiq.com/design/2026-09-17-infineon-to-sell-nor-flash-and-f-ram-business-to-winb…</a></li></ol></section>
+<div class="onward" data-pagefind-ignore><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="memory-notes-3.html"><small>Previous full notes</small> <b>Flash and its ancestors: memory that keeps trapped charge</b></a><a rel="next" class="next" href="memory-notes-5.html"><small>Next full notes</small> <b>Interfaces and board design: connecting a memory to a processor</b></a></nav></div><nav class="ways end" data-pagefind-ignore aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/computer-memory/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>

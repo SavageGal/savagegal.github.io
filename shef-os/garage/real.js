@@ -268,11 +268,13 @@ void main(){vec2 c=u.xy/u.w;vec3 s=vec3(0.);float n=nz(w.xz*2.3)*.6+nz(w.xz*9.)*
     warm=true;relight();fence();await drawn();
     // the photographs on the wall, one for each saved style
     const was=st;for(let i=0;i<styles.length&&!lost;i++){st=styles[i];apply();photo(i,true);await drawn();photo(i);await nap(0)}st=was;apply()};
-  self.frame=dt=>{const now=performance.now(),real=Math.max(dt,Math.min(1,(now-then)/1000));then=now;if(!self.ready||lost||sz[0]<3)return;since+=real;hot=Math.max(0,hot-real);act=Math.max(0,act-real);
+  self.frame=dt=>{const now=performance.now(),real=Math.max(dt,Math.min(1,(now-then)/1000));then=now;if(!self.ready||lost||sz[0]<3)return;since+=real;
     const thing=things(),go=thing||hot>0||ptr.size>0||!!E.talk||pans();if(!go){at=0;if(went)must=true}went=go;
     if(thing||works())shade=2;else if(shade===2){shade=1;must=true}// one last shadow, once all is still
     if(self.paced&&(!must&&since<(go?0:works()?1/30:rests())-.004||!free()))return;
     const d=Math.min(.2,since);since=0;clock+=d;must=false;step(d,clock);
+    // counted in the time that the room has moved, not by the clock: on a slow computer a movement would stop halfway
+    hot=Math.max(0,hot-d);act=Math.max(0,act-d);
     // a room that stands still gets one picture as fine as the screen
     const k=!go&&light&&!works()&&rests()===Infinity?Math.min(1,full):q;if(k!==grain)fine(k);
     if(snap&&finished()){photo(snap-1);snap=0}draw(clock);if(shade===1)shade=0;if(go)measure()};

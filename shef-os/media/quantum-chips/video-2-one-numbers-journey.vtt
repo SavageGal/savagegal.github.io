@@ -145,17 +145,17 @@ So will a chip get the frequency that was asked for?
 Seldom exactly.
 
 37
-00:02:15.704 --> 00:02:21.400
+00:02:15.704 --> 00:02:21.571
 Rigetti reports a machine that missed its design by 132 megahertz on average.
 
 38
-00:02:21.680 --> 00:02:26.949
+00:02:21.851 --> 00:02:27.120
 But the gaps between neighbors missed by only 1 megahertz on average, with a spread of 32.
 
 39
-00:02:27.229 --> 00:02:30.707
+00:02:27.400 --> 00:02:30.877
 Those gaps are what operations between two qubits depend on.
 
 40
-00:02:30.987 --> 00:02:34.187
+00:02:31.157 --> 00:02:34.357
 The designer proposes, and somebody has to keep measuring.

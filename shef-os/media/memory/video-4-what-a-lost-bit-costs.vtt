@@ -21,169 +21,169 @@ Its small memory was damaged, but still held the crash record.
 So what does a lost bit cost?
 
 6
-00:00:19.436 --> 00:00:21.783
+00:00:19.436 --> 00:00:21.761
 And does that decide which memory is used?
 
 7
-00:00:22.533 --> 00:00:24.005
+00:00:22.511 --> 00:00:23.983
 Losing bits is normal.
 
 8
-00:00:24.285 --> 00:00:28.786
+00:00:24.263 --> 00:00:28.765
 DRAM, a computer's working memory, keeps each bit as a charge that leaks.
 
 9
-00:00:29.066 --> 00:00:31.029
+00:00:29.045 --> 00:00:31.007
 The yellow line is the weakest cell.
 
 10
-00:00:31.309 --> 00:00:34.253
+00:00:31.287 --> 00:00:34.231
 It has to be rewritten before it falls to the pink line.
 
 11
-00:00:34.533 --> 00:00:36.986
+00:00:34.511 --> 00:00:36.965
 Here, that is every 64 milliseconds.
 
 12
-00:00:37.266 --> 00:00:41.938
+00:00:37.245 --> 00:00:41.917
 For DDR4, from 85 °C, it is twice as often.
 
 13
-00:00:42.218 --> 00:00:44.351
+00:00:42.197 --> 00:00:44.330
 So how much protection is each bit worth?
 
 14
-00:00:45.101 --> 00:00:47.064
+00:00:45.080 --> 00:00:47.043
 Owners of many servers have numbers.
 
 15
-00:00:47.344 --> 00:00:50.928
+00:00:47.323 --> 00:00:50.907
 Facebook followed its own in 2013 and 2014.
 
 16
-00:00:51.208 --> 00:00:55.325
+00:00:51.187 --> 00:00:55.304
 Each month, 3 in 10,000 had a memory error beyond repair.
 
 17
-00:00:55.605 --> 00:00:58.421
+00:00:55.584 --> 00:00:58.400
 With 100,000 machines, that would be 30.
 
 18
-00:00:58.701 --> 00:01:00.984
+00:00:58.680 --> 00:01:00.963
 The usual code repairs one wrong bit.
 
 19
-00:01:01.264 --> 00:01:03.653
+00:01:01.243 --> 00:01:03.632
 When a whole chip fails, it may be helpless.
 
 20
-00:01:03.933 --> 00:01:07.624
+00:01:03.912 --> 00:01:07.603
 A stronger code, chipkill, can rebuild what that chip supplied.
 
 21
-00:01:08.374 --> 00:01:11.233
+00:01:08.353 --> 00:01:11.211
 Machines for artificial intelligence are different.
 
 22
-00:01:11.513 --> 00:01:14.734
+00:01:11.491 --> 00:01:14.777
 Their GPUs use stacked memory, called HBM.
 
 23
-00:01:15.014 --> 00:01:16.721
+00:01:15.057 --> 00:01:16.763
 One chip serves a whole channel.
 
 24
-00:01:17.001 --> 00:01:20.201
+00:01:17.043 --> 00:01:20.243
 If it dies, that channel has nothing left to rebuild from.
 
 25
-00:01:20.481 --> 00:01:22.081
+00:01:20.523 --> 00:01:22.123
 So chipkill cannot be used.
 
 26
-00:01:22.361 --> 00:01:23.513
+00:01:22.403 --> 00:01:23.555
 Why accept that?
 
 27
-00:01:23.793 --> 00:01:26.865
+00:01:23.835 --> 00:01:26.907
 A guess: this memory is bought for moving a lot of data.
 
 28
-00:01:27.145 --> 00:01:30.046
+00:01:27.187 --> 00:01:30.089
 The lost bit has a cost, but something else counts more.
 
 29
-00:01:30.796 --> 00:01:32.759
+00:01:30.839 --> 00:01:32.801
 A phone may be the clearest example.
 
 30
-00:01:33.039 --> 00:01:37.071
+00:01:33.081 --> 00:01:37.113
 The check marks show low-power memory to work in, and flash to store in.
 
 31
-00:01:37.351 --> 00:01:38.375
+00:01:37.393 --> 00:01:38.417
 Why these two?
 
 32
-00:01:38.655 --> 00:01:43.305
+00:01:38.697 --> 00:01:43.348
 A guess: one saves energy and space, the other can send and receive at once.
 
 33
-00:01:43.585 --> 00:01:45.356
+00:01:43.628 --> 00:01:45.399
 A lost bit is not on that list.
 
 34
-00:01:45.636 --> 00:01:47.023
+00:01:45.679 --> 00:01:47.065
 The data still matters.
 
 35
-00:01:47.303 --> 00:01:49.841
+00:01:47.345 --> 00:01:49.884
 It just does not seem to decide between memories.
 
 36
-00:01:50.591 --> 00:01:53.087
+00:01:50.634 --> 00:01:53.130
 On Mars, no technician can change a chip.
 
 37
-00:01:53.367 --> 00:01:57.975
+00:01:53.410 --> 00:01:58.018
 The first computer of the rover Curiosity had lost half of its large flash.
 
 38
-00:01:58.255 --> 00:02:00.901
+00:01:58.298 --> 00:02:00.943
 When it was needed again, the old trouble returned.
 
 39
-00:02:01.181 --> 00:02:04.338
+00:02:01.223 --> 00:02:04.381
 So the team moved the file system to another kind of flash.
 
 40
-00:02:04.618 --> 00:02:06.431
+00:02:04.661 --> 00:02:06.474
 It was far smaller, but it worked.
 
 41
-00:02:06.711 --> 00:02:10.935
+00:02:06.754 --> 00:02:10.978
 A guess: what counted was not size, but a second memory that still worked.
 
 42
-00:02:11.685 --> 00:02:15.333
+00:02:11.728 --> 00:02:15.376
 The cost depends on whose bit it is, and how many machines there are.
 
 43
-00:02:15.613 --> 00:02:18.707
+00:02:15.656 --> 00:02:18.749
 A large fleet has good reason to want the stronger code.
 
 44
-00:02:18.987 --> 00:02:22.720
+00:02:19.029 --> 00:02:22.912
 In a phone or an AI machine, something else seems to count for more.
 
 45
-00:02:23.000 --> 00:02:25.688
+00:02:23.192 --> 00:02:25.880
 These are examples, not proof of what is usual.
 
 46
-00:02:25.968 --> 00:02:28.187
+00:02:26.160 --> 00:02:28.379
 So ask two questions of every memory.
 
 47
-00:02:28.467 --> 00:02:31.091
+00:02:28.659 --> 00:02:31.283
 What does a lost bit cost, and what else decides?

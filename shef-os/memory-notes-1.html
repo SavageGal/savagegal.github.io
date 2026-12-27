@@ -1,171 +1,172 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Before silicon: how computers remembered | Shef OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An electronic computer that keeps its own program needs far more memory than its early circuits could supply. Between about 1946 and 1970 engineers stored bits as sound in mercury, as charge on the face of a picture tube, as magnetic marks on a turning drum and as magnetism in tiny rings.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Before silicon: how computers remembered"><meta property="og:description" content="An electronic computer that keeps its own program needs far more memory than its early circuits could supply. Between about 1946 and 1970 engineers stored bits as sound in mercury, as charge on the face of a picture tube, as magnetic marks on a turning drum and as magnetism in tiny rings."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-notes-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-notes-1.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>Before silicon: how computers remembered</h1><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><p class="facts">Source-linked full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. Other AI agents compared its claims with quotations from the sources, and read the words around those quotations. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#memory-notes-1-what-was-missing">What was missing</a></li><li><a href="#memory-notes-1-delay-lines-bits-kept-as-sound">Delay lines: bits kept as sound</a></li><li><a href="#memory-notes-1-the-williams-tube-bits-kept-as-charge">The Williams tube: bits kept as charge</a></li><li><a href="#memory-notes-1-drums-main-memory-that-turns">Drums: main memory that turns</a></li><li><a href="#memory-notes-1-how-a-core-works">How a core works</a></li><li><a href="#memory-notes-1-who-invented-core-memory">Who invented core memory?</a></li><li><a href="#memory-notes-1-price-speed-and-size">Price, speed and size</a></li><li><a href="#memory-notes-1-the-1103-a-chip-that-forgets-but-costs-less">The 1103: a chip that forgets, but costs less</a></li><li><a href="#memory-notes-1-which-of-them-had-to-rewrite-their-bits">Which of them had to rewrite their bits?</a></li><li><a href="#memory-notes-1-how-this-was-made">How this was made</a></li></ol></details></aside><article><p><strong>In short:</strong> An electronic computer that keeps its own program needs far more memory than
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Before silicon: how computers remembered"><meta property="og:description" content="An electronic computer that keeps its own program needs far more memory than its early circuits could supply. Between about 1946 and 1970 engineers stored bits as sound in mercury, as charge on the face of a picture tube, as magnetic marks on a turning drum and as magnetism in tiny rings."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-notes-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share-memory.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shef OS: Memory"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-notes-1.html">
+<meta data-pagefind-meta="title[content]" content="Before silicon: how computers remembered"><meta data-pagefind-filter="topic[content]" content="Memory"><meta data-pagefind-filter="kind[content]" content="Full notes">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body id="top"><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" data-pagefind-ignore aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>Before silicon: how computers remembered</h1><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><p class="facts">Source-linked full notes, about 19 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. Other AI agents compared its claims with quotations from the sources, and read the words around those quotations. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside class="toc"><details open><summary>On this page</summary><ol><li><a href="#memory-notes-1-what-was-missing">What was missing</a></li><li><a href="#memory-notes-1-delay-lines-bits-kept-as-sound">Delay lines: bits kept as sound</a></li><li><a href="#memory-notes-1-the-williams-tube-bits-kept-as-charge">The Williams tube: bits kept as charge</a></li><li><a href="#memory-notes-1-drums-main-memory-that-turns">Drums: main memory that turns</a></li><li><a href="#memory-notes-1-how-a-core-works">How a core works</a></li><li><a href="#memory-notes-1-who-invented-core-memory">Who invented core memory?</a></li><li><a href="#memory-notes-1-price-speed-and-size">Price, speed and size</a></li><li><a href="#memory-notes-1-the-1103-a-chip-that-forgets-but-costs-less">The 1103: a chip that forgets, but costs less</a></li><li><a href="#memory-notes-1-which-of-them-had-to-rewrite-their-bits">Which of them had to rewrite their bits?</a></li><li><a href="#memory-notes-1-how-this-was-made">How this was made</a></li><li><a href="#memory-notes-1-sources">Sources for this section</a></li></ol></details><a class="totop" href="#top">Top</a></aside><article data-pagefind-body><p><strong>In short:</strong> An electronic computer that keeps its own program needs far more memory than
 its early circuits could supply. Between about 1946 and 1970 engineers stored bits as sound in mercury, as charge
 on the face of a picture tube, as magnetic marks on a turning drum and as magnetism in tiny
 rings. Mercury and tubes forgot unless their bits were written again all the time. The drum
 remembered, but made the machine wait. Magnetic core kept its bits without power and reached
-any of them directly, though each reading wiped the bit and had to put it back. Core was <a href="https://www.computerhistory.org/tdih/march/4/">the usual main memory from the mid-1950s to the mid-1970s</a>. By then chips that forget within milliseconds, first of all
+any of them directly, though each reading wiped the bit and had to put it back. Core was <span class="cite">the usual main memory from the mid-1950s to the mid-1970s<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-1" aria-label="Source 1: March 4: An Wang Sells Core Memory Patent to IBM | This Day in History | Computer History Museum">[1]</a></span>. By then chips that forget within milliseconds, first of all
 Intel's 1103, had become cheap enough to replace it.</p>
 <h2 id="memory-notes-1-what-was-missing">What was missing</h2>
 <p>On ENIAC as first built, a new task meant new wiring. The operations
 of a problem depended on
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">how cables joined the units and how switches were set</a>. A 1950 engineering book
+<span class="cite">how cables joined the units and how switches were set<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>. A 1950 engineering book
 judged that the setting up took so long that the machine
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">paid off only on many similar problems</a>.</p>
+<span class="cite">paid off only on many similar problems<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>.</p>
 <p>The alternative was to keep the instructions in the machine as data. John von Neumann's
 1945 draft for a successor, EDVAC, said that such a device needs
-<a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">a considerable memory</a>, for
-<a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">the instructions of a complicated problem</a> as well as for intermediate results. He
+<span class="cite">a considerable memory<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span>, for
+<span class="cite">the instructions of a complicated problem<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span> as well as for intermediate results. He
 estimated about
-<a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">a quarter of a million bits</a> and called memory
-<a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">the main bottleneck</a> of a very fast machine. Building that from ordinary vacuum-tube
+<span class="cite">a quarter of a million bits<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span> and called memory
+<span class="cite">the main bottleneck<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span> of a very fast machine. Building that from ordinary vacuum-tube
 circuits, with at least one element for each bit, he found
-<a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">plainly impractical</a>.</p>
+<span class="cite">plainly impractical<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span>.</p>
 <p>So the missing part was a store that was large, fast, cheap for each bit and easy to
-rewrite. In June 1948 the Manchester &quot;Baby&quot; <a href="https://spectrum.ieee.org/the-birth-of-ram">ran a program from memory</a>. The plaque there, as IEEE Spectrum
-reports, calls it the first computer to do this from <a href="https://spectrum.ieee.org/the-birth-of-ram">&quot;addressable read-write electronic memory&quot;</a>.
+rewrite. In June 1948 the Manchester &quot;Baby&quot; <span class="cite">ran a program from memory<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-4" aria-label="Source 4: The Birth of Random-Access Memory">[4]</a></span>. The plaque there, as IEEE Spectrum
+reports, calls it the first computer to do this from <span class="cite">&quot;addressable read-write electronic memory&quot;<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-4" aria-label="Source 4: The Birth of Random-Access Memory">[4]</a></span>.
 The Computer History Museum says instead that the Baby
-<a href="https://www.computerhistory.org/storageengine/williams-demonstrates-crt-storage/">ran the first program with a Williams tube store</a>, and that EDSAC, in 1949, was
-<a href="https://www.computerhistory.org/storageengine/edsac-computer-employs-delay-line-storage/">the first full-size stored-program computer</a>.</p>
+<span class="cite">ran the first program with a Williams tube store<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-5" aria-label="Source 5: 1946: Williams demonstrates CRT storage | The Storage Engine | Computer History Museum">[5]</a></span>, and that EDSAC, in 1949, was
+<span class="cite">the first full-size stored-program computer<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-6" aria-label="Source 6: 1949: EDSAC computer employs delay-line storage | The Storage Engine | Computer History Museum">[6]</a></span>.</p>
 <h2 id="memory-notes-1-delay-lines-bits-kept-as-sound">Delay lines: bits kept as sound</h2>
 <p>A sound wave in mercury at room temperature takes
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">just under 17.5 microseconds to travel an inch</a>, which is very slow beside an electrical
+<span class="cite">just under 17.5 microseconds to travel an inch<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>, which is very slow beside an electrical
 signal. A delay line uses that slowness.</p>
 <ol>
 <li>A quartz crystal at one end of a tube turns an electrical pulse
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">into a pulse of sound</a>. A pulse meant 1 and
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">no pulse meant 0</a>.</li>
+<span class="cite">into a pulse of sound<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>. A pulse meant 1 and
+<span class="cite">no pulse meant 0<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>.</li>
 <li>The pulses travel through the mercury in single file.</li>
 <li>A second crystal at the far end
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">turns them back into electrical signals</a>.</li>
-<li>A circuit <a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">amplifies and reshapes them</a>, then feeds them into the start again.</li>
+<span class="cite">turns them back into electrical signals<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>.</li>
+<li>A circuit <span class="cite">amplifies and reshapes them<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span>, then feeds them into the start again.</li>
 </ol>
 <p>The memory is the whole loop. Von Neumann described the bits as
-<a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">passing waves that need feedback</a> to become a memory at all. J. Presper Eckert and John
+<span class="cite">passing waves that need feedback<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span> to become a memory at all. J. Presper Eckert and John
 Mauchly filed a patent in October 1947 on
-<a href="https://patents.google.com/patent/US2629827">pulses that keep circulating</a> and can be read, erased or replaced on the way round.</p>
+<span class="cite">pulses that keep circulating<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-7" aria-label="Source 7: Patent US2629827">[7]</a></span> and can be read, erased or replaced on the way round.</p>
 <figure class="small"><img src="media/memory/01-lesson-delay-loop.svg" alt="A tube of mercury lies between two quartz crystals. Bars in the tube are pulses of sound moving from left to right, and a gap stands for a 0. A line leads from the right crystal through a box marked amplify, reshape and back to the left crystal." width="330" height="190" data-size="small" loading="lazy"><figcaption>Simplified and not to scale. The number of pulses is only an example. Sources: the links in this section.</figcaption></figure>
 <p>Mercury was chosen mainly for its match with the crystals. The 1950 book knew no other liquid
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">near the acoustic impedance of quartz</a>. Less sound is then reflected at the
-crystals, which means <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">fewer echoes</a>.</p>
+<span class="cite">near the acoustic impedance of quartz<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>. Less sound is then reflected at the
+crystals, which means <span class="cite">fewer echoes<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>.</p>
 <p><strong>Real machines.</strong> EDSAC at Cambridge, in 1949, kept its data and program in
-<a href="https://www.computerhistory.org/storageengine/edsac-computer-employs-delay-line-storage/">32 mercury lines of 576 bits each</a>. The main memory of UNIVAC I had
-<a href="https://archive.org/stream/bitsavers_univacunivceManualJan58_20360914/UNIVAC1_Maintenance_Manual_Jan58_djvu.txt">100 channels of ten words</a>, grouped in mercury tanks.</p>
+<span class="cite">32 mercury lines of 576 bits each<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-6" aria-label="Source 6: 1949: EDSAC computer employs delay-line storage | The Storage Engine | Computer History Museum">[6]</a></span>. The main memory of UNIVAC I had
+<span class="cite">100 channels of ten words<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-8" aria-label="Source 8: UNIVAC1 Maintenance Manual Jan58">[8]</a></span>, grouped in mercury tanks.</p>
 <p><strong>What waiting cost.</strong> A bit can be used only when it comes out of the end. Von Neumann
 worked out that the wait is
-<a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">half the loop time on average</a>, and in practice often the whole loop, because the
-program must usually <a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">return to the point where it asked</a>. For UNIVAC the museum gives an average access time of
-<a href="https://www.computerhistory.org/storageengine/edsac-computer-employs-delay-line-storage/">222 microseconds</a>.</p>
+<span class="cite">half the loop time on average<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span>, and in practice often the whole loop, because the
+program must usually <span class="cite">return to the point where it asked<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span>. For UNIVAC the museum gives an average access time of
+<span class="cite">222 microseconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-6" aria-label="Source 6: 1949: EDSAC computer employs delay-line storage | The Storage Engine | Computer History Museum">[6]</a></span>.</p>
 <p>Longer lines would have saved parts, because each needed
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">about the same electronics whatever its length</a>, but would have made the
-wait longer and needed <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">closer control of temperature</a>.
-Von Neumann chose <a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">about 1,000 bits a line</a> as the balance.</p>
+<span class="cite">about the same electronics whatever its length<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>, but would have made the
+wait longer and needed <span class="cite">closer control of temperature<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>.
+Von Neumann chose <span class="cite">about 1,000 bits a line<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span> as the balance.</p>
 <p><strong>Heat.</strong> The speed of sound in mercury
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">changes with temperature</a>, so a warm tank delivers its pulses at
+<span class="cite">changes with temperature<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>, so a warm tank delivers its pulses at
 the wrong moment. UNIVAC held its long tanks
-<a href="https://archive.org/stream/bitsavers_univacunivceManualJan58_20360914/UNIVAC1_Maintenance_Manual_Jan58_djvu.txt">at 65 °C</a>. One channel in each tank did nothing but
-<a href="https://archive.org/stream/bitsavers_univacunivceManualJan58_20360914/UNIVAC1_Maintenance_Manual_Jan58_djvu.txt">time a pulse through the mercury</a> and adjust the heater.</p>
+<span class="cite">at 65 °C<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-8" aria-label="Source 8: UNIVAC1 Maintenance Manual Jan58">[8]</a></span>. One channel in each tank did nothing but
+<span class="cite">time a pulse through the mercury<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-8" aria-label="Source 8: UNIVAC1 Maintenance Manual Jan58">[8]</a></span> and adjust the heater.</p>
 <h2 id="memory-notes-1-the-williams-tube-bits-kept-as-charge">The Williams tube: bits kept as charge</h2>
 <p>Frederic Williams stored
-<a href="https://www.computerhistory.org/storageengine/williams-demonstrates-crt-storage/">one bit on a cathode-ray tube in 1946</a>. With Tom Kilburn at Manchester he reached
-<a href="https://www.computerhistory.org/storageengine/williams-demonstrates-crt-storage/">2,048 bits in late 1947</a>. The tube was an ordinary display tube with
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">a metal plate added outside the screen</a>.</p>
+<span class="cite">one bit on a cathode-ray tube in 1946<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-5" aria-label="Source 5: 1946: Williams demonstrates CRT storage | The Storage Engine | Computer History Museum">[5]</a></span>. With Tom Kilburn at Manchester he reached
+<span class="cite">2,048 bits in late 1947<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-5" aria-label="Source 5: 1946: Williams demonstrates CRT storage | The Storage Engine | Computer History Museum">[5]</a></span>. The tube was an ordinary display tube with
+<span class="cite">a metal plate added outside the screen<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>.</p>
 <ul>
 <li><strong>Store.</strong> Where the electron beam hits the screen, it knocks out
-<a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">more electrons than it brings</a>. The spot becomes positive, and engineers called this a
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">well</a>. A second hit close by
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">partly fills the first well</a>. In the 1950 book, an untouched well and a partly filled one are the two values.</li>
+<span class="cite">more electrons than it brings<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span>. The spot becomes positive, and engineers called this a
+<span class="cite">well<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>. A second hit close by
+<span class="cite">partly fills the first well<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>. In the 1950 book, an untouched well and a partly filled one are the two values.</li>
 <li><strong>Read.</strong> The beam is aimed at the spot again. A change of charge is picked up by
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">the metal plate outside the glass</a>, or in the ERA 1103 computer by <a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">a wire mesh</a>. That machine is not Intel's memory chip of the same number, which comes later.</li>
-<li><strong>Restore.</strong> In the ERA 1103 a well meant 0 and <a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">no well meant 1</a>. Reading a &quot;1&quot; made a well and so
-<a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">turned it into a &quot;0&quot;</a>, and the circuit put the &quot;1&quot; back at once.</li>
+<span class="cite">the metal plate outside the glass<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>, or in the ERA 1103 computer by <span class="cite">a wire mesh<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span>. That machine is not Intel's memory chip of the same number, which comes later.</li>
+<li><strong>Restore.</strong> In the ERA 1103 a well meant 0 and <span class="cite">no well meant 1<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span>. Reading a &quot;1&quot; made a well and so
+<span class="cite">turned it into a &quot;0&quot;<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span>, and the circuit put the &quot;1&quot; back at once.</li>
 <li><strong>Refresh.</strong> A well also
-<a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">fills with stray electrons by itself</a>. The 1950 book says that marks last
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">a few tenths of a second</a>, so they must be read and rewritten continually. The ERA 1103 did this
-<a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">whenever no program was using the store</a>, one spot after another through all 1,024. A
-counter <a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">remembered where it had stopped</a>.</li>
+<span class="cite">fills with stray electrons by itself<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span>. The 1950 book says that marks last
+<span class="cite">a few tenths of a second<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>, so they must be read and rewritten continually. The ERA 1103 did this
+<span class="cite">whenever no program was using the store<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span>, one spot after another through all 1,024. A
+counter <span class="cite">remembered where it had stopped<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span>.</li>
 </ul>
 <figure class="small"><img src="media/memory/01-lesson-tube-spot.svg" alt="A cut through the face of a storage tube, seen from the side. An electron beam hits the screen and knocks out electrons. The spot they leave has a plus sign. A metal plate stands outside the screen." width="330" height="190" data-size="small" loading="lazy"><figcaption>Simplified and not to scale. The spot is a patch of charge, not a hole. Sources: the links under Store and Read.</figcaption></figure>
 <p>A read that empties the cell and must
 restore it is also how a modern DRAM works (<a href="memory-notes-2.html">section 2</a>), and
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">a counter for refresh</a> comes back with Intel's 1103 chip below. IEEE Spectrum
-<a href="https://spectrum.ieee.org/the-birth-of-ram">compares the refresh with that of DRAM</a> too.</p>
+<span class="cite">a counter for refresh<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span> comes back with Intel's 1103 chip below. IEEE Spectrum
+<span class="cite">compares the refresh with that of DRAM<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-4" aria-label="Source 4: The Birth of Random-Access Memory">[4]</a></span> too.</p>
 <p>What the tube gave in return was random access: the beam can
-<a href="https://www.computerhistory.org/storageengine/williams-demonstrates-crt-storage/">go straight to any spot</a>. IBM's manual for its 701 named that freedom, and the
-<a href="https://archive.org/stream/bitsavers_ibm7012460_9132328/24-6042-1_701_PrincOps_djvu.txt">very short time to fetch a word</a>, as the main advantages. IEEE Spectrum counts
-<a href="https://spectrum.ieee.org/the-birth-of-ram">17 design groups</a> that had adopted the idea by 1953.</p>
+<span class="cite">go straight to any spot<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-5" aria-label="Source 5: 1946: Williams demonstrates CRT storage | The Storage Engine | Computer History Museum">[5]</a></span>. IBM's manual for its 701 named that freedom, and the
+<span class="cite">very short time to fetch a word<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-11" aria-label="Source 11: 24-6042-1 701 PrincOps">[11]</a></span>, as the main advantages. IEEE Spectrum counts
+<span class="cite">17 design groups<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-4" aria-label="Source 4: The Birth of Random-Access Memory">[4]</a></span> that had adopted the idea by 1953.</p>
 <p>Storage tubes were hard to trust. MIT's Whirlwind did not use the Williams tube but one
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">adapted from a design of MIT's Radiation Laboratory</a>.
+<span class="cite">adapted from a design of MIT's Radiation Laboratory<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>.
 A 1975 history of the project reports a cost of
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">about $1,500 for each tube</a>, which held <a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">256 bits</a>. In 1950 the tubes might work for
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">several minutes or even an hour</a>, but they were not reliable. By 1952
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">a large part of the computer's time</a> went into looking after them.</p>
+<span class="cite">about $1,500 for each tube<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>, which held <span class="cite">256 bits<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>. In 1950 the tubes might work for
+<span class="cite">several minutes or even an hour<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>, but they were not reliable. By 1952
+<span class="cite">a large part of the computer's time<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span> went into looking after them.</p>
 <h2 id="memory-notes-1-drums-main-memory-that-turns">Drums: main memory that turns</h2>
 <p>A drum is a cylinder with a magnetic surface that spins past fixed heads. Its marks stay
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">when the power is off</a>, and reading
-<a href="https://archive.org/stream/bitsavers_ibm6502450_5454279/24-5000-0_GeneralInfo_djvu.txt">does not harm them</a>. It was also economical. The 1950 book compared the vacuum tubes
-needed for each 1,000 binary digits: <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">about 1.3 for a large drum</a> that it worked out as an example, and
-<a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">11 for EDVAC's mercury lines</a> of about 1,000 digits each.</p>
+<span class="cite">when the power is off<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span>, and reading
+<span class="cite">does not harm them<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-13" aria-label="Source 13: 24-5000-0 GeneralInfo">[13]</a></span>. It was also economical. The 1950 book compared the vacuum tubes
+needed for each 1,000 binary digits: <span class="cite">about 1.3 for a large drum<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span> that it worked out as an example, and
+<span class="cite">11 for EDVAC's mercury lines<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span> of about 1,000 digits each.</p>
 <figure class="small"><img src="media/memory/01-lesson-drum.svg" alt="A drum lies on its side with four rings of short marks around it. A head stands still above each ring, and a curved arrow shows that the drum turns." width="330" height="190" data-size="small" loading="lazy"><figcaption>Not to scale. The number of heads and the pattern of the marks are only examples. Sources: the links in this section.</figcaption></figure>
 <p>In some computers the drum was the main memory, not just a store behind it. The ERA 1101 held its program, data and
 results on a drum of
-<a href="https://archive.org/stream/bitsavers_univac1101_1309394/1101_Brochure_djvu.txt">up to 16,384 numbers</a>. The best-documented case here is the IBM 650, whose
-<a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">general storage was the drum</a>, with
-<a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">1,000 or 2,000 ten-digit words</a>. It turned
-<a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">12,500 times a minute</a>, so a word could be
-<a href="https://archive.org/stream/bitsavers_ibm6502450_5454279/24-5000-0_GeneralInfo_djvu.txt">4.8 milliseconds away, and 2.4 on average</a>.</p>
+<span class="cite">up to 16,384 numbers<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-14" aria-label="Source 14: 1101 Brochure">[14]</a></span>. The best-documented case here is the IBM 650, whose
+<span class="cite">general storage was the drum<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span>, with
+<span class="cite">1,000 or 2,000 ten-digit words<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span>. It turned
+<span class="cite">12,500 times a minute<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span>, so a word could be
+<span class="cite">4.8 milliseconds away, and 2.4 on average<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-13" aria-label="Source 13: 24-5000-0 GeneralInfo">[13]</a></span>.</p>
 <p>Programmers fought the wait by position. The 650's instructions each named
-<a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">the address of the next instruction</a>, so both data and instructions could be
-<a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">placed where the drum would be when they were needed</a>. IBM's example, a square root in five rounds,
-fell <a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">from about 0.321 to 0.152 seconds</a>. An addition with its next instruction took
-<a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">eight word times when well placed</a> and, at the very
-worst, <a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">106</a>.</p>
+<span class="cite">the address of the next instruction<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span>, so both data and instructions could be
+<span class="cite">placed where the drum would be when they were needed<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span>. IBM's example, a square root in five rounds,
+fell <span class="cite">from about 0.321 to 0.152 seconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span>. An addition with its next instruction took
+<span class="cite">eight word times when well placed<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span> and, at the very
+worst, <span class="cite">106<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-15" aria-label="Source 15: 22-6060-2 650 OperMan">[15]</a></span>.</p>
 <p>Why did it end? A 1968 thesis gives the plain reason: a drum machine
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">had to wait for the drum to turn</a>, and core memory
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">took the same short time for any address</a>. Drums also had a second place: the 701 used them
-<a href="https://archive.org/stream/bitsavers_ibm7012460_9132328/24-6042-1_701_PrincOps_djvu.txt">as a larger store behind its fast one</a>. Guess: the drum did not fail as a
+<span class="cite">had to wait for the drum to turn<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>, and core memory
+<span class="cite">took the same short time for any address<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. Drums also had a second place: the 701 used them
+<span class="cite">as a larger store behind its fast one<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-11" aria-label="Source 11: 24-6042-1 701 PrincOps">[11]</a></span>. Guess: the drum did not fail as a
 memory but moved down one level, to the place that disks took later.</p>
 <p>Tape and disk had another job, holding data in bulk. Univac brought out
-<a href="https://www.computerhistory.org/storageengine/timeline/">a tape unit for data in 1951</a>, and the
-Model 350 RAMAC disk drive shipped <a href="https://www.computerhistory.org/storageengine/timeline/">in 1956</a>.</p>
+<span class="cite">a tape unit for data in 1951<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-17" aria-label="Source 17: Timeline | The Storage Engine | Computer History Museum">[17]</a></span>, and the
+Model 350 RAMAC disk drive shipped <span class="cite">in 1956<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-17" aria-label="Source 17: Timeline | The Storage Engine | Computer History Museum">[17]</a></span>.</p>
 <h2 id="memory-notes-1-how-a-core-works">How a core works</h2>
 <p>A core is a small ring, usually of ferrite, a magnetic material. It can be magnetised around the ring
 in one direction or the other, and it stays that way
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">with no current flowing</a>. Those are the two values.</p>
+<span class="cite">with no current flowing<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. Those are the two values.</p>
 <p><strong>Select.</strong> The useful property is a nearly square magnetisation curve. Below a threshold,
 current through the ring changes
-<a href="https://patents.google.com/patent/US2736880">almost nothing, however often it is repeated</a>. Above it, the ring flips. A memory
+<span class="cite">almost nothing, however often it is repeated<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span>. Above it, the ring flips. A memory
 plane is a grid of wires with a ring at each crossing. Half the needed current goes down one row wire
 and half down one column wire. Only the ring where they cross
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">gets enough to flip</a>. This is called coincident current. For a plane of 32 by 32
+<span class="cite">gets enough to flip<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. This is called coincident current. For a plane of 32 by 32
 rings, 64 wires are enough to choose any of 1,024. A memory has
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">one plane for each bit of a word</a>, and the same row and column are
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">driven in all of them</a>.</p>
+<span class="cite">one plane for each bit of a word<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>, and the same row and column are
+<span class="cite">driven in all of them<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>.</p>
 <p><strong>Read.</strong> Both wires drive the chosen ring towards 0. If it held a 1, it flips, and the
-change <a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">induces a pulse in a sense wire</a>. If it held a 0, the sense wire carries
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">a smaller voltage</a>. The ring answers only by
+change <span class="cite">induces a pulse in a sense wire<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. If it held a 0, the sense wire carries
+<span class="cite">a smaller voltage<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. The ring answers only by
 being forced to 0, and that is why reading erases it. Forrester's patent says so directly:
-<a href="https://patents.google.com/patent/US2736880">to read a core is to write to it</a>.</p>
+<span class="cite">to read a core is to write to it<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span>.</p>
 <p><strong>Write.</strong> After each read, the currents are reversed to drive the ring to 1. Where a 0 is
-wanted, <a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">a fourth wire, the inhibit wire</a>, separate in each plane, cancels part of the current and the ring
+wanted, <span class="cite">a fourth wire, the inhibit wire<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>, separate in each plane, cancels part of the current and the ring
 stays at 0. A read therefore ends by
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">writing back the word just read</a>, and a write
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">writes the new word instead</a>. Both therefore need
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">the same double cycle</a>, a read and then a write.</p>
+<span class="cite">writing back the word just read<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>, and a write
+<span class="cite">writes the new word instead<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. Both therefore need
+<span class="cite">the same double cycle<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>, a read and then a write.</p>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/01-lesson-core-plane.svg" alt="Sixteen magnetic rings in four rows and four columns. One row wire and one column wire each carry half the current, and only the ring where they cross gets both halves and can flip. An inhibit wire and a sense wire also run through all sixteen rings." width="1200" height="816" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Four by four is only an example. The routes of the wires are simplified, and nothing is to scale. Sources: the links under Select, Read and Write.</figcaption></figure>
 <p><strong>The hard part.</strong> Every ring on the two chosen wires gets half the current and gives a
 little noise. In a large plane this noise
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">could be larger than the signal</a>. Designers ran the sense wire so that
-the noise of half the rings <a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">largely cancelled that of the other half</a>, and they
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">looked at the output only after the fast noise had passed</a>.</p>
+<span class="cite">could be larger than the signal<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. Designers ran the sense wire so that
+the noise of half the rings <span class="cite">largely cancelled that of the other half<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>, and they
+<span class="cite">looked at the output only after the fast noise had passed<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>.</p>
 <figure class="small"><img src="media/memory/01-lesson-sense-pulse.svg" alt="A graph of voltage against time during a read. The curve for a ring that held a 1 has a small early bump and then a high one. The curve for a ring that held a 0 has only the small early bump. A band marked look here covers the time of the high bump." width="330" height="190" data-size="small" loading="lazy"><figcaption>The curves are sketches, not measurements, and have no scale. Sources: the links in this paragraph and under Read.</figcaption></figure>
 <h2 id="memory-notes-1-who-invented-core-memory">Who invented core memory?</h2>
 <p>The museum's own answer is that success had
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253">at least five fathers</a>. The patents show that the claimants did not all claim the same thing.</p>
+<span class="cite">at least five fathers<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-19" aria-label="Source 19: Magnetic Core Memory">[19]</a></span>. The patents show that the claimants did not all claim the same thing.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
 <tr>
@@ -177,67 +178,67 @@ the noise of half the rings <a href="https://archive.org/stream/coincidentcurren
 <tbody>
 <tr>
 <td>Frederick Viehe, an inventor in his spare time</td>
-<td><a href="https://patents.google.com/patent/US2992414">May 1947</a> (first application)</td>
-<td>Cores that <a href="https://patents.google.com/patent/US2970291">remember the last state of a relay-like tube circuit</a>, such as a counter, through a power cut</td>
+<td><span class="cite">May 1947<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-20" aria-label="Source 20: Patent US2992414">[20]</a></span> (first application)</td>
+<td>Cores that <span class="cite">remember the last state of a relay-like tube circuit<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-21" aria-label="Source 21: Patent US2970291">[21]</a></span>, such as a counter, through a power cut</td>
 </tr>
 <tr>
 <td>An Wang, Harvard</td>
-<td><a href="https://patents.google.com/patent/US2708722">October 1949</a></td>
-<td>Reading a core <a href="https://patents.google.com/patent/US2708722">by driving it and sensing the pulse</a>, and passing bits <a href="https://patents.google.com/patent/US2708722">from core to core along a line</a></td>
+<td><span class="cite">October 1949<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-22" aria-label="Source 22: Patent US2708722">[22]</a></span></td>
+<td>Reading a core <span class="cite">by driving it and sensing the pulse<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-22" aria-label="Source 22: Patent US2708722">[22]</a></span>, and passing bits <span class="cite">from core to core along a line<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-22" aria-label="Source 22: Patent US2708722">[22]</a></span></td>
 </tr>
 <tr>
 <td>Jan Rajchman, RCA</td>
-<td><a href="https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/">1950, says the museum</a>; the patents opened here are from <a href="https://patents.google.com/patent/US2691154">March 1952</a> and <a href="https://patents.google.com/patent/US2792563">November 1952</a></td>
-<td>Ways to use <a href="https://patents.google.com/patent/US2691154">materials whose curve is not square</a>, and <a href="https://patents.google.com/patent/US2792563">rings plated on tubes</a> so that no single core is handled</td>
+<td><span class="cite">1950, says the museum<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-23" aria-label="Source 23: 1953: Whirlwind computer debuts core memory | The Storage Engine | Computer History Museum">[23]</a></span>; the patents opened here are from <span class="cite">March 1952<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-24" aria-label="Source 24: Patent US2691154">[24]</a></span> and <span class="cite">November 1952<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-25" aria-label="Source 25: Patent US2792563">[25]</a></span></td>
+<td>Ways to use <span class="cite">materials whose curve is not square<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-24" aria-label="Source 24: Patent US2691154">[24]</a></span>, and <span class="cite">rings plated on tubes<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-25" aria-label="Source 25: Patent US2792563">[25]</a></span> so that no single core is handled</td>
 </tr>
 <tr>
 <td>Jay Forrester, MIT</td>
-<td><a href="https://patents.google.com/patent/US2736880">May 1951</a></td>
-<td>Choosing one element in a grid by <a href="https://patents.google.com/patent/US2736880">currents that act together</a>, in two or more dimensions</td>
+<td><span class="cite">May 1951<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span></td>
+<td>Choosing one element in a grid by <span class="cite">currents that act together<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span>, in two or more dimensions</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Viehe.</strong> His claim is the earliest date. In the two patents opened for this note, which go back to
 the 1947 application, the core is part of a counting circuit. Guess: they show a core used as a
 memory, but not a store that is searched by address. IBM
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253/983">bought his rights</a>.</p>
+<span class="cite">bought his rights<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-26" aria-label="Source 26: Frederick Viehe patent">[26]</a></span>.</p>
 <p><strong>Wang.</strong> His patent says that reading can destroy the bit, and that the bit
-<a href="https://patents.google.com/patent/US2708722">can be passed to a second core instead</a>. His line of cores is a delay line that
-<a href="https://patents.google.com/patent/US2708722">holds its bits without power</a> and moves
-<a href="https://patents.google.com/patent/US2708722">only when a pulse advances it</a>. The museum adds that
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253/981">Way-Dong Woo was co-inventor</a>, and that IBM paid
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253/981">$500,000</a> for the rights. It dates this to <a href="https://www.computerhistory.org/revolution/memory-storage/8/253/981">1955</a> on one page and to
-<a href="https://www.computerhistory.org/tdih/march/4/">4 March 1956</a> on another.</p>
+<span class="cite">can be passed to a second core instead<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-22" aria-label="Source 22: Patent US2708722">[22]</a></span>. His line of cores is a delay line that
+<span class="cite">holds its bits without power<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-22" aria-label="Source 22: Patent US2708722">[22]</a></span> and moves
+<span class="cite">only when a pulse advances it<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-22" aria-label="Source 22: Patent US2708722">[22]</a></span>. The museum adds that
+<span class="cite">Way-Dong Woo was co-inventor<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-27" aria-label="Source 27: Wang core memory patent">[27]</a></span>, and that IBM paid
+<span class="cite">$500,000<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-27" aria-label="Source 27: Wang core memory patent">[27]</a></span> for the rights. It dates this to <span class="cite">1955<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-27" aria-label="Source 27: Wang core memory patent">[27]</a></span> on one page and to
+<span class="cite">4 March 1956<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-1" aria-label="Source 1: March 4: An Wang Sells Core Memory Patent to IBM | This Day in History | Computer History Museum">[1]</a></span> on another.</p>
 <p><strong>Rajchman.</strong> His 1952 patent treats the matrix memory as
-<a href="https://patents.google.com/patent/US2691154">already known</a> and improves it. His later one describes the grid by citing
-<a href="https://patents.google.com/patent/US2792563">Forrester's article of January 1951 and his own of June 1952</a>. What his filing of 1950
+<span class="cite">already known<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-24" aria-label="Source 24: Patent US2691154">[24]</a></span> and improves it. His later one describes the grid by citing
+<span class="cite">Forrester's article of January 1951 and his own of June 1952<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-25" aria-label="Source 25: Patent US2792563">[25]</a></span>. What his filing of 1950
 covered stays open here.</p>
 <p><strong>Forrester.</strong> His patent admits that
-<a href="https://patents.google.com/patent/US2736880">cores as such were not new</a>. Earlier ones, it says, stored single digits or formed
-<a href="https://patents.google.com/patent/US2736880">delay lines, where time does part of the selecting</a>. The new part, by the patent's
-account, was a grid in which <a href="https://patents.google.com/patent/US2736880">only currents that act together</a> can flip a core. A history
+<span class="cite">cores as such were not new<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span>. Earlier ones, it says, stored single digits or formed
+<span class="cite">delay lines, where time does part of the selecting<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span>. The new part, by the patent's
+account, was a grid in which <span class="cite">only currents that act together<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span> can flip a core. A history
 of Whirlwind says that he began to test metal cores
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">by the end of June 1949</a>, and Wang filed that October. In 1964 IBM paid MIT
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253">$13 million</a> for his patent, a record for a patent settlement at that time, says the
+<span class="cite">by the end of June 1949<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>, and Wang filed that October. In 1964 IBM paid MIT
+<span class="cite">$13 million<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-19" aria-label="Source 19: Magnetic Core Memory">[19]</a></span> for his patent, a record for a patent settlement at that time, says the
 museum. Forrester's own comment was that it took seven years to convince the industry that core
 would work, and seven more to convince it that
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253">it had &quot;not all thought of it first&quot;</a>.</p>
+<span class="cite">it had &quot;not all thought of it first&quot;<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-19" aria-label="Source 19: Magnetic Core Memory">[19]</a></span>.</p>
 <p>Guess: a fair summary is that Wang's patent is about reading a core and passing its bit on to
 the next one, Forrester's about picking one core out of many, and that a practical memory drew on both ideas. The museum leans the same way. It calls Wang's
-patent <a href="https://www.computerhistory.org/tdih/march/4/">part of the solution</a> and says that Forrester
-<a href="https://www.computerhistory.org/tdih/march/4/">perfected core memory</a>.</p>
+patent <span class="cite">part of the solution<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-1" aria-label="Source 1: March 4: An Wang Sells Core Memory Patent to IBM | This Day in History | Computer History Museum">[1]</a></span> and says that Forrester
+<span class="cite">perfected core memory<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-1" aria-label="Source 1: March 4: An Wang Sells Core Memory Patent to IBM | This Day in History | Computer History Museum">[1]</a></span>.</p>
 <p><strong>First in use.</strong> The museum calls Whirlwind
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253">the first computer to use the technology</a>. The project history gives
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">8 August 1953</a> for the first bank there. A second machine, built as a
+<span class="cite">the first computer to use the technology<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-19" aria-label="Source 19: Magnetic Core Memory">[19]</a></span>. The project history gives
+<span class="cite">8 August 1953<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span> for the first bank there. A second machine, built as a
 test bed, was already showing
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">reliable operation of a core memory in May</a>. At Whirlwind, access time fell
-<a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">from 25 to 9 microseconds</a>.</p>
+<span class="cite">reliable operation of a core memory in May<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>. At Whirlwind, access time fell
+<span class="cite">from 25 to 9 microseconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>.</p>
 <h2 id="memory-notes-1-price-speed-and-size">Price, speed and size</h2>
 <p><strong>Size and speed went together.</strong> A ring flips faster under a stronger field. Without
 very large currents that takes a shorter path round the ring, so
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">faster cores had to be smaller</a>. The museum gives early cores as
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253">1/16 inch across, with 5-microsecond access</a>, and later ones as
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253">four times smaller and ten times faster</a>.</p>
+<span class="cite">faster cores had to be smaller<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. The museum gives early cores as
+<span class="cite">1/16 inch across, with 5-microsecond access<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-19" aria-label="Source 19: Magnetic Core Memory">[19]</a></span>, and later ones as
+<span class="cite">four times smaller and ten times faster<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-19" aria-label="Source 19: Magnetic Core Memory">[19]</a></span>.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
 <thead>
 <tr>
@@ -248,85 +249,85 @@ very large currents that takes a shorter path round the ring, so
 <tbody>
 <tr>
 <td>1953</td>
-<td>Whirlwind: <a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">9 microseconds access</a>, <a href="https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/">1,024 cores in a plane</a></td>
+<td>Whirlwind: <span class="cite">9 microseconds access<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-12" aria-label="Source 12: Redmond Project Whirlwind A Case History In Contemporary Technology 1975">[12]</a></span>, <span class="cite">1,024 cores in a plane<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-23" aria-label="Source 23: 1953: Whirlwind computer debuts core memory | The Storage Engine | Computer History Museum">[23]</a></span></td>
 </tr>
 <tr>
 <td>After mid-1962</td>
-<td>A maker says that 30 mil cores (0.76 mm) allow <a href="https://archive.computerhistory.org/resources/access/text/2023/03/102646619-05-01-acc.pdf">cycles under 2 microseconds</a></td>
+<td>A maker says that 30 mil cores (0.76 mm) allow <span class="cite">cycles under 2 microseconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-28" aria-label="Source 28: archive.computerhistory.org/resources/access/text/2023/03/102646619-05-01-acc.pdf">[28]</a></span></td>
 </tr>
 <tr>
 <td>1968</td>
-<td>Thesis: early cycles near <a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">20 microseconds, the best now 0.5</a></td>
+<td>Thesis: early cycles near <span class="cite">20 microseconds, the best now 0.5<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span></td>
 </tr>
 <tr>
 <td>About 1970</td>
-<td>The cores that Intel's chip had to beat were <a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">18 and 20 mil</a></td>
+<td>The cores that Intel's chip had to beat were <span class="cite">18 and 20 mil<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span></td>
 </tr>
 </tbody>
 </table></div>
 <p>A core cycle includes the write-back, so it is longer than the access time.</p>
 <p><strong>Capacity.</strong> IBM's first commercial core unit, announced in 1954, held
-<a href="https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/">4,096 words of 36 bits</a>.</p>
+<span class="cite">4,096 words of 36 bits<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-23" aria-label="Source 23: 1953: Whirlwind computer debuts core memory | The Storage Engine | Computer History Museum">[23]</a></span>.</p>
 <p><strong>Price.</strong> The sources agree on the direction, not on the figures. The museum says that core fell
-<a href="https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/">from $1.00 to one cent a bit</a>. The 1968 thesis, citing a trade report, puts a memory at
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">$3 to $5 a bit in 1960</a>. For 1968 the scan is damaged: the upper figure
-<a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">looks like 10 cents</a>, and the lower one cannot be read.</p>
+<span class="cite">from $1.00 to one cent a bit<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-23" aria-label="Source 23: 1953: Whirlwind computer debuts core memory | The Storage Engine | Computer History Museum">[23]</a></span>. The 1968 thesis, citing a trade report, puts a memory at
+<span class="cite">$3 to $5 a bit in 1960<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>. For 1968 the scan is damaged: the upper figure
+<span class="cite">looks like 10 cents<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span>, and the lower one cannot be read.</p>
 <p>The wires were threaded by hand under a microscope, and
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/253">most of the people who did it were women</a>.</p>
+<span class="cite">most of the people who did it were women<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-19" aria-label="Source 19: Magnetic Core Memory">[19]</a></span>.</p>
 <h2 id="memory-notes-1-the-1103-a-chip-that-forgets-but-costs-less">The 1103: a chip that forgets, but costs less</h2>
 <p>Core did not stand still while the first memory chips were developed. William Regitz of Honeywell, who had taken the
 idea of a dynamic chip to the makers, recalled that Honeywell's core designers were
-<a href="https://archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">cutting costs faster than his group could</a>.</p>
+<span class="cite">cutting costs faster than his group could<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-30" aria-label="Source 30: archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">[30]</a></span>.</p>
 <p><strong>What the chip was.</strong> Intel's 1103 held
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">1,024 bits</a> in cells of three transistors, each bit a charge that leaks away. Who thought of that cell is
+<span class="cite">1,024 bits<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span> in cells of three transistors, each bit a charge that leaks away. Who thought of that cell is
 told in two ways. A 1973 article in <em>Electronics</em> credits
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">Ted Hoff of Intel</a>. The museum credits
-<a href="https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/">Regitz</a>, with <a href="https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/">improvements by Hoff</a>. Joel Karp, who designed for Intel, also gives each a part: Regitz brought
-<a href="https://archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf">a three-transistor cell with one word line</a>, and Hoff then suggested
-<a href="https://archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf">separate read and write lines</a>. The first
-<a href="https://archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf">became the 1102 and the second the 1103</a>. Regitz himself recalled
-<a href="https://archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">articles that already discussed such cells</a>.</p>
+<span class="cite">Ted Hoff of Intel<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>. The museum credits
+<span class="cite">Regitz<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-31" aria-label="Source 31: 1970: MOS Dynamic RAM Competes with Magnetic Core Memory on Price">[31]</a></span>, with <span class="cite">improvements by Hoff<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-31" aria-label="Source 31: 1970: MOS Dynamic RAM Competes with Magnetic Core Memory on Price">[31]</a></span>. Joel Karp, who designed for Intel, also gives each a part: Regitz brought
+<span class="cite">a three-transistor cell with one word line<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-32" aria-label="Source 32: archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf">[32]</a></span>, and Hoff then suggested
+<span class="cite">separate read and write lines<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-32" aria-label="Source 32: archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf">[32]</a></span>. The first
+<span class="cite">became the 1102 and the second the 1103<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-32" aria-label="Source 32: archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf">[32]</a></span>. Regitz himself recalled
+<span class="cite">articles that already discussed such cells<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-30" aria-label="Source 30: archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">[30]</a></span>.</p>
 <p><strong>What it changed.</strong> The 1973 article calls it
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">&quot;the first widely used device that put 1,024 bits of memory on a chip&quot;</a> in an economical form, and the museum
-<a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">the first chip to challenge core seriously</a>. By August 1973 Intel said that
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">14 of 18 makers of mainframe computers</a> used it, and that some of the newest chips
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">cost less per bit than core</a>.</p>
+<span class="cite">&quot;the first widely used device that put 1,024 bits of memory on a chip&quot;<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span> in an economical form, and the museum
+<span class="cite">the first chip to challenge core seriously<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-33" aria-label="Source 33: 1970: Semiconductors compete with magnetic cores | The Storage Engine | Computer History Museum">[33]</a></span>. By August 1973 Intel said that
+<span class="cite">14 of 18 makers of mainframe computers<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span> used it, and that some of the newest chips
+<span class="cite">cost less per bit than core<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>.</p>
 <p>On price, the museum gives
-<a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">1 cent a bit in 1970</a>, and on another page says that the chip
-<a href="https://www.computerhistory.org/revolution/memory-storage/8/368">started at that price</a>. The article says that it was
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">introduced at $60</a>. Guess: that is almost 6 cents a bit, so the museum's figure may be a
+<span class="cite">1 cent a bit in 1970<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-33" aria-label="Source 33: 1970: Semiconductors compete with magnetic cores | The Storage Engine | Computer History Museum">[33]</a></span>, and on another page says that the chip
+<span class="cite">started at that price<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-34" aria-label="Source 34: MOS DRAMs Replace Magnetic Core Arrays">[34]</a></span>. The article says that it was
+<span class="cite">introduced at $60<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>. Guess: that is almost 6 cents a bit, so the museum's figure may be a
 price for large orders or one reached a little later. In April 1973 Intel's sales manager expected an average of
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">$4, or 0.4 cents a bit</a>, for that year.</p>
+<span class="cite">$4, or 0.4 cents a bit<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>, for that year.</p>
 <p><strong>Its limits,</strong> as a board designer met them:</p>
 <ul>
 <li><strong>Refresh.</strong> Each of its 32 rows had to be used at least
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">once every 2 milliseconds</a>, over the normal temperature range. A usual scheme was
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">one refresh cycle every 60 microseconds</a>. Guess: with the system cycle of about 675
+<span class="cite">once every 2 milliseconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>, over the normal temperature range. A usual scheme was
+<span class="cite">one refresh cycle every 60 microseconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>. Guess: with the system cycle of about 675
 nanoseconds estimated below, refresh took about 1% of the time.</li>
-<li><strong>Power loss.</strong> Without power, <a href="https://archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">everything was gone</a>. Core kept its data.</li>
-<li><strong>Timing.</strong> It needed <a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">three clocks</a>, whose overlaps had to fall in <a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">narrow windows</a>.</li>
+<li><strong>Power loss.</strong> Without power, <span class="cite">everything was gone<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-30" aria-label="Source 30: archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">[30]</a></span>. Core kept its data.</li>
+<li><strong>Timing.</strong> It needed <span class="cite">three clocks<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>, whose overlaps had to fall in <span class="cite">narrow windows<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>.</li>
 <li><strong>Drive.</strong> In Intel's example of 4,096 words by 16 bits, the precharge and chip-enable lines swung
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">16 volts in about 20 nanoseconds</a>, which took
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">about 230 mA</a> on average in each during the edge. Leads could ring, so
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">series resistors were usually needed</a>.</li>
-<li><strong>Output.</strong> The chip gave <a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">a small current, not a logic level</a>, so each data line usually had a sense amplifier.</li>
+<span class="cite">16 volts in about 20 nanoseconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>, which took
+<span class="cite">about 230 mA<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span> on average in each during the edge. Leads could ring, so
+<span class="cite">series resistors were usually needed<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>.</li>
+<li><strong>Output.</strong> The chip gave <span class="cite">a small current, not a logic level<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>, so each data line usually had a sense amplifier.</li>
 <li><strong>Patterns.</strong> Some address sequences
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">destroyed stored data</a> in prototypes, and the chip had to be changed. The finished part
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">stayed sensitive to some addressing patterns</a>.</li>
+<span class="cite">destroyed stored data<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span> in prototypes, and the chip had to be changed. The finished part
+<span class="cite">stayed sensitive to some addressing patterns<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>.</li>
 </ul>
 <p>&quot;They hate it, but they use it,&quot; Intel's sales manager
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">joked</a>.</p>
+<span class="cite">joked<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>.</p>
 <p><strong>Was speed decisive?</strong> The standard part was guaranteed for
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">300 nanoseconds access at best</a>. Intel's 1975 catalogue gives it
-<a href="https://archive.org/stream/bitsavers_inteldataBtalog_31960676/1975_Intel_Data_Catalog_djvu.txt">a cycle of 580</a>.
-<a href="https://archive.org/stream/bitsavers_inteldataBtalog_31960676/1975_Intel_Data_Catalog_djvu.txt">The faster 1103-1 is listed with 150 for access and 340 for a cycle</a>, and needed refreshing <a href="https://archive.org/stream/bitsavers_inteldataBtalog_31960676/1975_Intel_Data_Catalog_djvu.txt">every millisecond</a>. All are for the chip alone. By the estimate of Regitz,
-who <a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">had moved to Intel</a>, a system with the standard part needed
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">about 450, with a cycle of about 675</a>. The best core cycle in the 1968 thesis was 500
+<span class="cite">300 nanoseconds access at best<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>. Intel's 1975 catalogue gives it
+<span class="cite">a cycle of 580<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-35" aria-label="Source 35: 1975 Intel Data Catalog">[35]</a></span>.
+<span class="cite">The faster 1103-1 is listed with 150 for access and 340 for a cycle<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-35" aria-label="Source 35: 1975 Intel Data Catalog">[35]</a></span>, and needed refreshing <span class="cite">every millisecond<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-35" aria-label="Source 35: 1975 Intel Data Catalog">[35]</a></span>. All are for the chip alone. By the estimate of Regitz,
+who <span class="cite">had moved to Intel<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>, a system with the standard part needed
+<span class="cite">about 450, with a cycle of about 675<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>. The best core cycle in the 1968 thesis was 500
 nanoseconds. The museum nevertheless calls the chip
-<a href="https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/">much faster</a> than core, and Intel itself claimed
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">an advantage in performance as well as in cost</a>. William Jordan, who led the Honeywell
+<span class="cite">much faster<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-31" aria-label="Source 31: 1970: MOS Dynamic RAM Competes with Magnetic Core Memory on Price">[31]</a></span> than core, and Intel itself claimed
+<span class="cite">an advantage in performance as well as in cost<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>. William Jordan, who led the Honeywell
 group, said that both Intel chips, the 1102 and the 1103, were
-<a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">quick enough to rival 18 and 20 mil cores</a>. Guess: the comparison depends on which core and which 1103 is meant, and price and the prospect of
+<span class="cite">quick enough to rival 18 and 20 mil cores<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-29" aria-label="Source 29: Electronics V46 N09 19730426 Intel 1103">[29]</a></span>. Guess: the comparison depends on which core and which 1103 is meant, and price and the prospect of
 denser chips probably decided the matter.</p>
 <h2 id="memory-notes-1-which-of-them-had-to-rewrite-their-bits">Which of them had to rewrite their bits?</h2>
 <p>There are two different reasons to rewrite. One is <strong>decay</strong>: the bit fades with time. The other
@@ -343,43 +344,43 @@ is <strong>destructive reading</strong>: the act of asking wipes the answer.</p>
 <tbody>
 <tr>
 <td>Delay line</td>
-<td>Yes: the bits are <a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">waves on the move</a></td>
-<td>No: pulses can be used <a href="https://patents.google.com/patent/US2629827">while they still circulate</a></td>
-<td>Resend each bit <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">once per turn</a></td>
+<td>Yes: the bits are <span class="cite">waves on the move<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-3" aria-label="Source 3: First Draft of a Report on the EDVAC 1945">[3]</a></span></td>
+<td>No: pulses can be used <span class="cite">while they still circulate<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-7" aria-label="Source 7: Patent US2629827">[7]</a></span></td>
+<td>Resend each bit <span class="cite">once per turn<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span></td>
 </tr>
 <tr>
 <td>Williams-type tube</td>
-<td>Yes, in <a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">tenths of a second</a></td>
-<td>Yes, for one of the two values <a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">in the ERA 1103</a></td>
+<td>Yes, in <span class="cite">tenths of a second<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span></td>
+<td>Yes, for one of the two values <span class="cite">in the ERA 1103<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-9" aria-label="Source 9: ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System">[9]</a></span></td>
 <td>Restore after reading, and refresh in idle time</td>
 </tr>
 <tr>
 <td>Drum</td>
-<td><a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">No</a></td>
-<td><a href="https://archive.org/stream/bitsavers_ibm6502450_5454279/24-5000-0_GeneralInfo_djvu.txt">No</a></td>
+<td><span class="cite">No<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-2" aria-label="Source 2: High Speed Computing Devices 1950">[2]</a></span></td>
+<td><span class="cite">No<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-13" aria-label="Source 13: 24-5000-0 GeneralInfo">[13]</a></span></td>
 <td>Nothing</td>
 </tr>
 <tr>
 <td>Magnetic core</td>
-<td><a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">No</a></td>
-<td><a href="https://patents.google.com/patent/US2736880">Yes</a></td>
+<td><span class="cite">No<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-16" aria-label="Source 16: Coincident current magnetic core memories">[16]</a></span></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-18" aria-label="Source 18: Patent US2736880">[18]</a></span></td>
 <td>Write back after each read</td>
 </tr>
 <tr>
 <td>Intel 1103</td>
-<td>Yes, possibly within <a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">a few milliseconds</a></td>
-<td><a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">Not in the cell itself</a></td>
+<td>Yes, possibly within <span class="cite">a few milliseconds<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span></td>
+<td><span class="cite">Not in the cell itself<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span></td>
 <td>Refresh each row within 2 ms</td>
 </tr>
 </tbody>
 </table></div>
 <p>In the Intel 1103, each access also
-<a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">writes the whole row back</a>, which is why any access refreshes the row it touches.</p>
+<span class="cite">writes the whole row back<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-10" aria-label="Source 10: 1973 MemoryDesignHandbook Aug73">[10]</a></span>, which is why any access refreshes the row it touches.</p>
 <p>Core is the odd one out. It is permanent and yet had to be rewritten after every read.
 Today's one-transistor DRAM has both problems at once (<a href="memory-notes-2.html">section 2</a>), like the Williams tube.</p>
 <p>Guess: the pattern of these 25 years is that rewriting was never what killed a memory. Regitz
 says of refresh that it
-<a href="https://archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">turned out to be a minor matter</a>. Waiting, unreliability and price did the damage. A memory
+<span class="cite">turned out to be a minor matter<a class="ref" data-pagefind-ignore href="#memory-notes-1-source-30" aria-label="Source 30: archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">[30]</a></span>. Waiting, unreliability and price did the damage. A memory
 that forgets was acceptable as soon as the circuit that reminds it was cheap.</p>
 <h2 id="memory-notes-1-how-this-was-made">How this was made</h2>
 <p>Written with AI help. Sources are linked beside the statements they support. Sentences that begin
@@ -388,8 +389,9 @@ old manuals, and patents describe what their owners claimed. Makers' books and b
 their own products.</p>
 <p>Looked up 26 December 2026.</p>
 
-<section class="more"><h2>Told as a story</h2><p><a href="memory-read-1.html">The bit that must be written again</a>, a guided essay, 22 minutes</p></section>
-<div class="onward"><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="memory-glance.html"><small>Previous</small> <b>Quick glance: memory</b></a><a rel="next" class="next" href="memory-notes-2.html"><small>Next full notes</small> <b>SRAM and DRAM: the memory a computer works in</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/computer-memory/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
+<section class="more" data-pagefind-ignore><h2>Told as a story</h2><p><a href="memory-read-1.html">The bit that must be written again</a>, a guided essay, 22 minutes</p></section>
+<section class="refs" data-pagefind-ignore><h2 id="memory-notes-1-sources">Sources for this section</h2><ol><li id="memory-notes-1-source-1"><a href="https://www.computerhistory.org/tdih/march/4/">March 4: An Wang Sells Core Memory Patent to IBM | This Day in History | Computer History Museum</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-2"><a href="https://archive.org/stream/bitsavers_eraHighSpe950_30096406/High_Speed_Computing_Devices_1950_djvu.txt">High Speed Computing Devices 1950</a> <small>archive.org</small></li><li id="memory-notes-1-source-3"><a href="https://archive.org/stream/vnedvac/vnedvac_djvu.txt">First Draft of a Report on the EDVAC 1945</a> <small>archive.org</small></li><li id="memory-notes-1-source-4"><a href="https://spectrum.ieee.org/the-birth-of-ram">The Birth of Random-Access Memory</a> <small>spectrum.ieee.org</small></li><li id="memory-notes-1-source-5"><a href="https://www.computerhistory.org/storageengine/williams-demonstrates-crt-storage/">1946: Williams demonstrates CRT storage | The Storage Engine | Computer History Museum</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-6"><a href="https://www.computerhistory.org/storageengine/edsac-computer-employs-delay-line-storage/">1949: EDSAC computer employs delay-line storage | The Storage Engine | Computer History Museum</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-7"><a href="https://patents.google.com/patent/US2629827">Patent US2629827</a> <small>patents.google.com</small></li><li id="memory-notes-1-source-8"><a href="https://archive.org/stream/bitsavers_univacunivceManualJan58_20360914/UNIVAC1_Maintenance_Manual_Jan58_djvu.txt">UNIVAC1 Maintenance Manual Jan58</a> <small>archive.org</small></li><li id="memory-notes-1-source-9"><a href="https://archive.org/stream/bitsavers_eralibraryationSection2.bElectrostaticStorageSyste_5053874/ERA_1103_Theory_of_Operation_Section_2.b_Electrostatic_Storage_System_djvu.txt">ERA 1103 Theory of Operation Section 2.b Electrostatic Storage System</a> <small>archive.org</small></li><li id="memory-notes-1-source-10"><a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">1973 MemoryDesignHandbook Aug73</a> <small>archive.org</small></li><li id="memory-notes-1-source-11"><a href="https://archive.org/stream/bitsavers_ibm7012460_9132328/24-6042-1_701_PrincOps_djvu.txt">24-6042-1 701 PrincOps</a> <small>archive.org</small></li><li id="memory-notes-1-source-12"><a href="https://archive.org/stream/bitsavers_mitwhirlwirlwindACaseHistoryInContemporaryTechnolo_14582082/Redmond_Project_Whirlwind_A_Case_History_In_Contemporary_Technology_1975_djvu.txt">Redmond Project Whirlwind A Case History In Contemporary Technology 1975</a> <small>archive.org</small></li><li id="memory-notes-1-source-13"><a href="https://archive.org/stream/bitsavers_ibm6502450_5454279/24-5000-0_GeneralInfo_djvu.txt">24-5000-0 GeneralInfo</a> <small>archive.org</small></li><li id="memory-notes-1-source-14"><a href="https://archive.org/stream/bitsavers_univac1101_1309394/1101_Brochure_djvu.txt">1101 Brochure</a> <small>archive.org</small></li><li id="memory-notes-1-source-15"><a href="https://archive.org/stream/bitsavers_ibm6502260_8330256/22-6060-2_650_OperMan_djvu.txt">22-6060-2 650 OperMan</a> <small>archive.org</small></li><li id="memory-notes-1-source-16"><a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">Coincident current magnetic core memories</a> <small>archive.org</small></li><li id="memory-notes-1-source-17"><a href="https://www.computerhistory.org/storageengine/timeline/">Timeline | The Storage Engine | Computer History Museum</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-18"><a href="https://patents.google.com/patent/US2736880">Patent US2736880</a> <small>patents.google.com</small></li><li id="memory-notes-1-source-19"><a href="https://www.computerhistory.org/revolution/memory-storage/8/253">Magnetic Core Memory</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-20"><a href="https://patents.google.com/patent/US2992414">Patent US2992414</a> <small>patents.google.com</small></li><li id="memory-notes-1-source-21"><a href="https://patents.google.com/patent/US2970291">Patent US2970291</a> <small>patents.google.com</small></li><li id="memory-notes-1-source-22"><a href="https://patents.google.com/patent/US2708722">Patent US2708722</a> <small>patents.google.com</small></li><li id="memory-notes-1-source-23"><a href="https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/">1953: Whirlwind computer debuts core memory | The Storage Engine | Computer History Museum</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-24"><a href="https://patents.google.com/patent/US2691154">Patent US2691154</a> <small>patents.google.com</small></li><li id="memory-notes-1-source-25"><a href="https://patents.google.com/patent/US2792563">Patent US2792563</a> <small>patents.google.com</small></li><li id="memory-notes-1-source-26"><a href="https://www.computerhistory.org/revolution/memory-storage/8/253/983">Frederick Viehe patent</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-27"><a href="https://www.computerhistory.org/revolution/memory-storage/8/253/981">Wang core memory patent</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-28"><a href="https://archive.computerhistory.org/resources/access/text/2023/03/102646619-05-01-acc.pdf">archive.computerhistory.org/resources/access/text/2023/03/102646619-05-01-acc.pdf</a></li><li id="memory-notes-1-source-29"><a href="https://archive.org/stream/bitsavers_Electronic9730426Intel1103_4704706/Electronics_V46_N09_19730426_Intel_1103_djvu.txt">Electronics V46 N09 19730426 Intel 1103</a> <small>archive.org</small></li><li id="memory-notes-1-source-30"><a href="https://archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf">archive.computerhistory.org/resources/text/Oral_History/Regitz_Bill/102658288.05.01.pdf</a></li><li id="memory-notes-1-source-31"><a href="https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/">1970: MOS Dynamic RAM Competes with Magnetic Core Memory on Price</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-32"><a href="https://archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf">archive.computerhistory.org/resources/text/Oral_History/Karp_Joel/102658274.05.01.pdf</a></li><li id="memory-notes-1-source-33"><a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">1970: Semiconductors compete with magnetic cores | The Storage Engine | Computer History Museum</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-34"><a href="https://www.computerhistory.org/revolution/memory-storage/8/368">MOS DRAMs Replace Magnetic Core Arrays</a> <small>computerhistory.org</small></li><li id="memory-notes-1-source-35"><a href="https://archive.org/stream/bitsavers_inteldataBtalog_31960676/1975_Intel_Data_Catalog_djvu.txt">1975 Intel Data Catalog</a> <small>archive.org</small></li></ol></section>
+<div class="onward" data-pagefind-ignore><nav class="pair" aria-label="The two forms of this section"><a href="memory-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 19 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="memory-glance.html"><small>Previous</small> <b>Quick glance: memory</b></a><a rel="next" class="next" href="memory-notes-2.html"><small>Next full notes</small> <b>SRAM and DRAM: the memory a computer works in</b></a></nav></div><nav class="ways end" data-pagefind-ignore aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/computer-memory/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>

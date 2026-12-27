@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>The evolution of the microcontroller | Shef OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A microcontroller (MCU) puts a processor, its memory and its input and output on one cheap chip. Calculator chips did this in 1971, and general-purpose parts followed from 1974.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="The evolution of the microcontroller"><meta property="og:description" content="A microcontroller (MCU) puts a processor, its memory and its input and output on one cheap chip. Calculator chips did this in 1971, and general-purpose parts followed from 1974."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-2.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-2.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav><h1>The evolution of the microcontroller</h1><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-2.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked the claims in its text, but only against short extracts of the sources, not the full pages. <a href="microprocessors.html#microprocessors-checks">How this topic was checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-2-what-makes-it-a-microcontroller">What makes it a microcontroller</a></li><li><a href="#microprocessors-notes-2-which-chip-was-first">Which chip was first</a></li><li><a href="#microprocessors-notes-2-intel-s-8048-and-the-long-life-of-the-8051">Intel's 8048 and the long life of the 8051</a></li><li><a href="#microprocessors-notes-2-what-the-rivals-did-differently">What the rivals did differently</a></li><li><a href="#microprocessors-notes-2-program-memory-from-factory-mask-to-field-update">Program memory: from factory mask to field update</a></li><li><a href="#microprocessors-notes-2-32-bits-and-a-shared-core">32 bits and a shared core</a></li><li><a href="#microprocessors-notes-2-low-power-becomes-the-product">Low power becomes the product</a></li><li><a href="#microprocessors-notes-2-peripherals-move-on-chip">Peripherals move on chip</a></li><li><a href="#microprocessors-notes-2-who-could-use-them">Who could use them</a></li><li><a href="#microprocessors-notes-2-the-last-ten-years">The last ten years</a></li><li><a href="#microprocessors-notes-2-why-8-bit-parts-are-still-sold">Why 8-bit parts are still sold</a></li><li><a href="#microprocessors-notes-2-what-is-current-now">What is current now</a></li><li><a href="#microprocessors-notes-2-what-changed-most">What changed most</a></li></ol></details></aside><article><p><strong>In short:</strong> a microcontroller (MCU) puts a processor, its memory and its input and
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="The evolution of the microcontroller"><meta property="og:description" content="A microcontroller (MCU) puts a processor, its memory and its input and output on one cheap chip. Calculator chips did this in 1971, and general-purpose parts followed from 1974."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-2.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share-microprocessors.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shef OS: Microprocessors and microcontrollers"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-2.html">
+<meta data-pagefind-meta="title[content]" content="The evolution of the microcontroller"><meta data-pagefind-filter="topic[content]" content="Microprocessors and microcontrollers"><meta data-pagefind-filter="kind[content]" content="Full notes">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body id="top"><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" data-pagefind-ignore aria-label="Ways back"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav><h1>The evolution of the microcontroller</h1><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-2.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked the claims in its text, but only against short extracts of the sources, not the full pages. <a href="microprocessors.html#microprocessors-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside class="toc"><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-2-what-makes-it-a-microcontroller">What makes it a microcontroller</a></li><li><a href="#microprocessors-notes-2-which-chip-was-first">Which chip was first</a></li><li><a href="#microprocessors-notes-2-intel-s-8048-and-the-long-life-of-the-8051">Intel's 8048 and the long life of the 8051</a></li><li><a href="#microprocessors-notes-2-what-the-rivals-did-differently">What the rivals did differently</a></li><li><a href="#microprocessors-notes-2-program-memory-from-factory-mask-to-field-update">Program memory: from factory mask to field update</a></li><li><a href="#microprocessors-notes-2-32-bits-and-a-shared-core">32 bits and a shared core</a></li><li><a href="#microprocessors-notes-2-low-power-becomes-the-product">Low power becomes the product</a></li><li><a href="#microprocessors-notes-2-peripherals-move-on-chip">Peripherals move on chip</a></li><li><a href="#microprocessors-notes-2-who-could-use-them">Who could use them</a></li><li><a href="#microprocessors-notes-2-the-last-ten-years">The last ten years</a></li><li><a href="#microprocessors-notes-2-why-8-bit-parts-are-still-sold">Why 8-bit parts are still sold</a></li><li><a href="#microprocessors-notes-2-what-is-current-now">What is current now</a></li><li><a href="#microprocessors-notes-2-what-changed-most">What changed most</a></li><li><a href="#microprocessors-notes-2-sources">Sources for this section</a></li></ol></details><a class="totop" href="#top">Top</a></aside><article data-pagefind-body><p><strong>In short:</strong> a microcontroller (MCU) puts a processor, its memory and its input and
 output on one cheap chip. Calculator chips did this in 1971, and general-purpose parts
 followed from 1974. The microprocessor's story is about speed. This one is about
 everything around the processor: program memory that became easy to rewrite, peripherals
@@ -15,14 +16,14 @@ bytes.</p>
 <h2 id="microprocessors-notes-2-what-makes-it-a-microcontroller">What makes it a microcontroller</h2>
 <p>Nothing in the parts list sets a microcontroller apart. The Computer History Museum gives it
 a processor, ROM and RAM,
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">the same as any microprocessor system</a>.
+<span class="cite">the same as any microprocessor system<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>.
 What differs is the job. One chip is enough because the work is small. The museum's
 examples are a microwave oven and a toy,
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">which ask little of a processor</a>.</p>
+<span class="cite">which ask little of a processor<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>.</p>
 <p>The names overlap. One of the museum's pages calls these parts
-<a href="https://www.computerhistory.org/revolution/digital-logic/12/284">&quot;single-chip microprocessors (called microcontrollers)&quot;</a>.
+<span class="cite">&quot;single-chip microprocessors (called microcontrollers)&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-2" aria-label="Source 2: Microprocessors Flourish">[2]</a></span>.
 A 1998 court ruling on who invented them speaks of
-<a href="https://case-law.vlex.com/vid/hyatt-v-boone-96-887262718">&quot;a computer formed on a single integrated circuit chip&quot;</a>.
+<span class="cite">&quot;a computer formed on a single integrated circuit chip&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-3" aria-label="Source 3: case-law.vlex.com/vid/hyatt-v-boone-96-887262718">[3]</a></span>.
 Guess: the split became real in practice between 1971 and 1976, when one group of chips
 kept its memory outside and the other took it in. This rests on the product dates below.
 No source found here says who first used the word.</p>
@@ -31,152 +32,152 @@ No source found here says who first used the word.</p>
 <p><strong>If any single chip with processor, memory and input/output counts,</strong> the answer is a
 calculator chip. The earliest one-chip calculator that the sources here describe was
 Mostek's MK6010 of
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">late 1970</a>,
+<span class="cite">late 1970<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-4" aria-label="Source 4: eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-cam…">[4]</a></span>,
 not a part from Texas Instruments (TI). That date is Steven Leibson's, in EE Journal (2022).
 The Old Calculator Museum holds a newspaper report on Mostek's chip from
-<a href="https://oldcalculatormuseum.com/n-busicomhandyle120a.html">February 1971</a>. No source read here
+<span class="cite">February 1971<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-5" aria-label="Source 5: oldcalculatormuseum.com/n-busicomhandyle120a.html">[5]</a></span>. No source read here
 says whether that chip ran a stored program, so it may not have been a microcontroller. TI
 announced its TMS1802NC on
-<a href="http://www.datamath.org/Chips/TMS0100.htm">17 September 1971</a>,
+<span class="cite">17 September 1971<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-6" aria-label="Source 6: datamath.org/Chips/TMS0100.htm">[6]</a></span>,
 and this one did hold a program. TI's patent describes a ROM with room for
-<a href="https://patents.google.com/patent/US4074351A/en">320 instructions, each 11 bits wide</a>.</p>
+<span class="cite">320 instructions, each 11 bits wide<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-7" aria-label="Source 7: Patent US4074351A">[7]</a></span>.</p>
 <p>Two writers favour TI. Leibson gives the title to
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">the calculator chips that Gary Boone and Michael Cochran designed there</a>.
+<span class="cite">the calculator chips that Gary Boone and Michael Cochran designed there<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-4" aria-label="Source 4: eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-cam…">[4]</a></span>.
 Chip historian Ken Shirriff points to a calculator family, the TMS0100, which he dates to
 1971. It is, he says,
-<a href="https://www.righto.com/2020/11/reverse-engineering-ram-storage-in.html">the reason TI is usually named as the MCU's inventor</a>.
+<span class="cite">the reason TI is usually named as the MCU's inventor<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-8" aria-label="Source 8: Reverse engineering RAM storage in early Texas Instruments calculator chips">[8]</a></span>.
 Leibson gives that family name a later date,
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">September 1972, when it also took in the older TMS1802NC</a>.</p>
+<span class="cite">September 1972, when it also took in the older TMS1802NC<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-4" aria-label="Source 4: eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-cam…">[4]</a></span>.</p>
 <p><strong>If it must be sold for general use,</strong> the sources read here point to TI's 4-bit TMS1000,
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">announced in 1974</a>.
+<span class="cite">announced in 1974<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>.
 Shirriff and Hackaday both put it first, each with a condition. Shirriff's is that the
 single-chip computer was
-<a href="https://www.righto.com/2020/11/reverse-engineering-ram-storage-in.html">on commercial sale</a>.
+<span class="cite">on commercial sale<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-8" aria-label="Source 8: Reverse engineering RAM storage in early Texas Instruments calculator chips">[8]</a></span>.
 Hackaday's is volume:
-<a href="https://hackaday.com/2024/01/12/the-early-history-of-the-microcontroller-it-came-from-texas">&quot;the first true MCU that got produced in large volumes&quot;</a>.
+<span class="cite">&quot;the first true MCU that got produced in large volumes&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-9" aria-label="Source 9: hackaday.com/2024/01/12/the-early-history-of-the-microcontroller-it-came-from-texas">[9]</a></span>.
 Leibson puts the same family
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">second</a>,
+<span class="cite">second<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-10" aria-label="Source 10: eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instrument…">[10]</a></span>,
 after the calculator chips.</p>
 <p><strong>There was a legal dispute too.</strong> Inventor Gilbert Hyatt also claimed the single-chip
 computer. In June 1998 a United States appeals court decided the contest
-<a href="https://www.law.cornell.edu/patent/comments/96_1514.htm">in Boone's favour</a>. The court
+<span class="cite">in Boone's favour<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-11" aria-label="Source 11: law.cornell.edu/patent/comments/96_1514.htm">[11]</a></span>. The court
 also left standing a finding that Hyatt's application
-<a href="https://www.law.cornell.edu/patent/comments/96_1514.htm">failed patent law's test for describing an invention</a>.</p>
+<span class="cite">failed patent law's test for describing an invention<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-11" aria-label="Source 11: law.cornell.edu/patent/comments/96_1514.htm">[11]</a></span>.</p>
 <p>In volume a TMS1000 cost
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">$2</a>,
-or <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">$2 or $3</a>
+<span class="cite">$2<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>,
+or <span class="cite">$2 or $3<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-10" aria-label="Source 10: eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instrument…">[10]</a></span>
 by Leibson's account. A toy and a burglar alarm might
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">both have one inside</a>,
+<span class="cite">both have one inside<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>,
 but not the same one. The program was fixed in the silicon, so each new use
-<a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">needed its own version from the factory</a>.</p>
-<figure class="small"><img src="media/02-lesson-mask.svg" alt="Two chips of the same shape lie side by side, one marked toy and one marked alarm. Each carries a different pattern of squares, which stands for its program." width="330" height="190" data-size="small" loading="lazy"><figcaption>The patterns are invented, and the pins are only indicated. Sources: <a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">TI's manual of 1975</a>, <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">Computer History Museum</a>.</figcaption></figure>
+<span class="cite">needed its own version from the factory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-12" aria-label="Source 12: TMS 1000 Series MOS LSI One-Chip Microcomputers 1975">[12]</a></span>.</p>
+<figure class="small"><img src="media/02-lesson-mask.svg" alt="Two chips of the same shape lie side by side, one marked toy and one marked alarm. Each carries a different pattern of squares, which stands for its program." width="330" height="190" data-size="small" loading="lazy"><figcaption>The patterns are invented, and the pins are only indicated. Sources: <span class="cite">TI's manual of 1975<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-12" aria-label="Source 12: TMS 1000 Series MOS LSI One-Chip Microcomputers 1975">[12]</a></span>, <span class="cite">Computer History Museum<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>.</figcaption></figure>
 <h2 id="microprocessors-notes-2-intel-s-8048-and-the-long-life-of-the-8051">Intel's 8048 and the long life of the 8051</h2>
-<p>Intel introduced its <a href="https://archive.org/stream/bitsavers_intel80489sersManualJul78_18547955/9800270D_MCS-48_Family_Users_Manual_Jul78_djvu.txt">8-bit</a> MCS-48 family in
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">1976</a>.
+<p>Intel introduced its <span class="cite">8-bit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-13" aria-label="Source 13: 9800270D MCS-48 Family Users Manual Jul78">[13]</a></span> MCS-48 family in
+<span class="cite">1976<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>.
 It sold one design with
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">two kinds of program memory</a>.
+<span class="cite">two kinds of program memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>.
 The 8048 had mask ROM, written in the factory. The 8748 had EPROM, which the customer
 could erase and use again. It came out before its sister, by
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">Leibson's reading of the engineers' oral history</a>,
+<span class="cite">Leibson's reading of the engineers' oral history<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-14" aria-label="Source 14: eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8…">[14]</a></span>,
 and Intel's own text of May 1980 names
-<a href="https://archive.org/stream/bitsavers_intel8051TcrocomputerArchitecturalSpecificationand_7250526/TP-40_8051_Single-Chip_Microcomputer_Architectural_Specification_and_Functional_Description_May1980_djvu.txt">the 8748 as the part of 1976</a>.
+<span class="cite">the 8748 as the part of 1976<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-15" aria-label="Source 15: TP-40 8051 Single-Chip Microcomputer Architectural Specification and Functional Description May1980">[15]</a></span>.
 With the 8748,
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">a prototype or a short production run</a>
+<span class="cite">a prototype or a short production run<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>
 no longer needed a factory mask. The IBM PC's keyboard was scanned by
-<a href="https://archive.org/stream/IBMPCIBM5150TechnicalReference6322507APR84/IBM%20PC%20IBM_5150_Technical_Reference_6322507_APR84_djvu.txt">an 8048</a>.</p>
+<span class="cite">an 8048<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-16" aria-label="Source 16: IBM PC 5150 Technical Reference 6361453">[16]</a></span>.</p>
 <p>By Leibson's account, the MCS-48 was about a year old when Intel
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">began to define a successor</a>,
+<span class="cite">began to define a successor<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-14" aria-label="Source 14: eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8…">[14]</a></span>,
 and some customers were already
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">short of space for their programs</a>.
+<span class="cite">short of space for their programs<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-14" aria-label="Source 14: eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8…">[14]</a></span>.
 The result, the 8051, was introduced in
-<a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a>.
+<span class="cite">1980<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-17" aria-label="Source 17: intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-5…">[17]</a></span>.
 Intel's January 1981 manual gives it
-<a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">4 KB of ROM and 128 bytes of RAM</a>,
-<a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">two 16-bit timers</a> and a serial port
+<span class="cite">4 KB of ROM and 128 bytes of RAM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span>,
+<span class="cite">two 16-bit timers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span> and a serial port
 (UART). Jan Waclawek, who wrote a history of the part, mentions
-<a href="https://www.cpushack.com/Historyofthe8051.html">many cheaper MCUs without a UART as late as the 2000s</a>.
+<span class="cite">many cheaper MCUs without a UART as late as the 2000s<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-19" aria-label="Source 19: cpushack.com/Historyofthe8051.html">[19]</a></span>.
 It was not quick. The clock had to tick
-<a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">12 times for one instruction cycle</a>, so a
+<span class="cite">12 times for one instruction cycle<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span>, so a
 12 MHz part got through a million cycles a second.</p>
 <p>Intel puts its own sales of the family at
-<a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">100 million by the end of its first ten years</a>.
+<span class="cite">100 million by the end of its first ten years<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-17" aria-label="Source 17: intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-5…">[17]</a></span>.
 Three things bear on its long life.</p>
 <ul>
 <li><strong>Many suppliers, one design.</strong> Intel licensed the design out. Atmel's annual report for
 1998 lists a member of the family as
-<a href="https://sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">&quot;licensed from Intel&quot;</a>.
+<span class="cite">&quot;licensed from Intel&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-20" aria-label="Source 20: sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">[20]</a></span>.
 A buyer could turn to other makers, whose versions
-<a href="https://www.cpushack.com/Historyofthe8051.html">usually stayed compatible with the original</a>.
+<span class="cite">usually stayed compatible with the original<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-19" aria-label="Source 19: cpushack.com/Historyofthe8051.html">[19]</a></span>.
 Waclawek holds that these two facts together
-<a href="https://www.cpushack.com/Historyofthe8051.html">kept the part alive</a>. Leibson reports that a
+<span class="cite">kept the part alive<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-19" aria-label="Source 19: cpushack.com/Historyofthe8051.html">[19]</a></span>. Leibson reports that a
 flyer from the tools firm Keil, picked up in 2006, listed
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">more than 1,000 variants from over 60 suppliers</a>.
+<span class="cite">more than 1,000 variants from over 60 suppliers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-21" aria-label="Source 21: eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">[21]</a></span>.
 Keil's website still names
-<a href="https://www.keil.com/dd/chips/all/8051.htm">dozens of makers</a>.</li>
+<span class="cite">dozens of makers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-22" aria-label="Source 22: keil.com/dd/chips/all/8051.htm">[22]</a></span>.</li>
 <li><strong>Unchanging jobs.</strong> Typing demands
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">no better chip than it did 30 years earlier</a>,
+<span class="cite">no better chip than it did 30 years earlier<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-21" aria-label="Source 21: eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">[21]</a></span>,
 in the view of John Wharton, whose proposal became the 8051, because the typist sets the
 pace (a 2008 oral history, quoted by Leibson).</li>
 <li><strong>Life as a building block.</strong> TI's CC2540, a Bluetooth chip,
-<a href="https://www.ti.com/product/CC2540">has an 8051 core inside</a>.</li>
+<span class="cite">has an 8051 core inside<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-23" aria-label="Source 23: CC2540 data sheet, product information and support">[23]</a></span>.</li>
 </ul>
 <p>Guess: together these separated the instruction set from Intel's product. Once tools and
 code worked with many makers' chips, the end of any one part no longer mattered.</p>
 <h2 id="microprocessors-notes-2-what-the-rivals-did-differently">What the rivals did differently</h2>
 <p><strong>Motorola followed the car.</strong> General Motors (GM) was
-<a href="https://www.cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu/">the lead customer</a>
-for the MC6801. <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">Leibson</a>
+<span class="cite">the lead customer<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-24" aria-label="Source 24: cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu">[24]</a></span>
+for the MC6801. <span class="cite">Leibson<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-25" aria-label="Source 25: eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">[25]</a></span>
 and the CPU Shack site both date it to
-<a href="https://www.cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu/">1977</a>,
+<span class="cite">1977<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-24" aria-label="Source 24: cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu">[24]</a></span>,
 though CPU Shack notes that most sources say 1978. Its
-<a href="https://archive.org/stream/bitsavers_motorola68ReferenceManualMay84_19173732/MC6801RM_AD2_MC6801_Reference_Manual_May84_djvu.txt">multiply instruction</a>
+<span class="cite">multiply instruction<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-26" aria-label="Source 26: MC6801RM AD2 MC6801 Reference Manual May84">[26]</a></span>
 was, by Leibson's account,
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">there for GM</a>.
+<span class="cite">there for GM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-25" aria-label="Source 25: eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">[25]</a></span>.
 Government limits on pollution and fuel use, he writes, had pushed GM towards
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">a carburettor run by electronics</a>.
+<span class="cite">a carburettor run by electronics<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-25" aria-label="Source 25: eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">[25]</a></span>.
 GM's engineers described
-<a href="https://saemobilus.sae.org/papers/gm-micro-computer-engine-control-system-800053">such a system in 1980</a>.
+<span class="cite">such a system in 1980<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-27" aria-label="Source 27: saemobilus.sae.org/papers/gm-micro-computer-engine-control-system-800053">[27]</a></span>.
 Leibson puts GM's use at
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">25,000 Motorola MCUs a day</a>
+<span class="cite">25,000 Motorola MCUs a day<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-25" aria-label="Source 25: eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">[25]</a></span>
 by the second half of 1980. No second source was found for that number.
-Carleton University dates the 68HC11 to <a href="https://carleton.ca/scs/vintage-computing/item/vin113/">1984</a>.
-Motorola and GM <a href="https://saemobilus.sae.org/papers/automotive-electronics-microprocessors-hood-852272">defined it together</a>,
+Carleton University dates the 68HC11 to <span class="cite">1984<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-28" aria-label="Source 28: carleton.ca/scs/vintage-computing/item/vin113">[28]</a></span>.
+Motorola and GM <span class="cite">defined it together<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-29" aria-label="Source 29: saemobilus.sae.org/papers/automotive-electronics-microprocessors-hood-852272">[29]</a></span>,
 a GM engineer wrote in 1985. It
-had <a href="https://archive.org/stream/bitsavers_motorola68hnicalDataRev6_8429539/1991_68HC11A8_Technical_Data_Rev6_djvu.txt">an eight-channel analogue-to-digital converter (ADC)</a>.</p>
+had <span class="cite">an eight-channel analogue-to-digital converter (ADC)<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-30" aria-label="Source 30: 1991 68HC11A8 Technical Data Rev6">[30]</a></span>.</p>
 <p><strong>Zilog's Z8</strong> was described in the trade press by
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-7-the-zilog-z8">31 August 1978</a>,
+<span class="cite">31 August 1978<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-31" aria-label="Source 31: eejournal.com/article/a-history-of-early-microcontrollers-part-7-the-zilog-z8">[31]</a></span>,
 as Leibson found, a year before the date that many online sources give. Results did not have to
 pass through one special register, the accumulator. By Zilog's manual,
-<a href="https://archive.org/stream/bitsavers_zilogz8033rPreliminaryTechnicalManual197812_5183766/03-3047-02_Z8_Microcomputer_Preliminary_Technical_Manual_197812_djvu.txt">any of its 124 general-purpose registers would do</a>.
+<span class="cite">any of its 124 general-purpose registers would do<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-32" aria-label="Source 32: 03-3047-02 Z8 Microcomputer Preliminary Technical Manual 197812">[32]</a></span>.
 In 1995 Zilog named
-<a href="https://www.oocities.org/siliconvalley/peaks/3938/z8otp.htm">keyboards and infrared remote controls</a>
+<span class="cite">keyboards and infrared remote controls<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-33" aria-label="Source 33: oocities.org/siliconvalley/peaks/3938/z8otp.htm">[33]</a></span>
 as uses for later parts.</p>
 <p><strong>The PIC may have started as a helper.</strong> General Instrument had a 16-bit processor, the CP1600.
 Leibson writes that the PIC1650 of
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instruments-pic1650">1976</a>
+<span class="cite">1976<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-34" aria-label="Source 34: eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instrume…">[34]</a></span>
 was
-<a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instruments-pic1650">to be its peripheral chip</a>.
+<span class="cite">to be its peripheral chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-34" aria-label="Source 34: eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instrume…">[34]</a></span>.
 The maker's own 1977 catalogue already sold it as
-<a href="https://archive.org/stream/gimicroelectronicsdatacatalog1977full/GI%20MicroElectronics%20Data%20Catalog%201977%20-%20Full_djvu.txt">an 8-bit single-chip microcomputer</a>.
+<span class="cite">an 8-bit single-chip microcomputer<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-35" aria-label="Source 35: General Instrument MicroElectronics Data Catalog 1977">[35]</a></span>.
 By Microchip Technology's account, it was
-<a href="https://www.twst.com/interview/gordon-parnell-microchip-technology-incorporated-mchp">spun off from General Instrument</a> in 1989.
+<span class="cite">spun off from General Instrument<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-36" aria-label="Source 36: twst.com/interview/gordon-parnell-microchip-technology-incorporated-mchp">[36]</a></span> in 1989.
 By the museum's account, the family's successes were in
-<a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">cheap consumer goods</a>.</p>
+<span class="cite">cheap consumer goods<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span>.</p>
 <p><strong>Atmel's AVR</strong> grew out of
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">dissatisfaction with existing MCUs</a>,
+<span class="cite">dissatisfaction with existing MCUs<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-37" aria-label="Source 37: Chip Hall of Fame: Atmel ATmega8">[37]</a></span>,
 felt by two students at a Norwegian university. Their answer was a RISC design, which
 buys its efficiency with
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">a smaller set of instructions</a>.
+<span class="cite">a smaller set of instructions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-37" aria-label="Source 37: Chip Hall of Fame: Atmel ATmega8">[37]</a></span>.
 Ease of programming was
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">one of their aims</a>.
+<span class="cite">one of their aims<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-37" aria-label="Source 37: Chip Hall of Fame: Atmel ATmega8">[37]</a></span>.
 IEEE Spectrum dates the first commercial part, the AT90S8515, to
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">1996</a>.
+<span class="cite">1996<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-37" aria-label="Source 37: Chip Hall of Fame: Atmel ATmega8">[37]</a></span>.
 Atmel's annual report for 1998 says that the family was announced in
-<a href="https://sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">June 1997</a>.
+<span class="cite">June 1997<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-20" aria-label="Source 20: sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">[20]</a></span>.
 Atmel itself was
-<a href="https://ir.microchip.com/news-events/press-releases/detail/543/microchip-technology-completes-atmel-acquisition-and-provides-update-on-its-fiscal-fourth-quarter-2016">bought by Microchip in April 2016</a>,
+<span class="cite">bought by Microchip in April 2016<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-38" aria-label="Source 38: ir.microchip.com/news-events/press-releases/detail/543/microchip-technology-completes-at…">[38]</a></span>,
 and as of December 2026 AVR is
-<a href="https://www.digikey.com/en/product-highlight/m/microchip-technology/pic-and-avr">one of Microchip's 8-bit lines</a>.</p>
+<span class="cite">one of Microchip's 8-bit lines<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-39" aria-label="Source 39: digikey.com/en/product-highlight/m/microchip-technology/pic-and-avr">[39]</a></span>.</p>
 <h2 id="microprocessors-notes-2-program-memory-from-factory-mask-to-field-update">Program memory: from factory mask to field update</h2>
 <p>Guess, summing up the table: each step moved the moment when the program becomes final
 closer to the user.</p>
@@ -194,168 +195,168 @@ closer to the user.</p>
 <td>Mask ROM</td>
 <td>The chip factory</td>
 <td>The starting point, as in the TMS1000</td>
-<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">A factory version for each use</a></td>
+<td><span class="cite">A factory version for each use<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-12" aria-label="Source 12: TMS 1000 Series MOS LSI One-Chip Microcomputers 1975">[12]</a></span></td>
 </tr>
 <tr>
 <td>EPROM</td>
 <td>The developer, who erases it with ultraviolet light</td>
-<td><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">A prototype no longer needs a factory mask</a></td>
-<td><a href="https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/">An expensive window</a>, <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/eprom.html">made of quartz</a></td>
+<td><span class="cite">A prototype no longer needs a factory mask<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span></td>
+<td><span class="cite">An expensive window<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-40" aria-label="Source 40: computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-d…">[40]</a></span>, <span class="cite">made of quartz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-41" aria-label="Source 41: A Success…Out of Quality Control Issues">[41]</a></span></td>
 </tr>
 <tr>
 <td>One-time programmable (OTP)</td>
 <td>The customer, once</td>
-<td><a href="https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/">No window, so a lower price</a></td>
+<td><span class="cite">No window, so a lower price<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-40" aria-label="Source 40: computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-d…">[40]</a></span></td>
 <td>No second chance</td>
 </tr>
 <tr>
 <td>EEPROM</td>
 <td>The developer, electrically</td>
-<td><a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">The ultraviolet lamp is gone</a></td>
+<td><span class="cite">The ultraviolet lamp is gone<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-42" aria-label="Source 42: Chip Hall of Fame: Microchip Technology PIC 16C84 Microcontroller">[42]</a></span></td>
 <td>Not found</td>
 </tr>
 <tr>
 <td>Flash</td>
 <td>The developer, or the product itself</td>
-<td><a href="https://www.cpushack.com/Historyofthe8051.html">Quick changes of program</a></td>
-<td><a href="https://design-reuse.com/news/472/microchip-develops-flash-technology-cut-cost-re-programmable-mcus.html">Until about 2001</a>, <a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">a higher price than OTP</a></td>
+<td><span class="cite">Quick changes of program<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-19" aria-label="Source 19: cpushack.com/Historyofthe8051.html">[19]</a></span></td>
+<td><span class="cite">Until about 2001<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-43" aria-label="Source 43: design-reuse.com/news/472/microchip-develops-flash-technology-cut-cost-re-programmable-m…">[43]</a></span>, <span class="cite">a higher price than OTP<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-44" aria-label="Source 44: electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kick…">[44]</a></span></td>
 </tr>
 </tbody>
 </table></div>
 <p>Microchip's PIC16C84 of
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">1993</a>
+<span class="cite">1993<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-42" aria-label="Source 42: Chip Hall of Fame: Microchip Technology PIC 16C84 Microcontroller">[42]</a></span>
 was an 8-bit MCU with EEPROM. Its lead designer, Rod Drake, said that users could now
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">&quot;change their code on the fly&quot;</a>.
+<span class="cite">&quot;change their code on the fly&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-42" aria-label="Source 42: Chip Hall of Fame: Microchip Technology PIC 16C84 Microcontroller">[42]</a></span>.
 By IEEE Spectrum's figures, rival parts cost
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">about four times its price of under $5</a>.
+<span class="cite">about four times its price of under $5<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-42" aria-label="Source 42: Chip Hall of Fame: Microchip Technology PIC 16C84 Microcontroller">[42]</a></span>.
 By Waclawek's account, Atmel put
-<a href="https://www.cpushack.com/Historyofthe8051.html">flash on an 8051, the 89C51</a>, in the same
+<span class="cite">flash on an 8051, the 89C51<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-19" aria-label="Source 19: cpushack.com/Historyofthe8051.html">[19]</a></span>, in the same
 decade, which is how
-<a href="https://www.cpushack.com/Historyofthe8051.html">the hobbyist came to the 8051</a>.</p>
+<span class="cite">the hobbyist came to the 8051<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-19" aria-label="Source 19: cpushack.com/Historyofthe8051.html">[19]</a></span>.</p>
 <p>Flash was dearer at first. By November 2001 the gap could run the other way, by
-<a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">as much as 15%</a>,
+<span class="cite">as much as 15%<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-44" aria-label="Source 44: electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kick…">[44]</a></span>,
 according to Electronic Design's report on Microchip's flash parts.</p>
 <p>Rewritable memory also changed what happens after sale. Embedded-software consultant
 Jacob Beningo argued in 2018 that
-<a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">field updates had become a near-universal requirement</a>.
+<span class="cite">field updates had become a near-universal requirement<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-45" aria-label="Source 45: digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">[45]</a></span>.
 The idea was old: Intel's manual of 1978 offered the 8748 for
-<a href="https://archive.org/stream/bitsavers_intel80489sersManualJul78_18547955/9800270D_MCS-48_Family_Users_Manual_Jul78_djvu.txt">temporary updates in the field</a>,
+<span class="cite">temporary updates in the field<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-13" aria-label="Source 13: 9800270D MCS-48 Family Users Manual Jul78">[13]</a></span>,
 and Waclawek credits flash with
-<a href="https://www.cpushack.com/Historyofthe8051.html">allowing them in 8051 products</a>. The price is
+<span class="cite">allowing them in 8051 products<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-19" aria-label="Source 19: cpushack.com/Historyofthe8051.html">[19]</a></span>. The price is
 a second program on the chip, the bootloader, and, Beningo warns,
-<a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">real development work for a team that writes its own</a>.
+<span class="cite">real development work for a team that writes its own<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-45" aria-label="Source 45: digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">[45]</a></span>.
 His way round that work, for updates over USB, is an MCU
-<a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">whose ROM already holds a bootloader</a>.
+<span class="cite">whose ROM already holds a bootloader<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-45" aria-label="Source 45: digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">[45]</a></span>.
 STMicroelectronics (ST) explains its task:
-<a href="https://community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller">getting the application into flash</a>.
+<span class="cite">getting the application into flash<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-46" aria-label="Source 46: community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller">[46]</a></span>.
 Guess: updates also opened a security problem, because a route that lets the maker replace
 the program can let an attacker do so.</p>
-<figure class="small"><img src="media/02-lesson-bootloader.svg" alt="A box marked new program stands outside a chip. An arrow leads from it to a small block on the chip marked bootloader, and a second arrow leads down to a larger block marked application, in flash." width="330" height="190" data-size="small" loading="lazy"><figcaption>The sizes are not to scale. Source: <a href="https://community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller">STMicroelectronics</a>.</figcaption></figure>
+<figure class="small"><img src="media/02-lesson-bootloader.svg" alt="A box marked new program stands outside a chip. An arrow leads from it to a small block on the chip marked bootloader, and a second arrow leads down to a larger block marked application, in flash." width="330" height="190" data-size="small" loading="lazy"><figcaption>The sizes are not to scale. Source: <span class="cite">STMicroelectronics<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-46" aria-label="Source 46: community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller">[46]</a></span>.</figcaption></figure>
 <h2 id="microprocessors-notes-2-32-bits-and-a-shared-core">32 bits and a shared core</h2>
 <p><strong>The limit</strong> was fragmentation. A 2009 article from the firm Embedded Labs counted, for 2007,
-<a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">over 50 architectures from more than 40 vendors</a>,
+<span class="cite">over 50 architectures from more than 40 vendors<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-47" aria-label="Source 47: us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">[47]</a></span>,
 and even the largest vendor held
-<a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">no more than 5% of the market</a>.
+<span class="cite">no more than 5% of the market<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-47" aria-label="Source 47: us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">[47]</a></span>.
 Guess: each architecture needed its own compiler, debugger and trained engineers, so code
 and skills stayed with one vendor.</p>
 <p>Going to 32 bits did not need a shared core. In April 1989 Motorola already had a design of
 its own, the 68332, and by its reckoning
-<a href="https://www.techmonitor.ai/?p=247211">no 32-bit MCU had come earlier</a>. Guess: what sharing
+<span class="cite">no 32-bit MCU had come earlier<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-48" aria-label="Source 48: techmonitor.ai/?p=247211">[48]</a></span>. Guess: what sharing
 added was a processor that no single chip maker had to design.</p>
 <p><strong>One answer</strong> was the ARM7TDMI, a 32-bit core that a chip maker could license. Such a
 customer paid Arm twice,
-<a href="https://newsroom.arm.com/blog/arm-official-history">once for the licence and again as its chips were produced</a>.
+<span class="cite">once for the licence and again as its chips were produced<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-49" aria-label="Source 49: newsroom.arm.com/blog/arm-official-history">[49]</a></span>.
 That is Arm's own account, and the offer was open to many firms. Atmel was
-<a href="https://design-reuse.com/news/4125/philips-arm-microcontroller-line.html">years ahead of Philips</a>,
+<span class="cite">years ahead of Philips<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-50" aria-label="Source 50: design-reuse.com/news/4125/philips-arm-microcontroller-line.html">[50]</a></span>,
 which still had its ARM7TDMI parts
-<a href="https://design-reuse.com/news/4125/philips-arm-microcontroller-line.html">in development</a>
+<span class="cite">in development<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-50" aria-label="Source 50: design-reuse.com/news/4125/philips-arm-microcontroller-line.html">[50]</a></span>
 in October 2002. In favour of standard parts, Philips's marketing director for MCUs
 pointed to
-<a href="https://design-reuse.com/news/4125/philips-arm-microcontroller-line.html">the rising one-off cost of designing a custom chip</a>.
+<span class="cite">the rising one-off cost of designing a custom chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-50" aria-label="Source 50: design-reuse.com/news/4125/philips-arm-microcontroller-line.html">[50]</a></span>.
 Atmel's pitch in October 2004 was price. Its ARM7 flash parts started
-<a href="https://us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">just under $3 in volume</a>,
+<span class="cite">just under $3 in volume<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-51" aria-label="Source 51: us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">[51]</a></span>,
 for designs
-<a href="https://us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">caught between the 8-bit and 32-bit classes</a>.
+<span class="cite">caught between the 8-bit and 32-bit classes<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-51" aria-label="Source 51: us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">[51]</a></span>.
 Philips's chip business later changed its name and its owners. It
-<a href="https://www.electronicdesign.com/technologies/discrete-power-semis/article/21857311/philips-semiconductors-becomes-nxp">became NXP in 2006</a>,
+<span class="cite">became NXP in 2006<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-52" aria-label="Source 52: electronicdesign.com/technologies/discrete-power-semis/article/21857311/philips-semiconducto…">[52]</a></span>,
 the year in which private-equity investors
-<a href="https://www.sec.gov/Archives/edgar/data/0001396945/000110465907055809/a07-20146_16k.htm">bought 80.1% of it</a>.</p>
+<span class="cite">bought 80.1% of it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-53" aria-label="Source 53: sec.gov/Archives/edgar/data/0001396945/000110465907055809/a07-20146_16k.htm">[53]</a></span>.</p>
 <p><strong>A later answer</strong> was a core meant for the job. In January 2004 Arm was discussing one with
 its partners: an ARM7 variant that its chief executive, Warren East,
-<a href="https://design-reuse.com/news/7053/arm-preps-core-32-bit-microcontroller-market.html">rated above the ARM7TDMI for control work</a>.
+<span class="cite">rated above the ARM7TDMI for control work<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-54" aria-label="Source 54: design-reuse.com/news/7053/arm-preps-core-32-bit-microcontroller-market.html">[54]</a></span>.
 The Cortex-M3 was announced on
-<a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">19 October 2004</a>.
+<span class="cite">19 October 2004<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-55" aria-label="Source 55: us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">[55]</a></span>.
 By Arm's account it changed three things that matter in a small controller:</p>
 <ul>
-<li><a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">Interrupt handling was part of the package</a>,
+<li><span class="cite">Interrupt handling was part of the package<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-55" aria-label="Source 55: us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">[55]</a></span>,
 through a built-in controller.</li>
 <li>A program took
-<a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">74% of the memory</a>
+<span class="cite">74% of the memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-55" aria-label="Source 55: us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">[55]</a></span>
 that purely 32-bit code would need, because the Thumb-2 instruction set also has 16-bit
 forms.</li>
-<li><a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">A single wire was enough for debugging</a>,
+<li><span class="cite">A single wire was enough for debugging<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-55" aria-label="Source 55: us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">[55]</a></span>,
 which leaves more pins free.</li>
 </ul>
 <p>In March 2006 Luminary Micro announced parts with the core, which it called
-<a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">the first anywhere in silicon</a>,
+<span class="cite">the first anywhere in silicon<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span>,
 at prices from
-<a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">$1</a>.
+<span class="cite">$1<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span>.
 That May, Electronic Design described them as
-<a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">&quot;the first 32-bit microcontrollers based on the ARM Cortex-M3 processor&quot;</a>.
+<span class="cite">&quot;the first 32-bit microcontrollers based on the ARM Cortex-M3 processor&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-57" aria-label="Source 57: electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-mic…">[57]</a></span>.
 By the same 2009 article, six of the world's ten largest chip companies
-<a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">had licensed the core by March 2009</a>,
+<span class="cite">had licensed the core by March 2009<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-47" aria-label="Source 47: us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">[47]</a></span>,
 out of 28 licensees in all.</p>
 <p><strong>What was lost.</strong> No source found here weighs this up. Guess: the facts below point to three
 losses.</p>
 <ul>
 <li><strong>The core as a selling point.</strong> Makers were left to compete
-<a href="https://design-reuse.com/articles/36581/basics-of-the-cortex-mcu-software-interface-standard.html">on peripherals</a>,
+<span class="cite">on peripherals<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-58" aria-label="Source 58: design-reuse.com/articles/36581/basics-of-the-cortex-mcu-software-interface-standard.html">[58]</a></span>,
 as Trevor Martin of the tools firm Hitex saw it in 2015, because the processor was the
 part they had in common.</li>
 <li><strong>The full portability that a shared core seems to promise.</strong> A timer or a port can still
 differ from one maker to the next. Arm's shared software layer, CMSIS, covers how programs
 reach such blocks,
-<a href="https://arm-software.github.io/CMSIS_6/latest/General/index.html">not what the blocks are</a>.
+<span class="cite">not what the blocks are<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-59" aria-label="Source 59: arm-software.github.io/CMSIS_6/latest/General/index.html">[59]</a></span>.
 Guess: this is why changing vendor still means rewriting the code that drives timers,
 ports and converters.</li>
 <li><strong>Independence.</strong> In August 2023 five chip companies, among them the MCU makers NXP and
 Infineon, said they would
-<a href="https://www.nordicsemi.com/News/2023/08/Leading-Semiconductor-Industry-Players-Join-Forces-to-Accelerate-RISC-V">put money into a joint RISC-V company</a>.
+<span class="cite">put money into a joint RISC-V company<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-60" aria-label="Source 60: nordicsemi.com/News/2023/08/Leading-Semiconductor-Industry-Players-Join-Forces-to-Acce…">[60]</a></span>.
 Network World describes all five as
-<a href="https://www.networkworld.com/article/3704230/chip-makers-team-up-to-take-on-arm-with-risc-v.html">dependent on Arm</a>,
+<span class="cite">dependent on Arm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-61" aria-label="Source 61: networkworld.com/article/3704230/chip-makers-team-up-to-take-on-arm-with-risc-v.html">[61]</a></span>,
 and reports that many looked there for the motive.</li>
 </ul>
 <h2 id="microprocessors-notes-2-low-power-becomes-the-product">Low power becomes the product</h2>
 <p>TI's MSP430 is a clear example. TI traces it to
-<a href="https://ti.com/document-viewer/lit/html/SSZTAF0/GUID-3B8E2FDA-6DFF-427B-99C5-2130383C0555">Freising, Germany</a>.
+<span class="cite">Freising, Germany<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-62" aria-label="Source 62: ti.com/document-viewer/lit/html/SSZTAF0/GUID-3B8E2FDA-6DFF-427B-99C5-2130383C0…">[62]</a></span>.
 In August 2004 TI was promoting a standby current of
-<a href="https://phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">0.8 µA at best, real-time clock included</a>
+<span class="cite">0.8 µA at best, real-time clock included<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-63" aria-label="Source 63: phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">[63]</a></span>
 and a wake-up of
-<a href="https://phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">under six microseconds</a>.
+<span class="cite">under six microseconds<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-63" aria-label="Source 63: phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">[63]</a></span>.
 An analyst quoted in the same article saw uses in
-<a href="https://phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">security systems and in several kinds of meter, gas included</a>.
+<span class="cite">security systems and in several kinds of meter, gas included<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-63" aria-label="Source 63: phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">[63]</a></span>.
 For a 2007 version built for metering, TI's promise was a battery lasting
-<a href="https://www.webwire.com/ViewPressRel.asp?aId=35544">more than a dozen years</a>.</p>
+<span class="cite">more than a dozen years<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-64" aria-label="Source 64: webwire.com/ViewPressRel.asp?aId=35544">[64]</a></span>.</p>
 <p>Rivals quoted the same kind of figure. For Atmel's picoPower AVRs of 2006 it was
-<a href="https://www.presseportal.ch/fr/pm/100005958/100515873">0.65 µA at best, again with the clock counting</a>.
+<span class="cite">0.65 µA at best, again with the clock counting<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-65" aria-label="Source 65: presseportal.ch/fr/pm/100005958/100515873">[65]</a></span>.
 They were meant for products such as keyless entry, which spend long periods asleep and need
-<a href="https://www.presseportal.ch/fr/pm/100005958/100515873">a battery to last for years</a>.
-In <a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21758430/mcu-sleeps-using-20-na">2009</a>
+<span class="cite">a battery to last for years<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-65" aria-label="Source 65: presseportal.ch/fr/pm/100005958/100515873">[65]</a></span>.
+In <span class="cite">2009<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-66" aria-label="Source 66: electronicdesign.com/technologies/industrial/boards/article/21758430/mcu-sleeps-using-20-na">[66]</a></span>
 Microchip quoted its XLP parts at
-<a href="https://futurlec.com/News/Microchip/nanoWatt.shtml">0.5 µA in the same state and 0.02 µA in their deepest sleep</a>.
+<span class="cite">0.5 µA in the same state and 0.02 µA in their deepest sleep<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-67" aria-label="Source 67: futurlec.com/News/Microchip/nanoWatt.shtml">[67]</a></span>.
 These are makers' figures, and the test conditions may differ. Guess: the shared pattern is
 to wake quickly, work briefly and return to a choice of sleep modes. TI's MSP430F235, for
 example, has
-<a href="https://www.ti.com/product/MSP430F235">five low-power modes</a>.</p>
+<span class="cite">five low-power modes<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-68" aria-label="Source 68: MSP430F235 data sheet, product information and support">[68]</a></span>.</p>
 <p>The next step joined low power to the shared 32-bit core. Norway's Energy Micro announced
 its Cortex-M3 EFM32 Gecko in
-<a href="https://design-reuse.com/news/21860/energy-micro-arm-microcontroller.html">October 2009, with samples at lead customers</a>.
+<span class="cite">October 2009, with samples at lead customers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-69" aria-label="Source 69: design-reuse.com/news/21860/energy-micro-arm-microcontroller.html">[69]</a></span>.
 The company claimed that existing MCUs, from 8-bit to 32-bit, needed
-<a href="https://design-reuse.com/news/21860/energy-micro-arm-microcontroller.html">four times as much energy</a>.</p>
+<span class="cite">four times as much energy<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-69" aria-label="Source 69: design-reuse.com/news/21860/energy-micro-arm-microcontroller.html">[69]</a></span>.</p>
 <p>Claims like that need a common test. In March 2014 the benchmark group EEMBC released
-<a href="https://eembc.org/press/pressrelease/140304.htm">ULPBench, which measures ultra-low-power MCUs by one agreed method</a>.
+<span class="cite">ULPBench, which measures ultra-low-power MCUs by one agreed method<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-70" aria-label="Source 70: eembc.org/press/pressrelease/140304.htm">[70]</a></span>.
 Its president called it a tool for getting
-<a href="https://design-reuse.com/news/34078/eembc-benchmark-ultra-low-power-microcontroller.html">&quot;to the truth of the manufacturer's claims&quot;</a>.</p>
+<span class="cite">&quot;to the truth of the manufacturer's claims&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-71" aria-label="Source 71: design-reuse.com/news/34078/eembc-benchmark-ultra-low-power-microcontroller.html">[71]</a></span>.</p>
 <h2 id="microprocessors-notes-2-peripherals-move-on-chip">Peripherals move on chip</h2>
 <p>Guess: the order below is worked out from the dates of the example parts. It is not
 taken from one history, and earlier examples of each may exist.</p>
@@ -371,164 +372,164 @@ taken from one history, and earlier examples of each may exist.</p>
 <tbody>
 <tr>
 <td>Timers and serial port</td>
-<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">Intel 8051</a></td>
-<td><a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a></td>
-<td><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">John Wharton recalled a demand for both</a></td>
+<td><span class="cite">Intel 8051<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span></td>
+<td><span class="cite">1980<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-17" aria-label="Source 17: intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-5…">[17]</a></span></td>
+<td><span class="cite">John Wharton recalled a demand for both<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-21" aria-label="Source 21: eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">[21]</a></span></td>
 </tr>
 <tr>
 <td>ADC</td>
-<td><a href="https://archive.org/stream/bitsavers_motorola68hnicalDataRev6_8429539/1991_68HC11A8_Technical_Data_Rev6_djvu.txt">Motorola 68HC11</a></td>
-<td><a href="https://carleton.ca/scs/vintage-computing/item/vin113/">1984, by Carleton University</a></td>
+<td><span class="cite">Motorola 68HC11<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-30" aria-label="Source 30: 1991 68HC11A8 Technical Data Rev6">[30]</a></span></td>
+<td><span class="cite">1984, by Carleton University<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-28" aria-label="Source 28: carleton.ca/scs/vintage-computing/item/vin113">[28]</a></span></td>
 <td>Guess: control work with analogue sensors</td>
 </tr>
 <tr>
 <td>CAN</td>
-<td><a href="https://www.nxp.com/products/P80C592FFA">Philips P8xC592</a></td>
-<td><a href="https://www.nxp.com/products/P80C592FFA">Data sheet of 1996</a></td>
-<td><a href="https://www.nxp.com/products/P80C592FFA">Industrial equipment and cars</a></td>
+<td><span class="cite">Philips P8xC592<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-72" aria-label="Source 72: nxp.com/products/P80C592FFA">[72]</a></span></td>
+<td><span class="cite">Data sheet of 1996<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-72" aria-label="Source 72: nxp.com/products/P80C592FFA">[72]</a></span></td>
+<td><span class="cite">Industrial equipment and cars<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-72" aria-label="Source 72: nxp.com/products/P80C592FFA">[72]</a></span></td>
 </tr>
 <tr>
 <td>Motor-drive pulse outputs (PWM)</td>
-<td><a href="https://www.digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-microcontroller-platform/tutorial?slide=2">TI TMS320F240</a></td>
-<td><a href="https://www.digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-microcontroller-platform/tutorial?slide=2">1997</a></td>
-<td><a href="https://www.digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-microcontroller-platform/tutorial?slide=2">Digital control of motors</a></td>
+<td><span class="cite">TI TMS320F240<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-73" aria-label="Source 73: digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-micr…">[73]</a></span></td>
+<td><span class="cite">1997<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-73" aria-label="Source 73: digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-micr…">[73]</a></span></td>
+<td><span class="cite">Digital control of motors<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-73" aria-label="Source 73: digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-micr…">[73]</a></span></td>
 </tr>
 <tr>
 <td>USB</td>
-<td><a href="https://us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">Atmel AT91SAM7S</a></td>
-<td><a href="https://us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">2004</a></td>
-<td><a href="https://us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">Products that plug into a PC</a></td>
+<td><span class="cite">Atmel AT91SAM7S<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-51" aria-label="Source 51: us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">[51]</a></span></td>
+<td><span class="cite">2004<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-51" aria-label="Source 51: us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">[51]</a></span></td>
+<td><span class="cite">Products that plug into a PC<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-51" aria-label="Source 51: us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">[51]</a></span></td>
 </tr>
 <tr>
 <td>Radio</td>
-<td><a href="https://www.ti.com/product/CC2430">Chipcon, later TI, CC2430</a></td>
-<td><a href="https://us.design-reuse.com/news/11336/chipcon-true-system-chip-soc-zigbee-solution.html">Announced September 2005</a></td>
-<td><a href="https://us.design-reuse.com/news/11336/chipcon-true-system-chip-soc-zigbee-solution.html">Meter reading and building automation, among others</a></td>
+<td><span class="cite">Chipcon, later TI, CC2430<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-74" aria-label="Source 74: CC2430 data sheet, product information and support">[74]</a></span></td>
+<td><span class="cite">Announced September 2005<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-75" aria-label="Source 75: us.design-reuse.com/news/11336/chipcon-true-system-chip-soc-zigbee-solution.html">[75]</a></span></td>
+<td><span class="cite">Meter reading and building automation, among others<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-75" aria-label="Source 75: us.design-reuse.com/news/11336/chipcon-true-system-chip-soc-zigbee-solution.html">[75]</a></span></td>
 </tr>
 </tbody>
 </table></div>
 <p>CAN (Controller Area Network) shows how an industry pulls a block on chip. Work began at
-Bosch <a href="https://www.can-cia.org/can-knowledge/history-of-can-technology">in 1983</a>, because
-<a href="https://www.can-cia.org/can-knowledge/history-of-can-technology">cars needed something that no existing network offered</a>.
+Bosch <span class="cite">in 1983<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-76" aria-label="Source 76: can-cia.org/can-knowledge/history-of-can-technology">[76]</a></span>, because
+<span class="cite">cars needed something that no existing network offered<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-76" aria-label="Source 76: can-cia.org/can-knowledge/history-of-can-technology">[76]</a></span>.
 The users' group, CAN in Automation, credits Intel with the first controller chip, the
 82526 of
-<a href="https://www.can-cia.org/can-knowledge/history-of-can-technology">mid-1987</a>. Mercedes-Benz
+<span class="cite">mid-1987<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-76" aria-label="Source 76: can-cia.org/can-knowledge/history-of-can-technology">[76]</a></span>. Mercedes-Benz
 adopted CAN for
-<a href="https://www.can-cia.org/can-knowledge/history-of-can-technology">its top models in 1991</a>.
+<span class="cite">its top models in 1991<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-76" aria-label="Source 76: can-cia.org/can-knowledge/history-of-can-technology">[76]</a></span>.
 Philips's P8xC592 saved a chip on the board:
-<a href="https://www.nxp.com/products/P80C592FFA">an 8051-type MCU and a CAN controller, otherwise two Philips parts, became one</a>.
+<span class="cite">an 8051-type MCU and a CAN controller, otherwise two Philips parts, became one<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-72" aria-label="Source 72: nxp.com/products/P80C592FFA">[72]</a></span>.
 By the users' group's account,
-<a href="https://www.can-cia.org/can-knowledge/history-of-can-technology">cutting the wiring was not what CAN was for</a>.</p>
+<span class="cite">cutting the wiring was not what CAN was for<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-76" aria-label="Source 76: can-cia.org/can-knowledge/history-of-can-technology">[76]</a></span>.</p>
 <p>Motors and radio followed the same path. On TI's F240 the pulse
 generator for driving a motor
-<a href="https://www.digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-microcontroller-platform/tutorial?slide=2">shares the chip with flash and an ADC</a>,
+<span class="cite">shares the chip with flash and an ADC<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-73" aria-label="Source 73: digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-micr…">[73]</a></span>,
 even though TI announced the part as a signal processor.
 The CC2430 combined
-<a href="https://www.ti.com/product/CC2430">a 2.4 GHz transceiver</a> with
-<a href="https://www.ti.com/product/CC2430">an 8051 core</a> and flash. Guess: the cost of all this
+<span class="cite">a 2.4 GHz transceiver<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-74" aria-label="Source 74: CC2430 data sheet, product information and support">[74]</a></span> with
+<span class="cite">an 8051 core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-74" aria-label="Source 74: CC2430 data sheet, product information and support">[74]</a></span> and flash. Guess: the cost of all this
 is choice. Every added block suits some customers and is dead area for others, which may be
 why the 8051 alone came in so many variants.</p>
 <h2 id="microprocessors-notes-2-who-could-use-them">Who could use them</h2>
 <p>Seeing inside a running processor once took special hardware. Engineers plugged in an
 emulator built around a bond-out chip,
-<a href="https://hackaday.com/2025/10/01/lost-techniques-cpu-in-circuit-emulation">made with extra connections for that purpose</a>.
+<span class="cite">made with extra connections for that purpose<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-77" aria-label="Source 77: hackaday.com/2025/10/01/lost-techniques-cpu-in-circuit-emulation">[77]</a></span>.
 The plug between emulator and board, Gary Swoboda wrote in 2003,
-<a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solution-the-history-behind-vanishing-visibility">became the weak point</a>.
+<span class="cite">became the weak point<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-78" aria-label="Source 78: electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solu…">[78]</a></span>.
 Later both the plug and the bond-out chip fell out of use, because the debugging logic had
 moved
-<a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solution-the-history-behind-vanishing-visibility">into the ordinary production part</a>.
+<span class="cite">into the ordinary production part<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-78" aria-label="Source 78: electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solu…">[78]</a></span>.
 A PC could then do the debugging,
-<a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solution-the-history-behind-vanishing-visibility">connected by JTAG</a>,
+<span class="cite">connected by JTAG<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-78" aria-label="Source 78: electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solu…">[78]</a></span>,
 a test interface shared across the industry.</p>
 <p>Teaching produced a cheaper way in. Massimo Banzi, who taught at a design institute in
 Ivrea, Italy, had been using the BASIC Stamp. A working set cost
-<a href="https://spectrum.ieee.org/the-making-of-arduino">around $100</a>, and it
-<a href="https://spectrum.ieee.org/the-making-of-arduino">could not keep up with some of his students' ideas</a>.
+<span class="cite">around $100<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-79" aria-label="Source 79: The Making of Arduino">[79]</a></span>, and it
+<span class="cite">could not keep up with some of his students' ideas<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-79" aria-label="Source 79: The Making of Arduino">[79]</a></span>.
 The replacement, Arduino, came out in
-<a href="https://spectrum.ieee.org/the-making-of-arduino">2005</a> with a target price of
-<a href="https://spectrum.ieee.org/the-making-of-arduino">$30</a>. Atmel's ATmega8
-<a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">powered the early boards</a>.
+<span class="cite">2005<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-79" aria-label="Source 79: The Making of Arduino">[79]</a></span> with a target price of
+<span class="cite">$30<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-79" aria-label="Source 79: The Making of Arduino">[79]</a></span>. Atmel's ATmega8
+<span class="cite">powered the early boards<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-37" aria-label="Source 37: Chip Hall of Fame: Atmel ATmega8">[37]</a></span>.
 Sales had passed
-<a href="https://spectrum.ieee.org/the-making-of-arduino">a quarter of a million by October 2011</a>,
+<span class="cite">a quarter of a million by October 2011<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-79" aria-label="Source 79: The Making of Arduino">[79]</a></span>,
 clones aside.</p>
 <p>A chip maker then went lower still. In June 2010 TI priced its MSP430 LaunchPad kit at
-<a href="https://www.eejournal.com/article/20100623-07/">$4.30</a>, with
-<a href="https://www.eejournal.com/article/20100623-07/">a USB emulator on the board</a>.
+<span class="cite">$4.30<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-80" aria-label="Source 80: eejournal.com/article/20100623-07">[80]</a></span>, with
+<span class="cite">a USB emulator on the board<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-80" aria-label="Source 80: eejournal.com/article/20100623-07">[80]</a></span>.
 Guess: the lasting change is who can start. A tool that once needed a company budget
 became something a student could buy, and vendors began to treat learners as future
 customers.</p>
-<figure class="small"><img src="media/02-lesson-kits.svg" alt="Three bars show prices: a BASIC Stamp set at around $100, Arduino's target price of $30 and TI's LaunchPad kit of 2010 at $4.30. Each bar is much shorter than the one above it." width="330" height="190" data-size="small" loading="lazy"><figcaption>The bars are to scale. The three are different products, and inflation is not counted. Sources: <a href="https://spectrum.ieee.org/the-making-of-arduino">IEEE Spectrum</a>, <a href="https://www.eejournal.com/article/20100623-07/">EE Journal</a>.</figcaption></figure>
+<figure class="small"><img src="media/02-lesson-kits.svg" alt="Three bars show prices: a BASIC Stamp set at around $100, Arduino's target price of $30 and TI's LaunchPad kit of 2010 at $4.30. Each bar is much shorter than the one above it." width="330" height="190" data-size="small" loading="lazy"><figcaption>The bars are to scale. The three are different products, and inflation is not counted. Sources: <span class="cite">IEEE Spectrum<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-79" aria-label="Source 79: The Making of Arduino">[79]</a></span>, <span class="cite">EE Journal<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-80" aria-label="Source 80: eejournal.com/article/20100623-07">[80]</a></span>.</figcaption></figure>
 <h2 id="microprocessors-notes-2-the-last-ten-years">The last ten years</h2>
 <p><strong>Security.</strong> On a small core with Arm's TrustZone, Microchip says, hardware
-<a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">walls the application off from certified code</a>.
+<span class="cite">walls the application off from certified code<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-81" aria-label="Source 81: elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-…">[81]</a></span>.
 Microchip announced the SAM L11 with it in
-<a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">June 2018</a>,
+<span class="cite">June 2018<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-81" aria-label="Source 81: elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-…">[81]</a></span>,
 along with
-<a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">protected storage for keys, and secure boot</a>.
+<span class="cite">protected storage for keys, and secure boot<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-81" aria-label="Source 81: elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-…">[81]</a></span>.
 NXP announced the LPC5500 that October and
 expected to make it in volume from
-<a href="https://www.nxp.com/company/about-nxp/newsroom/NW-LPC5500-FLASH">early 2019</a>. Law now
+<span class="cite">early 2019<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-82" aria-label="Source 82: nxp.com/company/about-nxp/newsroom/NW-LPC5500-FLASH">[82]</a></span>. Law now
 pushes the same way. Under the European Union's Cyber Resilience Act, reporting duties began
 on
-<a href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">11 September 2026</a>,
+<span class="cite">11 September 2026<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-83" aria-label="Source 83: digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">[83]</a></span>,
 and the whole act applies from
-<a href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">11 December 2027</a>.
+<span class="cite">11 December 2027<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-83" aria-label="Source 83: digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">[83]</a></span>.
 Selling a device will then also commit its maker to
-<a href="https://techcrunch.com/2024/12/10/eu-cybersecurity-rules-for-smart-devices-enter-into-force">security support, such as patches for the holes found</a>.</p>
+<span class="cite">security support, such as patches for the holes found<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-84" aria-label="Source 84: techcrunch.com/2024/12/10/eu-cybersecurity-rules-for-smart-devices-enter-into-force">[84]</a></span>.</p>
 <p><strong>Machine learning.</strong> Running a trained model, known as inference, is the one job of a
-<a href="https://aws.amazon.com/what-is/npu/">neural processing unit (NPU)</a>, as Amazon Web Services
+<span class="cite">neural processing unit (NPU)<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-85" aria-label="Source 85: aws.amazon.com/what-is/npu">[85]</a></span>, as Amazon Web Services
 defines it. The one in ST's STM32N6 has
-<a href="https://www.eenewseurope.com/en/st-rolls-out-ai-microcontroller-family/">nearly 300 units that multiply and add</a>,
+<span class="cite">nearly 300 units that multiply and add<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-86" aria-label="Source 86: eenewseurope.com/en/st-rolls-out-ai-microcontroller-family">[86]</a></span>,
 and is rated at up to
-<a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">600 billion operations a second</a>.
+<span class="cite">600 billion operations a second<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-87" aria-label="Source 87: digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">[87]</a></span>.
 Volume supply of the chip began in December 2024,
-<a href="https://www.eenewseurope.com/en/st-rolls-out-ai-microcontroller-family/">14 months after the first chosen customers had parts</a>.
+<span class="cite">14 months after the first chosen customers had parts<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-86" aria-label="Source 86: eenewseurope.com/en/st-rolls-out-ai-microcontroller-family">[86]</a></span>.
 By March 2026 the idea had reached the cheap end. TI says its
 MSPM0G5187 has an NPU, costs
-<a href="https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device">under $1 each when bought by the thousand</a>
+<span class="cite">under $1 each when bought by the thousand<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-88" aria-label="Source 88: TI expands microcontroller portfolio and software ecosystem">[88]</a></span>
 and is
-<a href="https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device">in production</a>.</p>
+<span class="cite">in production<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-88" aria-label="Source 88: TI expands microcontroller portfolio and software ecosystem">[88]</a></span>.</p>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/02-lesson-blocks.svg" alt="One chip drawn as nine blocks in three rows. The rows hold processor core, program memory and RAM; timers, serial port and ADC; and motor pulses, then CAN, USB and radio, and last security and NPU." width="900" height="600" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Simplified: not a real layout, not to scale, and not every chip has every block. Sources: the links in this section.</figcaption></figure>
 <p><strong>RISC-V</strong>, an instruction set that anyone may
-<a href="https://riscv.org/about/">use without paying royalties</a>, has entered in four ways.</p>
+<span class="cite">use without paying royalties<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-89" aria-label="Source 89: riscv.org/about">[89]</a></span>, has entered in four ways.</p>
 <ul>
 <li><strong>As the main core.</strong> GigaDevice announced its GD32V series in
-<a href="https://www.gigadevice.com/about/news-and-event/news/gigadevice-unveils-the-gd32v-series-with-risc-v-core">August 2019</a>
+<span class="cite">August 2019<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-90" aria-label="Source 90: gigadevice.com/about/news-and-event/news/gigadevice-unveils-the-gd32v-series-with-risc…">[90]</a></span>
 and claims to have been
-<a href="https://www.gigadevice.com/about/news-and-event/news/gigadevice-unveils-the-gd32v-series-with-risc-v-core">first with a 32-bit general-purpose RISC-V MCU</a>.
+<span class="cite">first with a 32-bit general-purpose RISC-V MCU<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-90" aria-label="Source 90: gigadevice.com/about/news-and-event/news/gigadevice-unveils-the-gd32v-series-with-risc…">[90]</a></span>.
 Renesas makes
-<a href="https://www.renesas.com/en/about/newsroom/renesas-introduces-industry-s-first-general-purpose-32-bit-risc-v-mcus-internally-developed-cpu-core">a similar claim</a>
+<span class="cite">a similar claim<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-91" aria-label="Source 91: renesas.com/en/about/newsroom/renesas-introduces-industry-s-first-general-purpose-3…">[91]</a></span>
 for parts it released in
-<a href="https://www.renesas.com/en/about/newsroom/renesas-introduces-industry-s-first-general-purpose-32-bit-risc-v-mcus-internally-developed-cpu-core">March 2024</a>
+<span class="cite">March 2024<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-91" aria-label="Source 91: renesas.com/en/about/newsroom/renesas-introduces-industry-s-first-general-purpose-3…">[91]</a></span>
 with a core of its own. Guess: both can stand only if Renesas means the first with a
 core designed in-house.</li>
 <li><strong>As a route to very low prices.</strong> WCH's
-<a href="https://github.com/openwch/ch32v003">32-bit</a> CH32V003 was reported in October 2022 at
-<a href="https://riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16kb-flash-in-sop8-to-qfn20-packages-jean-luc-aufranc">under 10 cents in quantity</a>.</li>
+<span class="cite">32-bit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-92" aria-label="Source 92: github.com/openwch/ch32v003">[92]</a></span> CH32V003 was reported in October 2022 at
+<span class="cite">under 10 cents in quantity<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-93" aria-label="Source 93: riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16k…">[93]</a></span>.</li>
 <li><strong>Beside Arm.</strong> Raspberry Pi's RP2350 lets software choose between
-<a href="https://www.raspberrypi.com/products/rp2350/">two Arm cores and two RISC-V cores</a>.
+<span class="cite">two Arm cores and two RISC-V cores<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-94" aria-label="Source 94: raspberrypi.com/products/rp2350">[94]</a></span>.
 Nordic's nRF54L parts give RISC-V
-<a href="https://www.nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and-nRF54L05-next-generation-wireless-SoCs?lang=ja">a supporting role next to an Arm core</a>.</li>
+<span class="cite">a supporting role next to an Arm core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-95" aria-label="Source 95: nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and…">[95]</a></span>.</li>
 <li><strong>In cars, but not yet on sale.</strong> Infineon announced its AURIX RC1 in
-<a href="https://www.automotiveworld.com/news/infineon-unveils-its-first-risc-v-microcontroller-family/">November 2026</a>,
+<span class="cite">November 2026<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-96" aria-label="Source 96: automotiveworld.com/news/infineon-unveils-its-first-risc-v-microcontroller-family">[96]</a></span>,
 with samples planned for
-<a href="https://www.vlsi.kr/en/infineon-aurix-rc1-flash-en/">the first half of 2027</a>.</li>
+<span class="cite">the first half of 2027<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-97" aria-label="Source 97: vlsi.kr/en/infineon-aurix-rc1-flash-en">[97]</a></span>.</li>
 </ul>
 <h2 id="microprocessors-notes-2-why-8-bit-parts-are-still-sold">Why 8-bit parts are still sold</h2>
 <p>The clearest arguments come from people who sell them. Wayne Freeman of Microchip named
 two in 2016:
-<a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/21802087/11-myths-about-8-bit-microcontrollers">price and energy use</a>.
+<span class="cite">price and energy use<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-98" aria-label="Source 98: electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/2…">[98]</a></span>.
 A buyer, he said, should
-<a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/21802087/11-myths-about-8-bit-microcontrollers">add up everything the design needs</a>,
+<span class="cite">add up everything the design needs<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-98" aria-label="Source 98: electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/2…">[98]</a></span>,
 not only the MCU. He also pointed to peripherals that react in hardware,
-<a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/21802087/11-myths-about-8-bit-microcontrollers">sparing the programmer the interrupt code</a>.
+<span class="cite">sparing the programmer the interrupt code<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-98" aria-label="Source 98: electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/2…">[98]</a></span>.
 By his working from Gartner's sales figures, 8-bit MCUs held
-<a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/21802087/11-myths-about-8-bit-microcontrollers">a three-to-one lead over 32-bit ones in the designs of 2015</a>.
+<span class="cite">a three-to-one lead over 32-bit ones in the designs of 2015<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-98" aria-label="Source 98: electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/2…">[98]</a></span>.
 That is old, and no current count was found.</p>
 <p>New parts still appear. Microchip quotes its PIC16F13276 family of April 2026 at
-<a href="https://www.electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrated-designs/">$0.32 upwards in volume</a>.
+<span class="cite">$0.32 upwards in volume<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-99" aria-label="Source 99: electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrat…">[99]</a></span>.
 For existing PIC16 and PIC18 designs, the company calls this family and the PIC18-Q35,
-launched with it, <a href="https://www.electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrated-designs/">&quot;drop-in compatible&quot;</a>.
+launched with it, <span class="cite">&quot;drop-in compatible&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-99" aria-label="Source 99: electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrat…">[99]</a></span>.
 Guess: price alone cannot explain it, since a 32-bit part has been reported at under 10
 cents. Existing designs, proven code and known tools probably count for more.</p>
 <h2 id="microprocessors-notes-2-what-is-current-now">What is current now</h2>
@@ -548,68 +549,68 @@ source gave the detail. &quot;In production&quot; is the maker's statement on th
 <tbody>
 <tr>
 <td>Low cost, 8-bit: Microchip PIC16F13276</td>
-<td><a href="https://www.digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcontroller">8-bit PIC</a></td>
-<td><a href="https://www.digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcontroller">32 MHz</a></td>
-<td><a href="https://www.digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcontroller">28 KB flash; 2 KB</a></td>
-<td><a href="https://www.digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcontroller">Stocked</a>; <a href="https://www.electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrated-designs/">announced April 2026</a></td>
+<td><span class="cite">8-bit PIC<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-100" aria-label="Source 100: digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcont…">[100]</a></span></td>
+<td><span class="cite">32 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-100" aria-label="Source 100: digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcont…">[100]</a></span></td>
+<td><span class="cite">28 KB flash; 2 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-100" aria-label="Source 100: digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcont…">[100]</a></span></td>
+<td><span class="cite">Stocked<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-100" aria-label="Source 100: digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcont…">[100]</a></span>; <span class="cite">announced April 2026<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-99" aria-label="Source 99: electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrat…">[99]</a></span></td>
 </tr>
 <tr>
 <td>Low cost with NPU: TI MSPM0G5187</td>
-<td><a href="https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device">Arm Cortex-M0+</a></td>
+<td><span class="cite">Arm Cortex-M0+<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-88" aria-label="Source 88: TI expands microcontroller portfolio and software ecosystem">[88]</a></span></td>
 <td>Not found</td>
 <td>Not found</td>
-<td><a href="https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device">In production, March 2026</a></td>
+<td><span class="cite">In production, March 2026<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-88" aria-label="Source 88: TI expands microcontroller portfolio and software ecosystem">[88]</a></span></td>
 </tr>
 <tr>
 <td>Low power: ST STM32U3</td>
-<td><a href="https://www.digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embedded-microcontrollers">Arm Cortex-M33</a></td>
+<td><span class="cite">Arm Cortex-M33<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-101" aria-label="Source 101: digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embed…">[101]</a></span></td>
 <td>Not found</td>
-<td><a href="https://www.digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embedded-microcontrollers">Up to 2 MB flash; 640 KB</a></td>
-<td><a href="https://www.digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embedded-microcontrollers">Stocked</a></td>
+<td><span class="cite">Up to 2 MB flash; 640 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-101" aria-label="Source 101: digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embed…">[101]</a></span></td>
+<td><span class="cite">Stocked<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-101" aria-label="Source 101: digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embed…">[101]</a></span></td>
 </tr>
 <tr>
 <td>General use: Raspberry Pi RP2350</td>
-<td><a href="https://www.raspberrypi.com/products/rp2350/">Two Arm Cortex-M33 or two RISC-V</a></td>
-<td><a href="https://www.raspberrypi.com/products/rp2350/">150 MHz</a></td>
-<td>External flash, <a href="https://www.sparkfun.com/rp2350">as on a SparkFun board</a>, or <a href="https://www.raspberrypi.com/products/rp2350/">2 MB in the package of some versions</a>; <a href="https://www.raspberrypi.com/products/rp2350/">520 KB</a></td>
-<td>On general sale since <a href="https://www.raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontroller-for-your-next-project/">March 2025</a></td>
+<td><span class="cite">Two Arm Cortex-M33 or two RISC-V<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-94" aria-label="Source 94: raspberrypi.com/products/rp2350">[94]</a></span></td>
+<td><span class="cite">150 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-94" aria-label="Source 94: raspberrypi.com/products/rp2350">[94]</a></span></td>
+<td>External flash, <span class="cite">as on a SparkFun board<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-102" aria-label="Source 102: sparkfun.com/rp2350">[102]</a></span>, or <span class="cite">2 MB in the package of some versions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-94" aria-label="Source 94: raspberrypi.com/products/rp2350">[94]</a></span>; <span class="cite">520 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-94" aria-label="Source 94: raspberrypi.com/products/rp2350">[94]</a></span></td>
+<td>On general sale since <span class="cite">March 2025<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-103" aria-label="Source 103: raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontrol…">[103]</a></span></td>
 </tr>
 <tr>
 <td>Wireless, 2.4 GHz: Nordic nRF54L15</td>
-<td><a href="https://www.nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and-nRF54L05-next-generation-wireless-SoCs?lang=ja">Arm Cortex-M33 with RISC-V helper</a></td>
-<td><a href="https://www.nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and-nRF54L05-next-generation-wireless-SoCs?lang=ja">128 MHz</a></td>
-<td><a href="https://www.nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and-nRF54L05-next-generation-wireless-SoCs?lang=ja">1.5 MB non-volatile; 256 KB</a></td>
-<td><a href="https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf54l-series-fourth-package-now-in-production-with-more-coming">In volume production, by a post of May 2025</a></td>
+<td><span class="cite">Arm Cortex-M33 with RISC-V helper<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-95" aria-label="Source 95: nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and…">[95]</a></span></td>
+<td><span class="cite">128 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-95" aria-label="Source 95: nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and…">[95]</a></span></td>
+<td><span class="cite">1.5 MB non-volatile; 256 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-95" aria-label="Source 95: nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and…">[95]</a></span></td>
+<td><span class="cite">In volume production, by a post of May 2025<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-104" aria-label="Source 104: devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf54l-series-fourth-package-now-in-pro…">[104]</a></span></td>
 </tr>
 <tr>
 <td>Wireless, Wi-Fi 6: Espressif ESP32-C5</td>
-<td><a href="https://www.espressif.com/en/products/socs/esp32-c5">One main RISC-V core</a>, with <a href="https://www.espressif.com/en/news/ESP32-C5_Mass_Production">a low-power helper CPU</a></td>
-<td><a href="https://www.espressif.com/en/news/ESP32-C5_Mass_Production">240 MHz</a></td>
-<td>Flash not found; <a href="https://www.espressif.com/en/news/ESP32-C5_Mass_Production">384 KB</a></td>
-<td><a href="https://www.espressif.com/en/news/ESP32-C5_Mass_Production">In production since April 2025</a></td>
+<td><span class="cite">One main RISC-V core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-105" aria-label="Source 105: espressif.com/en/products/socs/esp32-c5">[105]</a></span>, with <span class="cite">a low-power helper CPU<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-106" aria-label="Source 106: espressif.com/en/news/ESP32-C5_Mass_Production">[106]</a></span></td>
+<td><span class="cite">240 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-106" aria-label="Source 106: espressif.com/en/news/ESP32-C5_Mass_Production">[106]</a></span></td>
+<td>Flash not found; <span class="cite">384 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-106" aria-label="Source 106: espressif.com/en/news/ESP32-C5_Mass_Production">[106]</a></span></td>
+<td><span class="cite">In production since April 2025<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-106" aria-label="Source 106: espressif.com/en/news/ESP32-C5_Mass_Production">[106]</a></span></td>
 </tr>
 <tr>
 <td>Automotive: Renesas RH850/U2C</td>
-<td><a href="https://www.renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehicle-control-and-automotive-safety-applications">Four RH850, including two lockstep cores</a></td>
-<td><a href="https://www.renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehicle-control-and-automotive-safety-applications">320 MHz</a></td>
-<td><a href="https://www.renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehicle-control-and-automotive-safety-applications">Up to 8 MB flash</a>; <a href="https://www.renesas.com/en/products/rh850-u2c">up to 1.5 MB</a></td>
-<td><a href="https://www.renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehicle-control-and-automotive-safety-applications">On sale, by the maker's release of March 2026</a></td>
+<td><span class="cite">Four RH850, including two lockstep cores<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-107" aria-label="Source 107: renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehi…">[107]</a></span></td>
+<td><span class="cite">320 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-107" aria-label="Source 107: renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehi…">[107]</a></span></td>
+<td><span class="cite">Up to 8 MB flash<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-107" aria-label="Source 107: renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehi…">[107]</a></span>; <span class="cite">up to 1.5 MB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-108" aria-label="Source 108: renesas.com/en/products/rh850-u2c">[108]</a></span></td>
+<td><span class="cite">On sale, by the maker's release of March 2026<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-107" aria-label="Source 107: renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehi…">[107]</a></span></td>
 </tr>
 <tr>
 <td>High performance: ST STM32N6</td>
-<td><a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">Arm Cortex-M55</a></td>
-<td><a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">800 MHz</a></td>
-<td><a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">No flash on chip; 4.2 MB</a></td>
-<td><a href="https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32N657Z0H3Q/25935643">Listed as active</a> in December 2026, though the version checked was out of stock</td>
+<td><span class="cite">Arm Cortex-M55<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-87" aria-label="Source 87: digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">[87]</a></span></td>
+<td><span class="cite">800 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-87" aria-label="Source 87: digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">[87]</a></span></td>
+<td><span class="cite">No flash on chip; 4.2 MB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-87" aria-label="Source 87: digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">[87]</a></span></td>
+<td><span class="cite">Listed as active<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-109" aria-label="Source 109: digikey.ca/en/products/detail/stmicroelectronics/STM32N657Z0H3Q/25935643">[109]</a></span> in December 2026, though the version checked was out of stock</td>
 </tr>
 </tbody>
 </table></div>
 <p>Two announced families point ahead. ST's STM32V8 pairs
-<a href="https://www.digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus">an 800 MHz Cortex-M85</a>
+<span class="cite">an 800 MHz Cortex-M85<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-110" aria-label="Source 110: digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus">[110]</a></span>
 with
-<a href="https://www.digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus">up to 4 MB of built-in non-volatile memory</a>.
+<span class="cite">up to 4 MB of built-in non-volatile memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-110" aria-label="Source 110: digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus">[110]</a></span>.
 A distributor page dated July 2026 still showed it as
-<a href="https://www.digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus">&quot;Coming Soon&quot;</a>.
+<span class="cite">&quot;Coming Soon&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-110" aria-label="Source 110: digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus">[110]</a></span>.
 The other is Infineon's RC1, described above.</p>
 <p>Guess, from the table: &quot;microcontroller&quot; now covers a very wide range. RAM runs from 2 KB
 to 4.2 MB, and at the top end program memory has moved off the chip again, which weakens
@@ -630,47 +631,47 @@ the old definition.</p>
 <tbody>
 <tr>
 <td>TI TMS1000</td>
-<td><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">1974</a></td>
-<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">4-bit</a></td>
-<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">0.4 MHz</a></td>
-<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">1 KB</a></td>
-<td><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">32 bytes</a></td>
-<td><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">$2</a> or <a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">$3</a> in volume</td>
+<td><span class="cite">1974<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span></td>
+<td><span class="cite">4-bit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-12" aria-label="Source 12: TMS 1000 Series MOS LSI One-Chip Microcomputers 1975">[12]</a></span></td>
+<td><span class="cite">0.4 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-12" aria-label="Source 12: TMS 1000 Series MOS LSI One-Chip Microcomputers 1975">[12]</a></span></td>
+<td><span class="cite">1 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-12" aria-label="Source 12: TMS 1000 Series MOS LSI One-Chip Microcomputers 1975">[12]</a></span></td>
+<td><span class="cite">32 bytes<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-12" aria-label="Source 12: TMS 1000 Series MOS LSI One-Chip Microcomputers 1975">[12]</a></span></td>
+<td><span class="cite">$2<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-1" aria-label="Source 1: 1974: General-Purpose Microcontroller Family is Announced">[1]</a></span> or <span class="cite">$3<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-10" aria-label="Source 10: eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instrument…">[10]</a></span> in volume</td>
 </tr>
 <tr>
 <td>Intel 8051</td>
-<td><a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">1980</a></td>
-<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">8-bit</a></td>
-<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">12 MHz</a></td>
-<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">4 KB</a></td>
-<td><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">128 bytes</a></td>
+<td><span class="cite">1980<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-17" aria-label="Source 17: intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-5…">[17]</a></span></td>
+<td><span class="cite">8-bit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span></td>
+<td><span class="cite">12 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span></td>
+<td><span class="cite">4 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span></td>
+<td><span class="cite">128 bytes<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-18" aria-label="Source 18: MCS-51 Users Manual Jan81">[18]</a></span></td>
 <td>Not found</td>
 </tr>
 <tr>
 <td>Luminary LM3S101</td>
-<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">2006</a></td>
-<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">32-bit</a></td>
-<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">20 MHz</a></td>
-<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">8 KB</a></td>
-<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">2 KB</a></td>
-<td><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">$1</a></td>
+<td><span class="cite">2006<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span></td>
+<td><span class="cite">32-bit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span></td>
+<td><span class="cite">20 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span></td>
+<td><span class="cite">8 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span></td>
+<td><span class="cite">2 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span></td>
+<td><span class="cite">$1<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-56" aria-label="Source 56: us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…">[56]</a></span></td>
 </tr>
 <tr>
 <td>WCH CH32V003</td>
-<td><a href="https://riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16kb-flash-in-sop8-to-qfn20-packages-jean-luc-aufranc">2022</a></td>
-<td><a href="https://github.com/openwch/ch32v003">32-bit</a></td>
-<td><a href="https://github.com/openwch/ch32v003">48 MHz</a></td>
-<td><a href="https://github.com/openwch/ch32v003">16 KB</a></td>
-<td><a href="https://github.com/openwch/ch32v003">2 KB</a></td>
-<td><a href="https://riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16kb-flash-in-sop8-to-qfn20-packages-jean-luc-aufranc">Under $0.10 in quantity</a></td>
+<td><span class="cite">2022<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-93" aria-label="Source 93: riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16k…">[93]</a></span></td>
+<td><span class="cite">32-bit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-92" aria-label="Source 92: github.com/openwch/ch32v003">[92]</a></span></td>
+<td><span class="cite">48 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-92" aria-label="Source 92: github.com/openwch/ch32v003">[92]</a></span></td>
+<td><span class="cite">16 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-92" aria-label="Source 92: github.com/openwch/ch32v003">[92]</a></span></td>
+<td><span class="cite">2 KB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-92" aria-label="Source 92: github.com/openwch/ch32v003">[92]</a></span></td>
+<td><span class="cite">Under $0.10 in quantity<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-93" aria-label="Source 93: riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16k…">[93]</a></span></td>
 </tr>
 <tr>
 <td>ST STM32N6</td>
-<td><a href="https://www.eenewseurope.com/en/st-rolls-out-ai-microcontroller-family/">2024, volume supply</a></td>
-<td><a href="https://www.eenewseurope.com/en/st-rolls-out-ai-microcontroller-family/">32-bit</a></td>
-<td><a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">800 MHz</a></td>
-<td><a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">None on chip</a></td>
-<td><a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">4.2 MB</a></td>
+<td><span class="cite">2024, volume supply<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-86" aria-label="Source 86: eenewseurope.com/en/st-rolls-out-ai-microcontroller-family">[86]</a></span></td>
+<td><span class="cite">32-bit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-86" aria-label="Source 86: eenewseurope.com/en/st-rolls-out-ai-microcontroller-family">[86]</a></span></td>
+<td><span class="cite">800 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-87" aria-label="Source 87: digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">[87]</a></span></td>
+<td><span class="cite">None on chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-87" aria-label="Source 87: digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">[87]</a></span></td>
+<td><span class="cite">4.2 MB<a class="ref" data-pagefind-ignore href="#microprocessors-notes-2-source-87" aria-label="Source 87: digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">[87]</a></span></td>
 <td>Not found</td>
 </tr>
 </tbody>
@@ -682,8 +683,9 @@ price, before allowing for inflation. The microprocessor used its gains mainly t
 faster. The microcontroller also used them to become cheap enough to put anywhere.</p>
 <p>Looked up 23 and 24 December 2026.</p>
 
-<section class="more"><h2>Told as a story</h2><p><a href="microprocessors-read-1.html">How we got here: two kinds of chip and one moving bill</a>, a guided essay, 21 minutes</p></section>
-<div class="onward"><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-2.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="microprocessors-notes-1.html"><small>Previous full notes</small> <b>The evolution of the microprocessor</b></a><a rel="next" class="next" href="microprocessors-notes-3.html"><small>Next full notes</small> <b>The science inside a chip</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
+<section class="more" data-pagefind-ignore><h2>Told as a story</h2><p><a href="microprocessors-read-1.html">How we got here: two kinds of chip and one moving bill</a>, a guided essay, 21 minutes</p></section>
+<section class="refs" data-pagefind-ignore><h2 id="microprocessors-notes-2-sources">Sources for this section</h2><ol><li id="microprocessors-notes-2-source-1"><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">1974: General-Purpose Microcontroller Family is Announced</a> <small>computerhistory.org</small></li><li id="microprocessors-notes-2-source-2"><a href="https://www.computerhistory.org/revolution/digital-logic/12/284">Microprocessors Flourish</a> <small>computerhistory.org</small></li><li id="microprocessors-notes-2-source-3"><a href="https://case-law.vlex.com/vid/hyatt-v-boone-96-887262718">case-law.vlex.com/vid/hyatt-v-boone-96-887262718</a></li><li id="microprocessors-notes-2-source-4"><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-came-first">eejournal.com/article/a-history-of-early-microcontrollers-part-1-calculator-chips-cam…</a></li><li id="microprocessors-notes-2-source-5"><a href="https://oldcalculatormuseum.com/n-busicomhandyle120a.html">oldcalculatormuseum.com/n-busicomhandyle120a.html</a></li><li id="microprocessors-notes-2-source-6"><a href="http://www.datamath.org/Chips/TMS0100.htm">datamath.org/Chips/TMS0100.htm</a></li><li id="microprocessors-notes-2-source-7"><a href="https://patents.google.com/patent/US4074351A/en">Patent US4074351A</a> <small>patents.google.com</small></li><li id="microprocessors-notes-2-source-8"><a href="https://www.righto.com/2020/11/reverse-engineering-ram-storage-in.html">Reverse engineering RAM storage in early Texas Instruments calculator chips</a> <small>righto.com</small></li><li id="microprocessors-notes-2-source-9"><a href="https://hackaday.com/2024/01/12/the-early-history-of-the-microcontroller-it-came-from-texas">hackaday.com/2024/01/12/the-early-history-of-the-microcontroller-it-came-from-texas</a></li><li id="microprocessors-notes-2-source-10"><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000">eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instrument…</a></li><li id="microprocessors-notes-2-source-11"><a href="https://www.law.cornell.edu/patent/comments/96_1514.htm">law.cornell.edu/patent/comments/96_1514.htm</a></li><li id="microprocessors-notes-2-source-12"><a href="https://archive.org/stream/bitsavers_tiTMS1000TneChipMicrocomputers1975_1257483/TMS_1000_Series_MOS_LSI_One-Chip_Microcomputers_1975_djvu.txt">TMS 1000 Series MOS LSI One-Chip Microcomputers 1975</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-13"><a href="https://archive.org/stream/bitsavers_intel80489sersManualJul78_18547955/9800270D_MCS-48_Family_Users_Manual_Jul78_djvu.txt">9800270D MCS-48 Family Users Manual Jul78</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-14"><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748">eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8…</a></li><li id="microprocessors-notes-2-source-15"><a href="https://archive.org/stream/bitsavers_intel8051TcrocomputerArchitecturalSpecificationand_7250526/TP-40_8051_Single-Chip_Microcomputer_Architectural_Specification_and_Functional_Description_May1980_djvu.txt">TP-40 8051 Single-Chip Microcomputer Architectural Specification and Functional Description May1980</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-16"><a href="https://archive.org/stream/IBMPCIBM5150TechnicalReference6322507APR84/IBM%20PC%20IBM_5150_Technical_Reference_6322507_APR84_djvu.txt">IBM PC 5150 Technical Reference 6361453</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-17"><a href="https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html">intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-5…</a></li><li id="microprocessors-notes-2-source-18"><a href="https://archive.org/stream/bitsavers_intel8051M1_25397633/MCS-51_Users_Manual_Jan81_djvu.txt">MCS-51 Users Manual Jan81</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-19"><a href="https://www.cpushack.com/Historyofthe8051.html">cpushack.com/Historyofthe8051.html</a></li><li id="microprocessors-notes-2-source-20"><a href="https://sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt">sec.gov/Archives/edgar/data/872448/000089161899001059/0000891618-99-001059.txt</a></li><li id="microprocessors-notes-2-source-21"><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051">eejournal.com/article/a-history-of-early-microcontrollers-part-8-the-intel-8051</a></li><li id="microprocessors-notes-2-source-22"><a href="https://www.keil.com/dd/chips/all/8051.htm">keil.com/dd/chips/all/8051.htm</a></li><li id="microprocessors-notes-2-source-23"><a href="https://www.ti.com/product/CC2540">CC2540 data sheet, product information and support</a> <small>ti.com</small></li><li id="microprocessors-notes-2-source-24"><a href="https://www.cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu/">cpushack.com/2016/08/19/cpu-of-the-day-motorola-mc6801-the-second-first-6800-mcu</a></li><li id="microprocessors-notes-2-source-25"><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801">eejournal.com/article/a-history-of-early-microcontrollers-part-5-the-motorola-6801</a></li><li id="microprocessors-notes-2-source-26"><a href="https://archive.org/stream/bitsavers_motorola68ReferenceManualMay84_19173732/MC6801RM_AD2_MC6801_Reference_Manual_May84_djvu.txt">MC6801RM AD2 MC6801 Reference Manual May84</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-27"><a href="https://saemobilus.sae.org/papers/gm-micro-computer-engine-control-system-800053">saemobilus.sae.org/papers/gm-micro-computer-engine-control-system-800053</a></li><li id="microprocessors-notes-2-source-28"><a href="https://carleton.ca/scs/vintage-computing/item/vin113/">carleton.ca/scs/vintage-computing/item/vin113</a></li><li id="microprocessors-notes-2-source-29"><a href="https://saemobilus.sae.org/papers/automotive-electronics-microprocessors-hood-852272">saemobilus.sae.org/papers/automotive-electronics-microprocessors-hood-852272</a></li><li id="microprocessors-notes-2-source-30"><a href="https://archive.org/stream/bitsavers_motorola68hnicalDataRev6_8429539/1991_68HC11A8_Technical_Data_Rev6_djvu.txt">1991 68HC11A8 Technical Data Rev6</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-31"><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-7-the-zilog-z8">eejournal.com/article/a-history-of-early-microcontrollers-part-7-the-zilog-z8</a></li><li id="microprocessors-notes-2-source-32"><a href="https://archive.org/stream/bitsavers_zilogz8033rPreliminaryTechnicalManual197812_5183766/03-3047-02_Z8_Microcomputer_Preliminary_Technical_Manual_197812_djvu.txt">03-3047-02 Z8 Microcomputer Preliminary Technical Manual 197812</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-33"><a href="https://www.oocities.org/siliconvalley/peaks/3938/z8otp.htm">oocities.org/siliconvalley/peaks/3938/z8otp.htm</a></li><li id="microprocessors-notes-2-source-34"><a href="https://eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instruments-pic1650">eejournal.com/article/a-history-of-early-microcontrollers-part-9-the-general-instrume…</a></li><li id="microprocessors-notes-2-source-35"><a href="https://archive.org/stream/gimicroelectronicsdatacatalog1977full/GI%20MicroElectronics%20Data%20Catalog%201977%20-%20Full_djvu.txt">General Instrument MicroElectronics Data Catalog 1977</a> <small>archive.org</small></li><li id="microprocessors-notes-2-source-36"><a href="https://www.twst.com/interview/gordon-parnell-microchip-technology-incorporated-mchp">twst.com/interview/gordon-parnell-microchip-technology-incorporated-mchp</a></li><li id="microprocessors-notes-2-source-37"><a href="https://spectrum.ieee.org/chip-hall-of-fame-atmel-atmega8">Chip Hall of Fame: Atmel ATmega8</a> <small>spectrum.ieee.org</small></li><li id="microprocessors-notes-2-source-38"><a href="https://ir.microchip.com/news-events/press-releases/detail/543/microchip-technology-completes-atmel-acquisition-and-provides-update-on-its-fiscal-fourth-quarter-2016">ir.microchip.com/news-events/press-releases/detail/543/microchip-technology-completes-at…</a></li><li id="microprocessors-notes-2-source-39"><a href="https://www.digikey.com/en/product-highlight/m/microchip-technology/pic-and-avr">digikey.com/en/product-highlight/m/microchip-technology/pic-and-avr</a></li><li id="microprocessors-notes-2-source-40"><a href="https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/">computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-d…</a></li><li id="microprocessors-notes-2-source-41"><a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/eprom.html">A Success…Out of Quality Control Issues</a> <small>intel.com</small></li><li id="microprocessors-notes-2-source-42"><a href="https://spectrum.ieee.org/chip-hall-of-fame-microchip-technology-pic-16c84-microcontroller">Chip Hall of Fame: Microchip Technology PIC 16C84 Microcontroller</a> <small>spectrum.ieee.org</small></li><li id="microprocessors-notes-2-source-43"><a href="https://design-reuse.com/news/472/microchip-develops-flash-technology-cut-cost-re-programmable-mcus.html">design-reuse.com/news/472/microchip-develops-flash-technology-cut-cost-re-programmable-m…</a></li><li id="microprocessors-notes-2-source-44"><a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kicks-flash-mcu-price-below-otp">electronicdesign.com/technologies/embedded/digital-ics/article/21772574/pmos-technology-kick…</a></li><li id="microprocessors-notes-2-source-45"><a href="https://www.digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode">digikey.com/en/articles/update-firmware-field-using-microcontroller-dfu-mode</a></li><li id="microprocessors-notes-2-source-46"><a href="https://community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller">community.st.com/s/article/why-do-we-need-a-bootloader-in-a-microcontroller</a></li><li id="microprocessors-notes-2-source-47"><a href="https://us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html">us.design-reuse.com/news/22351/arm-cortex-m3-mcu-market-convergence.html</a></li><li id="microprocessors-notes-2-source-48"><a href="https://www.techmonitor.ai/?p=247211">techmonitor.ai/?p=247211</a></li><li id="microprocessors-notes-2-source-49"><a href="https://newsroom.arm.com/blog/arm-official-history">newsroom.arm.com/blog/arm-official-history</a></li><li id="microprocessors-notes-2-source-50"><a href="https://design-reuse.com/news/4125/philips-arm-microcontroller-line.html">design-reuse.com/news/4125/philips-arm-microcontroller-line.html</a></li><li id="microprocessors-notes-2-source-51"><a href="https://us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html">us.design-reuse.com/news/8934/atmel-sub-3-arm7-flash-microcontroller.html</a></li><li id="microprocessors-notes-2-source-52"><a href="https://www.electronicdesign.com/technologies/discrete-power-semis/article/21857311/philips-semiconductors-becomes-nxp">electronicdesign.com/technologies/discrete-power-semis/article/21857311/philips-semiconducto…</a></li><li id="microprocessors-notes-2-source-53"><a href="https://www.sec.gov/Archives/edgar/data/0001396945/000110465907055809/a07-20146_16k.htm">sec.gov/Archives/edgar/data/0001396945/000110465907055809/a07-20146_16k.htm</a></li><li id="microprocessors-notes-2-source-54"><a href="https://design-reuse.com/news/7053/arm-preps-core-32-bit-microcontroller-market.html">design-reuse.com/news/7053/arm-preps-core-32-bit-microcontroller-market.html</a></li><li id="microprocessors-notes-2-source-55"><a href="https://us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html">us.design-reuse.com/news/8927/arm-cortex-m3-processor-performance-cost-applications.html</a></li><li id="microprocessors-notes-2-source-56"><a href="https://us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-arm-cortex-m3-processor.html">us.design-reuse.com/news/12919/luminary-micro-32-bit-microcontrollers-1-00-launch-products-…</a></li><li id="microprocessors-notes-2-source-57"><a href="https://www.electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-micro-debuts-first-cortexm3based-mcus">electronicdesign.com/technologies/components/electromechanical/article/21750070/luminary-mic…</a></li><li id="microprocessors-notes-2-source-58"><a href="https://design-reuse.com/articles/36581/basics-of-the-cortex-mcu-software-interface-standard.html">design-reuse.com/articles/36581/basics-of-the-cortex-mcu-software-interface-standard.html</a></li><li id="microprocessors-notes-2-source-59"><a href="https://arm-software.github.io/CMSIS_6/latest/General/index.html">arm-software.github.io/CMSIS_6/latest/General/index.html</a></li><li id="microprocessors-notes-2-source-60"><a href="https://www.nordicsemi.com/News/2023/08/Leading-Semiconductor-Industry-Players-Join-Forces-to-Accelerate-RISC-V">nordicsemi.com/News/2023/08/Leading-Semiconductor-Industry-Players-Join-Forces-to-Acce…</a></li><li id="microprocessors-notes-2-source-61"><a href="https://www.networkworld.com/article/3704230/chip-makers-team-up-to-take-on-arm-with-risc-v.html">networkworld.com/article/3704230/chip-makers-team-up-to-take-on-arm-with-risc-v.html</a></li><li id="microprocessors-notes-2-source-62"><a href="https://ti.com/document-viewer/lit/html/SSZTAF0/GUID-3B8E2FDA-6DFF-427B-99C5-2130383C0555">ti.com/document-viewer/lit/html/SSZTAF0/GUID-3B8E2FDA-6DFF-427B-99C5-2130383C0…</a></li><li id="microprocessors-notes-2-source-63"><a href="https://phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html">phys.org/news/2004-08-texas-instruments-ultra-low-power-msp430-technology.html</a></li><li id="microprocessors-notes-2-source-64"><a href="https://www.webwire.com/ViewPressRel.asp?aId=35544">webwire.com/ViewPressRel.asp?aId=35544</a></li><li id="microprocessors-notes-2-source-65"><a href="https://www.presseportal.ch/fr/pm/100005958/100515873">presseportal.ch/fr/pm/100005958/100515873</a></li><li id="microprocessors-notes-2-source-66"><a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21758430/mcu-sleeps-using-20-na">electronicdesign.com/technologies/industrial/boards/article/21758430/mcu-sleeps-using-20-na</a></li><li id="microprocessors-notes-2-source-67"><a href="https://futurlec.com/News/Microchip/nanoWatt.shtml">futurlec.com/News/Microchip/nanoWatt.shtml</a></li><li id="microprocessors-notes-2-source-68"><a href="https://www.ti.com/product/MSP430F235">MSP430F235 data sheet, product information and support</a> <small>ti.com</small></li><li id="microprocessors-notes-2-source-69"><a href="https://design-reuse.com/news/21860/energy-micro-arm-microcontroller.html">design-reuse.com/news/21860/energy-micro-arm-microcontroller.html</a></li><li id="microprocessors-notes-2-source-70"><a href="https://eembc.org/press/pressrelease/140304.htm">eembc.org/press/pressrelease/140304.htm</a></li><li id="microprocessors-notes-2-source-71"><a href="https://design-reuse.com/news/34078/eembc-benchmark-ultra-low-power-microcontroller.html">design-reuse.com/news/34078/eembc-benchmark-ultra-low-power-microcontroller.html</a></li><li id="microprocessors-notes-2-source-72"><a href="https://www.nxp.com/products/P80C592FFA">nxp.com/products/P80C592FFA</a></li><li id="microprocessors-notes-2-source-73"><a href="https://www.digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-microcontroller-platform/tutorial?slide=2">digikey.com/es/ptm/t/texas-instruments/microcontrollers-evolution-of-the-c2000-micr…</a></li><li id="microprocessors-notes-2-source-74"><a href="https://www.ti.com/product/CC2430">CC2430 data sheet, product information and support</a> <small>ti.com</small></li><li id="microprocessors-notes-2-source-75"><a href="https://us.design-reuse.com/news/11336/chipcon-true-system-chip-soc-zigbee-solution.html">us.design-reuse.com/news/11336/chipcon-true-system-chip-soc-zigbee-solution.html</a></li><li id="microprocessors-notes-2-source-76"><a href="https://www.can-cia.org/can-knowledge/history-of-can-technology">can-cia.org/can-knowledge/history-of-can-technology</a></li><li id="microprocessors-notes-2-source-77"><a href="https://hackaday.com/2025/10/01/lost-techniques-cpu-in-circuit-emulation">hackaday.com/2025/10/01/lost-techniques-cpu-in-circuit-emulation</a></li><li id="microprocessors-notes-2-source-78"><a href="https://www.electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solution-the-history-behind-vanishing-visibility">electronicdesign.com/technologies/industrial/boards/article/21773486/design-view-design-solu…</a></li><li id="microprocessors-notes-2-source-79"><a href="https://spectrum.ieee.org/the-making-of-arduino">The Making of Arduino</a> <small>spectrum.ieee.org</small></li><li id="microprocessors-notes-2-source-80"><a href="https://www.eejournal.com/article/20100623-07/">eejournal.com/article/20100623-07</a></li><li id="microprocessors-notes-2-source-81"><a href="https://www.elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-security-and-arm-trustzone-technology?view=print">elektormagazine.com/news/microchip-releases-first-32-bit-mcus-to-feature-robust-chip-level-…</a></li><li id="microprocessors-notes-2-source-82"><a href="https://www.nxp.com/company/about-nxp/newsroom/NW-LPC5500-FLASH">nxp.com/company/about-nxp/newsroom/NW-LPC5500-FLASH</a></li><li id="microprocessors-notes-2-source-83"><a href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation</a></li><li id="microprocessors-notes-2-source-84"><a href="https://techcrunch.com/2024/12/10/eu-cybersecurity-rules-for-smart-devices-enter-into-force">techcrunch.com/2024/12/10/eu-cybersecurity-rules-for-smart-devices-enter-into-force</a></li><li id="microprocessors-notes-2-source-85"><a href="https://aws.amazon.com/what-is/npu/">aws.amazon.com/what-is/npu</a></li><li id="microprocessors-notes-2-source-86"><a href="https://www.eenewseurope.com/en/st-rolls-out-ai-microcontroller-family/">eenewseurope.com/en/st-rolls-out-ai-microcontroller-family</a></li><li id="microprocessors-notes-2-source-87"><a href="https://www.digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus">digikey.com/en-US/product-highlight/s/stmicroelectronics/stm32n6-series-cpus</a></li><li id="microprocessors-notes-2-source-88"><a href="https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device">TI expands microcontroller portfolio and software ecosystem</a> <small>ti.com</small></li><li id="microprocessors-notes-2-source-89"><a href="https://riscv.org/about/">riscv.org/about</a></li><li id="microprocessors-notes-2-source-90"><a href="https://www.gigadevice.com/about/news-and-event/news/gigadevice-unveils-the-gd32v-series-with-risc-v-core">gigadevice.com/about/news-and-event/news/gigadevice-unveils-the-gd32v-series-with-risc…</a></li><li id="microprocessors-notes-2-source-91"><a href="https://www.renesas.com/en/about/newsroom/renesas-introduces-industry-s-first-general-purpose-32-bit-risc-v-mcus-internally-developed-cpu-core">renesas.com/en/about/newsroom/renesas-introduces-industry-s-first-general-purpose-3…</a></li><li id="microprocessors-notes-2-source-92"><a href="https://github.com/openwch/ch32v003">github.com/openwch/ch32v003</a></li><li id="microprocessors-notes-2-source-93"><a href="https://riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16kb-flash-in-sop8-to-qfn20-packages-jean-luc-aufranc">riscv.org/ecosystem-news/2022/10/10-cents-ch32v003-risc-v-mcu-offers-2kb-sram-16k…</a></li><li id="microprocessors-notes-2-source-94"><a href="https://www.raspberrypi.com/products/rp2350/">raspberrypi.com/products/rp2350</a></li><li id="microprocessors-notes-2-source-95"><a href="https://www.nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and-nRF54L05-next-generation-wireless-SoCs?lang=ja">nordicsemi.com/Nordic-news/2024/11/Nordic-Semiconductor-launches-nRF54L15-nRF54L10-and…</a></li><li id="microprocessors-notes-2-source-96"><a href="https://www.automotiveworld.com/news/infineon-unveils-its-first-risc-v-microcontroller-family/">automotiveworld.com/news/infineon-unveils-its-first-risc-v-microcontroller-family</a></li><li id="microprocessors-notes-2-source-97"><a href="https://www.vlsi.kr/en/infineon-aurix-rc1-flash-en/">vlsi.kr/en/infineon-aurix-rc1-flash-en</a></li><li id="microprocessors-notes-2-source-98"><a href="https://www.electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/21802087/11-myths-about-8-bit-microcontrollers">electronicdesign.com/technologies/embedded/digital-ics/processors/microcontrollers/article/2…</a></li><li id="microprocessors-notes-2-source-99"><a href="https://www.electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrated-designs/">electronicspecifier.com/products/micros/programmable-logic-redefined-for-smarter-fully-integrat…</a></li><li id="microprocessors-notes-2-source-100"><a href="https://www.digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcontroller">digikey.com/en/product-highlight/m/microchip-technology/pic16f13256-8-bit-microcont…</a></li><li id="microprocessors-notes-2-source-101"><a href="https://www.digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embedded-microcontrollers">digikey.com/en/product-highlight/s/stmicroelectronics/stm32u3-ultra-low-power-embed…</a></li><li id="microprocessors-notes-2-source-102"><a href="https://www.sparkfun.com/rp2350">sparkfun.com/rp2350</a></li><li id="microprocessors-notes-2-source-103"><a href="https://www.raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontroller-for-your-next-project/">raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontrol…</a></li><li id="microprocessors-notes-2-source-104"><a href="https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf54l-series-fourth-package-now-in-production-with-more-coming">devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf54l-series-fourth-package-now-in-pro…</a></li><li id="microprocessors-notes-2-source-105"><a href="https://www.espressif.com/en/products/socs/esp32-c5">espressif.com/en/products/socs/esp32-c5</a></li><li id="microprocessors-notes-2-source-106"><a href="https://www.espressif.com/en/news/ESP32-C5_Mass_Production">espressif.com/en/news/ESP32-C5_Mass_Production</a></li><li id="microprocessors-notes-2-source-107"><a href="https://www.renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehicle-control-and-automotive-safety-applications">renesas.com/en/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehi…</a></li><li id="microprocessors-notes-2-source-108"><a href="https://www.renesas.com/en/products/rh850-u2c">renesas.com/en/products/rh850-u2c</a></li><li id="microprocessors-notes-2-source-109"><a href="https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32N657Z0H3Q/25935643">digikey.ca/en/products/detail/stmicroelectronics/STM32N657Z0H3Q/25935643</a></li><li id="microprocessors-notes-2-source-110"><a href="https://www.digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus">digikey.ee/en/product-highlight/s/stmicroelectronics/stm32v8-high-performance-mcus</a></li></ol></section>
+<div class="onward" data-pagefind-ignore><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-2.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="microprocessors-notes-1.html"><small>Previous full notes</small> <b>The evolution of the microprocessor</b></a><a rel="next" class="next" href="microprocessors-notes-3.html"><small>Next full notes</small> <b>The science inside a chip</b></a></nav></div><nav class="ways end" data-pagefind-ignore aria-label="Ways back, at the end"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>

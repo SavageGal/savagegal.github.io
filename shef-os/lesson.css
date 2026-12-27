@@ -18,12 +18,11 @@
   .head .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center}
   h1{font-size:clamp(42px,6vw,72px)}.head p{font-size:19px;margin:18px 0 0}.art :is(svg,img){width:100%;height:auto;display:block}.art img{border-radius:10px}
 
-  /* The list of parts. On a wide window all of it shows, on as many rows as it needs. On a small one it folds and stays at the top. */
+  /* The list of parts. On a wide window all of it shows, on as many rows as it needs. On a small one it is the bar of style.css. */
   .parts{background:var(--gold);color:#24142f}
-  .parts summary{display:none}
-  .parts ol{list-style:none;max-width:1240px;margin:auto;padding:8px calc(var(--pad) - 12px);display:flex;flex-wrap:wrap;gap:0 4px}
   .parts a{color:inherit;font-weight:700;text-decoration:none;display:flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:8px}
-  .parts a:hover{background:#ffd57a}
+  .parts a:hover{background:#ffd57a}.parts .totop{display:none}
+  @media(min-width:961px){.parts summary{display:none}.parts ol{list-style:none;max-width:1240px;margin:auto;padding:8px calc(var(--pad) - 12px);display:flex;flex-wrap:wrap;gap:0 4px}}
 
   .scroll{overflow-x:auto;margin:20px 0;background:none}table{border-collapse:collapse;width:100%;min-width:560px;font-size:inherit;line-height:inherit}th{background:var(--deep);color:#fff;text-align:left;padding:10px 14px;border:0}td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}:is(th,td){font-size:inherit}td a{overflow-wrap:break-word}
   .tl{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 22px;scroll-padding-left:var(--pad);margin:0 calc(0px - var(--pad))}.tl article{flex:0 0 min(330px,84vw);scroll-snap-align:start;background:var(--tint);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
@@ -54,14 +53,7 @@
   .mine button[aria-pressed=true]{background:#1f7a4d;border-color:#1f7a4d}.mine button[aria-pressed=true]::before{content:"\2713\00a0"}
 
   @media(max-width:1100px){.fork:not([data-n="2"]),.fork .fork{grid-template-columns:minmax(0,1fr)}}
-  @media(max-width:960px){
-    .parts{position:sticky;top:0;z-index:3}
-    .js & h2{scroll-margin-top:72px}
-    .parts summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 var(--pad);cursor:pointer;font-weight:700}
-    .parts summary::after{content:"";width:14px;height:9px;background:currentColor;clip-path:polygon(0 0,18% 0,50% 62%,82% 0,100% 0,50% 100%)}
-    .parts[open] summary::after{rotate:180deg}
-    .parts ol{display:block;padding:0 calc(var(--pad) - 12px) 12px;max-height:70vh;overflow:auto}
-  }
+  @media(max-width:960px){.parts ol{list-style:none;max-width:none;margin:0}.js & .totop{display:flex}}
   @media(max-width:820px){.dot{width:32px;height:32px;font-size:15px;border-width:2px}.head .intro,.chip,.quiz{grid-template-columns:minmax(0,1fr)}.w{padding-block:48px}.part{min-height:0;margin-bottom:16px}.fork{grid-template-columns:minmax(0,1fr)}.fork .fork>div{padding:10px}}
   @media(prefers-reduced-motion:no-preference){.tl{scroll-behavior:smooth}.fork>div>.flow{transition:opacity .2s}}
   /* On a phone, tables of up to three columns shrink to fit instead of hiding a column. */

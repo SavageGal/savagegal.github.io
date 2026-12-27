@@ -61,101 +61,101 @@ A cycle is one round of checks.
 From Google's own figures, a calculation gives 1,457 qubits.
 
 16
-00:00:55.411 --> 00:01:00.019
+00:00:55.411 --> 00:00:59.912
 If each step in size cut errors twelvefold, 337 would do.
 
 17
-00:01:00.299 --> 00:01:02.795
+00:01:00.192 --> 00:01:02.688
 That twelve is an assumption, not a measurement.
 
 18
-00:01:03.545 --> 00:01:05.465
+00:01:03.438 --> 00:01:05.358
 Another code asks for something else.
 
 19
-00:01:05.745 --> 00:01:10.545
+00:01:05.638 --> 00:01:10.438
 IBM's gross code, on the right, gives every qubit two long couplers as well.
 
 20
-00:01:10.825 --> 00:01:15.390
+00:01:10.718 --> 00:01:15.283
 By the company's estimate, 288 qubits then protect twelve at once.
 
 21
-00:01:15.670 --> 00:01:19.574
+00:01:15.563 --> 00:01:19.467
 At a similar strength, the surface code would need nearly 3,000.
 
 22
-00:01:19.854 --> 00:01:21.475
+00:01:19.747 --> 00:01:21.369
 But long couplers need layers.
 
 23
-00:01:21.755 --> 00:01:26.790
+00:01:21.649 --> 00:01:26.683
 A design study from MIT used five, one for qubits and four for routing.
 
 24
-00:01:27.540 --> 00:01:30.249
+00:01:27.433 --> 00:01:30.143
 In other machines, the qubits themselves travel.
 
 25
-00:01:30.529 --> 00:01:34.924
+00:01:30.423 --> 00:01:34.817
 Here, atoms are carried from zone to zone, and the journey replaces the wire.
 
 26
-00:01:35.204 --> 00:01:36.527
+00:01:35.097 --> 00:01:36.420
 The bill comes in time.
 
 27
-00:01:36.807 --> 00:01:41.777
+00:01:36.700 --> 00:01:41.671
 In this machine of 2023, a move takes roughly 200 microseconds.
 
 28
-00:01:42.057 --> 00:01:44.404
+00:01:41.951 --> 00:01:44.297
 That does not count picking up and setting down.
 
 29
-00:01:44.684 --> 00:01:49.271
+00:01:44.577 --> 00:01:49.164
 An operation between two atoms takes only 270 nanoseconds.
 
 30
-00:01:50.021 --> 00:01:54.394
+00:01:49.914 --> 00:01:54.287
 When two protected qubits work together, the surface code asks for more room.
 
 31
-00:01:54.674 --> 00:01:57.725
+00:01:54.567 --> 00:01:57.618
 On the left, two patches lie side by side with a gap.
 
 32
-00:01:58.005 --> 00:02:00.842
+00:01:57.898 --> 00:02:00.735
 Checks in the gap are switched on, and the patches merge.
 
 33
-00:02:01.122 --> 00:02:04.429
+00:02:01.015 --> 00:02:04.322
 Then the checks are switched off, and the patches are apart again.
 
 34
-00:02:04.709 --> 00:02:08.826
+00:02:04.602 --> 00:02:08.719
 The gap holds no protected qubit, but it must be filled with working ones.
 
 35
-00:02:09.576 --> 00:02:12.008
+00:02:09.469 --> 00:02:11.901
 So can a code decide what a chip looks like?
 
 36
-00:02:12.288 --> 00:02:15.915
+00:02:12.181 --> 00:02:15.808
 Yes: it helps to set the wires, the layers and the floor plan.
 
 37
-00:02:16.195 --> 00:02:18.840
+00:02:16.088 --> 00:02:18.733
 But IBM is changing code and chip together.
 
 38
-00:02:19.120 --> 00:02:24.411
+00:02:19.013 --> 00:02:24.304
 In November 2026, it reported a version with five connections for each qubit.
 
 39
-00:02:24.691 --> 00:02:26.419
+00:02:24.584 --> 00:02:26.312
 The one shown on the right has six.
 
 40
-00:02:26.699 --> 00:02:30.709
+00:02:26.592 --> 00:02:30.603
 As of December 2026, no answer found so far is free.

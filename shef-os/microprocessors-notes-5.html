@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Microcontroller architecture, from idea to working product | Shef OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A microcontroller (MCU) carries its own program memory and RAM and its own peripherals, such as timers and converters, beside the processor. The examples here show where the design effort goes: predictable timing, hiding slow flash, answering interrupts on time, letting peripherals run alone and sleeping cheaply.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Microcontroller architecture, from idea to working product"><meta property="og:description" content="A microcontroller (MCU) carries its own program memory and RAM and its own peripherals, such as timers and converters, beside the processor. The examples here show where the design effort goes: predictable timing, hiding slow flash, answering interrupts on time, letting peripherals run alone and sleeping cheaply."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-5.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-5.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav><h1>Microcontroller architecture, from idea to working product</h1><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-5.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked the claims in its text, but only against short extracts of the sources, not the full pages. <a href="microprocessors.html#microprocessors-checks">How this topic was checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-5-the-needs-that-shape-the-specification">The needs that shape the specification</a></li><li><a href="#microprocessors-notes-5-a-core-chosen-for-predictable-timing">A core chosen for predictable timing</a></li><li><a href="#microprocessors-notes-5-feeding-the-core-from-slow-flash">Feeding the core from slow flash</a></li><li><a href="#microprocessors-notes-5-interrupts-fast-and-equally-fast-every-time">Interrupts: fast, and equally fast every time</a></li><li><a href="#microprocessors-notes-5-peripherals-that-work-alone-and-the-noise-problem">Peripherals that work alone, and the noise problem</a></li><li><a href="#microprocessors-notes-5-clocks-reset-and-supply">Clocks, reset and supply</a></li><li><a href="#microprocessors-notes-5-getting-to-low-energy">Getting to low energy</a></li><li><a href="#microprocessors-notes-5-pins-package-and-a-rough-world">Pins, package and a rough world</a></li><li><a href="#microprocessors-notes-5-security-and-safety">Security and safety</a></li><li><a href="#microprocessors-notes-5-from-reset-to-main-and-the-software-beside-the-chi">From reset to main, and the software beside the chip</a></li><li><a href="#microprocessors-notes-5-proving-it-documenting-it-supporting-it">Proving it, documenting it, supporting it</a></li><li><a href="#microprocessors-notes-5-when-a-microcontroller-is-the-wrong-choice">When a microcontroller is the wrong choice</a></li></ol></details></aside><article><p><strong>In short:</strong> a microcontroller (MCU) carries
-<a href="https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/">its own program memory and RAM</a>
-and <a href="https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/">its own peripherals</a>,
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Microcontroller architecture, from idea to working product"><meta property="og:description" content="A microcontroller (MCU) carries its own program memory and RAM and its own peripherals, such as timers and converters, beside the processor. The examples here show where the design effort goes: predictable timing, hiding slow flash, answering interrupts on time, letting peripherals run alone and sleeping cheaply."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-5.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share-microprocessors.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shef OS: Microprocessors and microcontrollers"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-5.html">
+<meta data-pagefind-meta="title[content]" content="Microcontroller architecture, from idea to working product"><meta data-pagefind-filter="topic[content]" content="Microprocessors and microcontrollers"><meta data-pagefind-filter="kind[content]" content="Full notes">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body id="top"><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" data-pagefind-ignore aria-label="Ways back"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav><h1>Microcontroller architecture, from idea to working product</h1><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-5.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked the claims in its text, but only against short extracts of the sources, not the full pages. <a href="microprocessors.html#microprocessors-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside class="toc"><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-5-the-needs-that-shape-the-specification">The needs that shape the specification</a></li><li><a href="#microprocessors-notes-5-a-core-chosen-for-predictable-timing">A core chosen for predictable timing</a></li><li><a href="#microprocessors-notes-5-feeding-the-core-from-slow-flash">Feeding the core from slow flash</a></li><li><a href="#microprocessors-notes-5-interrupts-fast-and-equally-fast-every-time">Interrupts: fast, and equally fast every time</a></li><li><a href="#microprocessors-notes-5-peripherals-that-work-alone-and-the-noise-problem">Peripherals that work alone, and the noise problem</a></li><li><a href="#microprocessors-notes-5-clocks-reset-and-supply">Clocks, reset and supply</a></li><li><a href="#microprocessors-notes-5-getting-to-low-energy">Getting to low energy</a></li><li><a href="#microprocessors-notes-5-pins-package-and-a-rough-world">Pins, package and a rough world</a></li><li><a href="#microprocessors-notes-5-security-and-safety">Security and safety</a></li><li><a href="#microprocessors-notes-5-from-reset-to-main-and-the-software-beside-the-chi">From reset to main, and the software beside the chip</a></li><li><a href="#microprocessors-notes-5-proving-it-documenting-it-supporting-it">Proving it, documenting it, supporting it</a></li><li><a href="#microprocessors-notes-5-when-a-microcontroller-is-the-wrong-choice">When a microcontroller is the wrong choice</a></li><li><a href="#microprocessors-notes-5-sources">Sources for this section</a></li></ol></details><a class="totop" href="#top">Top</a></aside><article data-pagefind-body><p><strong>In short:</strong> a microcontroller (MCU) carries
+<span class="cite">its own program memory and RAM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-1" aria-label="Source 1: aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers">[1]</a></span>
+and <span class="cite">its own peripherals<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-1" aria-label="Source 1: aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers">[1]</a></span>,
 such as timers and converters, beside the processor. The examples here show where the
 design effort goes: predictable timing, hiding slow flash, answering interrupts on time,
 letting peripherals run alone and sleeping cheaply. They also show that the product is more
@@ -16,11 +17,11 @@ count in powers of two, so 1 KB is 1,024 bytes.</p>
 <h2 id="microprocessors-notes-5-the-needs-that-shape-the-specification">The needs that shape the specification</h2>
 <p>Raspberry Pi's RP2040 is a useful example, because its makers have said what they wanted.
 At its launch in January 2021 the company named three aims:
-<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">a price that shuts nobody out, fast whole-number arithmetic and adaptable pins</a>.
+<span class="cite">a price that shuts nobody out, fast whole-number arithmetic and adaptable pins<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-2" aria-label="Source 2: raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale">[2]</a></span>.
 It gave the size of the chip as
-<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">2 mm²</a>.
+<span class="cite">2 mm²<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-2" aria-label="Source 2: raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale">[2]</a></span>.
 In 2025 the company's Eben Upton also named
-<a href="https://www.sunfounder.com/blogs/news/eben-upton-x-sunfounder-on-rp2040-pico-and-growing-the-raspberry-pi-ecosystem">quick access to the outside world, plenty of memory and predictable behaviour</a>.</p>
+<span class="cite">quick access to the outside world, plenty of memory and predictable behaviour<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-3" aria-label="Source 3: sunfounder.com/blogs/news/eben-upton-x-sunfounder-on-rp2040-pico-and-growing-the-raspb…">[3]</a></span>.</p>
 <p>Needs like these end up as numbers. The figures here are the makers' own.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
 <thead>
@@ -32,89 +33,89 @@ In 2025 the company's Eben Upton also named
 <tbody>
 <tr>
 <td>Price</td>
-<td>RP2350, in its smaller package, <a href="https://www.raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontroller-for-your-next-project/">10 cents above RP2040</a> (March 2025)</td>
+<td>RP2350, in its smaller package, <span class="cite">10 cents above RP2040<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-4" aria-label="Source 4: raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontrol…">[4]</a></span> (March 2025)</td>
 </tr>
 <tr>
 <td>Energy</td>
-<td>TI's MSPM0L1306: <a href="https://www.ti.com/product/mspm0l1306">1.0 µA in standby with a timer running</a></td>
+<td>TI's MSPM0L1306: <span class="cite">1.0 µA in standby with a timer running<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-5" aria-label="Source 5: MSPM0L1306 data sheet, product information and support">[5]</a></span></td>
 </tr>
 <tr>
 <td>Response</td>
-<td>Arm's Cortex-M4: <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">12 cycles to reach an interrupt handler</a>, with ideal memory</td>
+<td>Arm's Cortex-M4: <span class="cite">12 cycles to reach an interrupt handler<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>, with ideal memory</td>
 </tr>
 <tr>
 <td>Temperature</td>
-<td>MSPM0L1306: <a href="https://www.ti.com/product/mspm0l1306">−40 to 125 °C</a></td>
+<td>MSPM0L1306: <span class="cite">−40 to 125 °C<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-5" aria-label="Source 5: MSPM0L1306 data sheet, product information and support">[5]</a></span></td>
 </tr>
 <tr>
 <td>Supply life</td>
-<td>NXP: <a href="https://www.nxp.com/productlongevity">10 or 15 years at least</a> for products in its programme, <a href="https://www.nxp.com/productlongevity">counted from launch</a> (as of December 2026)</td>
+<td>NXP: <span class="cite">10 or 15 years at least<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-7" aria-label="Source 7: nxp.com/productlongevity">[7]</a></span> for products in its programme, <span class="cite">counted from launch<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-7" aria-label="Source 7: nxp.com/productlongevity">[7]</a></span> (as of December 2026)</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>A family, not a part.</strong> Texas Instruments (TI) presents its MSPM0 line as a grid. By its
 own description of July 2025, parts
-<a href="https://www.ti.com/document-viewer/lit/html/SLAT162B/GUID-045BFC39-C1C0-4758-9F78-4998FDBC7B53">match pin for pin across eight package options</a>,
+<span class="cite">match pin for pin across eight package options<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-8" aria-label="Source 8: SLAT162 Product overview">[8]</a></span>,
 and software carries over between
-<a href="https://www.ti.com/document-viewer/lit/html/SLAT162B/GUID-045BFC39-C1C0-4758-9F78-4998FDBC7B53">three speed grades, from 24 to 80 MHz</a>.
+<span class="cite">three speed grades, from 24 to 80 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-8" aria-label="Source 8: SLAT162 Product overview">[8]</a></span>.
 Guess: the customer can then change memory size or speed late in a project without a new
 board, while the maker spreads one set of blocks and tools over many products.</p>
 <p>Reuse also runs from one generation to the next. Raspberry Pi says RP2350 took over RP2040's
-<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">memories, clock multiplier, USB transceiver (PHY) and ADC</a>.
+<span class="cite">memories, clock multiplier, USB transceiver (PHY) and ADC<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-9" aria-label="Source 9: raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2">[9]</a></span>.
 An ADC, or analogue-to-digital converter,
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html">turns a voltage into a number</a>.
+<span class="cite">turns a voltage into a number<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-10" aria-label="Source 10: Analog to Digital Converter (ADC) - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[10]</a></span>.
 The new chip also stayed on
-<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">the same 40 nm process</a>,
+<span class="cite">the same 40 nm process<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-9" aria-label="Source 9: raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2">[9]</a></span>,
 since moving would have meant
-<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">acquiring and learning a new stock of ready-made blocks</a>.</p>
+<span class="cite">acquiring and learning a new stock of ready-made blocks<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-9" aria-label="Source 9: raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2">[9]</a></span>.</p>
 <h2 id="microprocessors-notes-5-a-core-chosen-for-predictable-timing">A core chosen for predictable timing</h2>
 <p>Guess: the out-of-order machinery of a large processor would be a poor bargain here, since
 it costs area and energy and makes timing harder to foresee. Arm's Cortex-M0+ shows the
 opposite approach.</p>
 <p><strong>A short pipeline.</strong> The Cortex-M0+ has two stages.
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">No stage is set aside for decoding</a>:
+<span class="cite">No stage is set aside for decoding<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>:
 fetch does part of that work and execute does the rest. Arm's Thomas Ensergueix described
 the gains in 2013. Power falls, because
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">a whole rank of registers disappears</a>.
+<span class="cite">a whole rank of registers disappears<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>.
 Branches
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">finish a cycle sooner</a>.
+<span class="cite">finish a cycle sooner<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>.
 All told, he claimed, the core does a given job with
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">over 40% better energy efficiency</a>
+<span class="cite">over 40% better energy efficiency<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>
 than the Cortex-M0. Guess: the price is a lower top clock speed, as each stage has
 more to do.</p>
 <p><strong>One path or two.</strong> The Cortex-M0 and M0+ fetch instructions and data over
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">a single bus</a>,
+<span class="cite">a single bus<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>,
 an arrangement named after von Neumann. The two kinds of traffic then compete, and
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">timing can become less even</a>.
+<span class="cite">timing can become less even<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>.
 For a small, low-power core Ensergueix still finds that
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">a fair bargain</a>.
+<span class="cite">a fair bargain<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>.
 A Harvard design keeps
-<a href="https://www.uvm.edu/%7Ecbcafier/cs2210/content/07_memory_hierarchy/memory_and_datapath.html">program and data in two memories</a>.
+<span class="cite">program and data in two memories<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-12" aria-label="Source 12: uvm.edu/~cbcafier/cs2210/content/07_memory_hierarchy/memory_and_datapath.html">[12]</a></span>.
 The M0+ can take a middle course, with
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">a second port that answers in one cycle</a>.
+<span class="cite">a second port that answers in one cycle<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>.
 On RP2040 that port
-<a href="https://docs.google.com/presentation/d/1nNapVT6eSYD9KlVOoVExaO6bH5WRqGk3/htmlpresent">leads to</a>
-<a href="https://docs.rs/rp2040-pac/latest/rp2040_pac/sio/index.html">one block, which holds the pin registers and some helper hardware for the two cores</a>.</p>
+<span class="cite">leads to<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-13" aria-label="Source 13: docs.google.com/presentation/d/1nNapVT6eSYD9KlVOoVExaO6bH5WRqGk3/htmlpresent">[13]</a></span>
+<span class="cite">one block, which holds the pin registers and some helper hardware for the two cores<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-14" aria-label="Source 14: docs.rs/rp2040-pac/latest/rp2040_pac/sio/index.html">[14]</a></span>.</p>
 <p><strong>Predictable memory.</strong> A cache makes timing uneven, because
-<a href="https://docs.kernel.org/arch/arm/tcm.html">a miss means a wait</a>. Some
+<span class="cite">a miss means a wait<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-15" aria-label="Source 15: docs.kernel.org/arch/arm/tcm.html">[15]</a></span>. Some
 Cortex-M7 parts also have
-<a href="https://onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75CC-4D13-8FA6-288FE57E34DF.html">tightly coupled memory (TCM)</a>,
+<span class="cite">tightly coupled memory (TCM)<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-16" aria-label="Source 16: onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75C…">[16]</a></span>,
 RAM whose access time
-<a href="https://onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75CC-4D13-8FA6-288FE57E34DF.html">never changes</a>.
+<span class="cite">never changes<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-16" aria-label="Source 16: onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75C…">[16]</a></span>.
 The Linux project, writing about Arm chips that have it, names
-<a href="https://docs.kernel.org/arch/arm/tcm.html">interrupt handlers</a> as a typical use.</p>
+<span class="cite">interrupt handlers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-15" aria-label="Source 15: docs.kernel.org/arch/arm/tcm.html">[15]</a></span> as a typical use.</p>
 <p>On RP2350 even the instruction set is a choice. The chip holds two Arm Cortex-M33 cores and
-<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">two open RISC-V cores</a>,
-and <a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">start-up is when one pair can replace the other</a>.</p>
+<span class="cite">two open RISC-V cores<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-17" aria-label="Source 17: raspberrypi.com/documentation/microcontrollers/silicon.html">[17]</a></span>,
+and <span class="cite">start-up is when one pair can replace the other<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-17" aria-label="Source 17: raspberrypi.com/documentation/microcontrollers/silicon.html">[17]</a></span>.</p>
 <h2 id="microprocessors-notes-5-feeding-the-core-from-slow-flash">Feeding the core from slow flash</h2>
 <p>When memory cannot deliver within one processor clock, the core has to sit out
-<a href="https://www.ti.com/document-viewer/TMS570LC4357-SEP/datasheet/GUID-68060CB7-3214-4F99-B770-79505ED700BE">extra cycles, called wait states</a>.
+<span class="cite">extra cycles, called wait states<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-18" aria-label="Source 18: SPNS254 Data sheet">[18]</a></span>.
 TI's data sheet for the MSPM0G3507-Q1 and two sister chips shows how soon they begin.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
 <thead>
 <tr>
 <th>Wait states</th>
-<th><a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000372734">Highest processor clock</a></th>
+<th><span class="cite">Highest processor clock<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-19" aria-label="Source 19: ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-00…">[19]</a></span></th>
 </tr>
 </thead>
 <tbody>
@@ -132,60 +133,60 @@ TI's data sheet for the MSPM0G3507-Q1 and two sister chips shows how soon they b
 </tr>
 </tbody>
 </table></div>
-<figure class="small"><img src="media/05-lesson-wait-states.svg" alt="Three rows of tiles show one read from flash. Up to 24 MHz the data comes at once, up to 48 MHz after one wait, and up to 80 MHz after two." width="330" height="190" data-size="small" loading="lazy"><figcaption>Each tile is one clock cycle. All are drawn equally wide, although a cycle is shorter at a higher clock speed. Source: <a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000372734">TI's data sheet</a>.</figcaption></figure>
-<p>These chips also <a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-B6E3AFA2-7D26-4F4C-87BD-8288C2E3392C">read ahead and cache instructions</a>. Three remedies follow.</p>
+<figure class="small"><img src="media/05-lesson-wait-states.svg" alt="Three rows of tiles show one read from flash. Up to 24 MHz the data comes at once, up to 48 MHz after one wait, and up to 80 MHz after two." width="330" height="190" data-size="small" loading="lazy"><figcaption>Each tile is one clock cycle. All are drawn equally wide, although a cycle is shorter at a higher clock speed. Source: <span class="cite">TI's data sheet<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-19" aria-label="Source 19: ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-00…">[19]</a></span>.</figcaption></figure>
+<p>These chips also <span class="cite">read ahead and cache instructions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-20" aria-label="Source 20: ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-B6E3AFA2-7D26-4F4C-87BD-82…">[20]</a></span>. Three remedies follow.</p>
 <ol>
 <li><strong>Read wider.</strong> ST's STM32F205 takes
-<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">128 bits from flash at a time</a>.</li>
+<span class="cite">128 bits from flash at a time<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-21" aria-label="Source 21: manualslib.com/manual/1586275/St-Stm32f205.html?page=9">[21]</a></span>.</li>
 <li><strong>Read ahead and remember.</strong> The same chip adds
-<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">a prefetch queue and a cache for branches</a>.
+<span class="cite">a prefetch queue and a cache for branches<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-21" aria-label="Source 21: manualslib.com/manual/1586275/St-Stm32f205.html?page=9">[21]</a></span>.
 ST claims
-<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">the effect of zero wait states up to 120 MHz</a>,
-judged by CoreMark, <a href="https://www.eembc.org/coremark/">a benchmark for processor cores</a>.
+<span class="cite">the effect of zero wait states up to 120 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-21" aria-label="Source 21: manualslib.com/manual/1586275/St-Stm32f205.html?page=9">[21]</a></span>,
+judged by CoreMark, <span class="cite">a benchmark for processor cores<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-22" aria-label="Source 22: eembc.org/coremark">[22]</a></span>.
 Guess: that is an average, and a branch to code not held in the cache still waits.</li>
 <li><strong>Run from RAM.</strong> On the MSPM0L1117, says TI, raising the clock
-<a href="https://ti.com/document-viewer/MSPM0L1117/datasheet/GUID-AD1831BE-18C3-44F8-AD34-6219C034E9C1">never makes the core wait for SRAM</a>.
+<span class="cite">never makes the core wait for SRAM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-23" aria-label="Source 23: ti.com/document-viewer/MSPM0L1117/datasheet/GUID-AD1831BE-18C3-44F8-AD34-6219C…">[23]</a></span>.
 ESP32 functions
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/memory-types.html">live in flash unless the programmer says otherwise</a>.
+<span class="cite">live in flash unless the programmer says otherwise<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-24" aria-label="Source 24: Memory Types - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[24]</a></span>.
 Espressif suggests internal RAM for the few that
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/memory-types.html">cannot wait on a cache miss</a>.</li>
+<span class="cite">cannot wait on a cache miss<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-24" aria-label="Source 24: Memory Types - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[24]</a></span>.</li>
 </ol>
 <p><strong>Writing can stop everything.</strong> On Microchip's ATmega168PB, erasing or writing one part
 of the flash
-<a href="https://onlinedocs.microchip.com/oxy/GUID-EC8D3BAB-0B5E-454F-AB6E-6A7C91C6F103-en-US-3/GUID-9A174608-DC85-4DC1-B44E-95964739D67F.html">halts the processor until it is done</a>.
+<span class="cite">halts the processor until it is done<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-25" aria-label="Source 25: onlinedocs.microchip.com/oxy/GUID-EC8D3BAB-0B5E-454F-AB6E-6A7C91C6F103-en-US-3/GUID-9A174608-DC8…">[25]</a></span>.
 While the other part is written,
-<a href="https://onlinedocs.microchip.com/oxy/GUID-EC8D3BAB-0B5E-454F-AB6E-6A7C91C6F103-en-US-3/GUID-9A174608-DC85-4DC1-B44E-95964739D67F.html">the first can still be read</a>.
-The ESP32 <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_flash/spi_flash_concurrency.html">switches its caches off</a>
+<span class="cite">the first can still be read<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-25" aria-label="Source 25: onlinedocs.microchip.com/oxy/GUID-EC8D3BAB-0B5E-454F-AB6E-6A7C91C6F103-en-US-3/GUID-9A174608-DC8…">[25]</a></span>.
+The ESP32 <span class="cite">switches its caches off<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-26" aria-label="Source 26: Concurrency Constraints for Flash on SPI0/1 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[26]</a></span>
 while flash is written. An interrupt handler that has not been registered as safe in RAM
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_flash/spi_flash_concurrency.html">is held back for that time</a>.
+<span class="cite">is held back for that time<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-26" aria-label="Source 26: Concurrency Constraints for Flash on SPI0/1 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[26]</a></span>.
 Guess: this is an easy fault to miss, because it appears only when a device saves data at the wrong moment.</p>
 <p><strong>Or leave flash out.</strong> RP2040 has
-<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">none on the chip</a>
+<span class="cite">none on the chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-17" aria-label="Source 17: raspberrypi.com/documentation/microcontrollers/silicon.html">[17]</a></span>
 and supports
-<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">up to 16 MB outside</a>.
+<span class="cite">up to 16 MB outside<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-2" aria-label="Source 2: raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale">[2]</a></span>.
 Journalist Bryon Moyer wrote in July 2026 that flash built into logic chips
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">has got no further than 28 nm</a>.
+<span class="cite">has got no further than 28 nm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-27" aria-label="Source 27: New Nonvolatile Memory Winners Emerge">[27]</a></span>.
 On newer processes he expects magnetic RAM (MRAM) and resistive RAM (RRAM)
-<a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">to take its place</a>.
+<span class="cite">to take its place<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-27" aria-label="Source 27: New Nonvolatile Memory Winners Emerge">[27]</a></span>.
 Guess: a chip on such a process will either carry a newer kind of memory, as
-<a href="https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and">Renesas's RX74M already does</a>,
+<span class="cite">Renesas's RX74M already does<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-28" aria-label="Source 28: renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus…">[28]</a></span>,
 or, like RP2040, keep its program outside.</p>
 <p><strong>Buses and DMA.</strong> A direct memory access (DMA) controller
-<a href="https://ti.com/document-viewer/MSPM0G1106/datasheet/GUID-9D0862A3-ACA9-4329-ACEF-6FC77364079B">moves data without the processor</a>,
-<a href="https://ti.com/document-viewer/MSPM0G1106/datasheet/GUID-9D0862A3-ACA9-4329-ACEF-6FC77364079B">from the ADC to RAM</a>,
+<span class="cite">moves data without the processor<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-29" aria-label="Source 29: ti.com/document-viewer/MSPM0G1106/datasheet/GUID-9D0862A3-ACA9-4329-ACEF-6FC77…">[29]</a></span>,
+<span class="cite">from the ADC to RAM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-29" aria-label="Source 29: ti.com/document-viewer/MSPM0G1106/datasheet/GUID-9D0862A3-ACA9-4329-ACEF-6FC77…">[29]</a></span>,
 for example. Guess: it helps less when it and the core must queue for the same memory.
 Raspberry Pi says a transfer on RP2040
-<a href="https://raspberrypi.com/products/rp2040/">need not hold up either core</a>, because the RAM
+<span class="cite">need not hold up either core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-30" aria-label="Source 30: raspberrypi.com/products/rp2040">[30]</a></span>, because the RAM
 comes in six banks that can be reached separately. Such freedom takes area. In X-HEEP, an
 open microcontroller design from the Swiss university EPFL, a bus that serves one requester
 at a time is
-<a href="https://arxiv.org/html/2401.05548v2">about 85% smaller than a fully connected one</a> with
+<span class="cite">about 85% smaller than a fully connected one<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-31" aria-label="Source 31: X-HEEP: An Open-Source, Configurable and Extendible RISC-V Microcontroller for the Exploration of Ultra-Low-Power Edge Accelerators">[31]</a></span> with
 the same ports.</p>
 <h2 id="microprocessors-notes-5-interrupts-fast-and-equally-fast-every-time">Interrupts: fast, and equally fast every time</h2>
 <p>Interrupt latency is the time
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">from the request to the first instruction of its handler</a>.
+<span class="cite">from the request to the first instruction of its handler<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.
 Arm's Joseph Yiu gives these figures, all for
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">memory without wait states</a>.</p>
+<span class="cite">memory without wait states<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
 <thead>
 <tr>
@@ -196,124 +197,124 @@ Arm's Joseph Yiu gives these figures, all for
 <tbody>
 <tr>
 <td>Cortex-M0</td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">16</a></td>
+<td><span class="cite">16<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span></td>
 </tr>
 <tr>
 <td>Cortex-M0+</td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">15</a></td>
+<td><span class="cite">15<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span></td>
 </tr>
 <tr>
 <td>Cortex-M3 and M4</td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">12</a></td>
+<td><span class="cite">12<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span></td>
 </tr>
 </tbody>
 </table></div>
-<figure class="small"><img src="media/05-lesson-latency.svg" alt="Three bars show the clock cycles needed to reach an interrupt handler: 16 for the Cortex-M0, 15 for the M0+ and 12 for the M3 and M4." width="330" height="190" data-size="small" loading="lazy"><figcaption>Arm's own figures, for memory without wait states. They do not count software. Source: <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">Arm</a>.</figcaption></figure>
+<figure class="small"><img src="media/05-lesson-latency.svg" alt="Three bars show the clock cycles needed to reach an interrupt handler: 16 for the Cortex-M0, 15 for the M0+ and 12 for the M3 and M4." width="330" height="190" data-size="small" loading="lazy"><figcaption>Arm's own figures, for memory without wait states. They do not count software. Source: <span class="cite">Arm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.</figcaption></figure>
 <p>The hardware of these cores
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">saves some registers by itself</a>
+<span class="cite">saves some registers by itself<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>
 on the way in. On the M3 and M4, the 12 cycles
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">cover R0 to R3 and R12</a>.
+<span class="cite">cover R0 to R3 and R12<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.
 Yiu describes two shortcuts for requests that collide. If a second one is waiting as the
 first handler ends, the M3 and M4
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">switch over in as few as six cycles</a>.
+<span class="cite">switch over in as few as six cycles<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.
 If a more urgent one arrives while registers are still being saved,
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">it goes ahead</a>.</p>
+<span class="cite">it goes ahead<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.</p>
 <p>Three questions help with a number on a data sheet. Does it count software? Yiu's figures
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">leave that out</a>.
+<span class="cite">leave that out<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.
 Which memory was assumed? Slow buses
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">can stretch it</a>.
+<span class="cite">can stretch it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.
 And does it vary? That variation is called
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">jitter</a>.
+<span class="cite">jitter<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.
 For special designs, Arm offers an option on the M0 and M0+ that removes it
-<a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">by making every response as slow as the worst one</a>.
+<span class="cite">by making every response as slow as the worst one<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-6" aria-label="Source 6: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[6]</a></span>.
 Guess: for a control loop, a slower response that is always the same is often worth more
 than a faster one that wanders.</p>
 <p>Hardware help has a price that can be measured. Researchers working on
-<a href="https://ar5iv.labs.arxiv.org/html/2311.08320">an open RISC-V core</a> started from
-<a href="https://ar5iv.labs.arxiv.org/html/2311.08320">about 33 cycles</a>. Their extension
-<a href="https://ar5iv.labs.arxiv.org/html/2311.08320">gives the handler a fresh set of registers</a>
+<span class="cite">an open RISC-V core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-32" aria-label="Source 32: CV32RT: Enabling Fast Interrupt and Context Switching for RISC-V Microcontrollers">[32]</a></span> started from
+<span class="cite">about 33 cycles<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-32" aria-label="Source 32: CV32RT: Enabling Fast Interrupt and Context Switching for RISC-V Microcontrollers">[32]</a></span>. Their extension
+<span class="cite">gives the handler a fresh set of registers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-32" aria-label="Source 32: CV32RT: Enabling Fast Interrupt and Context Switching for RISC-V Microcontrollers">[32]</a></span>
 and saves the old set in the background. It reached
-<a href="https://ar5iv.labs.arxiv.org/html/2311.08320">6 cycles</a>, for
-<a href="https://ar5iv.labs.arxiv.org/html/2311.08320">10% more area</a> than a version with a better
+<span class="cite">6 cycles<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-32" aria-label="Source 32: CV32RT: Enabling Fast Interrupt and Context Switching for RISC-V Microcontrollers">[32]</a></span>, for
+<span class="cite">10% more area<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-32" aria-label="Source 32: CV32RT: Enabling Fast Interrupt and Context Switching for RISC-V Microcontrollers">[32]</a></span> than a version with a better
 interrupt controller alone. The cycle counts come from
-<a href="https://ar5iv.labs.arxiv.org/html/2311.08320">simulation</a>, not from a finished chip.</p>
+<span class="cite">simulation<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-32" aria-label="Source 32: CV32RT: Enabling Fast Interrupt and Context Switching for RISC-V Microcontrollers">[32]</a></span>, not from a finished chip.</p>
 <h2 id="microprocessors-notes-5-peripherals-that-work-alone-and-the-noise-problem">Peripherals that work alone, and the noise problem</h2>
 <p>Waking the core for every small event
-<a href="https://arxiv.org/html/2311.09645v2">costs time and energy</a>. Families from
-<a href="https://arxiv.org/html/2311.09645v2">at least four makers</a> therefore let one peripheral
+<span class="cite">costs time and energy<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-33" aria-label="Source 33: PELS: A Lightweight and Flexible Peripheral Event Linking System for Ultra-Low Power IoT Processors">[33]</a></span>. Families from
+<span class="cite">at least four makers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-33" aria-label="Source 33: PELS: A Lightweight and Flexible Peripheral Event Linking System for Ultra-Low Power IoT Processors">[33]</a></span> therefore let one peripheral
 trigger another directly: Nordic, Microchip, Renesas and Silicon Labs. Nordic's nRF52840 links
-<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">an event in one block to a task in another</a>,
-with <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">no processor involved</a>.
+<span class="cite">an event in one block to a task in another<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-34" aria-label="Source 34: docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">[34]</a></span>,
+with <span class="cite">no processor involved<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-34" aria-label="Source 34: docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">[34]</a></span>.
 For its XMEGA AU parts Microchip goes further and promises
-<a href="https://onlinedocs.microchip.com/oxy/GUID-496BDDB4-5627-433D-AB86-83A218578BF1-en-US-2/GUID-09E8FBDB-B5DA-4174-8D0B-040CF5832639.html">a delay that a designer can count on exactly</a>.</p>
+<span class="cite">a delay that a designer can count on exactly<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-35" aria-label="Source 35: onlinedocs.microchip.com/oxy/GUID-496BDDB4-5627-433D-AB86-83A218578BF1-en-US-2/GUID-09E8FBDB-B5D…">[35]</a></span>.</p>
 <p>A 2023 study shows what is at stake. The researchers simulated a small RISC-V core
 answering an event by interrupt, which took
-<a href="https://arxiv.org/html/2311.09645v2">16 cycles</a>. Their dedicated linking block needed
-<a href="https://arxiv.org/html/2311.09645v2">2 or 7, depending on the kind of action</a>. For the
+<span class="cite">16 cycles<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-33" aria-label="Source 33: PELS: A Lightweight and Flexible Peripheral Event Linking System for Ultra-Low Power IoT Processors">[33]</a></span>. Their dedicated linking block needed
+<span class="cite">2 or 7, depending on the kind of action<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-33" aria-label="Source 33: PELS: A Lightweight and Flexible Peripheral Event Linking System for Ultra-Low Power IoT Processors">[33]</a></span>. For the
 slower kind they also estimated power. At equal response time, the system drew
-<a href="https://arxiv.org/html/2311.09645v2">2.5 times less</a> while handling the event. At equal
+<span class="cite">2.5 times less<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-33" aria-label="Source 33: PELS: A Lightweight and Flexible Peripheral Event Linking System for Ultra-Low Power IoT Processors">[33]</a></span> while handling the event. At equal
 clock speed the gain was
-<a href="https://arxiv.org/html/2311.09645v2">1.6 times</a>.</p>
+<span class="cite">1.6 times<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-33" aria-label="Source 33: PELS: A Lightweight and Flexible Peripheral Event Linking System for Ultra-Low Power IoT Processors">[33]</a></span>.</p>
 <p>Two families go beyond simple triggers, and a third shows a trap:</p>
 <ul>
 <li><strong>Decide before waking.</strong> On some of its parts with Arm cores, Microchip says, an ADC can
 keep checking its results against a limit in standby.
-<a href="https://onlinedocs.microchip.com/oxy/GUID-6F8CE700-48BE-43AB-A572-77DBC3F9A84D-en-US-1/GUID-82901D5E-441A-4B29-A0CF-CC7AF83962BD.html">The core sleeps on until the limit is crossed</a>.</li>
+<span class="cite">The core sleeps on until the limit is crossed<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-36" aria-label="Source 36: onlinedocs.microchip.com/oxy/GUID-6F8CE700-48BE-43AB-A572-77DBC3F9A84D-en-US-1/GUID-82901D5E-441…">[36]</a></span>.</li>
 <li><strong>Make the peripheral programmable.</strong> When RP2040 lacks an interface, a user can
-<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">write one for its PIO</a>,
+<span class="cite">write one for its PIO<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-17" aria-label="Source 17: raspberrypi.com/documentation/microcontrollers/silicon.html">[17]</a></span>,
 the programmable input and output block.</li>
 <li><strong>Share with care.</strong> The ESP32's Wi-Fi
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html">makes use of the second ADC</a>.
+<span class="cite">makes use of the second ADC<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-37" aria-label="Source 37: Analog to Digital Converter (ADC) Oneshot Mode Driver - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[37]</a></span>.
 Guess: such conflicts are found late when a team reads only the feature list.</li>
 </ul>
 <p><strong>Noise.</strong> The rest of the chip can spoil an ADC's readings. ST's guide for its STM32 parts
 names two routes. A switching pin
-<a href="https://www.manualslib.com/manual/1573810/St-Stm32.html?page=21">can disturb an analogue pin through stray capacitance</a>,
+<span class="cite">can disturb an analogue pin through stray capacitance<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-38" aria-label="Source 38: manualslib.com/manual/1573810/St-Stm32.html?page=21">[38]</a></span>,
 and pins that carry high current
-<a href="https://www.manualslib.com/manual/1573810/St-Stm32.html?page=21">can make the supply dip</a>.</p>
+<span class="cite">can make the supply dip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-38" aria-label="Source 38: manualslib.com/manual/1573810/St-Stm32.html?page=21">[38]</a></span>.</p>
 <p>The remedies fall to the chip, the program and the board. Microchip's megaAVR can
-<a href="https://onlinedocs.microchip.com/oxy/GUID-F670183D-C025-46C7-B7F5-9BAD389BF43F-en-US-3/GUID-04AF294D-E707-4940-A7F5-6C14FF0E9EDB.html">convert while the processor sleeps</a>.
+<span class="cite">convert while the processor sleeps<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-39" aria-label="Source 39: onlinedocs.microchip.com/oxy/GUID-F670183D-C025-46C7-B7F5-9BAD389BF43F-en-US-3/GUID-04AF294D-E70…">[39]</a></span>.
 ST asks programmers to
-<a href="https://www.manualslib.com/manual/1573810/St-Stm32.html?page=35">keep digital signals as still as possible during a conversion</a>,
+<span class="cite">keep digital signals as still as possible during a conversion<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-40" aria-label="Source 40: manualslib.com/manual/1573810/St-Stm32.html?page=35">[40]</a></span>,
 and says that averaging several samples
-<a href="https://www.manualslib.com/manual/1573810/St-Stm32.html?page=35">can buy precision with time</a>.
+<span class="cite">can buy precision with time<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-40" aria-label="Source 40: manualslib.com/manual/1573810/St-Stm32.html?page=35">[40]</a></span>.
 On the board, TI suggests keeping the analogue supply and ground
-<a href="https://www.ti.com/document-viewer/lit/html/SLAAEO8/GUID-80F4520D-5515-40C6-9E7B-DBBD9A43CE41">apart from the digital ones</a>,
+<span class="cite">apart from the digital ones<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-41" aria-label="Source 41: SLAAEO8 Application note">[41]</a></span>,
 but joining the two grounds in
-<a href="https://www.ti.com/document-viewer/lit/html/SLAAEO8/GUID-80F4520D-5515-40C6-9E7B-DBBD9A43CE41">a star network</a>,
+<span class="cite">a star network<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-41" aria-label="Source 41: SLAAEO8 Application note">[41]</a></span>,
 which means at a single point. It adds that in a chain of noise sources
-<a href="https://www.ti.com/document-viewer/lit/html/SLAAEO8/GUID-2D218214-A454-4F2D-83AE-A82ACDF07763">the worst one sets the result</a>.</p>
+<span class="cite">the worst one sets the result<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-42" aria-label="Source 42: SLAAEO8 Application note">[42]</a></span>.</p>
 <h2 id="microprocessors-notes-5-clocks-reset-and-supply">Clocks, reset and supply</h2>
 <p><strong>Clocks.</strong> Guess: one chip needs several sources because none is at once accurate, quick,
 cheap and frugal. The ESP32 has
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/clk_tree.html">two internal RC oscillators, one main crystal and an optional 32 kHz crystal</a>.
+<span class="cite">two internal RC oscillators, one main crystal and an optional 32 kHz crystal<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-43" aria-label="Source 43: Clock Tree - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[43]</a></span>.
 An RC oscillator
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/clk_tree.html">is usually less exact than a crystal</a>,
+<span class="cite">is usually less exact than a crystal<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-43" aria-label="Source 43: Clock Tree - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[43]</a></span>,
 though ESP32 software
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/clk_tree.html">can measure the real frequency of the faster one</a>.
+<span class="cite">can measure the real frequency of the faster one<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-43" aria-label="Source 43: Clock Tree - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[43]</a></span>.
 A crystal can also fail. Microchip's AVR DB parts can detect that and
-<a href="https://onlinedocs.microchip.com/oxy/GUID-40910A7E-D42A-4D4C-B9C2-D8614E3BC666-en-US-6/GUID-BB96A5E4-FA04-4EF9-8188-A56E5D0C1066.html">keep running</a>.</p>
+<span class="cite">keep running<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-44" aria-label="Source 44: onlinedocs.microchip.com/oxy/GUID-40910A7E-D42A-4D4C-B9C2-D8614E3BC666-en-US-6/GUID-BB96A5E4-FA0…">[44]</a></span>.</p>
 <p><strong>Reset and brown-out.</strong> When the supply sags, a chip
-<a href="https://onlinedocs.microchip.com/oxy/GUID-2D8BBA90-9B0E-4610-9FDC-FC84B7F5C2D2-en-US-4/GUID-3314AF2A-8DAE-4CEA-8361-897799173E17.html">can behave erratically</a>.
+<span class="cite">can behave erratically<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-45" aria-label="Source 45: onlinedocs.microchip.com/oxy/GUID-2D8BBA90-9B0E-4610-9FDC-FC84B7F5C2D2-en-US-4/GUID-3314AF2A-8DA…">[45]</a></span>.
 A brown-out detector guards against this. The designer chooses a voltage, and
-<a href="https://onlinedocs.microchip.com/oxy/GUID-2D8BBA90-9B0E-4610-9FDC-FC84B7F5C2D2-en-US-4/GUID-3314AF2A-8DAE-4CEA-8361-897799173E17.html">a drop past it brings a restart or an interrupt</a>,
+<span class="cite">a drop past it brings a restart or an interrupt<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-45" aria-label="Source 45: onlinedocs.microchip.com/oxy/GUID-2D8BBA90-9B0E-4610-9FDC-FC84B7F5C2D2-en-US-4/GUID-3314AF2A-8DA…">[45]</a></span>,
 in Microchip's description. TI's MSPM0L1306-Q1 adds
-<a href="https://ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A4A54C038F5">early warning at three adjustable levels</a>.
+<span class="cite">early warning at three adjustable levels<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-46" aria-label="Source 46: ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A…">[46]</a></span>.
 Guess: the warning gives firmware a moment to save its state before the reset. The board
 has a part to play too. Espressif advises
-<a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html">a resistor and capacitor on the ESP32's enable pin</a>,
+<span class="cite">a resistor and capacitor on the ESP32's enable pin<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-47" aria-label="Source 47: Schematic Checklist - ESP32, ESP Hardware Design Guidelines latest documentation">[47]</a></span>,
 to get the timing of power-up and reset right.</p>
 <p><strong>Regulators.</strong> The TI part above
-<a href="https://ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A4A54C038F5">makes the supply for its own core</a>,
+<span class="cite">makes the supply for its own core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-46" aria-label="Source 46: ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A…">[46]</a></span>,
 with a regulator that
-<a href="https://ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A4A54C038F5">serves every mode from run to standby</a>.
+<span class="cite">serves every mode from run to standby<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-46" aria-label="Source 46: ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A…">[46]</a></span>.
 The related MSPM0L1346 requires
-<a href="https://ti.com/document-viewer/MSPM0L1346/datasheet/GUID-5F6D03B0-B810-4970-9065-47D20F158156">a 0.47 µF capacitor close to its core-voltage pin</a>.
+<span class="cite">a 0.47 µF capacitor close to its core-voltage pin<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-48" aria-label="Source 48: ti.com/document-viewer/MSPM0L1346/datasheet/GUID-5F6D03B0-B810-4970-9065-47D20…">[48]</a></span>.
 The type of regulator shows in the idle current. Nordic lists its nRF5340, at 3 V and 25 °C
 in one idle state, at
-<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf5340/page/chapters/current_consumption/doc/current_consumption.html">1.3 µA with the switching regulator</a>
+<span class="cite">1.3 µA with the switching regulator<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-49" aria-label="Source 49: docs.nordicsemi.com/r/bundle/ps_nrf5340/page/chapters/current_consumption/doc/current_consu…">[49]</a></span>
 and
-<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf5340/page/chapters/current_consumption/doc/current_consumption.html">3.3 µA with the linear one</a>.</p>
+<span class="cite">3.3 µA with the linear one<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-49" aria-label="Source 49: docs.nordicsemi.com/r/bundle/ps_nrf5340/page/chapters/current_consumption/doc/current_consu…">[49]</a></span>.</p>
 <h2 id="microprocessors-notes-5-getting-to-low-energy">Getting to low energy</h2>
 <p>TI's MSPM0 switches itself off in steps.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
@@ -327,57 +328,57 @@ and
 <tbody>
 <tr>
 <td>Sleep</td>
-<td><a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">The processor's clock stops</a></td>
+<td><span class="cite">The processor's clock stops<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-50" aria-label="Source 50: ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…">[50]</a></span></td>
 <td>Guess: least saving, quickest return</td>
 </tr>
 <tr>
 <td>Stop</td>
-<td><a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">Processor, SRAM and one group of peripherals are off but keep their contents</a></td>
-<td><a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">The bus clock of the other group is held to 4 MHz</a></td>
+<td><span class="cite">Processor, SRAM and one group of peripherals are off but keep their contents<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-50" aria-label="Source 50: ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…">[50]</a></span></td>
+<td><span class="cite">The bus clock of the other group is held to 4 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-50" aria-label="Source 50: ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…">[50]</a></span></td>
 </tr>
 <tr>
 <td>Standby</td>
-<td><a href="https://www.ti.com/product/mspm0l1306">The same, with SRAM and registers kept</a> (MSPM0L1306)</td>
-<td><a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">The ADC is off too, and what remains gets 32 kHz at most</a></td>
+<td><span class="cite">The same, with SRAM and registers kept<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-5" aria-label="Source 5: MSPM0L1306 data sheet, product information and support">[5]</a></span> (MSPM0L1306)</td>
+<td><span class="cite">The ADC is off too, and what remains gets 32 kHz at most<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-50" aria-label="Source 50: ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…">[50]</a></span></td>
 </tr>
 <tr>
 <td>Shutdown</td>
-<td><a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">The core regulator is off</a></td>
-<td><a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">Memory is lost</a>, and <a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">it wakes by reset, the debug link or certain pins</a></td>
+<td><span class="cite">The core regulator is off<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-50" aria-label="Source 50: ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…">[50]</a></span></td>
+<td><span class="cite">Memory is lost<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-50" aria-label="Source 50: ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…">[50]</a></span>, and <span class="cite">it wakes by reset, the debug link or certain pins<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-50" aria-label="Source 50: ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…">[50]</a></span></td>
 </tr>
 </tbody>
 </table></div>
 <p>The ESP32 shows two methods. In light sleep, most of the chip
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html">has its clock stopped and its voltage lowered</a>.
+<span class="cite">has its clock stopped and its voltage lowered<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-51" aria-label="Source 51: Sleep Modes - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[51]</a></span>.
 Stopping the clock is called clock gating. In deep sleep, the processors and most RAM
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html">lose power altogether</a>,
+<span class="cite">lose power altogether<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-51" aria-label="Source 51: Sleep Modes - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[51]</a></span>,
 which is power gating. A small coprocessor
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html">can go on working</a>
+<span class="cite">can go on working<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-51" aria-label="Source 51: Sleep Modes - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[51]</a></span>
 meanwhile.</p>
 <p>Retention lies in between: an idle memory
-<a href="https://arxiv.org/html/2401.05548v2">keeps its data and leaks less</a>. EPFL puts the
+<span class="cite">keeps its data and leaks less<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-31" aria-label="Source 31: X-HEEP: An Open-Source, Configurable and Extendible RISC-V Microcontroller for the Exploration of Ultra-Low-Power Edge Accelerators">[31]</a></span>. EPFL puts the
 saving for a memory bank in X-HEEP at
-<a href="https://arxiv.org/html/2401.05548v2">about 42.5%</a>. Guess: cutting power entirely saves more.
+<span class="cite">about 42.5%<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-31" aria-label="Source 31: X-HEEP: An Open-Source, Configurable and Extendible RISC-V Microcontroller for the Exploration of Ultra-Low-Power Edge Accelerators">[31]</a></span>. Guess: cutting power entirely saves more.
 Raspberry Pi said in 2024 that RP2040 with all clocks stopped still drew
-<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">about 180 µA</a>,
+<span class="cite">about 180 µA<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-9" aria-label="Source 9: raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2">[9]</a></span>,
 and that RP2350, which can disconnect much of itself, gets to
-<a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">less than a tenth of that</a>.</p>
+<span class="cite">less than a tenth of that<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-9" aria-label="Source 9: raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2">[9]</a></span>.</p>
 <p>Deeper is not always better, since
-<a href="https://www.digikey.com/en/articles/wakeup-time-as-a-low-power-specification">a deeper sleep takes longer to leave</a>.
+<span class="cite">a deeper sleep takes longer to leave<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-52" aria-label="Source 52: digikey.com/en/articles/wakeup-time-as-a-low-power-specification">[52]</a></span>.
 One reason is that
-<a href="https://docs.zephyrproject.org/latest/services/pm/system.html">oscillators may have to start again</a>.
+<span class="cite">oscillators may have to start again<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-53" aria-label="Source 53: docs.zephyrproject.org/latest/services/pm/system.html">[53]</a></span>.
 The Zephyr operating system therefore works with
-<a href="https://docs.zephyrproject.org/latest/services/pm/system.html">a break-even time</a> for each
+<span class="cite">a break-even time<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-53" aria-label="Source 53: docs.zephyrproject.org/latest/services/pm/system.html">[53]</a></span> for each
 state. After a shorter nap,
-<a href="https://docs.zephyrproject.org/latest/services/pm/system.html">the lighter state would have used less energy</a>.</p>
+<span class="cite">the lighter state would have used less energy<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-53" aria-label="Source 53: docs.zephyrproject.org/latest/services/pm/system.html">[53]</a></span>.</p>
 <p><strong>Comparing data sheets.</strong> TI's web page for the MSPM0L1306 gives
-<a href="https://www.ti.com/product/mspm0l1306">1.0 µA in standby</a> and names no temperature in
+<span class="cite">1.0 µA in standby<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-5" aria-label="Source 5: MSPM0L1306 data sheet, product information and support">[5]</a></span> and names no temperature in
 that line. The company's data sheet for the MSPM0L1305 shows how much can lie behind such
 a number.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
 <thead>
 <tr>
-<th><a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000327702">Standby, one timer on, 3.3 V</a></th>
+<th><span class="cite">Standby, one timer on, 3.3 V<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-54" aria-label="Source 54: SLASEX0 Data sheet">[54]</a></span></th>
 <th>25 °C</th>
 <th>85 °C</th>
 <th>125 °C</th>
@@ -400,197 +401,197 @@ a number.</p>
 </table></div>
 <p>So the hot worst case is 25 times the typical figure at 25 °C. Between makers it is harder
 still. Writer John Donovan warned in 2013 that their sleep modes
-<a href="https://www.digikey.com/en/articles/wakeup-time-as-a-low-power-specification">&quot;may not be directly comparable&quot;</a>.
+<span class="cite">&quot;may not be directly comparable&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-52" aria-label="Source 52: digikey.com/en/articles/wakeup-time-as-a-low-power-specification">[52]</a></span>.
 The benchmark group EEMBC answers with a fixed test. Its Core Profile score covers
-<a href="http://www.eembc.org/ulpmark/ulp-cp/">sleep and the cost of entering and leaving it</a>, in
-<a href="http://www.eembc.org/ulpmark/ulp-cp/">a cycle that repeats every second</a>.
+<span class="cite">sleep and the cost of entering and leaving it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-55" aria-label="Source 55: eembc.org/ulpmark/ulp-cp">[55]</a></span>, in
+<span class="cite">a cycle that repeats every second<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-55" aria-label="Source 55: eembc.org/ulpmark/ulp-cp">[55]</a></span>.
 Guess: a fair comparison matches the voltage, temperature, retained memory, running clocks
 and wake-up time, sets typical against typical, and then works out the energy for the
 product's own duty cycle.</p>
 <h2 id="microprocessors-notes-5-pins-package-and-a-rough-world">Pins, package and a rough world</h2>
 <p>Guess: a small chip has more functions than pins, which is why they share. TI's
 MSPM0L1228-Q1 softens this by
-<a href="https://ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8CE66E5C5A91">giving many signals a choice of pins</a>.
+<span class="cite">giving many signals a choice of pins<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-56" aria-label="Source 56: ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8C…">[56]</a></span>.
 A switch at the pin then
-<a href="https://ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8CE66E5C5A91">selects a single digital function</a>.
+<span class="cite">selects a single digital function<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-56" aria-label="Source 56: ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8C…">[56]</a></span>.
 Analogue inputs do not pass through that switch, and TI leaves it
-<a href="https://ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8CE66E5C5A91">to the designer to make sure that the two never clash</a>.
+<span class="cite">to the designer to make sure that the two never clash<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-56" aria-label="Source 56: ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8C…">[56]</a></span>.
 Some pins have a second life at start-up. The ESP32 reads
-<a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html">five of them as settings</a>,
+<span class="cite">five of them as settings<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-47" aria-label="Source 47: Schematic Checklist - ESP32, ESP Hardware Design Guidelines latest documentation">[47]</a></span>,
 and a large capacitor on one, GPIO0,
-<a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html">can send it into download mode</a>
+<span class="cite">can send it into download mode<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-47" aria-label="Source 47: Schematic Checklist - ESP32, ESP Hardware Design Guidelines latest documentation">[47]</a></span>
 by mistake.</p>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/05-lesson-chip-paths.svg" alt="Blocks on one chip, joined by lines: flash, the processor core and RAM share a bus with DMA, two peripherals and an ADC. An interrupt runs up to the core, a direct link joins the two peripherals, and a pin switch leads from them to the pins." width="900" height="620" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>A simplified map that joins features of several chip families, so it is no single product. Not a real layout, and not to scale. Sources: the links in this section.</figcaption></figure>
 <p>The package sets the number of pins. RP2350A has
-<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">60 pins, 30 of them general-purpose</a>,
+<span class="cite">60 pins, 30 of them general-purpose<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-17" aria-label="Source 17: raspberrypi.com/documentation/microcontrollers/silicon.html">[17]</a></span>,
 and RP2350B
-<a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">80 pins, 48 of them general-purpose</a>.
+<span class="cite">80 pins, 48 of them general-purpose<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-17" aria-label="Source 17: raspberrypi.com/documentation/microcontrollers/silicon.html">[17]</a></span>.
 Guess: the rest go mostly to supplies, clock, debug and external flash.</p>
 <p>&quot;Robust&quot; can mean two things. TI notes that
-<a href="https://www.ti.com/document-viewer/lit/html/SLAAET8A/GUID-86A5285F-1392-426D-993D-D550B23AEFAE">some users mix them up</a>,
+<span class="cite">some users mix them up<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-57" aria-label="Source 57: SLAAET8 Application note">[57]</a></span>,
 above all in ratings for static discharge.
 One is whether the chip survives. Damage there
-<a href="https://www.ti.com/document-viewer/lit/html/SLAAET8A/GUID-86A5285F-1392-426D-993D-D550B23AEFAE">is permanent</a>.
+<span class="cite">is permanent<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-57" aria-label="Source 57: SLAAET8 Application note">[57]</a></span>.
 The other is whether the running product
-<a href="https://www.ti.com/document-viewer/lit/html/SLAAET8A/GUID-86A5285F-1392-426D-993D-D550B23AEFAE">misbehaves</a>
+<span class="cite">misbehaves<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-57" aria-label="Source 57: SLAAET8 Application note">[57]</a></span>
 when disturbed. TI says good hardware and firmware design
-<a href="https://www.ti.com/document-viewer/lit/html/SLAAET8A/GUID-86A5285F-1392-426D-993D-D550B23AEFAE">can improve only the second</a>;
+<span class="cite">can improve only the second<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-57" aria-label="Source 57: SLAAET8 Application note">[57]</a></span>;
 the first needs a change to the chip.</p>
 <h2 id="microprocessors-notes-5-security-and-safety">Security and safety</h2>
 <p><strong>Secure boot</strong> starts from something that cannot be altered. On the ESP32, the first code
-is <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">in ROM</a>.
+is <span class="cite">in ROM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-58" aria-label="Source 58: Secure Boot v2 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[58]</a></span>.
 In the current scheme, which needs
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">chip revision 3.0 or later</a>
+<span class="cite">chip revision 3.0 or later<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-58" aria-label="Source 58: Secure Boot v2 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[58]</a></span>
 and has to be switched on, this code checks
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">the signature of the next stage</a>.
+<span class="cite">the signature of the next stage<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-58" aria-label="Source 58: Secure Boot v2 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[58]</a></span>.
 A fingerprint of the public key is
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">held in eFuses</a>,
+<span class="cite">held in eFuses<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-58" aria-label="Source 58: Secure Boot v2 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[58]</a></span>,
 bits that
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/efuse.html">can be set once and never cleared</a>.</p>
+<span class="cite">can be set once and never cleared<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-59" aria-label="Source 59: eFuse Manager - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[59]</a></span>.</p>
 <p><strong>Isolation</strong> keeps parts of the software away from each other. With TrustZone,
-<a href="https://docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic">an optional extension</a>
+<span class="cite">an optional extension<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-60" aria-label="Source 60: docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic">[60]</a></span>
 of Arm's architecture, memory is split into secure and non-secure regions. Non-secure code
-<a href="https://docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic">cannot read or write the secure memory</a>.
+<span class="cite">cannot read or write the secure memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-60" aria-label="Source 60: docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic">[60]</a></span>.
 It can only
-<a href="https://docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic">call in at entry points set aside for that</a>.
+<span class="cite">call in at entry points set aside for that<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-60" aria-label="Source 60: docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic">[60]</a></span>.
 Trusted Firmware-M, reference software for the secure side, defines
-<a href="https://docs.zephyrproject.org/latest/services/tfm/overview.html">three levels</a>. The
+<span class="cite">three levels<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-61" aria-label="Source 61: docs.zephyrproject.org/latest/services/tfm/overview.html">[61]</a></span>. The
 strictest divides the secure side again, so that
-<a href="https://docs.zephyrproject.org/latest/services/tfm/overview.html">one application service has no way into the next</a>.
+<span class="cite">one application service has no way into the next<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-61" aria-label="Source 61: docs.zephyrproject.org/latest/services/tfm/overview.html">[61]</a></span>.
 Some code must then exist twice, and
-<a href="https://docs.zephyrproject.org/latest/services/tfm/overview.html">the extra separation adds overhead</a>.</p>
+<span class="cite">the extra separation adds overhead<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-61" aria-label="Source 61: docs.zephyrproject.org/latest/services/tfm/overview.html">[61]</a></span>.</p>
 <p><strong>Debug locking</strong> closes the door the developers used. JTAG is
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html">a debug connection</a>.
+<span class="cite">a debug connection<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-62" aria-label="Source 62: JTAG Debugging - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[62]</a></span>.
 On the ESP32, an engineer can use it to
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html">pause the chip and look into its memory</a>.
+<span class="cite">pause the chip and look into its memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-62" aria-label="Source 62: JTAG Debugging - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[62]</a></span>.
 On the STM32F205, the highest protection level
-<a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=17">shuts the JTAG port for good</a>
-and <a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=17">cannot be undone</a>.
+<span class="cite">shuts the JTAG port for good<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-63" aria-label="Source 63: manualslib.com/manual/1586275/St-Stm32f205.html?page=17">[63]</a></span>
+and <span class="cite">cannot be undone<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-63" aria-label="Source 63: manualslib.com/manual/1586275/St-Stm32f205.html?page=17">[63]</a></span>.
 Guess: the same step makes it hard to examine a failed unit returned from the field.</p>
 <p>Such defences can be beaten. Raspberry Pi
-<a href="https://www.raspberrypi.com/news/rp2350-a4/">held a hacking challenge</a> on RP2350, and a
+<span class="cite">held a hacking challenge<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-64" aria-label="Source 64: raspberrypi.com/news/rp2350-a4">[64]</a></span> on RP2350, and a
 2025 paper describes
-<a href="https://www.usenix.org/conference/woot25/presentation/muench">five attacks that defeat its secure boot</a>.
+<span class="cite">five attacks that defeat its secure boot<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-65" aria-label="Source 65: usenix.org/conference/woot25/presentation/muench">[65]</a></span>.
 They disturbed the chip with
-<a href="https://www.usenix.org/conference/woot25/presentation/muench">voltage, electromagnetic pulses and lasers</a>.
+<span class="cite">voltage, electromagnetic pulses and lasers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-65" aria-label="Source 65: usenix.org/conference/woot25/presentation/muench">[65]</a></span>.
 Guess: that means having it in hand. For PSA Certified level 2, a laboratory looks at another
-kind: <a href="https://www.psacertified.org/getting-certified/silicon-vendor/">software attacks from afar, which could reach many devices</a>.</p>
+kind: <span class="cite">software attacks from afar, which could reach many devices<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-66" aria-label="Source 66: psacertified.org/getting-certified/silicon-vendor">[66]</a></span>.</p>
 <p><strong>Safety.</strong> A lockstep design
-<a href="https://onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-E658F3C3-4DAE-4871-B3FC-30F1AD4D8D43.html">gives the core a twin</a>.
+<span class="cite">gives the core a twin<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-67" aria-label="Source 67: onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-E658F3C3-4DA…">[67]</a></span>.
 Both work through one program, while a separate circuit checks that they agree. In
 Microchip's AVR SD parts, a mismatch
-<a href="https://onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-0A448D03-10F7-411A-B4AC-E73BA4A1176A.html">resets the chip</a>.
+<span class="cite">resets the chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-68" aria-label="Source 68: onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-0A448D03-10F…">[68]</a></span>.
 The open VeeR EL2 core can be built with a second copy, which then runs
-<a href="https://chipsalliance.github.io/Cores-VeeR-EL2/html/main/docs_rendered/html/dual-core-lock-step.html">two to four cycles late</a>.
+<span class="cite">two to four cycles late<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-69" aria-label="Source 69: chipsalliance.github.io/Cores-VeeR-EL2/html/main/docs_rendered/html/dual-core-lock-step.html">[69]</a></span>.
 Guess: a single disturbance then hits the two at different points in the program and is
 easier to notice. VeeR's
-<a href="https://chipsalliance.github.io/Cores-VeeR-EL2/html/main/docs_rendered/html/dual-core-lock-step.html">memories are not doubled</a>.
+<span class="cite">memories are not doubled<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-69" aria-label="Source 69: chipsalliance.github.io/Cores-VeeR-EL2/html/main/docs_rendered/html/dual-core-lock-step.html">[69]</a></span>.
 TI's TMS570LS0714, another lockstep design, also has
-<a href="https://www.ti.com/product/tms570ls0714">error correction on flash and RAM</a> and
-<a href="https://www.ti.com/product/tms570ls0714">self-test for processor and RAM</a>.</p>
-<figure class="small"><img src="media/05-lesson-lockstep.svg" alt="A core and its twin both feed a block marked compare. An arrow leads on to a block marked reset, with the words only if they differ." width="330" height="190" data-size="small" loading="lazy"><figcaption>As in Microchip's AVR SD parts. The sizes are not to scale. Sources: Microchip, <a href="https://onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-E658F3C3-4DAE-4871-B3FC-30F1AD4D8D43.html">on the twin core</a> and <a href="https://onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-0A448D03-10F7-411A-B4AC-E73BA4A1176A.html">on the reset</a>.</figcaption></figure>
+<span class="cite">error correction on flash and RAM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-70" aria-label="Source 70: TMS570LS0714 data sheet, product information and support">[70]</a></span> and
+<span class="cite">self-test for processor and RAM<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-70" aria-label="Source 70: TMS570LS0714 data sheet, product information and support">[70]</a></span>.</p>
+<figure class="small"><img src="media/05-lesson-lockstep.svg" alt="A core and its twin both feed a block marked compare. An arrow leads on to a block marked reset, with the words only if they differ." width="330" height="190" data-size="small" loading="lazy"><figcaption>As in Microchip's AVR SD parts. The sizes are not to scale. Sources: Microchip, <span class="cite">on the twin core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-67" aria-label="Source 67: onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-E658F3C3-4DA…">[67]</a></span> and <span class="cite">on the reset<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-68" aria-label="Source 68: onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-0A448D03-10F…">[68]</a></span>.</figcaption></figure>
 <h2 id="microprocessors-notes-5-from-reset-to-main-and-the-software-beside-the-chi">From reset to main, and the software beside the chip</h2>
 <p>What happens before the first line of an application? On
-<a href="https://interrupt.nordicsemi.com/blog/zero-to-main-1">the SAMD21, a Cortex-M0+ part</a>, in
+<span class="cite">the SAMD21, a Cortex-M0+ part<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-71" aria-label="Source 71: interrupt.nordicsemi.com/blog/zero-to-main-1">[71]</a></span>, in
 order:</p>
 <ol>
 <li>The hardware loads the stack pointer
-<a href="https://interrupt.nordicsemi.com/blog/zero-to-main-1">from address 0</a> and the address
+<span class="cite">from address 0<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-71" aria-label="Source 71: interrupt.nordicsemi.com/blog/zero-to-main-1">[71]</a></span> and the address
 of the first code
-<a href="https://interrupt.nordicsemi.com/blog/zero-to-main-1">from address 4</a>.</li>
+<span class="cite">from address 4<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-71" aria-label="Source 71: interrupt.nordicsemi.com/blog/zero-to-main-1">[71]</a></span>.</li>
 <li>That code, the reset handler,
-<a href="https://interrupt.nordicsemi.com/blog/zero-to-main-1">fills variables in RAM with starting values kept in flash</a>.</li>
-<li>It <a href="https://interrupt.nordicsemi.com/blog/zero-to-main-1">sets the remaining static variables to zero</a>.</li>
-<li>It <a href="https://interrupt.nordicsemi.com/blog/zero-to-main-1">calls main</a>.</li>
+<span class="cite">fills variables in RAM with starting values kept in flash<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-71" aria-label="Source 71: interrupt.nordicsemi.com/blog/zero-to-main-1">[71]</a></span>.</li>
+<li>It <span class="cite">sets the remaining static variables to zero<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-71" aria-label="Source 71: interrupt.nordicsemi.com/blog/zero-to-main-1">[71]</a></span>.</li>
+<li>It <span class="cite">calls main<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-71" aria-label="Source 71: interrupt.nordicsemi.com/blog/zero-to-main-1">[71]</a></span>.</li>
 </ol>
 <p>Where everything sits is decided by a linker script, which engineer François Baldassari
-calls <a href="https://interrupt.nordicsemi.com/blog/how-to-write-linker-scripts-for-firmware">&quot;a blueprint for your program&quot;</a>.</p>
+calls <span class="cite">&quot;a blueprint for your program&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-72" aria-label="Source 72: interrupt.nordicsemi.com/blog/how-to-write-linker-scripts-for-firmware">[72]</a></span>.</p>
 <p>The application need not come first. A bootloader
-<a href="https://interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch">runs at reset, puts the application in place and hands over control</a>.
+<span class="cite">runs at reset, puts the application in place and hands over control<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-73" aria-label="Source 73: interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch">[73]</a></span>.
 It can also be a safety net: if new firmware turns out to be broken,
-<a href="https://interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch">an updater in the bootloader can still replace it</a>.
+<span class="cite">an updater in the bootloader can still replace it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-73" aria-label="Source 73: interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch">[73]</a></span>.
 The ESP32 has two in a row, one in ROM and
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/startup.html">one in flash</a>.
+<span class="cite">one in flash<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-74" aria-label="Source 74: Application Startup Flow - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[74]</a></span>.
 Given two slots in flash, its applications can be updated over the air, and after a power
 cut
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">the old one still starts</a>.
+<span class="cite">the old one still starts<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-75" aria-label="Source 75: Over The Air Updates (OTA) - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[75]</a></span>.
 For the bootloader in flash, that page offers only a mode it calls unsafe, in which a cut at
 the wrong moment
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">can leave the device beyond recovery</a>.
+<span class="cite">can leave the device beyond recovery<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-75" aria-label="Source 75: Over The Air Updates (OTA) - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[75]</a></span>.
 Espressif's
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/bootloader.html">bootloader page</a>
+<span class="cite">bootloader page<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-76" aria-label="Source 76: Bootloader - ESP32, ESP-IDF Programming Guide v6.1.1 documentation">[76]</a></span>
 still says that it cannot be updated this way at all. Guess: a bootloader therefore deserves
 the care given to hardware.</p>
 <p><strong>Drivers.</strong> For Arm Cortex parts, the chip maker supplies a file that lists
-<a href="https://open-cmsis-pack.github.io/svd-spec/main/index.html">the registers of the peripherals</a>,
-in <a href="https://open-cmsis-pack.github.io/svd-spec/main/index.html">a format called CMSIS-SVD</a>.
+<span class="cite">the registers of the peripherals<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-77" aria-label="Source 77: open-cmsis-pack.github.io/svd-spec/main/index.html">[77]</a></span>,
+in <span class="cite">a format called CMSIS-SVD<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-77" aria-label="Source 77: open-cmsis-pack.github.io/svd-spec/main/index.html">[77]</a></span>.
 From this one source come
-<a href="https://open-cmsis-pack.github.io/svd-spec/main/index.html">the header files for C code</a>
-and <a href="https://open-cmsis-pack.github.io/svd-spec/main/index.html">the register views in debuggers</a>.</p>
+<span class="cite">the header files for C code<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-77" aria-label="Source 77: open-cmsis-pack.github.io/svd-spec/main/index.html">[77]</a></span>
+and <span class="cite">the register views in debuggers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-77" aria-label="Source 77: open-cmsis-pack.github.io/svd-spec/main/index.html">[77]</a></span>.</p>
 <p><strong>The operating system.</strong> Zephyr is an open
-<a href="https://docs.zephyrproject.org/latest/introduction/index.html">real-time operating system (RTOS)</a>.
+<span class="cite">real-time operating system (RTOS)<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-78" aria-label="Source 78: docs.zephyrproject.org/latest/introduction/index.html">[78]</a></span>.
 When its scheduler chooses, it takes
-<a href="https://docs.zephyrproject.org/latest/kernel/services/scheduling/index.html">the most urgent task that is ready</a>.
+<span class="cite">the most urgent task that is ready<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-79" aria-label="Source 79: docs.zephyrproject.org/latest/kernel/services/scheduling/index.html">[79]</a></span>.
 The programmer can also mark a task as cooperative, and then
-<a href="https://docs.zephyrproject.org/latest/kernel/services/scheduling/index.html">the others wait until it gives way</a>.
+<span class="cite">the others wait until it gives way<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-79" aria-label="Source 79: docs.zephyrproject.org/latest/kernel/services/scheduling/index.html">[79]</a></span>.
 Two features tie Zephyr to the chip. A devicetree
-<a href="https://docs.zephyrproject.org/latest/build/dts/intro-scope-purpose.html">describes the hardware as data</a>,
+<span class="cite">describes the hardware as data<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-80" aria-label="Source 80: docs.zephyrproject.org/latest/build/dts/intro-scope-purpose.html">[80]</a></span>,
 and each class of driver has
-<a href="https://docs.zephyrproject.org/latest/kernel/drivers/index.html">one common interface</a>.
+<span class="cite">one common interface<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-81" aria-label="Source 81: docs.zephyrproject.org/latest/kernel/drivers/index.html">[81]</a></span>.
 Guess: moving to another chip then changes the description and drivers more than the
 application. FreeRTOS, another such system, helps with low power: it can
-<a href="https://www.github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch11.md">stop its regular timer interrupt while idle</a>.</p>
+<span class="cite">stop its regular timer interrupt while idle<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-82" aria-label="Source 82: github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch11.md">[82]</a></span>.</p>
 <p>Such software can be written while the chip is being made. Raspberry Pi says it developed
 RP2040's boot ROM
-<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">on an FPGA</a>, a chip whose
-<a href="https://www.wevolver.com/article/fpga-vs-microcontroller">circuits can be rearranged after it is made</a>.
+<span class="cite">on an FPGA<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-83" aria-label="Source 83: raspberrypi.com/news/the-journey-to-raspberry-silicon">[83]</a></span>, a chip whose
+<span class="cite">circuits can be rearranged after it is made<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-84" aria-label="Source 84: wevolver.com/article/fpga-vs-microcontroller">[84]</a></span>.
 The team then spent
-<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">several months on the development kit</a>
+<span class="cite">several months on the development kit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-83" aria-label="Source 83: raspberrypi.com/news/the-journey-to-raspberry-silicon">[83]</a></span>
 as mass production was being prepared.</p>
 <h2 id="microprocessors-notes-5-proving-it-documenting-it-supporting-it">Proving it, documenting it, supporting it</h2>
 <p>The general path of verification, tape-out and first silicon is covered in the section on
 microprocessor architecture. Guess: four things stand out for a microcontroller.</p>
 <p><strong>Prototypes are quick enough to use.</strong> Raspberry Pi's team could
-<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">write and try out its software</a>
+<span class="cite">write and try out its software<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-83" aria-label="Source 83: raspberrypi.com/news/the-journey-to-raspberry-silicon">[83]</a></span>
 on an FPGA copy of RP2040, although the copy ran at
-<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">48 MHz and the chip at 133 MHz</a>.
+<span class="cite">48 MHz and the chip at 133 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-83" aria-label="Source 83: raspberrypi.com/news/the-journey-to-raspberry-silicon">[83]</a></span>.
 Simulation is far slower. One second in the life of a chip
-<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">can take several hours</a>.
+<span class="cite">can take several hours<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-83" aria-label="Source 83: raspberrypi.com/news/the-journey-to-raspberry-silicon">[83]</a></span>.
 What an FPGA can imitate is
-<a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">the digital part of a chip</a>.
+<span class="cite">the digital part of a chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-83" aria-label="Source 83: raspberrypi.com/news/the-journey-to-raspberry-silicon">[83]</a></span>.
 Guess: the ADC, oscillators, regulators and pins are thus first tried together in
 silicon, and faults gather there.</p>
 <p><strong>The pins are part of the risk.</strong> RP2350 is an example. The company reported that the
 version it launched, called A2, had
-<a href="https://www.raspberrypi.com/news/rp2350-a4/">a design fault in the pads</a> that kept them
+<span class="cite">a design fault in the pads<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-64" aria-label="Source 64: raspberrypi.com/news/rp2350-a4">[64]</a></span> that kept them
 from switching off cleanly. With a 3.3 V supply, an input pin whose voltage lay between a
 clear low and a clear high could leak
-<a href="https://hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leakage-current">up to 120 µA</a>.
+<span class="cite">up to 120 µA<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-85" aria-label="Source 85: hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leaka…">[85]</a></span>.
 Designers could add
-<a href="https://hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leakage-current">a pull-down resistor of 8.2 kΩ or less</a>,
+<span class="cite">a pull-down resistor of 8.2 kΩ or less<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-85" aria-label="Source 85: hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leaka…">[85]</a></span>,
 or in some uses
-<a href="https://hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leakage-current">switch the input off between readings</a>.
+<span class="cite">switch the input off between readings<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-85" aria-label="Source 85: hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leaka…">[85]</a></span>.
 In July 2025 Raspberry Pi announced a revised version, A4. The company says that its
-<a href="https://www.raspberrypi.com/news/rp2350-a4/">slightly altered pads no longer have this leak</a>,
-and that A4 <a href="https://www.raspberrypi.com/news/rp2350-a4/">can directly replace A2</a>.</p>
+<span class="cite">slightly altered pads no longer have this leak<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-64" aria-label="Source 64: raspberrypi.com/news/rp2350-a4">[64]</a></span>,
+and that A4 <span class="cite">can directly replace A2<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-64" aria-label="Source 64: raspberrypi.com/news/rp2350-a4">[64]</a></span>.</p>
 <p><strong>The documents are a promise.</strong> TI marks early MSPM0 samples with an X and warns that they
-<a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-3F8C32B0-AD84-4262-BFE3-EAC8450A6B9D">may not match the final electrical figures</a>.
+<span class="cite">may not match the final electrical figures<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-86" aria-label="Source 86: SLASEX0 Data sheet">[86]</a></span>.
 Parts with the production mark
-<a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-3F8C32B0-AD84-4262-BFE3-EAC8450A6B9D">have been fully characterised</a>,
+<span class="cite">have been fully characterised<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-86" aria-label="Source 86: SLASEX0 Data sheet">[86]</a></span>,
 the company says. For faults, Espressif publishes
-<a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/index.html">an errata list for the ESP32</a>.
+<span class="cite">an errata list for the ESP32<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-87" aria-label="Source 87: ESP32 Series SoC Errata - ESP32, ESP Chip Errata latest documentation">[87]</a></span>.
 Revision 0.0
-<a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/index.html">could not survive a direct drop from 240 MHz to 160 or 80 MHz</a>.
+<span class="cite">could not survive a direct drop from 240 MHz to 160 or 80 MHz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-88" aria-label="Source 88: All Errata Descriptions - ESP32, ESP Chip Errata latest documentation">[88]</a></span>.
 The workaround was to pass through 40 MHz on the way, and
-<a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/index.html">revision 1.0 fixed it</a>.
+<span class="cite">revision 1.0 fixed it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-88" aria-label="Source 88: All Errata Descriptions - ESP32, ESP Chip Errata latest documentation">[88]</a></span>.
 Espressif's revision numbers carry a message for programmers: a new major number means that
-<a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/01-chip-identification/index.html">existing software must be updated</a>.</p>
+<span class="cite">existing software must be updated<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-89" aria-label="Source 89: Chip Revision Identification - ESP32, ESP Chip Errata latest documentation">[89]</a></span>.</p>
 <p><strong>Support lasts for years.</strong> As of December 2026, Espressif promises the ESP32 for
-<a href="https://www.espressif.com/en/products/longevity-commitment">at least 15 years from January 2016</a>.
+<span class="cite">at least 15 years from January 2016<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-90" aria-label="Source 90: espressif.com/en/products/longevity-commitment">[90]</a></span>.
 ST commits to
-<a href="https://community.st.com/t5/stm32-mcus/how-to-check-stm32-part-numbers-longevity/ta-p/863108">10 years for STM32, renewed each year</a>,
+<span class="cite">10 years for STM32, renewed each year<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-91" aria-label="Source 91: community.st.com/t5/stm32-mcus/how-to-check-stm32-part-numbers-longevity/ta-p/863108">[91]</a></span>,
 in a post of December 2025. NXP adds that the end of a period
-<a href="https://www.nxp.com/productlongevity">does not automatically end production</a>. Guess: such
+<span class="cite">does not automatically end production<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-7" aria-label="Source 7: nxp.com/productlongevity">[7]</a></span>. Guess: such
 promises matter because a customer's product may need requalifying if a chip disappears.</p>
 <h2 id="microprocessors-notes-5-when-a-microcontroller-is-the-wrong-choice">When a microcontroller is the wrong choice</h2>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
@@ -605,34 +606,35 @@ promises matter because a customer's product may need requalifying if a chip dis
 <tr>
 <td>Linux, or external memory</td>
 <td>A microprocessor</td>
-<td>Jacko Wilbrink, then of Microchip, gave <a href="https://circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision/">these two triggers</a> in 2019. Without a memory management unit, Linux runs only <a href="https://docs.kernel.org/admin-guide/mm/nommu-mmap.html">with limits</a></td>
+<td>Jacko Wilbrink, then of Microchip, gave <span class="cite">these two triggers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-92" aria-label="Source 92: circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision">[92]</a></span> in 2019. Without a memory management unit, Linux runs only <span class="cite">with limits<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-93" aria-label="Source 93: docs.kernel.org/admin-guide/mm/nommu-mmap.html">[93]</a></span></td>
 </tr>
 <tr>
-<td><a href="https://www.wevolver.com/article/fpga-vs-microcontroller">Very fast control loops</a>, or highly parallel processing</td>
+<td><span class="cite">Very fast control loops<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-84" aria-label="Source 84: wevolver.com/article/fpga-vs-microcontroller">[84]</a></span>, or highly parallel processing</td>
 <td>An FPGA</td>
-<td>It can <a href="https://www.wevolver.com/article/fpga-vs-microcontroller">do many operations at once</a>, but generally <a href="https://www.wevolver.com/article/fpga-vs-microcontroller">draws more power</a></td>
+<td>It can <span class="cite">do many operations at once<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-84" aria-label="Source 84: wevolver.com/article/fpga-vs-microcontroller">[84]</a></span>, but generally <span class="cite">draws more power<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-84" aria-label="Source 84: wevolver.com/article/fpga-vs-microcontroller">[84]</a></span></td>
 </tr>
 <tr>
 <td>Very large volume, or protection from copying</td>
 <td>A custom chip</td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/embedded-and-microcontrollers-blog/posts/the-technical-and-business-side-of-custom-socs-vs-discrete-ic-boards">Hard to reverse engineer</a>, writes John Blyler. A speaker whom his article quotes but does not name warns of <a href="https://developer.arm.com/community/arm-community-blogs/b/embedded-and-microcontrollers-blog/posts/the-technical-and-business-side-of-custom-socs-vs-discrete-ic-boards">a one-off design cost</a> that is heavy in proportion on any process. Guess: volume is what repays it</td>
+<td><span class="cite">Hard to reverse engineer<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-94" aria-label="Source 94: developer.arm.com/community/arm-community-blogs/b/embedded-and-microcontrollers-blog/post…">[94]</a></span>, writes John Blyler. A speaker whom his article quotes but does not name warns of <span class="cite">a one-off design cost<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-94" aria-label="Source 94: developer.arm.com/community/arm-community-blogs/b/embedded-and-microcontrollers-blog/post…">[94]</a></span> that is heavy in proportion on any process. Guess: volume is what repays it</td>
 </tr>
 </tbody>
 </table></div>
 <p>Price does not always favour the microcontroller. Wilbrink, who
-<a href="https://circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision/">marketed microprocessors</a>
+<span class="cite">marketed microprocessors<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-92" aria-label="Source 92: circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision">[92]</a></span>
 when he wrote, warned about memory: once extra chips are needed for it,
-<a href="https://circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision/">the microprocessor may turn out the cheaper system</a>.</p>
+<span class="cite">the microprocessor may turn out the cheaper system<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-92" aria-label="Source 92: circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision">[92]</a></span>.</p>
 <p>The choice need not be one or the other. Linux
-<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">suits quick control of single pins badly</a>,
+<span class="cite">suits quick control of single pins badly<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-2" aria-label="Source 2: raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale">[2]</a></span>,
 as Raspberry Pi said when it launched RP2040. In many projects at home and in industry, it
 added,
-<a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">a microcontroller sits beside one of its computers</a>
+<span class="cite">a microcontroller sits beside one of its computers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-5-source-2" aria-label="Source 2: raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale">[2]</a></span>
 and looks after the pins.</p>
 <p>Looked up 23 and 24 December 2026. One detail about three TI chips, how they hide part of their wait for flash, was added on 26 December.</p>
 
-<section class="more"><h2>Told as a story</h2><p><a href="microprocessors-read-3.html">From idea to chip: the doors that close</a>, a guided essay, 22 minutes</p></section>
-<div class="onward"><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-5.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="microprocessors-notes-4.html"><small>Previous full notes</small> <b>Microprocessor architecture, from idea to working chip</b></a><a rel="next" class="next" href="microprocessors-notes-6.html"><small>Next full notes</small> <b>How chips are made</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
+<section class="more" data-pagefind-ignore><h2>Told as a story</h2><p><a href="microprocessors-read-3.html">From idea to chip: the doors that close</a>, a guided essay, 22 minutes</p></section>
+<section class="refs" data-pagefind-ignore><h2 id="microprocessors-notes-5-sources">Sources for this section</h2><ol><li id="microprocessors-notes-5-source-1"><a href="https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/">aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers</a></li><li id="microprocessors-notes-5-source-2"><a href="https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/">raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale</a></li><li id="microprocessors-notes-5-source-3"><a href="https://www.sunfounder.com/blogs/news/eben-upton-x-sunfounder-on-rp2040-pico-and-growing-the-raspberry-pi-ecosystem">sunfounder.com/blogs/news/eben-upton-x-sunfounder-on-rp2040-pico-and-growing-the-raspb…</a></li><li id="microprocessors-notes-5-source-4"><a href="https://www.raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontroller-for-your-next-project/">raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontrol…</a></li><li id="microprocessors-notes-5-source-5"><a href="https://www.ti.com/product/mspm0l1306">MSPM0L1306 data sheet, product information and support</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-6"><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/beginner-guide-on-interrupt-latency-and-interrupt-latency-of-the-arm-cortex-m-processors">developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…</a></li><li id="microprocessors-notes-5-source-7"><a href="https://www.nxp.com/productlongevity">nxp.com/productlongevity</a></li><li id="microprocessors-notes-5-source-8"><a href="https://www.ti.com/document-viewer/lit/html/SLAT162B/GUID-045BFC39-C1C0-4758-9F78-4998FDBC7B53">SLAT162 Product overview</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-9"><a href="https://www.raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2/">raspberrypi.com/news/rp2350-the-brains-of-raspberry-pi-pico-2</a></li><li id="microprocessors-notes-5-source-10"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html">Analog to Digital Converter (ADC) - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-11"><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/five-things-you-may-not-know-about-arm-cortex-m0">developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…</a></li><li id="microprocessors-notes-5-source-12"><a href="https://www.uvm.edu/%7Ecbcafier/cs2210/content/07_memory_hierarchy/memory_and_datapath.html">uvm.edu/~cbcafier/cs2210/content/07_memory_hierarchy/memory_and_datapath.html</a></li><li id="microprocessors-notes-5-source-13"><a href="https://docs.google.com/presentation/d/1nNapVT6eSYD9KlVOoVExaO6bH5WRqGk3/htmlpresent">docs.google.com/presentation/d/1nNapVT6eSYD9KlVOoVExaO6bH5WRqGk3/htmlpresent</a></li><li id="microprocessors-notes-5-source-14"><a href="https://docs.rs/rp2040-pac/latest/rp2040_pac/sio/index.html">docs.rs/rp2040-pac/latest/rp2040_pac/sio/index.html</a></li><li id="microprocessors-notes-5-source-15"><a href="https://docs.kernel.org/arch/arm/tcm.html">docs.kernel.org/arch/arm/tcm.html</a></li><li id="microprocessors-notes-5-source-16"><a href="https://onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75CC-4D13-8FA6-288FE57E34DF.html">onlinedocs.microchip.com/oxy/GUID-BE362C91-6400-481F-9D86-10A1C40CA77C-en-US-8/GUID-87C2CF9F-75C…</a></li><li id="microprocessors-notes-5-source-17"><a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html">raspberrypi.com/documentation/microcontrollers/silicon.html</a></li><li id="microprocessors-notes-5-source-18"><a href="https://www.ti.com/document-viewer/TMS570LC4357-SEP/datasheet/GUID-68060CB7-3214-4F99-B770-79505ED700BE">SPNS254 Data sheet</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-19"><a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000372734">ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-00…</a></li><li id="microprocessors-notes-5-source-20"><a href="https://ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-B6E3AFA2-7D26-4F4C-87BD-8288C2E3392C">ti.com/document-viewer/MSPM0G3505-Q1/datasheet/GUID-B6E3AFA2-7D26-4F4C-87BD-82…</a></li><li id="microprocessors-notes-5-source-21"><a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=9">manualslib.com/manual/1586275/St-Stm32f205.html?page=9</a></li><li id="microprocessors-notes-5-source-22"><a href="https://www.eembc.org/coremark/">eembc.org/coremark</a></li><li id="microprocessors-notes-5-source-23"><a href="https://ti.com/document-viewer/MSPM0L1117/datasheet/GUID-AD1831BE-18C3-44F8-AD34-6219C034E9C1">ti.com/document-viewer/MSPM0L1117/datasheet/GUID-AD1831BE-18C3-44F8-AD34-6219C…</a></li><li id="microprocessors-notes-5-source-24"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/memory-types.html">Memory Types - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-25"><a href="https://onlinedocs.microchip.com/oxy/GUID-EC8D3BAB-0B5E-454F-AB6E-6A7C91C6F103-en-US-3/GUID-9A174608-DC85-4DC1-B44E-95964739D67F.html">onlinedocs.microchip.com/oxy/GUID-EC8D3BAB-0B5E-454F-AB6E-6A7C91C6F103-en-US-3/GUID-9A174608-DC8…</a></li><li id="microprocessors-notes-5-source-26"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_flash/spi_flash_concurrency.html">Concurrency Constraints for Flash on SPI0/1 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-27"><a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">New Nonvolatile Memory Winners Emerge</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-5-source-28"><a href="https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and">renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus…</a></li><li id="microprocessors-notes-5-source-29"><a href="https://ti.com/document-viewer/MSPM0G1106/datasheet/GUID-9D0862A3-ACA9-4329-ACEF-6FC77364079B">ti.com/document-viewer/MSPM0G1106/datasheet/GUID-9D0862A3-ACA9-4329-ACEF-6FC77…</a></li><li id="microprocessors-notes-5-source-30"><a href="https://raspberrypi.com/products/rp2040/">raspberrypi.com/products/rp2040</a></li><li id="microprocessors-notes-5-source-31"><a href="https://arxiv.org/html/2401.05548v2">X-HEEP: An Open-Source, Configurable and Extendible RISC-V Microcontroller for the Exploration of Ultra-Low-Power Edge Accelerators</a> <small>arXiv</small></li><li id="microprocessors-notes-5-source-32"><a href="https://ar5iv.labs.arxiv.org/html/2311.08320">CV32RT: Enabling Fast Interrupt and Context Switching for RISC-V Microcontrollers</a> <small>arXiv, as a web page</small></li><li id="microprocessors-notes-5-source-33"><a href="https://arxiv.org/html/2311.09645v2">PELS: A Lightweight and Flexible Peripheral Event Linking System for Ultra-Low Power IoT Processors</a> <small>arXiv</small></li><li id="microprocessors-notes-5-source-34"><a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html">docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ppi.html</a></li><li id="microprocessors-notes-5-source-35"><a href="https://onlinedocs.microchip.com/oxy/GUID-496BDDB4-5627-433D-AB86-83A218578BF1-en-US-2/GUID-09E8FBDB-B5DA-4174-8D0B-040CF5832639.html">onlinedocs.microchip.com/oxy/GUID-496BDDB4-5627-433D-AB86-83A218578BF1-en-US-2/GUID-09E8FBDB-B5D…</a></li><li id="microprocessors-notes-5-source-36"><a href="https://onlinedocs.microchip.com/oxy/GUID-6F8CE700-48BE-43AB-A572-77DBC3F9A84D-en-US-1/GUID-82901D5E-441A-4B29-A0CF-CC7AF83962BD.html">onlinedocs.microchip.com/oxy/GUID-6F8CE700-48BE-43AB-A572-77DBC3F9A84D-en-US-1/GUID-82901D5E-441…</a></li><li id="microprocessors-notes-5-source-37"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html">Analog to Digital Converter (ADC) Oneshot Mode Driver - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-38"><a href="https://www.manualslib.com/manual/1573810/St-Stm32.html?page=21">manualslib.com/manual/1573810/St-Stm32.html?page=21</a></li><li id="microprocessors-notes-5-source-39"><a href="https://onlinedocs.microchip.com/oxy/GUID-F670183D-C025-46C7-B7F5-9BAD389BF43F-en-US-3/GUID-04AF294D-E707-4940-A7F5-6C14FF0E9EDB.html">onlinedocs.microchip.com/oxy/GUID-F670183D-C025-46C7-B7F5-9BAD389BF43F-en-US-3/GUID-04AF294D-E70…</a></li><li id="microprocessors-notes-5-source-40"><a href="https://www.manualslib.com/manual/1573810/St-Stm32.html?page=35">manualslib.com/manual/1573810/St-Stm32.html?page=35</a></li><li id="microprocessors-notes-5-source-41"><a href="https://www.ti.com/document-viewer/lit/html/SLAAEO8/GUID-80F4520D-5515-40C6-9E7B-DBBD9A43CE41">SLAAEO8 Application note</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-42"><a href="https://www.ti.com/document-viewer/lit/html/SLAAEO8/GUID-2D218214-A454-4F2D-83AE-A82ACDF07763">SLAAEO8 Application note</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-43"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/clk_tree.html">Clock Tree - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-44"><a href="https://onlinedocs.microchip.com/oxy/GUID-40910A7E-D42A-4D4C-B9C2-D8614E3BC666-en-US-6/GUID-BB96A5E4-FA04-4EF9-8188-A56E5D0C1066.html">onlinedocs.microchip.com/oxy/GUID-40910A7E-D42A-4D4C-B9C2-D8614E3BC666-en-US-6/GUID-BB96A5E4-FA0…</a></li><li id="microprocessors-notes-5-source-45"><a href="https://onlinedocs.microchip.com/oxy/GUID-2D8BBA90-9B0E-4610-9FDC-FC84B7F5C2D2-en-US-4/GUID-3314AF2A-8DAE-4CEA-8361-897799173E17.html">onlinedocs.microchip.com/oxy/GUID-2D8BBA90-9B0E-4610-9FDC-FC84B7F5C2D2-en-US-4/GUID-3314AF2A-8DA…</a></li><li id="microprocessors-notes-5-source-46"><a href="https://ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A4A54C038F5">ti.com/document-viewer/MSPM0L1306-Q1/datasheet/GUID-CCFB24C4-A071-482B-AFD3-8A…</a></li><li id="microprocessors-notes-5-source-47"><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html">Schematic Checklist - ESP32, ESP Hardware Design Guidelines latest documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-48"><a href="https://ti.com/document-viewer/MSPM0L1346/datasheet/GUID-5F6D03B0-B810-4970-9065-47D20F158156">ti.com/document-viewer/MSPM0L1346/datasheet/GUID-5F6D03B0-B810-4970-9065-47D20…</a></li><li id="microprocessors-notes-5-source-49"><a href="https://docs.nordicsemi.com/r/bundle/ps_nrf5340/page/chapters/current_consumption/doc/current_consumption.html">docs.nordicsemi.com/r/bundle/ps_nrf5340/page/chapters/current_consumption/doc/current_consu…</a></li><li id="microprocessors-notes-5-source-50"><a href="https://ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09CD52">ti.com/document-viewer/lit/html/SLAAEO9/GUID-8CC1F699-5749-442D-9F12-DEA01D09C…</a></li><li id="microprocessors-notes-5-source-51"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html">Sleep Modes - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-52"><a href="https://www.digikey.com/en/articles/wakeup-time-as-a-low-power-specification">digikey.com/en/articles/wakeup-time-as-a-low-power-specification</a></li><li id="microprocessors-notes-5-source-53"><a href="https://docs.zephyrproject.org/latest/services/pm/system.html">docs.zephyrproject.org/latest/services/pm/system.html</a></li><li id="microprocessors-notes-5-source-54"><a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-XXXXXXXX-SF0T-XXXX-XXXX-000000327702">SLASEX0 Data sheet</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-55"><a href="http://www.eembc.org/ulpmark/ulp-cp/">eembc.org/ulpmark/ulp-cp</a></li><li id="microprocessors-notes-5-source-56"><a href="https://ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8CE66E5C5A91">ti.com/document-viewer/MSPM0L1228-Q1/datasheet/GUID-FD94ACD2-9EC9-47BF-8059-8C…</a></li><li id="microprocessors-notes-5-source-57"><a href="https://www.ti.com/document-viewer/lit/html/SLAAET8A/GUID-86A5285F-1392-426D-993D-D550B23AEFAE">SLAAET8 Application note</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-58"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">Secure Boot v2 - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-59"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/efuse.html">eFuse Manager - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-60"><a href="https://docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic">docs.silabs.com/btmesh/9.0.2/series2-trustzone/02-r-basic</a></li><li id="microprocessors-notes-5-source-61"><a href="https://docs.zephyrproject.org/latest/services/tfm/overview.html">docs.zephyrproject.org/latest/services/tfm/overview.html</a></li><li id="microprocessors-notes-5-source-62"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html">JTAG Debugging - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-63"><a href="https://www.manualslib.com/manual/1586275/St-Stm32f205.html?page=17">manualslib.com/manual/1586275/St-Stm32f205.html?page=17</a></li><li id="microprocessors-notes-5-source-64"><a href="https://www.raspberrypi.com/news/rp2350-a4/">raspberrypi.com/news/rp2350-a4</a></li><li id="microprocessors-notes-5-source-65"><a href="https://www.usenix.org/conference/woot25/presentation/muench">usenix.org/conference/woot25/presentation/muench</a></li><li id="microprocessors-notes-5-source-66"><a href="https://www.psacertified.org/getting-certified/silicon-vendor/">psacertified.org/getting-certified/silicon-vendor</a></li><li id="microprocessors-notes-5-source-67"><a href="https://onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-E658F3C3-4DAE-4871-B3FC-30F1AD4D8D43.html">onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-E658F3C3-4DA…</a></li><li id="microprocessors-notes-5-source-68"><a href="https://onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-0A448D03-10F7-411A-B4AC-E73BA4A1176A.html">onlinedocs.microchip.com/oxy/GUID-DBD827FF-30F8-4370-93C9-7EC3C6244FB4-en-US-7/GUID-0A448D03-10F…</a></li><li id="microprocessors-notes-5-source-69"><a href="https://chipsalliance.github.io/Cores-VeeR-EL2/html/main/docs_rendered/html/dual-core-lock-step.html">chipsalliance.github.io/Cores-VeeR-EL2/html/main/docs_rendered/html/dual-core-lock-step.html</a></li><li id="microprocessors-notes-5-source-70"><a href="https://www.ti.com/product/tms570ls0714">TMS570LS0714 data sheet, product information and support</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-71"><a href="https://interrupt.nordicsemi.com/blog/zero-to-main-1">interrupt.nordicsemi.com/blog/zero-to-main-1</a></li><li id="microprocessors-notes-5-source-72"><a href="https://interrupt.nordicsemi.com/blog/how-to-write-linker-scripts-for-firmware">interrupt.nordicsemi.com/blog/how-to-write-linker-scripts-for-firmware</a></li><li id="microprocessors-notes-5-source-73"><a href="https://interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch">interrupt.nordicsemi.com/blog/how-to-write-a-bootloader-from-scratch</a></li><li id="microprocessors-notes-5-source-74"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/startup.html">Application Startup Flow - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-75"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">Over The Air Updates (OTA) - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-76"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/bootloader.html">Bootloader - ESP32, ESP-IDF Programming Guide v6.1.1 documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-77"><a href="https://open-cmsis-pack.github.io/svd-spec/main/index.html">open-cmsis-pack.github.io/svd-spec/main/index.html</a></li><li id="microprocessors-notes-5-source-78"><a href="https://docs.zephyrproject.org/latest/introduction/index.html">docs.zephyrproject.org/latest/introduction/index.html</a></li><li id="microprocessors-notes-5-source-79"><a href="https://docs.zephyrproject.org/latest/kernel/services/scheduling/index.html">docs.zephyrproject.org/latest/kernel/services/scheduling/index.html</a></li><li id="microprocessors-notes-5-source-80"><a href="https://docs.zephyrproject.org/latest/build/dts/intro-scope-purpose.html">docs.zephyrproject.org/latest/build/dts/intro-scope-purpose.html</a></li><li id="microprocessors-notes-5-source-81"><a href="https://docs.zephyrproject.org/latest/kernel/drivers/index.html">docs.zephyrproject.org/latest/kernel/drivers/index.html</a></li><li id="microprocessors-notes-5-source-82"><a href="https://www.github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch11.md">github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch11.md</a></li><li id="microprocessors-notes-5-source-83"><a href="https://www.raspberrypi.com/news/the-journey-to-raspberry-silicon/">raspberrypi.com/news/the-journey-to-raspberry-silicon</a></li><li id="microprocessors-notes-5-source-84"><a href="https://www.wevolver.com/article/fpga-vs-microcontroller">wevolver.com/article/fpga-vs-microcontroller</a></li><li id="microprocessors-notes-5-source-85"><a href="https://hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leakage-current">hackaday.com/2024/09/20/raspberry-pi-rp2350-e9-erratum-redefined-as-input-mode-leaka…</a></li><li id="microprocessors-notes-5-source-86"><a href="https://www.ti.com/document-viewer/MSPM0L1305/datasheet/GUID-3F8C32B0-AD84-4262-BFE3-EAC8450A6B9D">SLASEX0 Data sheet</a> <small>ti.com</small></li><li id="microprocessors-notes-5-source-87"><a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/index.html">ESP32 Series SoC Errata - ESP32, ESP Chip Errata latest documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-88"><a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/index.html">All Errata Descriptions - ESP32, ESP Chip Errata latest documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-89"><a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/01-chip-identification/index.html">Chip Revision Identification - ESP32, ESP Chip Errata latest documentation</a> <small>docs.espressif.com</small></li><li id="microprocessors-notes-5-source-90"><a href="https://www.espressif.com/en/products/longevity-commitment">espressif.com/en/products/longevity-commitment</a></li><li id="microprocessors-notes-5-source-91"><a href="https://community.st.com/t5/stm32-mcus/how-to-check-stm32-part-numbers-longevity/ta-p/863108">community.st.com/t5/stm32-mcus/how-to-check-stm32-part-numbers-longevity/ta-p/863108</a></li><li id="microprocessors-notes-5-source-92"><a href="https://circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision/">circuitcellar.com/research-design-hub/the-mpu-vs-mcu-decision</a></li><li id="microprocessors-notes-5-source-93"><a href="https://docs.kernel.org/admin-guide/mm/nommu-mmap.html">docs.kernel.org/admin-guide/mm/nommu-mmap.html</a></li><li id="microprocessors-notes-5-source-94"><a href="https://developer.arm.com/community/arm-community-blogs/b/embedded-and-microcontrollers-blog/posts/the-technical-and-business-side-of-custom-socs-vs-discrete-ic-boards">developer.arm.com/community/arm-community-blogs/b/embedded-and-microcontrollers-blog/post…</a></li></ol></section>
+<div class="onward" data-pagefind-ignore><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-5.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="microprocessors-notes-4.html"><small>Previous full notes</small> <b>Microprocessor architecture, from idea to working chip</b></a><a rel="next" class="next" href="microprocessors-notes-6.html"><small>Next full notes</small> <b>How chips are made</b></a></nav></div><nav class="ways end" data-pagefind-ignore aria-label="Ways back, at the end"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
