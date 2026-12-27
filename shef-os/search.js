@@ -10,6 +10,7 @@ const q = s => box.querySelector(s), words = q('input'), picks = [...box.querySe
 const KEEP = 'shef-os-search', keep = v => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(KEEP)) || {}; sessionStorage.setItem(KEEP, JSON.stringify(v)); } catch { return {}; } };
 
 let find, hits = [], shown = 0, turn = 0;
+const found = () => `${hits.length} page${hits.length > 1 ? 's' : ''} found`;
 const ready = async () => { if (find) return find;
   const pf = await import('./pagefind/pagefind.js'); await pf.init();
   const kinds = await pf.filters();
@@ -34,12 +35,16 @@ const go = async () => { const mine = ++turn, text = words.value.trim(), filters
     // Pages with the words side by side come first: "Mark I" would otherwise find every page with "mark" and a word that starts with i.
     const side = /\s/.test(text) && !text.includes('"') ? (await pf.search(`"${text}"`, { filters })).results : []; if (mine !== turn) return;
     hits = [...side, ...r.results.filter(h => !side.some(s => s.id === h.id))]; shown = 0; list.replaceChildren(); more.hidden = true;
-    told.textContent = hits.length ? `${hits.length} page${hits.length > 1 ? 's' : ''} found` : `Nothing found for ${text}. ${Object.keys(filters).length ? 'Try all topics and all kinds of pages.' : 'Try fewer or other words.'}`;
+    told.textContent = hits.length ? found() : `Nothing found for ${text}. ${Object.keys(filters).length ? 'Try all topics and all kinds of pages.' : 'Try fewer or other words.'}`;
     await next();
   } catch (e) { console.error(e); told.textContent = 'The search did not load. Check the connection, then type again.'; } };
 
 words.addEventListener('input', go); for (const s of picks) s.addEventListener('change', go);
-more.onclick = async () => { const n = shown; await next(); list.children[n]?.querySelector('a').focus(); };
+// The button rests until its results are there: a second press would ask for the same ones again.
+more.onclick = async () => { const n = shown, mine = turn; more.disabled = true;
+  try { await next(); if (mine === turn) { told.textContent = found(); list.children[n]?.querySelector('a').focus(); } }
+  catch (e) { console.error(e); if (mine === turn) told.textContent = 'The next results did not load. Check the connection, then press "Show more" again.'; }
+  finally { more.disabled = false; } };
 q('form').onsubmit = e => { e.preventDefault(); list.querySelector('a')?.focus(); };
 q('.shut').onclick = () => box.close();
 box.addEventListener('click', e => { if (e.target === box || e.target.closest('ol a')) box.close(); });

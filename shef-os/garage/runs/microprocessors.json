@@ -1,0 +1,264 @@
+{
+ "format": 1,
+ "topic": "microprocessors",
+ "title": "Microprocessors and microcontrollers",
+ "savedFrom": "2026-12-24T03:39:20Z",
+ "savedTo": "2026-12-26T15:28:21Z",
+ "basis": "A program counted the claims, the web addresses and the handoffs, and took the times from the files that the run left. The numbers of checked and failed claims are those that the checkers wrote down. An AI agent wrote the descriptions afterwards, from the same files. Times are when work was saved, often several pieces at once. They do not show how long a piece took.",
+ "agents": {
+  "advisor": 2,
+  "executor": 103,
+  "planner": 2,
+  "researcher": 68,
+  "supervisor": 11
+ },
+ "numbers": {
+  "sections": 9,
+  "sources": 969,
+  "claims": 2154,
+  "guesses": 115,
+  "checked": 1909,
+  "failed": 157,
+  "handoffs": 186
+ },
+ "sections": [
+  {
+   "n": 1,
+   "title": "The evolution of the microprocessor",
+   "checked": 226,
+   "failed": 15
+  },
+  {
+   "n": 2,
+   "title": "The evolution of the microcontroller",
+   "checked": 164,
+   "failed": 10
+  },
+  {
+   "n": 3,
+   "title": "The science inside a chip",
+   "checked": 211,
+   "failed": 8
+  },
+  {
+   "n": 4,
+   "title": "Microprocessor architecture, from idea to working chip",
+   "checked": 222,
+   "failed": 13
+  },
+  {
+   "n": 5,
+   "title": "Microcontroller architecture, from idea to working product",
+   "checked": 211,
+   "failed": 21
+  },
+  {
+   "n": 6,
+   "title": "How chips are made",
+   "checked": 218,
+   "failed": 14
+  },
+  {
+   "n": 7,
+   "title": "Companies working on microprocessors now",
+   "checked": 211,
+   "failed": 23
+  },
+  {
+   "n": 8,
+   "title": "Companies working on microcontrollers now",
+   "checked": 214,
+   "failed": 23
+  },
+  {
+   "n": 9,
+   "title": "Quantum chips",
+   "checked": 232,
+   "failed": 30
+  }
+ ],
+ "stages": [
+  {
+   "id": "order",
+   "who": "supervisor",
+   "title": "The request",
+   "caption": "The first topic: microprocessors.",
+   "text": "Shefalika asked for microprocessors and microcontrollers: how they evolved, how they are made, the science, and the companies.",
+   "handoffs": 0,
+   "savedFrom": null,
+   "savedTo": null
+  },
+  {
+   "id": "plan",
+   "who": "planner",
+   "title": "The plan",
+   "caption": "Here is the plan: tasks, order and checks.",
+   "text": "The planner wrote the plan, and later added a part for the lessons and posts.",
+   "handoffs": 2,
+   "savedFrom": "2026-12-24T03:39:20Z",
+   "savedTo": "2026-12-24T15:54:35Z"
+  },
+  {
+   "id": "review",
+   "who": "advisor",
+   "title": "A second opinion on the plan",
+   "caption": "Change something first, then start.",
+   "text": "The advisor found outputs that were never joined together, and asked for one sample before the rest. Shefalika saw the sample first.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-24T03:39:20Z",
+   "savedTo": "2026-12-24T03:39:20Z"
+  },
+  {
+   "id": "write",
+   "who": "researcher",
+   "title": "Research and writing",
+   "caption": "The log now holds 2,154 claims.",
+   "text": "Researcher agents wrote the 9 sections. The log of claims now has 2,154 rows, with 969 different web addresses. 115 rows are marked as guesses.",
+   "handoffs": 16,
+   "savedFrom": "2026-12-24T03:39:20Z",
+   "savedTo": "2026-12-24T16:49:08Z"
+  },
+  {
+   "id": "check",
+   "who": "executor",
+   "title": "First check",
+   "caption": "1,909 rows checked. 157 did not pass.",
+   "text": "Executor agents that had not written the section compared the rows of its log with the quoted sources, and judged guesses on their reasoning. 157 of 1,909 rows failed.",
+   "handoffs": 24,
+   "savedFrom": "2026-12-24T03:39:20Z",
+   "savedTo": "2026-12-24T16:50:31Z"
+  },
+  {
+   "id": "correct",
+   "who": "researcher",
+   "title": "Corrections",
+   "caption": "Corrected. Please check again.",
+   "text": "Researcher agents corrected the sections. Eight of the nine went back as a whole, most often because sentences stood too close to their source.",
+   "handoffs": 22,
+   "savedFrom": "2026-12-24T03:39:20Z",
+   "savedTo": "2026-12-24T19:47:50Z"
+  },
+  {
+   "id": "recheck",
+   "who": "executor",
+   "title": "Second check",
+   "caption": "Checked again.",
+   "text": "Executor agents checked eight sections again from the start, and section 1 where it had changed. After more corrections they checked again, in one section four times in all. Later they checked the better sources that Shefalika had asked for.",
+   "handoffs": 43,
+   "savedFrom": "2026-12-24T03:39:20Z",
+   "savedTo": "2026-12-24T19:47:50Z"
+  },
+  {
+   "id": "advise",
+   "who": "advisor",
+   "title": "All sections read together",
+   "caption": "All nine sections, read as one.",
+   "text": "The advisor read all nine sections as one text. One section called a customer the first, and another section named an earlier plan by another company.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-24T18:06:43Z",
+   "savedTo": "2026-12-24T18:06:43Z"
+  },
+  {
+   "id": "join",
+   "who": "researcher",
+   "title": "Corrections after that reading",
+   "caption": "The advisor’s points are worked in. Please check.",
+   "text": "Researcher agents worked through the points of the advisor.",
+   "handoffs": 2,
+   "savedFrom": "2026-12-24T18:20:51Z",
+   "savedTo": "2026-12-24T19:02:59Z"
+  },
+  {
+   "id": "joincheck",
+   "who": "executor",
+   "title": "Check of those changes",
+   "caption": "The changed places are checked.",
+   "text": "Executor agents checked the places that had changed.",
+   "handoffs": 2,
+   "savedFrom": "2026-12-24T18:20:51Z",
+   "savedTo": "2026-12-24T19:02:59Z"
+  },
+  {
+   "id": "make",
+   "who": "researcher",
+   "title": "Lessons, reads and overview",
+   "caption": "Lessons, reads and overview are written.",
+   "text": "Researcher agents made the shorter texts from the full notes: lessons, reads, the overview, video scripts and ideas for projects.",
+   "handoffs": 28,
+   "savedFrom": "2026-12-24T16:22:20Z",
+   "savedTo": "2026-12-26T04:46:26Z"
+  },
+  {
+   "id": "makecheck",
+   "who": "executor",
+   "title": "Checks before publishing",
+   "caption": "The last checks are done.",
+   "text": "Executor agents compared the shorter texts with the full notes, had faults corrected, and looked through everything meant for the public.",
+   "handoffs": 34,
+   "savedFrom": "2026-12-24T16:26:34Z",
+   "savedTo": "2026-12-26T04:16:37Z"
+  },
+  {
+   "id": "close",
+   "who": "supervisor",
+   "title": "Closing report",
+   "caption": "Finished. Shefalika decides what goes online.",
+   "text": "The supervisor compared the result with the plan and wrote down what was not done. It went online only after Shefalika said yes.",
+   "handoffs": 11,
+   "savedFrom": "2026-12-24T03:39:20Z",
+   "savedTo": "2026-12-26T15:28:21Z"
+  }
+ ],
+ "pauses": [
+  {
+   "note": "The work stood still once for about ten hours. The cause is not known."
+  },
+  {
+   "note": "The page reader reached its hourly limit several times. For the full notes, the missed pages were opened later. For the ideas, some pages were read by one agent only."
+  }
+ ],
+ "catches": [
+  {
+   "section": 3,
+   "title": "The wrong direction",
+   "draft": "lowering the threshold by 120 mV multiplies the off-state current by at least 100.",
+   "draftIs": "words",
+   "caught": "At room temperature, an ordinary transistor needs at least 60 mV for each factor of ten. So 120 mV gives at most a factor of 100.",
+   "fixed": "lowering the threshold by 120 mV multiplies the off-state current by up to 100."
+  },
+  {
+   "section": 4,
+   "title": "What the 40% measured",
+   "draft": "the goal was 40% more performance than Excavator, the core before it",
+   "draftIs": "words",
+   "caught": "The figure was for work in each clock cycle, not for performance as a whole.",
+   "fixed": "40% more instructions in each clock cycle"
+  },
+  {
+   "section": 6,
+   "title": "Off by a factor of two",
+   "draft": "40 to 50 alternating layers of silicon and molybdenum",
+   "draftIs": "words",
+   "caught": "The source uses these words, but loosely: the usual count is of pairs of layers. A process engineer would see an error of a factor of two.",
+   "fixed": "40 pairs in one patent's example"
+  },
+  {
+   "section": 6,
+   "title": "A temperature that reads like the melting point",
+   "draft": "melted above 1,421 °C",
+   "draftIs": "words",
+   "caught": "The source did name that temperature. But readers would take it for the melting point of silicon, which is about 1,412 to 1,414 °C.",
+   "fixed": "polysilicon is melted, which takes a little over 1,400 °C"
+  }
+ ],
+ "checkers": null,
+ "limits": [
+  "There was no separate checker agent. Executor agents that had not written a text checked it.",
+  "No outside expert reviewed the research.",
+  "The writers and the checkers were all AI agents on models by one maker, Anthropic. The records do not name the model versions.",
+  "“Checked” means that a claim was compared with quotations from its source. It does not mean that the source is right.",
+  "The checkers compared claims with short extracts of the sources, not with full pages. For about a third of the claims, a program compared the quoted words with the full pages later.",
+  "This was the first run, and many handoffs were saved in one go. So its record shows less exactly when each step happened.",
+  "Some last wordings, put in by the supervisor, were not looked at by a second agent."
+ ]
+}
