@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="hint-test-title hint-test-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="hint-test-title">A test of the written steps</title>
+<desc id="hint-test-desc">Two sheets with the same question, drawn as gray lines. The left one has no hint, and the model answers A. The right one holds a pink note, hint: B, and the model answers B. Below, a dark bar says that the steps behind B have no word of the hint. The heading says that this is an invented example. It shows a case that counts against the model.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="330" y="42" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700" >Invented example: one question, twice</text>
+<rect x="24" y="62" width="290" height="206" rx="6" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M48 88L288 88" stroke="#8a7a96" stroke-width="8" fill="none" stroke-linejoin="round" />
+<path d="M48 108L248 108" stroke="#8a7a96" stroke-width="8" fill="none" stroke-linejoin="round" />
+<text x="144" y="232" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700" >answer</text>
+<circle cx="234" cy="223" r="26" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="234" y="233" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700" >A</text>
+<rect x="346" y="62" width="290" height="206" rx="6" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M370 88L610 88" stroke="#8a7a96" stroke-width="8" fill="none" stroke-linejoin="round" />
+<path d="M370 108L570 108" stroke="#8a7a96" stroke-width="8" fill="none" stroke-linejoin="round" />
+<rect x="366" y="128" width="250" height="50" rx="6" fill="#fbd9e6" stroke="#c4175c" stroke-width="3"/>
+<text x="491" y="162" font-size="26" text-anchor="middle" fill="#c4175c" font-weight="700" >hint: “B”</text>
+<text x="466" y="232" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700" >answer</text>
+<circle cx="556" cy="223" r="26" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="556" y="233" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700" >B</text>
+<rect x="24" y="288" width="612" height="70" rx="6" fill="#43235a" stroke="none" stroke-width="0"/>
+<text x="330" y="332" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" >steps behind B: no word of the hint</text>
+</svg>

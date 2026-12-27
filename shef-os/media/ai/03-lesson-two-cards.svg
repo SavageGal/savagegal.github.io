@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="two-cards-title two-cards-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="two-cards-title">One network on two graphics cards</title>
+<desc id="two-cards-desc">Two green circuit boards, one above the other, each with a fan, three dark memory chips and the label 3 GB. On each board stands half of the same network: eight purple slabs in a row, one for each layer. At two of the eight layers, a pink double arrow joins the upper half to the lower half. Only there do the cards exchange data. The drawing is simplified. Which layers exchange data, the size of the slabs and the number of chips are only an example, not the real plan of AlexNet or of the card.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0" />
+<text x="330" y="40" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">One network on two cards</text>
+<rect x="34" y="62" width="592" height="112" rx="8" fill="#d5ead9" stroke="#24142f" stroke-width="4" />
+<rect x="22" y="56" width="12" height="124" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="2" />
+<rect x="70" y="174" width="200" height="10" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2" />
+<path d="M80 118L102 118" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="60" y="83.0" width="20" height="70" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M120 118L142 118" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="100" y="88.0" width="20" height="60" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M160 118L182 118" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="140" y="93.0" width="20" height="50" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M200 118L222 118" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="180" y="93.0" width="20" height="50" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M240 118L262 118" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="220" y="93.0" width="20" height="50" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M280 118L302 118" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="260" y="86.0" width="20" height="64" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M320 118L342 118" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="300" y="86.0" width="20" height="64" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<rect x="340" y="98.0" width="20" height="40" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<rect x="398" y="76" width="26" height="26" rx="3" fill="#43235a" stroke="#24142f" stroke-width="1.5" />
+<rect x="432" y="76" width="26" height="26" rx="3" fill="#43235a" stroke="#24142f" stroke-width="1.5" />
+<rect x="466" y="76" width="26" height="26" rx="3" fill="#43235a" stroke="#24142f" stroke-width="1.5" />
+<text x="445" y="146" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">3 GB</text>
+<circle cx="565" cy="118" r="44" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M565 118Q591.0 118.0 594.9 141.4" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 118Q578.0 140.5 559.7 155.6" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 118Q552.0 140.5 529.8 132.2" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 118Q539.0 118.0 535.1 94.6" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 118Q552.0 95.5 570.3 80.4" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 118Q578.0 95.5 600.2 103.8" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<circle cx="565" cy="118" r="9" fill="#24142f" stroke="#24142f" stroke-width="0"/>
+<rect x="34" y="232" width="592" height="112" rx="8" fill="#d5ead9" stroke="#24142f" stroke-width="4" />
+<rect x="22" y="226" width="12" height="124" rx="0" fill="#8a7a96" stroke="#24142f" stroke-width="2" />
+<rect x="70" y="344" width="200" height="10" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2" />
+<path d="M80 288L102 288" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="60" y="253.0" width="20" height="70" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M120 288L142 288" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="100" y="258.0" width="20" height="60" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M160 288L182 288" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="140" y="263.0" width="20" height="50" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M200 288L222 288" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="180" y="263.0" width="20" height="50" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M240 288L262 288" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="220" y="263.0" width="20" height="50" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M280 288L302 288" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="260" y="256.0" width="20" height="64" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<path d="M320 288L342 288" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<rect x="300" y="256.0" width="20" height="64" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<rect x="340" y="268.0" width="20" height="40" rx="3" fill="#b98ad4" stroke="#24142f" stroke-width="2.5" />
+<rect x="398" y="246" width="26" height="26" rx="3" fill="#43235a" stroke="#24142f" stroke-width="1.5" />
+<rect x="432" y="246" width="26" height="26" rx="3" fill="#43235a" stroke="#24142f" stroke-width="1.5" />
+<rect x="466" y="246" width="26" height="26" rx="3" fill="#43235a" stroke="#24142f" stroke-width="1.5" />
+<text x="445" y="316" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">3 GB</text>
+<circle cx="565" cy="288" r="44" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M565 288Q591.0 288.0 594.9 311.4" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 288Q578.0 310.5 559.7 325.6" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 288Q552.0 310.5 529.8 302.2" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 288Q539.0 288.0 535.1 264.6" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 288Q552.0 265.5 570.3 250.4" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M565 288Q578.0 265.5 600.2 273.8" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<circle cx="565" cy="288" r="9" fill="#24142f" stroke="#24142f" stroke-width="0"/>
+<path d="M150 155.0L150 251.0" stroke="#c4175c" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M150 144.0L140.4 160.0L159.6 160.0Z" fill="#c4175c"/>
+<path d="M150 262.0L159.6 246.0L140.4 246.0Z" fill="#c4175c"/>
+<path d="M270 162.0L270 244.0" stroke="#c4175c" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M270 151.0L260.4 167.0L279.6 167.0Z" fill="#c4175c"/>
+<path d="M270 255.0L279.6 239.0L260.4 239.0Z" fill="#c4175c"/>
+<text x="458" y="212" font-size="23" text-anchor="middle" fill="#c4175c" font-weight="700">exchange, for example here</text>
+</svg>

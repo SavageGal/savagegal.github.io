@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="exclusive-or-title exclusive-or-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="exclusive-or-title">Exclusive-or, with and without one more unit</title>
+<desc id="exclusive-or-desc">On the left, a graph with input A across and input B upward. The points with exactly one input on are yellow and marked plus. The points with none or both on are white and marked minus, and they sit at opposite corners. One dashed line cuts off the minus at the lower left, but leaves the other minus at the upper right on the wrong side, with the two plus points. On the right, a table adds a unit that fires only when A and B are both on. With the weights 2 for A, 2 for B, minus 1 for a unit that is always on and minus 4 for the new unit, the sums are minus 1, plus 1, plus 1 and minus 1, so the sign is right in all four rows. The dashed line is one example.</desc>
+<rect x="0" y="0" width="800" height="420" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="200" y="36" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">A and B alone: no line works</text>
+<text x="610" y="36" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">One more unit solves it</text>
+<path d="M105 315L360 315" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M370 315L358.0 307.8L358.0 322.2Z" fill="#24142f"/>
+<path d="M105 315L105 75" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M105 65L97.8 77.0L112.2 77.0Z" fill="#24142f"/>
+<text x="205.0" y="381" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<text x="28" y="221.0" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<text x="105" y="357" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">off</text>
+<text x="305" y="357" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">on</text>
+<text x="77" y="320" font-size="16" text-anchor="end" fill="#24142f" font-weight="700">off</text>
+<text x="77" y="120" font-size="16" text-anchor="end" fill="#24142f" font-weight="700">on</text>
+<path d="M77 190L245 343" stroke="#8a7a96" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+<circle cx="105" cy="315" r="17" fill="#ffffff" stroke="#24142f" stroke-width="3.5"/>
+<text x="105" y="322" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">−</text>
+<circle cx="305" cy="315" r="17" fill="#e8b441" stroke="#24142f" stroke-width="3.5"/>
+<text x="305" y="322" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<circle cx="105" cy="115" r="17" fill="#e8b441" stroke="#24142f" stroke-width="3.5"/>
+<text x="105" y="122" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<circle cx="305" cy="115" r="17" fill="#ffffff" stroke="#24142f" stroke-width="3.5"/>
+<text x="305" y="122" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">−</text>
+<text x="305" y="158" font-size="16" text-anchor="middle" fill="#c4175c" font-weight="700">wrong side</text>
+<path d="M410 20L410 400" stroke="#b98ad4" stroke-width="2" fill="none" />
+<text x="455" y="84" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<text x="515" y="84" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<text x="610" y="84" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">A and B</text>
+<text x="730" y="84" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">Sum</text>
+<path d="M430 98L775 98" stroke="#24142f" stroke-width="2.5" fill="none" />
+<circle cx="455" cy="132" r="11" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<circle cx="515" cy="132" r="11" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<circle cx="610" cy="132" r="11" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="730" y="138" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">−1</text>
+<circle cx="455" cy="182" r="11" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<circle cx="515" cy="182" r="11" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<circle cx="610" cy="182" r="11" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="730" y="188" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">+1</text>
+<circle cx="455" cy="232" r="11" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<circle cx="515" cy="232" r="11" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<circle cx="610" cy="232" r="11" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="730" y="238" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">+1</text>
+<circle cx="455" cy="282" r="11" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<circle cx="515" cy="282" r="11" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<circle cx="610" cy="282" r="11" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="730" y="288" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">−1</text>
+<text x="602" y="340" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">Weights: A 2, B 2, always on −1,</text>
+<text x="602" y="364" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">“A and B” −4</text>
+</svg>

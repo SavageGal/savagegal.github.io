@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-labelledby="agent-sandbox-title agent-sandbox-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="agent-sandbox-title">An agent, its guard and its sandbox</title>
+<desc id="agent-sandbox-desc">On the left, a person sends a task to a model, drawn as a small network of dots, and gets a report back. Below the model is its window, a sheet with the history of the job, which the model reads and adds to. The model's action runs right, past a striped barrier, the guard, and through an opening in a thick wall into the sandbox. There a terminal shows an invented session: a simulation fails at 420 ns, and line 88 is edited. The terminal reads and changes a folder of files and a sheet of notes, and its result goes back to the model. A dashed pink arrow leads from the terminal to a closed barrier in the right wall, and on to servers and a globe outside: the way out that the wall should block. A dashed line carries the history to a monitor, a screen with an eye, which can send an alarm to the person. A line at the top says: guess: the model itself runs outside the sandbox. The drawing is simplified. The order of the guard and the monitor and all symbols are only an illustration.</desc>
+<rect x="0" y="0" width="900" height="600" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="450" y="38" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700" >An agent, its guard and its sandbox</text>
+<text x="280" y="66" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400" >Guess: the model itself runs outside the sandbox</text>
+<text x="90" y="165" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Person</text>
+<text x="280" y="165" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Model</text>
+<text x="430" y="165" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Guard</text>
+<text x="830" y="165" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Outside</text>
+<circle cx="90" cy="212" r="22" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<path d="M50 305V282A40 40 0 0 1 130 282V305Z" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path d="M50 305V282A40 40 0 0 1 130 282V305Z" fill="#b98ad4" stroke="#24142f" stroke-width="3"/>
+<path d="M138 225L200 225" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M210 225L198 218L198 232Z" fill="#24142f"/>
+<text x="172" y="213" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400" >task</text>
+<path d="M210 285L148 285" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M138 285L150 278L150 292Z" fill="#24142f"/>
+<text x="172" y="307" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400" >report</text>
+<rect x="215" y="185" width="130" height="120" rx="10" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M240 210L280 200" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 210L280 230" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 210L280 260" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 210L280 290" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 245L280 200" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 245L280 230" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 245L280 260" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 245L280 290" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 280L280 200" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 280L280 230" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 280L280 260" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M240 280L280 290" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 200L320 210" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 200L320 245" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 200L320 280" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 230L320 210" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 230L320 245" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 230L320 280" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 260L320 210" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 260L320 245" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 260L320 280" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 290L320 210" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 290L320 245" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<path d="M280 290L320 280" stroke="#8a7a96" stroke-width="1.2" fill="none" stroke-linejoin="round" />
+<circle cx="240" cy="210" r="7" fill="#b98ad4" stroke="#24142f" stroke-width="2"/>
+<circle cx="240" cy="245" r="7" fill="#b98ad4" stroke="#24142f" stroke-width="2"/>
+<circle cx="240" cy="280" r="7" fill="#b98ad4" stroke="#24142f" stroke-width="2"/>
+<circle cx="280" cy="200" r="7" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<circle cx="280" cy="230" r="7" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<circle cx="280" cy="260" r="7" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<circle cx="280" cy="290" r="7" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<circle cx="320" cy="210" r="7" fill="#b98ad4" stroke="#24142f" stroke-width="2"/>
+<circle cx="320" cy="245" r="7" fill="#b98ad4" stroke="#24142f" stroke-width="2"/>
+<circle cx="320" cy="280" r="7" fill="#b98ad4" stroke="#24142f" stroke-width="2"/>
+<path d="M345 225L420 225" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path d="M440 225L543 225" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M553 225L541 218L541 232Z" fill="#24142f"/>
+<text x="382" y="213" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400" >action</text>
+<path d="M553 280L357 280" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M347 280L359 273L359 287Z" fill="#24142f"/>
+<text x="382" y="303" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400" >result</text>
+<rect x="424.0" y="190.0" width="12" height="11.6" rx="0" fill="#c4175c" stroke="none" stroke-width="0"/><rect x="424.0" y="201.6" width="12" height="11.6" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><rect x="424.0" y="213.2" width="12" height="11.6" rx="0" fill="#c4175c" stroke="none" stroke-width="0"/><rect x="424.0" y="224.8" width="12" height="11.6" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><rect x="424.0" y="236.4" width="12" height="11.6" rx="0" fill="#c4175c" stroke="none" stroke-width="0"/><rect x="424.0" y="190" width="12" height="58" rx="0" fill="none" stroke="#24142f" stroke-width="2"/>
+<circle cx="430" cy="254" r="9" fill="#24142f" stroke="#24142f" stroke-width="3"/>
+<path d="M265 305L265 383" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M265 393L258 381L272 381Z" fill="#24142f"/>
+<path d="M297 393L297 317" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M297 307L290 319L304 319Z" fill="#24142f"/>
+<rect x="225" y="395" width="112" height="140" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M238 413L322 413" stroke="#b98ad4" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M238 428L300 428" stroke="#e8b441" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M238 443L316 443" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M238 458L280 458" stroke="#b98ad4" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M238 473L322 473" stroke="#e8b441" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M238 488L300 488" stroke="#8a7a96" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M238 503L316 503" stroke="#b98ad4" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M238 518L280 518" stroke="#e8b441" stroke-width="6" fill="none" stroke-linejoin="round" />
+<text x="165" y="495" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Window</text>
+<text x="165" y="515" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400" >the history</text>
+<text x="430" y="450" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Monitor</text>
+<rect x="385" y="465" width="90" height="60" rx="6" fill="#43235a" stroke="#24142f" stroke-width="3"/>
+<path d="M397 495Q430 465 463 495Q430 525 397 495Z" fill="#ffffff" stroke="#b98ad4" stroke-width="2"/>
+<circle cx="430" cy="495" r="9" fill="#24142f" stroke="#24142f" stroke-width="1"/>
+<path d="M339 495L373 495" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="7 5"/><path d="M383 495L371 488L371 502Z" fill="#24142f"/>
+<path d="M430 527V575H90V327" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path d="M90 315L83 327L97 327Z" fill="#24142f"/>
+<text x="250" y="565" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400" >alarm</text>
+<path d="M536 200V86H744V295M744 360V546H536V310" fill="none" stroke="#43235a" stroke-width="13"/>
+<text x="664" y="124" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Sandbox wall</text>
+<text x="612" y="182" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Tools</text>
+<rect x="555" y="200" width="162" height="92" rx="6" fill="#24142f" stroke="#8a7a96" stroke-width="3"/>
+<text x="568" y="229" font-size="16" text-anchor="start" fill="#7fd1ae" font-weight="400" font-family="Courier New, monospace">&gt; run sim</text>
+<text x="568" y="252" font-size="16" text-anchor="start" fill="#ff9dc0" font-weight="400" font-family="Courier New, monospace">FAIL 420 ns</text>
+<text x="568" y="275" font-size="16" text-anchor="start" fill="#7fd1ae" font-weight="400" font-family="Courier New, monospace">&gt; edit 88</text>
+<path d="M563 294L563 433" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M563 443L556 431L570 431Z" fill="#24142f"/>
+<path d="M563 440L563 306" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" /><path d="M563 296L556 308L570 308Z" fill="#24142f"/>
+<text x="650" y="430" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700" >Files and notes</text>
+<path d="M555 452H590L600 464H642V522H555Z" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<rect x="662" y="447" width="54" height="75" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M671 463L707 463" stroke="#8a7a96" stroke-width="4" fill="none" stroke-linejoin="round" />
+<path d="M671 478L697 478" stroke="#8a7a96" stroke-width="4" fill="none" stroke-linejoin="round" />
+<path d="M671 493L707 493" stroke="#8a7a96" stroke-width="4" fill="none" stroke-linejoin="round" />
+<path d="M671 508L697 508" stroke="#8a7a96" stroke-width="4" fill="none" stroke-linejoin="round" />
+<rect x="738.0" y="297.0" width="12" height="12.4" rx="0" fill="#c4175c" stroke="none" stroke-width="0"/><rect x="738.0" y="309.4" width="12" height="12.4" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><rect x="738.0" y="321.8" width="12" height="12.4" rx="0" fill="#c4175c" stroke="none" stroke-width="0"/><rect x="738.0" y="334.2" width="12" height="12.4" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><rect x="738.0" y="346.6" width="12" height="12.4" rx="0" fill="#c4175c" stroke="none" stroke-width="0"/><rect x="738.0" y="297" width="12" height="62" rx="0" fill="none" stroke="#24142f" stroke-width="2"/>
+<path d="M690 328L726 328" stroke="#c4175c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M736 328L724 321L724 335Z" fill="#c4175c"/>
+<path d="M690 294L690 330" stroke="#c4175c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M753 328L788 328" stroke="#c4175c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M798 328L786 321L786 335Z" fill="#c4175c"/>
+<rect x="785" y="183" width="90" height="32" rx="4" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<circle cx="802" cy="199" r="5" fill="#e8b441" stroke="#24142f" stroke-width="1.5"/>
+<path d="M818 199L864 199" stroke="#8a7a96" stroke-width="5" fill="none" stroke-linejoin="round" />
+<rect x="785" y="220" width="90" height="32" rx="4" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<circle cx="802" cy="236" r="5" fill="#e8b441" stroke="#24142f" stroke-width="1.5"/>
+<path d="M818 236L864 236" stroke="#8a7a96" stroke-width="5" fill="none" stroke-linejoin="round" />
+<rect x="785" y="257" width="90" height="32" rx="4" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<circle cx="802" cy="273" r="5" fill="#e8b441" stroke="#24142f" stroke-width="1.5"/>
+<path d="M818 273L864 273" stroke="#8a7a96" stroke-width="5" fill="none" stroke-linejoin="round" />
+<circle cx="832" cy="328" r="28" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M804 328H860M832 300V356" stroke="#24142f" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path d="M832 300Q806 328 832 356Q858 328 832 300" stroke="#24142f" stroke-width="2" fill="none" stroke-linejoin="round" />
+</svg>

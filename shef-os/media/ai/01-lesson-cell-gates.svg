@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="cell-gates-title cell-gates-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="cell-gates-title">One cell, three gates</title>
+<desc id="cell-gates-desc">Three round nerve cells, each marked with the threshold 2. Black dots on the edge of a cell are synapses. In the first, inputs A and B each end in two synapses, so either is enough: A or B. In the second, each ends in one synapse, so both must be active: A and B. In the third, A ends in two synapses and B in a pink ring, an inhibitory input that keeps the cell silent: A, not B. An arrow leaves each cell. The drawing is a diagram, not a picture of real nerve cells.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="330" y="42" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">Each cell needs 2 or more active synapses</text>
+<circle cx="568" cy="175" r="44" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<circle cx="348" cy="175" r="44" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<circle cx="128" cy="175" r="44" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<text x="24" y="124" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<path d="M40 115L58 115" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M58 115L79.8 155.5" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M58 115L108.5 126.8" stroke="#24142f" stroke-width="4" fill="none" />
+<circle cx="79.8" cy="155.5" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<circle cx="108.5" cy="126.8" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<text x="24" y="244" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<path d="M40 235L58 235" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M58 235L79.8 194.5" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M58 235L108.5 223.2" stroke="#24142f" stroke-width="4" fill="none" />
+<circle cx="79.8" cy="194.5" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<circle cx="108.5" cy="223.2" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<text x="128" y="187" font-size="34" text-anchor="middle" fill="#24142f" font-weight="700">2</text>
+<path d="M174 175L194 175" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M206 175L192.0 166.6L192.0 183.4Z" fill="#24142f"/>
+<text x="118" y="300" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">A or B</text>
+<text x="244" y="124" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<path d="M260 115L278 115" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M278 115L307.0 143.0" stroke="#24142f" stroke-width="4" fill="none" />
+<circle cx="307.0" cy="143.0" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<text x="244" y="244" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<path d="M260 235L278 235" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M278 235L307.0 207.0" stroke="#24142f" stroke-width="4" fill="none" />
+<circle cx="307.0" cy="207.0" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<text x="348" y="187" font-size="34" text-anchor="middle" fill="#24142f" font-weight="700">2</text>
+<path d="M394 175L414 175" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M426 175L412.0 166.6L412.0 183.4Z" fill="#24142f"/>
+<text x="338" y="300" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">A and B</text>
+<text x="464" y="124" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<path d="M480 115L498 115" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M498 115L519.8 155.5" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M498 115L548.5 126.8" stroke="#24142f" stroke-width="4" fill="none" />
+<circle cx="519.8" cy="155.5" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<circle cx="548.5" cy="126.8" r="8" fill="#24142f" stroke="#24142f" stroke-width="4"/>
+<text x="464" y="244" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<path d="M480 235L498 235" stroke="#c4175c" stroke-width="4" fill="none" />
+<path d="M498 235L527.0 207.0" stroke="#c4175c" stroke-width="4" fill="none" />
+<circle cx="527.0" cy="207.0" r="8" fill="#f3ecf8" stroke="#c4175c" stroke-width="4"/>
+<text x="568" y="187" font-size="34" text-anchor="middle" fill="#24142f" font-weight="700">2</text>
+<path d="M614 175L634 175" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M646 175L632.0 166.6L632.0 183.4Z" fill="#24142f"/>
+<text x="558" y="300" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">A, not B</text>
+<circle cx="212" cy="346" r="8" fill="#f3ecf8" stroke="#c4175c" stroke-width="4"/>
+<text x="232" y="355" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">pink ring: a veto</text>
+</svg>

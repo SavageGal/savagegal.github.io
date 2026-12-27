@@ -79,6 +79,12 @@ article>.call{margin-top:0;font-size:17px;line-height:1.5}
 .lessons h3{margin-top:14px}
 .lessons p{margin-top:6px;font-size:16px;line-height:1.5}
 .lessons small{display:block;margin-top:8px;font-size:15px}
+/* How far the reader came. It shows only when this browser remembers something. */
+.lessons .done{color:#9be7b9;font-weight:600}
+.lessons .done::before{content:"\2713\00a0"}
+.hub .mine{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:16px;font-weight:600}
+.hub .mine button{font:600 16px var(--body);min-height:44px;padding:6px 14px;border:0;border-radius:8px;background:#f8eef01f;color:inherit;cursor:pointer}
+.hub .mine button:hover{background:#f8eef03d}
 .files{margin-top:36px}
 .files a{display:inline-flex;align-items:center;min-height:44px;color:#ffd48a;font-weight:600}
 .checks{padding:clamp(48px,6vw,88px) 0}
@@ -120,7 +126,7 @@ article>.call{margin-top:0;font-size:17px;line-height:1.5}
 .pair [aria-current]{background:var(--light);color:var(--ink)}
 .pair a:hover{text-decoration:underline}
 .top .pair{margin-top:4px}
-.over{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px) 10px}
+.over{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between}
 /* The end of a page: the other form, the page before and the page after, then the ways back. */
 .onward{max-width:47.6em;margin-top:56px;padding-top:32px;border-top:1px solid #d9ccd2;display:grid;gap:20px;justify-items:start}
 .onward+.end{border:0;margin-top:0;padding-top:20px}
@@ -222,9 +228,6 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
 .see{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:28px}
 article .see .btn{color:#1a0a10;text-decoration:none}
 .see span{flex:1 1 280px;font-size:16px;line-height:1.45}
-.lesson{padding-top:64px;height:100vh;height:100svh;display:flex;flex-direction:column}
-.lesson iframe{flex:1;width:100%;border:0;background:#fff}
-body:has(>.lesson) .foot{display:none}
 /* The page for an address that does not exist. */
 .lost{background:var(--paint);padding:clamp(120px,14vw,190px) 0 clamp(56px,7vw,104px)}
 .lost h1{font-size:clamp(40px,5vw,72px)}

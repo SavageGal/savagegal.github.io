@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 190" width="660" height="380" role="img" aria-labelledby="l4-time-title l4-time-desc">
+<title id="l4-time-title">The three factors of running time</title>
+<desc id="l4-time-desc">Three boxes stand in a row with multiplication signs between them: instruction count, cycles per instruction, and length of a cycle. A wider box below reads: equals running time. The sizes of the boxes mean nothing.</desc>
+<rect width="330" height="190" fill="#43235a"/>
+<rect x="14" y="30" width="86" height="64" rx="4" fill="#b98ad4"/>
+<text x="57" y="58" font-size="13" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">instruction</text>
+<text x="57" y="76" font-size="13" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">count</text>
+<path d="M106 57l10 10M116 57l-10 10" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<rect x="122" y="30" width="86" height="64" rx="4" fill="#b98ad4"/>
+<text x="165" y="58" font-size="13" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">cycles per</text>
+<text x="165" y="76" font-size="13" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">instruction</text>
+<path d="M214 57l10 10M224 57l-10 10" stroke="#f3ecf8" stroke-width="3" fill="none"/>
+<rect x="230" y="30" width="86" height="64" rx="4" fill="#b98ad4"/>
+<text x="273" y="58" font-size="13" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">length of</text>
+<text x="273" y="76" font-size="13" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">a cycle</text>
+<rect x="75" y="118" width="180" height="44" rx="4" fill="#e8b441"/>
+<text x="165" y="146" font-size="18" font-family="Arial" font-weight="700" fill="#24142f" text-anchor="middle">= running time</text>
+</svg>
