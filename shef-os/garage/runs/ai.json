@@ -1,0 +1,237 @@
+{
+ "format": 1,
+ "topic": "ai",
+ "title": "AI and its evolution",
+ "savedFrom": "2026-12-26T04:46:26Z",
+ "savedTo": "2026-12-27T19:01:29Z",
+ "basis": "A program counted the claims, the web addresses and the handoffs, and took the times from the files that the run left. The numbers of checked and failed claims are those that the checkers wrote down. An AI agent wrote the descriptions afterwards, from the same files. Times are when work was saved, often several pieces at once. They do not show how long a piece took.",
+ "agents": {
+  "advisor": 1,
+  "executor": 46,
+  "planner": 1,
+  "researcher": 60,
+  "supervisor": 3
+ },
+ "numbers": {
+  "sections": 7,
+  "sources": 270,
+  "claims": 1563,
+  "guesses": 20,
+  "checked": 1149,
+  "failed": 89,
+  "handoffs": 111
+ },
+ "sections": [
+  {
+   "n": 1,
+   "title": "First ideas: machines that change themselves",
+   "checked": 143,
+   "failed": 8
+  },
+  {
+   "n": 2,
+   "title": "Rules and winters",
+   "checked": 140,
+   "failed": 12
+  },
+  {
+   "n": 3,
+   "title": "Learning from data",
+   "checked": 182,
+   "failed": 19
+  },
+  {
+   "n": 4,
+   "title": "Transformers",
+   "checked": 207,
+   "failed": 12
+  },
+  {
+   "n": 5,
+   "title": "Reasoning and agents",
+   "checked": 159,
+   "failed": 15
+  },
+  {
+   "n": 6,
+   "title": "Hardware: feeding the multipliers",
+   "checked": 159,
+   "failed": 8
+  },
+  {
+   "n": 7,
+   "title": "Limits and rules",
+   "checked": 159,
+   "failed": 15
+  }
+ ],
+ "stages": [
+  {
+   "id": "order",
+   "who": "supervisor",
+   "title": "The request",
+   "caption": "A new topic: AI and its evolution.",
+   "text": "Shefalika asked for AI and its evolution.",
+   "handoffs": 0,
+   "savedFrom": null,
+   "savedTo": null
+  },
+  {
+   "id": "plan",
+   "who": "planner",
+   "title": "The plan",
+   "caption": "Here is the plan: tasks, order and checks.",
+   "text": "The planner split the topic into sections, lessons and checks. Shefalika had said that no permissions were needed until the review.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T04:46:26Z",
+   "savedTo": "2026-12-26T04:46:26Z"
+  },
+  {
+   "id": "write",
+   "who": "researcher",
+   "title": "Research and writing",
+   "caption": "The log now holds 1,563 claims.",
+   "text": "Researcher agents wrote the 7 sections. The log of claims now has 1,563 rows, with 270 different web addresses. 20 rows are marked as guesses.",
+   "handoffs": 10,
+   "savedFrom": "2026-12-26T04:49:31Z",
+   "savedTo": "2026-12-26T09:38:44Z"
+  },
+  {
+   "id": "check",
+   "who": "executor",
+   "title": "First check",
+   "caption": "1,149 rows checked. 89 did not pass.",
+   "text": "Executor agents that had not written the section compared the rows of its log with the quoted sources, and judged guesses on their reasoning. 89 of 1,149 rows failed.",
+   "handoffs": 7,
+   "savedFrom": "2026-12-26T05:31:06Z",
+   "savedTo": "2026-12-26T09:50:00Z"
+  },
+  {
+   "id": "correct",
+   "who": "researcher",
+   "title": "Corrections",
+   "caption": "Corrected. Please check again.",
+   "text": "Researcher agents corrected the rows that had failed.",
+   "handoffs": 7,
+   "savedFrom": "2026-12-26T09:21:55Z",
+   "savedTo": "2026-12-26T09:50:00Z"
+  },
+  {
+   "id": "recheck",
+   "who": "executor",
+   "title": "Second check",
+   "caption": "Checked again.",
+   "text": "Executor agents checked again what the corrections had changed. One of the seven sections passed. The other six needed a few more corrections.",
+   "handoffs": 4,
+   "savedFrom": "2026-12-26T09:38:44Z",
+   "savedTo": "2026-12-26T09:54:22Z"
+  },
+  {
+   "id": "advise",
+   "who": "advisor",
+   "title": "All sections read together",
+   "caption": "Read as one book: 25 points to settle.",
+   "text": "The advisor read all seven sections as one text and named 25 points. The first was a rival’s equally good result that the text had left out.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T09:59:06Z",
+   "savedTo": "2026-12-26T09:59:06Z"
+  },
+  {
+   "id": "join",
+   "who": "researcher",
+   "title": "Corrections after that reading",
+   "caption": "The advisor’s points are worked in. Please check.",
+   "text": "Researcher agents worked through the points of the advisor.",
+   "handoffs": 6,
+   "savedFrom": "2026-12-26T09:59:06Z",
+   "savedTo": "2026-12-26T10:05:12Z"
+  },
+  {
+   "id": "joincheck",
+   "who": "executor",
+   "title": "Check of those changes",
+   "caption": "The changed places are checked.",
+   "text": "Executor agents checked the places that had changed. All three checks found places that needed new words. An Executor put them in, and a later check found them in place.",
+   "handoffs": 3,
+   "savedFrom": "2026-12-26T10:30:49Z",
+   "savedTo": "2026-12-26T10:30:49Z"
+  },
+  {
+   "id": "make",
+   "who": "researcher",
+   "title": "Lessons, reads and overview",
+   "caption": "Lessons, reads and overview are written.",
+   "text": "Researcher agents made the shorter texts from the full notes: lessons, reads, the overview, video scripts and ideas for projects.",
+   "handoffs": 37,
+   "savedFrom": "2026-12-26T10:30:49Z",
+   "savedTo": "2026-12-26T15:12:19Z"
+  },
+  {
+   "id": "makecheck",
+   "who": "executor",
+   "title": "Checks before publishing",
+   "caption": "The last checks are done.",
+   "text": "Executor agents compared the shorter texts with the full notes, had faults corrected, and looked through everything meant for the public. Some faults came from the checkers’ own replacement texts, and second checks found them.",
+   "handoffs": 32,
+   "savedFrom": "2026-12-26T10:30:49Z",
+   "savedTo": "2026-12-26T15:24:44Z"
+  },
+  {
+   "id": "close",
+   "who": "supervisor",
+   "title": "Closing report",
+   "caption": "Finished. Shefalika decides what goes online.",
+   "text": "The supervisor compared the result with the plan and wrote down what was not done. It went online only after Shefalika said yes.",
+   "handoffs": 3,
+   "savedFrom": "2026-12-26T15:24:44Z",
+   "savedTo": "2026-12-27T19:01:29Z"
+  }
+ ],
+ "pauses": [
+  {
+   "note": "A usage limit stopped the agents. The checks that it cut off were run again."
+  }
+ ],
+ "catches": [
+  {
+   "section": 6,
+   "title": "The source contradicted itself",
+   "draft": "The table of chips gave two answers for one Nvidia Rubin chip, because two Nvidia pages disagree. One was 22 TB/s of memory bandwidth, from the page for boards with eight chips.",
+   "draftIs": "described",
+   "caught": "The totals on that page for eight-chip boards give about 16 TB/s for each chip. The page for the full rack agrees with itself, at 19.2 TB/s.",
+   "fixed": "the page for eight-chip boards contradicts itself"
+  },
+  {
+   "section": 6,
+   "title": "A company’s claim written as a fact",
+   "draft": "A 30-fold rise in bandwidth",
+   "draftIs": "words",
+   "caught": "That is Google’s own claim, and Google’s own figures give only about 20-fold (700 ÷ 34 = 20.6).",
+   "fixed": "700 GB/s, about 20-fold (own arithmetic; Google's paper says 30-fold)"
+  },
+  {
+   "section": 4,
+   "title": "Right sum, wrong lesson",
+   "draft": "The worked example compared 1.3 million multiplications for attention with 13 million for an older kind of network.",
+   "draftIs": "described",
+   "caught": "The sum left out most of the work, about 157 million more. A hardware engineer would have taken the small number as real.",
+   "fixed": "So the transformer wins not by doing less arithmetic, but because nothing has to wait for 50 steps in a row."
+  },
+  {
+   "section": 1,
+   "title": "A condition was lost",
+   "draft": "The note said that an early perceptron learned to tell E from X although 30 per cent of the labels were wrong. It did not say that another learning rule was used.",
+   "draftIs": "described",
+   "caught": "The note had taught only one rule, so a reader would credit that rule with the result.",
+   "fixed": "So the test does not show how the error-correction rule copes with wrong labels."
+  }
+ ],
+ "checkers": null,
+ "limits": [
+  "There was no separate checker agent. Executor agents that had not written a text checked it.",
+  "No outside expert reviewed the research.",
+  "The writers and the checkers were all AI agents on models by one maker, Anthropic. The records do not name the model versions.",
+  "“Checked” means that a claim was compared with quotations from its source. It does not mean that the source is right.",
+  "The topic covers Anthropic’s own products. The writers, the checkers and the advisor all ran on Anthropic’s models."
+ ]
+}

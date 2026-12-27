@@ -1,0 +1,237 @@
+{
+ "format": 1,
+ "topic": "quantum-chips",
+ "title": "Quantum chips and their design",
+ "savedFrom": "2026-12-26T04:46:26Z",
+ "savedTo": "2026-12-26T15:33:57Z",
+ "basis": "A program counted the claims, the web addresses and the handoffs, and took the times from the files that the run left. The numbers of checked and failed claims are those that the checkers wrote down. An AI agent wrote the descriptions afterwards, from the same files. Times are when work was saved, often several pieces at once. They do not show how long a piece took.",
+ "agents": {
+  "advisor": 1,
+  "executor": 29,
+  "planner": 1,
+  "researcher": 33,
+  "supervisor": 2
+ },
+ "numbers": {
+  "sections": 7,
+  "sources": 166,
+  "claims": 975,
+  "guesses": 18,
+  "checked": 925,
+  "failed": 65,
+  "handoffs": 66
+ },
+ "sections": [
+  {
+   "n": 1,
+   "title": "From idea to chip",
+   "checked": 166,
+   "failed": 11
+  },
+  {
+   "n": 2,
+   "title": "Designing the circuit",
+   "checked": 115,
+   "failed": 11
+  },
+  {
+   "n": 3,
+   "title": "Layout, simulation and tools",
+   "checked": 152,
+   "failed": 8
+  },
+  {
+   "n": 4,
+   "title": "Materials, process and yield",
+   "checked": 151,
+   "failed": 10
+  },
+  {
+   "n": 5,
+   "title": "Ions, atoms, light and Majoranas",
+   "checked": 129,
+   "failed": 10
+  },
+  {
+   "n": 6,
+   "title": "Package, cryostat, control and calibration",
+   "checked": 109,
+   "failed": 9
+  },
+  {
+   "n": 7,
+   "title": "Error correction as a design problem",
+   "checked": 103,
+   "failed": 6
+  }
+ ],
+ "stages": [
+  {
+   "id": "order",
+   "who": "supervisor",
+   "title": "The request",
+   "caption": "A new topic: quantum chips.",
+   "text": "Shefalika asked for quantum chips and how they are designed.",
+   "handoffs": 0,
+   "savedFrom": null,
+   "savedTo": null
+  },
+  {
+   "id": "plan",
+   "who": "planner",
+   "title": "The plan",
+   "caption": "Here is the plan: tasks, order and checks.",
+   "text": "The planner split the topic into sections, lessons and checks. Shefalika had said that no permissions were needed until the review.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T04:46:26Z",
+   "savedTo": "2026-12-26T04:46:26Z"
+  },
+  {
+   "id": "write",
+   "who": "researcher",
+   "title": "Research and writing",
+   "caption": "The log now holds 975 claims.",
+   "text": "Researcher agents wrote the 7 sections. The log of claims now has 975 rows, with 166 different web addresses. 18 rows are marked as guesses.",
+   "handoffs": 7,
+   "savedFrom": "2026-12-26T04:50:32Z",
+   "savedTo": "2026-12-26T09:51:53Z"
+  },
+  {
+   "id": "check",
+   "who": "executor",
+   "title": "First check",
+   "caption": "925 rows checked. 65 did not pass.",
+   "text": "Executor agents that had not written the section compared the rows of its log with the quoted sources, and judged guesses on their reasoning. 65 of 925 rows failed. Three rows were not checked.",
+   "handoffs": 10,
+   "savedFrom": "2026-12-26T05:40:48Z",
+   "savedTo": "2026-12-26T09:59:54Z"
+  },
+  {
+   "id": "correct",
+   "who": "researcher",
+   "title": "Corrections",
+   "caption": "Corrected. Please check again.",
+   "text": "Researcher agents corrected the rows that had failed.",
+   "handoffs": 7,
+   "savedFrom": "2026-12-26T09:30:00Z",
+   "savedTo": "2026-12-26T09:59:54Z"
+  },
+  {
+   "id": "recheck",
+   "who": "executor",
+   "title": "Second check",
+   "caption": "Checked again.",
+   "text": "Sections 1 and 5 were checked again from the start. In the other five, only the changed rows were.",
+   "handoffs": 7,
+   "savedFrom": "2026-12-26T09:35:30Z",
+   "savedTo": "2026-12-26T10:13:57Z"
+  },
+  {
+   "id": "advise",
+   "who": "advisor",
+   "title": "All sections read together",
+   "caption": "Read as one book. Here is what does not fit.",
+   "text": "The advisor read all seven sections as one book. One wire had two different numbers in two sections: both were right, but they were not the same quantity.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T10:13:57Z",
+   "savedTo": "2026-12-26T10:13:57Z"
+  },
+  {
+   "id": "join",
+   "who": "researcher",
+   "title": "Corrections after that reading",
+   "caption": "The advisor’s points are worked in. Please check.",
+   "text": "Researcher agents worked through the points of the advisor.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T10:13:57Z",
+   "savedTo": "2026-12-26T10:13:57Z"
+  },
+  {
+   "id": "joincheck",
+   "who": "executor",
+   "title": "Check of those changes",
+   "caption": "51 changes checked. 49 passed.",
+   "text": "51 changes were checked and 49 passed. The supervisor put in the checker’s words for the other two. 31 older replacements were checked too, and all passed.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T10:18:10Z",
+   "savedTo": "2026-12-26T10:18:10Z"
+  },
+  {
+   "id": "make",
+   "who": "researcher",
+   "title": "Lessons, reads and overview",
+   "caption": "Lessons, reads and overview are written.",
+   "text": "Researcher agents made the shorter texts from the full notes: lessons, reads, the overview, video scripts and ideas for projects.",
+   "handoffs": 18,
+   "savedFrom": "2026-12-26T10:24:56Z",
+   "savedTo": "2026-12-26T15:13:33Z"
+  },
+  {
+   "id": "makecheck",
+   "who": "executor",
+   "title": "Checks before publishing",
+   "caption": "The last checks are done.",
+   "text": "Executor agents compared the shorter texts with the full notes, had faults corrected, and looked through everything meant for the public.",
+   "handoffs": 11,
+   "savedFrom": "2026-12-26T10:32:00Z",
+   "savedTo": "2026-12-26T15:21:30Z"
+  },
+  {
+   "id": "close",
+   "who": "supervisor",
+   "title": "Closing report",
+   "caption": "Finished. Shefalika decides what goes online.",
+   "text": "The supervisor compared the result with the plan and wrote down what was not done. It went online only after Shefalika said yes.",
+   "handoffs": 2,
+   "savedFrom": "2026-12-26T15:21:30Z",
+   "savedTo": "2026-12-26T15:33:57Z"
+  }
+ ],
+ "pauses": [
+  {
+   "note": "A usage limit stopped the agents twice. The work went on from the saved files."
+  }
+ ],
+ "catches": [
+  {
+   "section": 4,
+   "title": "Two results that could not be compared",
+   "draft": "to about a millisecond in the best case.",
+   "draftIs": "words",
+   "caught": "That qubit ran at 2.4 GHz, and the lifetime beside it was worked out for 5.21 GHz. At equal quality, a lower frequency means a longer life. The text compared them as if they were equal.",
+   "fixed": "to about a millisecond in the best case, at 2.4 GHz."
+  },
+  {
+   "section": 4,
+   "title": "Half of the finding was lost",
+   "draft": "With the metal improved, the crystal became the limit.",
+   "draftIs": "words",
+   "caught": "The paper says that the surfaces and the crystal lost about the same.",
+   "fixed": "With the metal improved, the crystal and the surfaces lost about equally."
+  },
+  {
+   "section": 4,
+   "title": "A spread that was not the whole error",
+   "draft": "Once cold, frequencies landed with a spread of 18.5 MHz.",
+   "draftIs": "words",
+   "caught": "The figure is the scatter about a curve fitted to each chip. An error shared by the whole chip does not show in it.",
+   "fixed": "about a curve fitted to each chip, which removes any offset common to the chip."
+  },
+  {
+   "section": 3,
+   "title": "A rule without its direction",
+   "draft": "a qubit and its target must stay closer than the anharmonicity",
+   "draftIs": "words",
+   "caught": "The rule also says which of the two must be higher. A plan made from the sentence could put them the wrong way round.",
+   "fixed": "the driven qubit must be higher than its target, but by less than the anharmonicity."
+  }
+ ],
+ "checkers": null,
+ "limits": [
+  "There was no separate checker agent. Executor agents that had not written a text checked it.",
+  "No outside expert reviewed the research.",
+  "The writers and the checkers were all AI agents on models by one maker, Anthropic. The records do not name the model versions.",
+  "“Checked” means that a claim was compared with quotations from its source. It does not mean that the source is right.",
+  "The last wordings that the supervisor put in were not looked at again."
+ ]
+}

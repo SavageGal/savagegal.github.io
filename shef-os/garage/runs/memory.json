@@ -1,0 +1,245 @@
+{
+ "format": 1,
+ "topic": "memory",
+ "title": "Memory",
+ "savedFrom": "2026-12-26T04:46:26Z",
+ "savedTo": "2026-12-26T15:37:38Z",
+ "basis": "A program counted the claims, the web addresses and the handoffs, and took the times from the files that the run left. The numbers of checked and failed claims are those that the checkers wrote down. An AI agent wrote the descriptions afterwards, from the same files. Times are when work was saved, often several pieces at once. They do not show how long a piece took.",
+ "agents": {
+  "advisor": 1,
+  "executor": 37,
+  "planner": 1,
+  "researcher": 38,
+  "supervisor": 2
+ },
+ "numbers": {
+  "sections": 7,
+  "sources": 239,
+  "claims": 1257,
+  "guesses": 77,
+  "checked": 1113,
+  "failed": 117,
+  "handoffs": 79
+ },
+ "sections": [
+  {
+   "n": 1,
+   "title": "Before silicon: how computers remembered",
+   "checked": 174,
+   "failed": 16
+  },
+  {
+   "n": 2,
+   "title": "SRAM and DRAM: the memory a computer works in",
+   "checked": 141,
+   "failed": 14
+  },
+  {
+   "n": 3,
+   "title": "Flash and its ancestors: memory that keeps trapped charge",
+   "checked": 197,
+   "failed": 25
+  },
+  {
+   "n": 4,
+   "title": "Newer memories: FRAM, MRAM, ReRAM and phase change",
+   "checked": 157,
+   "failed": 16
+  },
+  {
+   "n": 5,
+   "title": "Interfaces and board design: connecting a memory to a processor",
+   "checked": 169,
+   "failed": 13
+  },
+  {
+   "n": 6,
+   "title": "How memory fails, and what protects it",
+   "checked": 149,
+   "failed": 18
+  },
+  {
+   "n": 7,
+   "title": "Which industry uses which memory, and why",
+   "checked": 126,
+   "failed": 15
+  }
+ ],
+ "stages": [
+  {
+   "id": "order",
+   "who": "supervisor",
+   "title": "The request",
+   "caption": "A new topic: memory.",
+   "text": "Shefalika asked for the origin of memory, its history, its types, and which industry uses what.",
+   "handoffs": 0,
+   "savedFrom": null,
+   "savedTo": null
+  },
+  {
+   "id": "plan",
+   "who": "planner",
+   "title": "The plan",
+   "caption": "Here is the plan: tasks, order and checks.",
+   "text": "The planner split the topic into sections, lessons and checks. Shefalika had said that no permissions were needed until the review.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T04:46:26Z",
+   "savedTo": "2026-12-26T04:46:26Z"
+  },
+  {
+   "id": "write",
+   "who": "researcher",
+   "title": "Research and writing",
+   "caption": "The log now holds 1,257 claims.",
+   "text": "Researcher agents wrote the 7 sections. The log of claims now has 1,257 rows, with 239 different web addresses. 77 rows are marked as guesses.",
+   "handoffs": 7,
+   "savedFrom": "2026-12-26T04:52:29Z",
+   "savedTo": "2026-12-26T09:53:30Z"
+  },
+  {
+   "id": "check",
+   "who": "executor",
+   "title": "First check",
+   "caption": "1,113 rows checked. 117 did not pass.",
+   "text": "Executor agents that had not written the section compared the rows of its log with the quoted sources, and judged guesses on their reasoning. 117 of 1,113 rows failed.",
+   "handoffs": 14,
+   "savedFrom": "2026-12-26T05:29:33Z",
+   "savedTo": "2026-12-26T09:58:42Z"
+  },
+  {
+   "id": "correct",
+   "who": "researcher",
+   "title": "Corrections",
+   "caption": "Corrected. Please check again.",
+   "text": "Researcher agents corrected the rows that had failed. Where more than 1 row in 10 failed, the whole section went back.",
+   "handoffs": 10,
+   "savedFrom": "2026-12-26T05:36:10Z",
+   "savedTo": "2026-12-26T10:07:51Z"
+  },
+  {
+   "id": "recheck",
+   "who": "executor",
+   "title": "Second check",
+   "caption": "Checked again.",
+   "text": "Four of the seven sections were checked again from the start. In the other three, only the changed rows were.",
+   "handoffs": 10,
+   "savedFrom": "2026-12-26T09:21:07Z",
+   "savedTo": "2026-12-26T10:07:51Z"
+  },
+  {
+   "id": "advise",
+   "who": "advisor",
+   "title": "All sections read together",
+   "caption": "Read as one book: 22 points to settle.",
+   "text": "The advisor read all seven sections as one text and named 22 points, such as advice in two sections that did not agree.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T10:07:51Z",
+   "savedTo": "2026-12-26T10:07:51Z"
+  },
+  {
+   "id": "join",
+   "who": "researcher",
+   "title": "Corrections after that reading",
+   "caption": "The advisor’s points are worked in. Please check.",
+   "text": "Researcher agents worked through the points of the advisor.",
+   "handoffs": 2,
+   "savedFrom": "2026-12-26T10:11:59Z",
+   "savedTo": "2026-12-26T10:11:59Z"
+  },
+  {
+   "id": "joincheck",
+   "who": "executor",
+   "title": "Check of those changes",
+   "caption": "62 changed rows checked. 57 passed.",
+   "text": "62 changed rows were checked, ten of them from an earlier correction, and 57 passed. The supervisor put in the checker’s wording for the other five. Nobody checked that wording again.",
+   "handoffs": 1,
+   "savedFrom": "2026-12-26T10:30:30Z",
+   "savedTo": "2026-12-26T10:30:30Z"
+  },
+  {
+   "id": "make",
+   "who": "researcher",
+   "title": "Lessons, reads and overview",
+   "caption": "Lessons, reads and overview are written.",
+   "text": "Researcher agents made the shorter texts from the full notes: lessons, reads, the overview, video scripts and ideas for projects.",
+   "handoffs": 19,
+   "savedFrom": "2026-12-26T10:30:30Z",
+   "savedTo": "2026-12-26T14:54:04Z"
+  },
+  {
+   "id": "makecheck",
+   "who": "executor",
+   "title": "Checks before publishing",
+   "caption": "The last checks are done.",
+   "text": "Executor agents compared the shorter texts with the full notes, had faults corrected, and looked through everything meant for the public.",
+   "handoffs": 12,
+   "savedFrom": "2026-12-26T10:42:46Z",
+   "savedTo": "2026-12-26T15:01:21Z"
+  },
+  {
+   "id": "close",
+   "who": "supervisor",
+   "title": "Closing report",
+   "caption": "Finished. Shefalika decides what goes online.",
+   "text": "The supervisor compared the result with the plan and wrote down what was not done. It went online only after Shefalika said yes.",
+   "handoffs": 2,
+   "savedFrom": "2026-12-26T15:02:19Z",
+   "savedTo": "2026-12-26T15:37:38Z"
+  }
+ ],
+ "pauses": [
+  {
+   "note": "A usage limit stopped the agents twice. The work went on from the saved files."
+  }
+ ],
+ "catches": [
+  {
+   "section": 5,
+   "title": "A supply rail was missing",
+   "draft": "The table of DDR generations gave the main supply voltages, but not the second supply that DDR4 and DDR5 chips need.",
+   "draftIs": "described",
+   "caught": "VPP is the second supply. A reader who lays out a board from the table would plan one rail too few.",
+   "fixed": "DDR4 and DDR5 chips also need VPP"
+  },
+  {
+   "section": 5,
+   "title": "Out of date by half a year",
+   "draft": "HBM needs far more traces than a circuit board can hold. That is why it sits on a slab of silicon beside the processor.",
+   "draftIs": "words",
+   "caught": "The source was from January 2025. In June 2026 a standard came out for HBM on an ordinary organic substrate.",
+   "fixed": "In June 2026 JEDEC also published SPHBM4: the same DRAM dies as HBM4 on a new base die, so that the stack can be mounted on an ordinary organic substrate inside the chip package."
+  },
+  {
+   "section": 3,
+   "title": "The wrong reason",
+   "draft": "The gate has no wire, so there was no electrical way to take the charge off.",
+   "draftIs": "words",
+   "caught": "The floating gate of an EEPROM has no wire either, and it is erased electrically. What was missing was a thin oxide or a second gate.",
+   "fixed": "two ways round that: a second gate that drives the charge out, and an oxide thin enough to tunnel through"
+  },
+  {
+   "section": 3,
+   "title": "A chip is not a cell",
+   "draft": "a chip that stores n bits needs 2ⁿ of them",
+   "draftIs": "words",
+   "caught": "The sentence is about windows, the ranges of voltage that a cell must tell apart. The source says this of the bits in one cell. A chip stores billions of bits.",
+   "fixed": "a cell that stores n bits needs 2ⁿ of them"
+  },
+  {
+   "section": 3,
+   "title": "Advice that could wear the part faster",
+   "draft": "The note advised writing an EEPROM “in groups of four” bytes.",
+   "draftIs": "described",
+   "caught": "The maker advises starting at an address that divides by four. Four bytes that lie across two words wear both.",
+   "fixed": "writing four bytes at a time, from an address that divides by four"
+  }
+ ],
+ "checkers": null,
+ "limits": [
+  "There was no separate checker agent. Executor agents that had not written a text checked it.",
+  "No outside expert reviewed the research.",
+  "The writers and the checkers were all AI agents on models by one maker, Anthropic. The records do not name the model versions.",
+  "“Checked” means that a claim was compared with quotations from its source. It does not mean that the source is right.",
+  "Some last wordings, put in after the final check, were not looked at by a second agent."
+ ]
+}
