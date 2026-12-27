@@ -11,7 +11,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.04;text-wrap:bala
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 .in{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
-.big{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.big{font-size:clamp(18px,1.6vw,21px);line-height:1.5;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:0;border-radius:10px;background:var(--gold);color:#1a0a10;font:700 17px/1.2 var(--body);text-decoration:none;cursor:pointer}
 .btn:hover{background:#ffc660}
 .ghost{background:#160c17cc;color:var(--light);box-shadow:inset 0 0 0 1px #f8eef077}
@@ -43,10 +43,22 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .topics small{display:block;margin-top:8px;font-size:16px;font-weight:600;color:#ffd48a}
 .topics a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
-/* The page of one topic: its reads as a list, its lessons and notes as pictures, then how it was checked. */
+/* The page of one topic: three steps to start with, its lessons as pictures, its essays and notes as lists, then how it was checked. */
 .hub{padding-top:104px}
 .hub h1{font-size:clamp(40px,5vw,72px);margin:8px 0 0}
-.hub h2{margin-top:clamp(48px,6vw,84px)}
+.hub .in>h2{margin-top:clamp(48px,6vw,84px);scroll-margin-top:12px}
+.path{list-style:none;padding:0;margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:n;border-top:1px solid #f8eef044}
+.path li{counter-increment:n;padding:22px clamp(16px,2.4vw,34px) 6px;border-left:1px solid #f8eef044;display:flex;flex-direction:column}
+.path li:first-child{padding-left:0;border:0}
+.path h2{font-size:30px;display:flex;gap:12px;align-items:baseline}
+.path h2::before{content:counter(n);color:var(--gold);font-size:46px;line-height:.8}
+.path p{margin:10px 0 16px;max-width:30em}
+.path .w{margin-top:auto;align-items:center}
+.path .btn{color:#1a0a10}.path .ghost{color:var(--light)}
+/* A pointer to another topic, in the purple of the drawings. */
+.call{background:#44235a;color:var(--light);border-radius:10px;padding:16px 20px;margin-top:36px;max-width:46em}
+article>.call{margin-top:0;font-size:17px;line-height:1.5}
+.call a,article .call a{color:#ffd48a;font-weight:600;text-decoration-color:currentColor}
 .hub .w{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;font-weight:600;color:#ffd48a}
 .hub .w a{display:inline-flex;align-items:center;min-height:44px}
 .hub h3{font-size:26px;line-height:1.12}
@@ -55,6 +67,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .reads{list-style:none;padding:0;margin-top:22px;border-bottom:1px solid #f8eef044}
 .reads li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 40px;align-items:center;padding:18px 0;border-top:1px solid #f8eef044}
 .reads p{margin-top:6px;max-width:44em}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);border:0}
+.notes li{padding:12px 0}
+.notes h3{font-size:22px}
+.notes a{display:block;padding:6px 0}
 .lessons{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,3vw,40px)}
 /* When one lesson would stand alone in the last row, the first one takes a whole row instead. */
 @media(min-width:961px){.lessons li:first-child:nth-last-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}}
@@ -62,6 +78,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .lessons img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--tint,#44235a);border-radius:8px}
 .lessons h3{margin-top:14px}
 .lessons p{margin-top:6px;font-size:16px;line-height:1.5}
+.lessons small{display:block;margin-top:8px;font-size:15px}
 .files{margin-top:36px}
 .files a{display:inline-flex;align-items:center;min-height:44px;color:#ffd48a;font-weight:600}
 .checks{padding:clamp(48px,6vw,88px) 0}
@@ -97,7 +114,24 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .ways a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .ways a:hover{text-decoration-thickness:2px}
 .up::before{content:"";flex:none;width:9px;height:9px;margin:0 9px 0 3px;border:solid;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
-.lesson .ways{padding:0 clamp(16px,4vw,48px)}
+/* The two forms of one section: its lesson and its full notes. */
+.pair{display:inline-flex;flex-wrap:wrap;border-radius:10px;box-shadow:inset 0 0 0 1px #f8eef077}
+.pair>*{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;font-weight:600;text-decoration:none;border-radius:10px}
+.pair [aria-current]{background:var(--light);color:var(--ink)}
+.pair a:hover{text-decoration:underline}
+.top .pair{margin-top:4px}
+.over{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px) 10px}
+/* The end of a page: the other form, the page before and the page after, then the ways back. */
+.onward{max-width:47.6em;margin-top:56px;padding-top:32px;border-top:1px solid #d9ccd2;display:grid;gap:20px;justify-items:start}
+.onward+.end{border:0;margin-top:0;padding-top:20px}
+.onward .pair{box-shadow:inset 0 0 0 1px #5b0f2266}
+.onward .pair [aria-current]{background:var(--paint);color:var(--light)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.steps a{background:#ecdfe3;border-radius:10px;padding:14px 18px;color:var(--ink);text-decoration:none}
+.steps .next{grid-column:2;text-align:right}
+.steps small{display:block;font-size:15px;color:var(--soft)}
+.steps b{font:700 23px/1.15 var(--head)}
+.steps a:hover b{text-decoration:underline;text-decoration-thickness:2px}
 .end{gap:12px;margin-top:56px;padding-top:32px;border-top:1px solid #d9ccd2;max-width:47.6em}
 article .end a{min-height:48px;padding:8px 20px;border-radius:10px;font-weight:700;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 2px var(--paint)}
 article .end .up{background:var(--gold);color:#1a0a10;box-shadow:none}
@@ -173,13 +207,14 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .cols{gap:24px}
   table{width:100%;min-width:calc(var(--c)*104px)}
 }
-@media(max-width:640px){.topics,.lessons,.reads li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.path{grid-template-columns:minmax(0,1fr)}.path li,.path li:first-child{padding:20px 0;border:0;border-bottom:1px solid #f8eef044}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.topics,.lessons,.reads:not(.notes) li,.steps{grid-template-columns:minmax(0,1fr)}.steps .next{grid-column:auto}}
 @media(max-width:480px){.bar{gap:8px;padding:10px 16px}.bar nav{gap:clamp(12px,4vw,20px)}.bar nav a{font-size:15px}.crew small{display:block;margin:10px 0 0}.short{padding:20px 18px}.mark{font-size:30px}}
 /* Smooth only after the page has opened, so that a link from another page lands on its place at once. */
 @media(prefers-reduced-motion:no-preference){.opened{scroll-behavior:smooth}}
 @media(min-width:961px){
   .hero::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#160c17e6,#160c1700)}
-  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 40% at 6% 18%,#160c17eb 45%,#160c1700)}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 54% 46% at 2% 16%,#160c17f5 48%,#160c17a8 74%,#160c1700)}
   .say{z-index:1;padding-top:clamp(66px,6.6vw,120px);width:44%}
   .hero h1{font-size:clamp(38px,4.2vw,68px);max-width:8.6em}
 }

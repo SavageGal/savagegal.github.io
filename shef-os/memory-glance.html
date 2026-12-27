@@ -13,7 +13,7 @@
 <li><strong>Core:</strong> Tiny magnetic rings were <a href="https://www.computerhistory.org/tdih/march/4/">the usual main memory</a> from the mid-1950s to the mid-1970s. <a href="https://patents.google.com/patent/US2736880">Reading erased them</a>, so each read ended by <a href="https://archive.org/stream/coincidentcurren00bate/coincidentcurren00bate_djvu.txt">writing the word back</a>.</li>
 <li><strong>Turning point:</strong> Intel's 1103 chip of <a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">1970</a> needed <a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">refreshing every 2 ms</a>, yet it was <a href="https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/">the first chip to challenge core seriously</a>, says the Computer History Museum. A guess: price and the prospect of denser chips decided.</li>
 </ul>
-<p class="on"><a href="memory-notes-1.html">Full notes</a> <a href="memory-lesson-1.html">Visual lesson</a></p>
+<p class="on"><a href="memory-notes-1.html">Full notes</a> <a href="memory-lesson-1.html">Interactive lesson</a></p>
 <h2 id="memory-glance-2-sram-and-dram">2. SRAM and DRAM</h2>
 <ul>
 <li><strong>SRAM:</strong> <a href="https://semiengineering.com/sram-scaling-issues-and-what-comes-next/">Six transistors</a> hold a bit <a href="https://archive.org/stream/bitsavers_hitachidatMemoryDataBook_68690344/1990_Hitachi_IC_Memory_Data_Book_djvu.txt">while power lasts</a>. It needs no refreshing, but takes <a href="https://archive.org/stream/bitsavers_inteldataBnHandbookAug73_15406031/1973_MemoryDesignHandbook_Aug73_djvu.txt">more chip area</a> than DRAM.</li>
@@ -22,7 +22,7 @@
 <li><strong>HBM:</strong> High-bandwidth memory <a href="https://arxiv.org/html/2611.10930">stacks DRAM dies</a> for more data at once. The arrays inside have sped up <a href="https://arxiv.org/html/2512.01541v1">only modestly</a>; stacking alone does not shorten the first wait.</li>
 <li><strong>Next:</strong> Upright transistors and layered cells are <a href="https://news.skhynix.com/en/sk-hynix-presents-future-dram-technology-roadmap-at-ieee-vlsi-2025/">announced</a> or <a href="https://semiengineering.com/baby-steps-towards-3d-dram/">in research</a>; none was found on sale as of December 2026.</li>
 </ul>
-<p class="on"><a href="memory-notes-2.html">Full notes</a> <a href="memory-lesson-2.html">Visual lesson</a></p>
+<p class="on"><a href="memory-notes-2.html">Full notes</a> <a href="memory-lesson-2.html">Interactive lesson</a></p>
 <h2 id="memory-glance-3-flash-and-its-ancestors">3. Flash and its ancestors</h2>
 <ul>
 <li><strong>Fixed:</strong> Mask ROM was <a href="https://www.computerhistory.org/siliconengine/semiconductor-read-only-memory-chips-appear/">set in the factory</a>; PROM was <a href="https://archive.org/stream/bitsavers_fairchilddldBipolarMemoryDataBook_20047853/1977_Fairchild_Bipolar_Memory_Data_Book_djvu.txt">burned once</a> by the user.</li>
@@ -32,7 +32,7 @@
 <li><strong>NOR or NAND:</strong> In Micron's 2010 comparison of two parts, parallel NOR's first read took <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.075 µs</a> and NAND's <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">25 µs</a>. Erasing a block typically took NAND <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">0.5 ms</a> and NOR <a href="https://archive.org/stream/micron-tn2919/micron-tn2919_djvu.txt">1 s</a>.</li>
 <li><strong>More bits:</strong> Two to four bits per cell add capacity, but <a href="https://arxiv.org/html/2507.10573v2">slow reading</a> and <a href="https://arxiv.org/html/2507.10573v2">cut endurance</a>.</li>
 </ul>
-<p class="on"><a href="memory-notes-3.html">Full notes</a> <a href="memory-lesson-3.html">Visual lesson</a></p>
+<p class="on"><a href="memory-notes-3.html">Full notes</a> <a href="memory-lesson-3.html">Interactive lesson</a></p>
 <h2 id="memory-glance-4-newer-memories">4. Newer memories</h2>
 <ul>
 <li><strong>FRAM:</strong> An <a href="https://arxiv.org/pdf/2504.09713">electric polarization</a> holds the bit. The usual read <a href="https://arxiv.org/pdf/2105.06401">destroys it</a>, so it is rewritten.</li>
@@ -42,7 +42,7 @@
 <li><strong>Endurance:</strong> Check each part. One toggle MRAM was <a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">specified as unlimited</a> in a 2013 report; the MRAM inside Ambiq's Apollo4 microcontroller is rated for <a href="https://arxiv.org/pdf/2612.37948">100,000 cycles</a>.</li>
 <li><strong>Place:</strong> FRAM and toggle MRAM serve <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">data logging</a>; <a href="https://arxiv.org/pdf/2111.03128">FRAM</a>, <a href="https://arxiv.org/pdf/2612.37948">MRAM</a> and <a href="https://semiengineering.com/reram-seeks-to-replace-nor/">ReRAM</a> sit inside some microcontrollers. Building flash into those became <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">a serious concern from 28 nm on</a>, says an Infineon engineer. None has replaced DRAM or NAND; FRAM, ReRAM and one MRAM type cost <a href="https://arxiv.org/pdf/2502.10167">far more per bit</a> in 2024 listings.</li>
 </ul>
-<p class="on"><a href="memory-notes-4.html">Full notes</a> <a href="memory-lesson-4.html">Visual lesson</a></p>
+<p class="on"><a href="memory-notes-4.html">Full notes</a> <a href="memory-lesson-4.html">Interactive lesson</a></p>
 <h2 id="memory-glance-5-interfaces-and-board-design">5. Interfaces and board design</h2>
 <ul>
 <li><strong>Standards:</strong> JEDEC fixes <a href="https://spectrum.ieee.org/chinese-memory-industry">how a chip talks, not how it is built</a>, says analyst Jim Handy.</li>
@@ -51,7 +51,7 @@
 <li><strong>Status, December 2026:</strong> DDR6 is <a href="https://www.jedec.org/news/pressreleases/jedec%C2%AE-previews-next-generation-ddr6-dram-higher-performance-greater-capacity">previewed, not published</a>.</li>
 <li><strong>Board:</strong> On DDR3 modules, fly-by routing <a href="https://arxiv.org/pdf/2204.05107">removes long stubs but delays the clock</a> from chip to chip; training <a href="https://arxiv.org/pdf/2204.05107">corrects that</a>. A guess that applies widely: take layout numbers from your processor's current guide.</li>
 </ul>
-<p class="on"><a href="memory-notes-5.html">Full notes</a> <a href="memory-lesson-5.html">Visual lesson</a></p>
+<p class="on"><a href="memory-notes-5.html">Full notes</a> <a href="memory-lesson-5.html">Interactive lesson</a></p>
 <h2 id="memory-glance-6-failure-and-reliability">6. Failure and reliability</h2>
 <ul>
 <li><strong>DRAM:</strong> Cells leak, so each is typically rewritten <a href="https://arxiv.org/html/2406.19094v3">every 64 or 32 ms</a>. Opening one row repeatedly can <a href="https://ar5iv.labs.arxiv.org/html/2005.13121">flip bits nearby</a>.</li>
@@ -59,7 +59,7 @@
 <li><strong>Flash:</strong> Writing and erasing <a href="https://ar5iv.labs.arxiv.org/html/1711.11427">wear it out</a>, <a href="https://arxiv.org/html/1808.04016v1">heat speeds leakage</a>, and lost power can <a href="https://ar5iv.labs.arxiv.org/html/1805.00140">corrupt a write</a>.</li>
 <li><strong>Error correction:</strong> The usual code <a href="https://arxiv.org/html/2605.02220v2">repairs one bit per word</a>. Chipkill repairs <a href="https://arxiv.org/pdf/2406.05354">one failed chip</a>, but LPDDR and HBM channels <a href="https://arxiv.org/html/2605.02220v2">cannot use it</a>.</li>
 </ul>
-<p class="on"><a href="memory-notes-6.html">Full notes</a> <a href="memory-lesson-6.html">Visual lesson</a></p>
+<p class="on"><a href="memory-notes-6.html">Full notes</a> <a href="memory-lesson-6.html">Interactive lesson</a></p>
 <h2 id="memory-glance-7-which-industry-uses-which">7. Which industry uses which</h2>
 <p>&quot;Seen&quot; means found in at least one product or mission, not usual or current. &quot;Offered&quot; means only that a maker of memory, or of parts that work with it, says it is for this use. A dash means nothing was found. The table is a selection.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
@@ -114,10 +114,10 @@
 </tbody>
 </table></div>
 <p>A rule of thumb from a trade article: <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">DRAM for computing, NAND for data, NOR for code</a>.</p>
-<p class="on"><a href="memory-notes-7.html">Full notes</a> <a href="memory-lesson-7.html">Visual lesson</a></p>
+<p class="on"><a href="memory-notes-7.html">Full notes</a> <a href="memory-lesson-7.html">Interactive lesson</a></p>
 <p>Looked up December 26, 2026.</p>
 
-<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/computer-memory/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<div class="onward"><nav class="steps" aria-label="Previous and next"><a rel="next" class="next" href="memory-lesson-1.html"><small>Next: interactive lesson 1</small> <b>How computers remembered before silicon</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/computer-memory/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>

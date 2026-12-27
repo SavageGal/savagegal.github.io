@@ -14,7 +14,7 @@
 <li><strong>Transmon, 2007:</strong> <a href="https://arxiv.org/abs/cond-mat/0703002">A large added capacitor</a> makes sensitivity to charge fall <a href="https://arxiv.org/abs/cond-mat/0703002">exponentially</a>. The uneven spacing of energy levels shrinks <a href="https://arxiv.org/abs/cond-mat/0703002">far more gently</a>.</li>
 <li><strong>Caution:</strong> Google put its 2019 chip's task of about 200 seconds at <a href="https://arxiv.org/abs/2111.03011">10,000 years</a> for an ordinary computer. In 2024 a team using 1,432 graphics chips was <a href="https://arxiv.org/abs/2406.18889">seven times faster than the chip</a>.</li>
 </ul>
-<p class="on"><a href="quantum-chips-notes-1.html">Full notes</a> <a href="quantum-chips-lesson-1.html">Visual lesson</a></p>
+<p class="on"><a href="quantum-chips-notes-1.html">Full notes</a> <a href="quantum-chips-lesson-1.html">Interactive lesson</a></p>
 <h2 id="quantum-chips-glance-2-designing-the-circuit">2. Designing the circuit</h2>
 <ul>
 <li><strong>Key part:</strong> A Josephson junction, a thin barrier between superconductors, acts as <a href="https://arxiv.org/abs/2005.12667">a nonlinear inductor</a>. It makes the energy steps unequal, so one step can be driven alone.</li>
@@ -24,7 +24,7 @@
 <li><strong>Readout:</strong> The qubit's state <a href="https://arxiv.org/abs/1904.06560">shifts a resonator</a>. A <a href="https://arxiv.org/abs/1904.06560">Purcell filter</a> lets the resonator's signal out while nearly isolating the qubit.</li>
 <li><strong>Error budget:</strong> In Google's simulation of its 72-qubit chip, two-qubit gates take <a href="https://arxiv.org/abs/2408.13687">41%</a>, not counting crosstalk and leakage, and readout <a href="https://arxiv.org/abs/2408.13687">11%</a>. The model was <a href="https://arxiv.org/abs/2408.13687">20% too optimistic</a>.</li>
 </ul>
-<p class="on"><a href="quantum-chips-notes-2.html">Full notes</a> <a href="quantum-chips-lesson-2.html">Visual lesson</a></p>
+<p class="on"><a href="quantum-chips-notes-2.html">Full notes</a> <a href="quantum-chips-lesson-2.html">Interactive lesson</a></p>
 <h2 id="quantum-chips-glance-3-layout-simulation-and-tools">3. Layout, simulation and tools</h2>
 <ul>
 <li><strong>Drawing:</strong> The layout sets only <a href="https://arxiv.org/abs/2411.16967">the junction's area</a>. The process sets the rest.</li>
@@ -34,7 +34,7 @@
 <li><strong>Accuracy:</strong> One open-tool test on eight transmons was off by <a href="https://arxiv.org/abs/2511.01220">6.0% in qubit frequency</a>† and <a href="https://arxiv.org/abs/2511.01220">25% in coupling</a>† (root-mean-square). Its junction energies were <a href="https://arxiv.org/abs/2511.01220">supplied, not predicted</a>†.</li>
 <li><strong>Tools, December 2026:</strong> Open options include <a href="https://pypi.org/project/quantum-metal/">Quantum Metal</a> and <a href="https://pypi.org/project/kqcircuits/">KQCircuits</a> for layout, and <a href="https://pypi.org/project/palace-fem/">Palace</a> for fields. One review calls the paid Ansys and COMSOL solvers <a href="https://arxiv.org/abs/2411.16967">the most used</a>.</li>
 </ul>
-<p class="on"><a href="quantum-chips-notes-3.html">Full notes</a> <a href="quantum-chips-lesson-3.html">Visual lesson</a></p>
+<p class="on"><a href="quantum-chips-notes-3.html">Full notes</a> <a href="quantum-chips-lesson-3.html">Interactive lesson</a></p>
 <h2 id="quantum-chips-glance-4-materials-process-and-yield">4. Materials, process and yield</h2>
 <ul>
 <li><strong>Loss:</strong> Surface layers a few nanometers thick <a href="https://arxiv.org/abs/2106.06173">often limit the qubit</a>. Princeton's best qubit on silicon averaged <a href="https://arxiv.org/abs/2503.14798">1.0 ms</a>, at 2.4 GHz.</li>
@@ -43,7 +43,7 @@
 <li><strong>Stacking:</strong> Qubits and wiring can sit on two facing chips. In one simulation, a 1 µm change in the gap moved the qubit's capacitance by <a href="https://arxiv.org/abs/2112.02717">2.6%</a>.</li>
 <li><strong>Silicon spins:</strong> Intel says <a href="https://arxiv.org/abs/2307.04812">99.8%</a> of quantum dots, pockets for single electrons, could be formed on one wafer, <a href="https://arxiv.org/abs/2307.04812">outermost dies excluded</a>. Dots are not yet qubits: no published wafer count of qubits reaching a stated gate accuracy was found.</li>
 </ul>
-<p class="on"><a href="quantum-chips-notes-4.html">Full notes</a> <a href="quantum-chips-lesson-4.html">Visual lesson</a></p>
+<p class="on"><a href="quantum-chips-notes-4.html">Full notes</a> <a href="quantum-chips-lesson-4.html">Interactive lesson</a></p>
 <h2 id="quantum-chips-glance-5-ions-atoms-light-and-majoranas">5. Ions, atoms, light and Majoranas</h2>
 <ul>
 <li><strong>Ions:</strong> The chip is <a href="https://arxiv.org/abs/1904.04178">a pattern of electrodes</a>; the qubit is a charged atom floating above. Quantinuum says its Helios machine runs <a href="https://arxiv.org/abs/2511.05465">1,228 electrodes from 273 signals</a>.</li>
@@ -52,7 +52,7 @@
 <li><strong>Majoranas:</strong> Whether Microsoft's devices hold these states, shared between a wire's two ends, is disputed. Physicist Henry Legg <a href="https://arxiv.org/abs/2502.19560">challenges its test</a>†; Microsoft says his point <a href="https://arxiv.org/abs/2504.13240">does not shift the results beyond chance</a>†.</li>
 <li><strong>Comparing:</strong> Gate time alone misleads. Helios's two-qubit gate takes <a href="https://arxiv.org/abs/2511.05465">about 70 µs</a>, but <a href="https://arxiv.org/abs/2511.05465">any two ions can meet</a>. Google's 2019 chip took <a href="https://arxiv.org/abs/1910.11333">12 ns</a>, but links <a href="https://arxiv.org/abs/1910.11333">nearest neighbors only</a>. These are the companies' figures.</li>
 </ul>
-<p class="on"><a href="quantum-chips-notes-5.html">Full notes</a> <a href="quantum-chips-lesson-5.html">Visual lesson</a></p>
+<p class="on"><a href="quantum-chips-notes-5.html">Full notes</a> <a href="quantum-chips-lesson-5.html">Interactive lesson</a></p>
 <h2 id="quantum-chips-glance-6-package-cryostat-control-and-calibration">6. Package, cryostat, control and calibration</h2>
 <ul>
 <li><strong>Package:</strong> By formula, a 10 by 10 mm silicon chip rings at <a href="https://arxiv.org/abs/2012.01438">6.20 GHz</a>. MIT authors advise keeping such modes <a href="https://arxiv.org/abs/2012.01438">above twice the highest qubit frequency</a>.</li>
@@ -62,7 +62,7 @@
 <li><strong>Bring-up:</strong> Simplified from <a href="https://arxiv.org/abs/2106.06173">one guide</a>: find the resonator, then the qubit, then tune pulses, readout and two-qubit gates.</li>
 <li><strong>Upkeep:</strong> In 2019 Google reported <a href="https://arxiv.org/abs/1910.11333">about 36 hours</a> of calibration after a new processor's first cooling, then <a href="https://arxiv.org/abs/1910.11333">4 hours a day</a>.</li>
 </ul>
-<p class="on"><a href="quantum-chips-notes-6.html">Full notes</a> <a href="quantum-chips-lesson-6.html">Visual lesson</a></p>
+<p class="on"><a href="quantum-chips-notes-6.html">Full notes</a> <a href="quantum-chips-lesson-6.html">Interactive lesson</a></p>
 <h2 id="quantum-chips-glance-7-error-correction-as-a-design-problem">7. Error correction as a design problem</h2>
 <ul>
 <li><strong>Demand:</strong> The surface code stores one protected (logical) qubit in a grid that needs <a href="https://arxiv.org/abs/1208.0928">only neighbor links</a>. A 2012 paper put its error threshold at <a href="https://arxiv.org/abs/1208.0928">0.57% per step</a>; just meeting it is useless, because <a href="https://arxiv.org/abs/1208.0928">qubit counts climb steeply there</a>.</li>
@@ -72,10 +72,10 @@
 <li><strong>Shown, December 2026:</strong> Google reports that each step up in code size (distance), up to 7, cut stored-qubit errors <a href="https://arxiv.org/abs/2408.13687">2.14 times</a>. For gates between logical qubits, only two papers showing a gain were found: <a href="https://arxiv.org/abs/2610.24077">ions</a>†, by Quantinuum's account, and <a href="https://arxiv.org/abs/2312.03982">atoms</a>, if both blocks are decoded together, whose preparation was <a href="https://arxiv.org/abs/2312.03982">not fault-tolerant beyond distance 3</a>.</li>
 <li><strong>Planned:</strong> IBM aims for <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">200 logical qubits in 2029</a>. That is a plan, not evidence.</li>
 </ul>
-<p class="on"><a href="quantum-chips-notes-7.html">Full notes</a> <a href="quantum-chips-lesson-7.html">Visual lesson</a></p>
+<p class="on"><a href="quantum-chips-notes-7.html">Full notes</a> <a href="quantum-chips-lesson-7.html">Interactive lesson</a></p>
 <p>Looked up 26 December 2026.</p>
 
-<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/quantum-chips-and-their-design/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<div class="onward"><nav class="steps" aria-label="Previous and next"><a rel="next" class="next" href="quantum-chips-lesson-1.html"><small>Next: interactive lesson 1</small> <b>From idea to chip</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/quantum-chips-and-their-design/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
