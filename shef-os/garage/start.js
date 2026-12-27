@@ -1,6 +1,9 @@
 {
   const box=document.getElementById('real');
-  document.getElementById('tip').textContent='Drag to look round. Tap a robot, a door or the hood.';
+  const tip=document.getElementById('tip'),read=()=>tip.classList.add('read');tip.textContent=V.real.tip;box.addEventListener('pointerdown',read,{once:true});setTimeout(read,20000);
+  // The page of a topic takes the place of the whole window, not only of this frame
+  V.real.open=(to,job)=>{const a=document.createElement('a');a.href=PAGES[job];a.target='_top';a.click()};
+  const snd=document.getElementById('snd');snd.onclick=()=>{S.on=!S.on;if(S.on){S.ctx=S.ctx||new (window.AudioContext||webkitAudioContext)();S.ctx.resume();S.bell()}snd.textContent=S.on?'Sound on':'Sound off';snd.setAttribute('aria-pressed',S.on)};
   const begin=()=>{
     try{V.real.init(box)}catch(e){console.error(e);box.innerHTML='<p class="load">The garage needs 3D graphics, which are turned off in this browser.</p>';return}
     let last=performance.now();
