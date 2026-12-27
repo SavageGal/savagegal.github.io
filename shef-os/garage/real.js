@@ -204,21 +204,35 @@ void main(){vec2 c=u.xy/u.w;vec3 s=vec3(0.);float n=nz(w.xz*2.3)*.6+nz(w.xz*9.)*
   };
   // ---- how hard the graphics chip has to work
   // Low graphics mode leaves out the mirror in the floor and the glow, draws fewer points, and renews the shadows only when a thing moves.
-  // It turns itself on where a program does the work of a graphics chip, and where ten pictures in a row take over 80 ms each.
+  // It turns itself on where a program does the work of a graphics chip, where ten pictures in a row take over 80 ms each, and
+  // where they still take over 40 ms after everything else has been tried, see less().
   // The button in the panel overrules both, and is remembered.
   const gl=R.getContext(),chip=(()=>{const x=gl.getExtension('WEBGL_debug_renderer_info');return String(gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER))})(),
     soft=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip),full=Math.min(devicePixelRatio||1,1.6);
   let light=false,q=full,choice=null;try{choice=localStorage.getItem('shef-light')}catch{}
   const low=document.createElement('button'),lowT=document.createElement('span'),lowS=document.createElement('small');low.type='button';low.id='low';lowT.textContent='Low graphics mode';low.append(lowT,lowS);panel.append(low);
   const took=[];let at=0,skip=5,drew=0;const fresh=()=>{took.length=0;at=0;skip=5;drew=0};
-  const setLight=(on,why='')=>{light=self.light=on;refl.visible=!on;bloom.enabled=!on;for(const t of[comp.renderTarget1,comp.renderTarget2]){t.samples=on?0:4;t.dispose()}q=on?Math.min(soft?.6:1,full):full;fresh();R.shadowMap.needsUpdate=true;self.resize();
+  const edges=n=>{for(const t of[comp.renderTarget1,comp.renderTarget2]){t.samples=n;t.dispose()}};
+  const setLight=(on,why='')=>{light=self.light=on;refl.visible=!on;bloom.enabled=!on;edges(on?0:4);q=on?Math.min(soft?.6:1,full):full;fresh();R.shadowMap.needsUpdate=true;self.resize();
     low.setAttribute('aria-pressed',on);lowS.textContent=on?'On'+why:'Off'};
-  low.onclick=()=>{choice=light?'0':'1';setLight(!light);S.click();try{localStorage.setItem('shef-light',choice)}catch{}};
+  low.onclick=()=>{gave=false;choice=light?'0':'1';setLight(!light);S.click();try{localStorage.setItem('shef-light',choice)}catch{}};
   setLight(choice?choice==='1':soft,choice?'':', because this browser draws without a graphics chip');
-  // Times the pictures while something moves, and asks for less when they come too slowly: fewer points first, then no mirror
-  const measure=()=>{const n=performance.now(),d=at?Math.min(500,n-at):0;at=n;if(skip>0){skip--;return}if(d)took.push(d);if(took.length>10)took.shift();drew++;if(took.length<10)return;const a=took.reduce((x,y)=>x+y)/10,least=soft?.4:light?.5:.65;
-    if(a>80&&!light&&choice===null)setLight(true,', because this device draws slowly');
-    else if(drew>(light?10:90)){if(a>34&&q>least){q=Math.max(least,q*Math.max(.6,Math.sqrt(30/a)));fresh();self.resize()}else if(a>45&&refl.visible){refl.visible=false;fresh()}}};
+  // Times the pictures while something moves. When they come slower than 30 a second, it gives up one thing at a time, or two
+  // when it is far off: points finer than the page's own, the mirror, half of the smoothing of edges, and more points. If that is
+  // not enough, it changes to low graphics mode.
+  let doubt=null,gave=false,limit=34;const slow=', because this device draws slowly',least=()=>soft?.4:light?.5:.65,spare=()=>!light&&(refl.visible||comp.renderTarget1.samples>2);
+  const less=a=>{const fewer=m=>{q=Math.max(m,q*Math.max(.7,Math.sqrt(28/a)));if(q<m*1.1)q=m;self.resize()};
+    if(!light&&choice===null&&(a>80||a>40&&q<=.65&&!spare()))setLight(true,slow);
+    else if(light)fewer(least());
+    else{let n=a>55?2:1;if(q>1){fewer(1);n--}if(n&&refl.visible){refl.visible=false;n--}if(n&&comp.renderTarget1.samples>2){edges(2);n--}if(n&&q>.65&&q<=1)fewer(.65)}
+    fresh();gave=true};
+  const measure=()=>{if(!self.paced)return;const n=performance.now(),d=at?Math.min(500,n-at):0;at=n;if(skip>0){skip--;return}if(d)took.push(d);if(took.length>10)took.shift();drew++;if(took.length<10)return;const a=took.reduce((x,y)=>x+y)/10;if(a<limit*.6)limit=34;
+    if(a>limit&&(a>80&&!light&&choice===null||drew>(light||gave?10:25)&&(q>least()||spare()||a>40&&!light&&choice===null)))doubt={a,at:0,gaps:[]}};
+  // Before it gives anything up, it draws nothing for a moment. If the browser is as slow without any drawing, as it is with a window
+  // that is covered or to save the battery, the drawing is not to blame, and everything stays.
+  // It then asks again only when the pictures come clearly slower than that, or once the browser is fast again.
+  const doubting=()=>{if(!doubt)return false;const n=performance.now();if(!free(1)){doubt.at=0;return true}if(doubt.at)doubt.gaps.push(n-doubt.at);doubt.at=n;if(doubt.gaps.length<4)return true;
+    const {a,gaps}=doubt,idle=gaps.slice(1).sort((x,y)=>x-y)[1];doubt=null;if(idle>a*.6){limit=Math.max(34,idle*1.3);fresh()}else less(a);return false};
   document.addEventListener('visibilitychange',()=>at=0);
   // The graphics chip gets the next picture when it has finished the one before (or the one before that). Otherwise pictures would
   // pile up on a slow one, and the whole browser would wait for them, with every press of a button.
@@ -268,7 +282,7 @@ void main(){vec2 c=u.xy/u.w;vec3 s=vec3(0.);float n=nz(w.xz*2.3)*.6+nz(w.xz*9.)*
     warm=true;relight();fence();await drawn();
     // the photographs on the wall, one for each saved style
     const was=st;for(let i=0;i<styles.length&&!lost;i++){st=styles[i];apply();photo(i,true);await drawn();photo(i);await nap(0)}st=was;apply()};
-  self.frame=dt=>{const now=performance.now(),real=Math.max(dt,Math.min(1,(now-then)/1000));then=now;if(!self.ready||lost||sz[0]<3)return;since+=real;
+  self.frame=dt=>{const now=performance.now(),real=Math.max(dt,Math.min(1,(now-then)/1000));then=now;if(!self.ready||lost||sz[0]<3)return;since+=real;if(self.paced&&doubting())return;
     const thing=things(),go=thing||hot>0||ptr.size>0||!!E.talk||pans();if(!go){at=0;if(went)must=true}went=go;
     if(thing||works())shade=2;else if(shade===2){shade=1;must=true}// one last shadow, once all is still
     if(self.paced&&(!must&&since<(go?0:works()?1/30:rests())-.004||!free()))return;
