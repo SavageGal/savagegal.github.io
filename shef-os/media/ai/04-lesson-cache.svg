@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-labelledby="cache-title cache-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="cache-title">The KV cache grows in a line, the comparisons as a square</title>
+<desc id="cache-desc">Three columns, for a text of 2, 4 and 8 tokens. In the upper row, the KV cache is a strip with one piece for each token, and each piece is a yellow key above a blue value: 2, 4 and 8 pieces. In the lower row, the comparisons are a square grid with one cell for each pair of tokens: 4, 16 and 64 pairs. Cells of later tokens, above the diagonal, are paler, because they are blocked when text is written. They are counted here. The drawing shows one layer and is not to scale.</desc>
+<rect x="0" y="0" width="800" height="416" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="400" y="34" font-size="21" text-anchor="middle" fill="#24142f" font-weight="700">Twice the text: twice the cache, four times the pairs</text>
+<text x="212.0" y="80" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">2 tokens</text>
+<rect x="190" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="190" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="212" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="212" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<text x="212.0" y="158" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">2 pieces</text>
+<rect x="190" y="196" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="212" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="190" y="218" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="212" y="218" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<text x="212.0" y="266" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">4 pairs</text>
+<text x="414.0" y="80" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">4 tokens</text>
+<rect x="370" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="370" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="392" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="392" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="414" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="414" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="436" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="436" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<text x="414.0" y="158" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">4 pieces</text>
+<rect x="370" y="196" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="392" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="414" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="436" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="370" y="218" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="392" y="218" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="414" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="436" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="370" y="240" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="392" y="240" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="414" y="240" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="436" y="240" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="370" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="392" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="414" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="436" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<text x="414.0" y="310" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">16 pairs</text>
+<text x="648.0" y="80" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">8 tokens</text>
+<rect x="560" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="560" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="582" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="582" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="604" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="604" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="626" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="626" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="648" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="648" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="670" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="670" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="692" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="692" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<rect x="714" y="98" width="22" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<rect x="714" y="115" width="22" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<text x="648.0" y="158" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">8 pieces</text>
+<rect x="560" y="196" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="196" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="560" y="218" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="218" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="218" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="560" y="240" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="240" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="240" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="240" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="240" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="240" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="240" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="240" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="560" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="262" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="262" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="262" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="262" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="262" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="560" y="284" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="284" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="284" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="284" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="284" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="284" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="284" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="284" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="560" y="306" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="306" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="306" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="306" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="306" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="306" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="306" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="306" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="560" y="328" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="328" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="328" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="328" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="328" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="328" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="328" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="328" width="22" height="22" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<rect x="560" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="582" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="604" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="626" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="648" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="670" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="692" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<rect x="714" y="350" width="22" height="22" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<text x="648.0" y="398" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">64 pairs</text>
+<text x="28" y="112" font-size="18" text-anchor="start" fill="#24142f" font-weight="700">KV cache</text>
+<text x="28" y="134" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">a line</text>
+<text x="28" y="216" font-size="18" text-anchor="start" fill="#24142f" font-weight="700">Comparisons</text>
+<text x="28" y="238" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">a square</text>
+<rect x="28" y="300" width="20" height="17" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<text x="58" y="314" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">key</text>
+<rect x="28" y="324" width="20" height="17" rx="0" fill="#8fb0f0" stroke="#24142f" stroke-width="2"/>
+<text x="58" y="338" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">value</text>
+<rect x="28" y="348" width="20" height="20" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1.5"/>
+<text x="58" y="364" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">earlier token or itself</text>
+<rect x="28" y="376" width="20" height="20" rx="0" fill="#e6daee" stroke="#24142f" stroke-width="1.5"/>
+<text x="58" y="392" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">later token, blocked when writing</text>
+</svg>

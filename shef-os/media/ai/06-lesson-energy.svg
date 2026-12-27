@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 296" width="800" height="296" role="img" aria-labelledby="energy-title energy-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="energy-title">Energy to multiply and to fetch, to scale</title>
+<desc id="energy-desc">Two bars to the same scale, for a 45 nanometer process. Multiplying two 32-bit floating-point numbers takes 3.7 picojoules and is a thin pink line. Reading 32 bits from DRAM takes 640 picojoules, and its purple bar is about 173 times as long.</desc>
+<rect x="0" y="0" width="800" height="296" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="400" y="34" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">Energy for 32 bits, to scale</text>
+<text x="60" y="84" font-size="18" text-anchor="start" fill="#24142f" font-weight="700">multiply once: 3.7 pJ</text>
+<rect x="60" y="98" width="3.7" height="44" rx="0" fill="#c4175c" stroke="none" stroke-width="0"/>
+<text x="60" y="184" font-size="18" text-anchor="start" fill="#24142f" font-weight="700">read once from DRAM: 640 pJ</text>
+<rect x="60" y="198" width="640" height="44" rx="0" fill="#b98ad4" stroke="none" stroke-width="0"/>
+<text x="400" y="274" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">45 nm process, 32-bit floating point</text>
+</svg>

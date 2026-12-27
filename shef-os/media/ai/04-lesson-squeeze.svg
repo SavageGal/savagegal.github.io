@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="squeeze-title squeeze-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="squeeze-title">One vector for the sentence, or one for each word</title>
+<desc id="squeeze-desc">Two ways to translate a sentence of five words. Each word is a small column of four cells. On the left, a funnel squeezes all five columns into one pink column of the same size, and the new word is written from that alone. The caption is: one vector. On the right, all five columns are kept. Lines of different thickness, the attention weights, lead from them to a plus sign, and the new word is written from this weighted sum. The caption is: one per word. The drawing is simplified. The thicknesses are invented, and what the program has already written, which also steers the weights, is not drawn.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="330" y="40" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">What attention changed</text>
+<path d="M330 62L330 362" stroke="#8a7a96" stroke-width="2" fill="none" stroke-dasharray="6 7"/>
+<rect x="52.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="52.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="52.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="52.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="102.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="102.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="102.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="102.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="152.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="152.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="152.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="152.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="202.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="202.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="202.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="202.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="252.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="252.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="252.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="252.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<path d="M48 140H282L187 186H143Z" stroke="#24142f" stroke-width="3" fill="#d9c3e6" stroke-linejoin="round" />
+<rect x="152.0" y="190" width="26" height="15" rx="0" fill="#c4175c" stroke="#24142f" stroke-width="2"/>
+<rect x="152.0" y="205" width="26" height="15" rx="0" fill="#c4175c" stroke="#24142f" stroke-width="2"/>
+<rect x="152.0" y="220" width="26" height="15" rx="0" fill="#c4175c" stroke="#24142f" stroke-width="2"/>
+<rect x="152.0" y="235" width="26" height="15" rx="0" fill="#c4175c" stroke="#24142f" stroke-width="2"/>
+<path d="M165 252L165 268" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M165 279L172.2 267.0L157.8 267.0Z" fill="#24142f"/>
+<path d="M395 132L495 208" stroke="#b98ad4" stroke-width="2" fill="none" />
+<path d="M445 132L495 208" stroke="#b98ad4" stroke-width="3" fill="none" />
+<path d="M495 132L495 208" stroke="#c4175c" stroke-width="14" fill="none" />
+<path d="M545 132L495 208" stroke="#b98ad4" stroke-width="6" fill="none" />
+<path d="M595 132L495 208" stroke="#b98ad4" stroke-width="2" fill="none" />
+<rect x="382.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="382.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="382.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="382.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="432.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="432.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="432.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="432.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="482.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="482.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="482.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="482.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="532.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="532.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="532.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="532.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="582.0" y="70" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="582.0" y="85" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="582.0" y="100" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<rect x="582.0" y="115" width="26" height="15" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<circle cx="495" cy="212" r="22" fill="#ffffff" stroke="#24142f" stroke-width="4"/>
+<text x="495" y="221" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<path d="M495 236L495 268" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M495 279L502.2 267.0L487.8 267.0Z" fill="#24142f"/>
+<rect x="87" y="281" width="156" height="42" rx="8" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="165" y="310" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">new word</text>
+<text x="165" y="356" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">one vector</text>
+<rect x="417" y="281" width="156" height="42" rx="8" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="495" y="310" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">new word</text>
+<text x="495" y="356" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">one per word</text>
+</svg>

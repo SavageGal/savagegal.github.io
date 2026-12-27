@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650" role="img" aria-labelledby="lesson-lisp-machine-title lesson-lisp-machine-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="lesson-lisp-machine-title">The Lisp machine, from a word in memory to a checked addition</title>
+<desc id="lesson-lisp-machine-desc">On the left, a disk exchanges data with the main memory, and the memory with a stack buffer whose top two places hold the words A and B. On the right, A and B are drawn large, as rows of 32 small boxes: one white box for the bit that is left over, 2 green for the CDR code, 5 yellow for the type and 24 purple for the pointer. Bit-field hardware at each word takes the fields apart. The types of A and B run to a box that asks if both are numbers. If yes, the values run through an adder, and the result goes back to the top of the stack buffer, in the place of A and B, with its type put in again. If no, a pink cross marks that the machine refuses. A dashed line joins a microcode memory to a dashed frame around the check and the adder, because microcode runs these steps. The drawing is simplified and not to scale. The order of the fields in the word is only an illustration, a number is shown as if it stood in the place of the pointer, and the timing of the steps is not shown.</desc>
+<rect x="0" y="0" width="900" height="650" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0" />
+<text x="450" y="36" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">The Lisp machine: every object carries its type</text>
+<path d="M40 105V155A45 12 0 0 0 130 155V105" stroke="#24142f" stroke-width="3" fill="#d9cbe3" />
+<ellipse cx="85" cy="105" rx="45" ry="12" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M40 130A45 12 0 0 0 130 130" stroke="#24142f" stroke-width="2" fill="none" />
+<text x="85" y="80" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">Disk</text>
+<rect x="170" y="92" width="80" height="76" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2" />
+<path d="M170 104.7H250" stroke="#24142f" stroke-width="1" fill="none" />
+<path d="M170 117.3H250" stroke="#24142f" stroke-width="1" fill="none" />
+<path d="M170 130.0H250" stroke="#24142f" stroke-width="1" fill="none" />
+<path d="M170 142.7H250" stroke="#24142f" stroke-width="1" fill="none" />
+<path d="M170 155.3H250" stroke="#24142f" stroke-width="1" fill="none" />
+<text x="210" y="80" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">Memory</text>
+<path d="M141 130H159" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M168.0 130.0L157.0 123.4L157.0 136.6Z" fill="#24142f"/>
+<path d="M132.0 130.0L143.0 123.4L143.0 136.6Z" fill="#24142f"/>
+<path d="M205 180V258" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M205.0 268.0L198.4 257.0L211.6 257.0Z" fill="#24142f"/>
+<path d="M205.0 170.0L198.4 181.0L211.6 181.0Z" fill="#24142f"/>
+<text x="130" y="255" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">Stack buffer</text>
+<rect x="70" y="270" width="150" height="25" rx="0" fill="#ffd9e6" stroke="#24142f" stroke-width="2" />
+<rect x="70" y="295" width="150" height="25" rx="0" fill="#ffd9e6" stroke="#24142f" stroke-width="2" />
+<rect x="70" y="320" width="150" height="25" rx="0" fill="#fff" stroke="#24142f" stroke-width="2" />
+<rect x="70" y="345" width="150" height="25" rx="0" fill="#fff" stroke="#24142f" stroke-width="2" />
+<rect x="70" y="370" width="150" height="25" rx="0" fill="#fff" stroke="#24142f" stroke-width="2" />
+<rect x="70" y="395" width="150" height="25" rx="0" fill="#fff" stroke="#24142f" stroke-width="2" />
+<text x="145" y="289" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<text x="145" y="314" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<path d="M220 282H270V135H318" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M328.0 135.0L317.0 128.4L317.0 141.6Z" fill="#24142f"/>
+<path d="M220 307H270V515H318" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M328.0 515.0L317.0 508.4L317.0 521.6Z" fill="#24142f"/>
+<text x="300" y="124" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<text x="300" y="504" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<rect x="330" y="120" width="16" height="30" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="1" />
+<rect x="346" y="120" width="16" height="30" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="1" />
+<rect x="362" y="120" width="16" height="30" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="1" />
+<rect x="378" y="120" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="394" y="120" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="410" y="120" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="426" y="120" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="442" y="120" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="458" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="474" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="490" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="506" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="522" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="538" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="554" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="570" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="586" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="602" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="618" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="634" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="650" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="666" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="682" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="698" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="714" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="730" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="746" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="762" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="778" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="794" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="810" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="826" y="120" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="330" y="120" width="512" height="30" rx="0" fill="none" stroke="#24142f" stroke-width="3" />
+<rect x="330" y="500" width="16" height="30" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="1" />
+<rect x="346" y="500" width="16" height="30" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="1" />
+<rect x="362" y="500" width="16" height="30" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="1" />
+<rect x="378" y="500" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="394" y="500" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="410" y="500" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="426" y="500" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="442" y="500" width="16" height="30" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="1" />
+<rect x="458" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="474" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="490" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="506" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="522" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="538" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="554" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="570" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="586" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="602" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="618" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="634" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="650" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="666" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="682" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="698" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="714" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="730" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="746" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="762" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="778" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="794" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="810" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="826" y="500" width="16" height="30" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="1" />
+<rect x="330" y="500" width="512" height="30" rx="0" fill="none" stroke="#24142f" stroke-width="3" />
+<text x="586" y="76" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">One word of 32 bits</text>
+<text x="359" y="109" font-size="15" text-anchor="middle" fill="#24142f" font-weight="700">CDR 2</text>
+<text x="425" y="109" font-size="15" text-anchor="middle" fill="#24142f" font-weight="700">type 5</text>
+<text x="650" y="109" font-size="15" text-anchor="middle" fill="#24142f" font-weight="700">pointer 24</text>
+<rect x="330" y="156" width="512" height="26" rx="0" fill="#ffd9e6" stroke="#24142f" stroke-width="2" />
+<text x="534" y="174" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">bit-field hardware</text>
+<rect x="330" y="468" width="512" height="26" rx="0" fill="#ffd9e6" stroke="#24142f" stroke-width="2" />
+<text x="534" y="486" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">bit-field hardware</text>
+<rect x="345" y="225" width="390" height="205" rx="8" fill="none" stroke="#6b5578" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M418 156V268" stroke="#9a6a00" stroke-width="5" fill="none" />
+<path d="M418.0 281.0L409.6 267.0L426.4 267.0Z" fill="#9a6a00"/>
+<path d="M418 494V382" stroke="#9a6a00" stroke-width="5" fill="none" />
+<path d="M418.0 369.0L409.6 383.0L426.4 383.0Z" fill="#9a6a00"/>
+<path d="M650 156V276" stroke="#6d3594" stroke-width="5" fill="none" />
+<path d="M650.0 290.0L641.6 276.0L658.4 276.0Z" fill="#6d3594"/>
+<path d="M650 494V374" stroke="#6d3594" stroke-width="5" fill="none" />
+<path d="M650.0 360.0L641.6 374.0L658.4 374.0Z" fill="#6d3594"/>
+<rect x="358" y="283" width="120" height="84" rx="8" fill="#fff3d1" stroke="#24142f" stroke-width="3" />
+<text x="418" y="320" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">both types</text>
+<text x="418" y="342" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">numbers?</text>
+<path d="M478 325H588" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M598.0 325.0L587.0 318.4L587.0 331.6Z" fill="#24142f"/>
+<text x="540" y="314" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">yes</text>
+<rect x="600" y="291" width="125" height="68" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3" />
+<text x="662" y="332" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">add</text>
+<path d="M358 325H334" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M324.0 325.0L335.0 318.4L335.0 331.6Z" fill="#24142f"/>
+<circle cx="308" cy="325" r="14" fill="#c4175c" stroke="none" stroke-width="0"/>
+<path d="M302 319L314 331M314 319L302 331" stroke="#ffffff" stroke-width="3" fill="none" />
+<text x="312" y="300" font-size="15" text-anchor="middle" fill="#c4175c" font-weight="700">refuse</text>
+<rect x="752" y="256" width="110" height="56" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2" />
+<path d="M752 267H862" stroke="#24142f" stroke-width="1" fill="none" />
+<path d="M752 301H862" stroke="#24142f" stroke-width="1" fill="none" />
+<text x="807" y="290" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">Microcode</text>
+<path d="M752 284H735" stroke="#6b5578" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M725 325H870V622H40V295H58" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M68.0 295.0L57.0 288.4L57.0 301.6Z" fill="#24142f"/>
+<text x="690" y="609" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">the result goes back, with its type put in again</text>
+</svg>

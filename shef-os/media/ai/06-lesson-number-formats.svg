@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 622" width="800" height="622" role="img" aria-labelledby="number-formats-title number-formats-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="number-formats-title">Number formats and the size of their multipliers</title>
+<desc id="number-formats-desc">At the top, six rows of small boxes, one box for each bit, all to the same scale. Dark is the sign, yellow the exponent, purple the mantissa. FP32 has 1, 8 and 23 bits. FP16 has 1, 5 and 10. BF16 has 1, 8 and 7. FP8 comes as 1, 4 and 3 or as 1, 5 and 2. FP4 has 1, 2 and 1. Below, five squares show the full adders needed to multiply the mantissas, one small square for each adder: 576 for FP32, 121 for FP16, 64 for BF16, 16 and 9 for the two kinds of FP8. The square is a way to count adders, not the layout of a real multiplier.</desc>
+<rect x="0" y="0" width="800" height="622" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="400" y="34" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">Bits to scale</text>
+<rect x="172" y="50" width="16" height="16" rx="0" fill="#24142f" stroke="none" stroke-width="0"/>
+<text x="196" y="64" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">sign</text>
+<rect x="262" y="50" width="16" height="16" rx="0" fill="#e8b441" stroke="none" stroke-width="0"/>
+<text x="286" y="64" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">exponent: range</text>
+<rect x="432" y="50" width="16" height="16" rx="0" fill="#b98ad4" stroke="none" stroke-width="0"/>
+<text x="456" y="64" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">mantissa: precision</text>
+<text x="152" y="102" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">FP32</text>
+<rect x="172" y="82" width="16" height="28" rx="0" fill="#24142f" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="188" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="204" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="220" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="236" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="252" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="268" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="284" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="300" y="82" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="316" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="332" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="348" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="364" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="380" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="396" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="412" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="428" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="444" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="460" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="476" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="492" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="508" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="524" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="540" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="556" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="572" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="588" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="604" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="620" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="636" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="652" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="668" y="82" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="698" y="102" font-size="16" text-anchor="start" fill="#24142f" font-weight="400">1 + 8 + 23</text>
+<text x="152" y="140" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">FP16</text>
+<rect x="172" y="120" width="16" height="28" rx="0" fill="#24142f" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="188" y="120" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="204" y="120" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="220" y="120" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="236" y="120" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="252" y="120" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="268" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="284" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="300" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="316" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="332" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="348" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="364" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="380" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="396" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="412" y="120" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="442" y="140" font-size="16" text-anchor="start" fill="#24142f" font-weight="400">1 + 5 + 10</text>
+<text x="152" y="178" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">BF16</text>
+<rect x="172" y="158" width="16" height="28" rx="0" fill="#24142f" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="188" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="204" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="220" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="236" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="252" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="268" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="284" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="300" y="158" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="316" y="158" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="332" y="158" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="348" y="158" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="364" y="158" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="380" y="158" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="396" y="158" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="412" y="158" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="442" y="178" font-size="16" text-anchor="start" fill="#24142f" font-weight="400">1 + 8 + 7</text>
+<text x="152" y="216" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">FP8, E4M3</text>
+<rect x="172" y="196" width="16" height="28" rx="0" fill="#24142f" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="188" y="196" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="204" y="196" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="220" y="196" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="236" y="196" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="252" y="196" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="268" y="196" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="284" y="196" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="314" y="216" font-size="16" text-anchor="start" fill="#24142f" font-weight="400">1 + 4 + 3</text>
+<text x="152" y="254" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">FP8, E5M2</text>
+<rect x="172" y="234" width="16" height="28" rx="0" fill="#24142f" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="188" y="234" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="204" y="234" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="220" y="234" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="236" y="234" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="252" y="234" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="268" y="234" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="284" y="234" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="314" y="254" font-size="16" text-anchor="start" fill="#24142f" font-weight="400">1 + 5 + 2</text>
+<text x="152" y="292" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">FP4</text>
+<rect x="172" y="272" width="16" height="28" rx="0" fill="#24142f" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="188" y="272" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="204" y="272" width="16" height="28" rx="0" fill="#e8b441" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="220" y="272" width="16" height="28" rx="0" fill="#b98ad4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="250" y="292" font-size="16" text-anchor="start" fill="#24142f" font-weight="400">1 + 2 + 1</text>
+<text x="400" y="352" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">Full adders to multiply two mantissas, to scale</text>
+<rect x="50" y="384" width="168" height="168" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M50 384V552M50 384H218M57 384V552M50 391H218M64 384V552M50 398H218M71 384V552M50 405H218M78 384V552M50 412H218M85 384V552M50 419H218M92 384V552M50 426H218M99 384V552M50 433H218M106 384V552M50 440H218M113 384V552M50 447H218M120 384V552M50 454H218M127 384V552M50 461H218M134 384V552M50 468H218M141 384V552M50 475H218M148 384V552M50 482H218M155 384V552M50 489H218M162 384V552M50 496H218M169 384V552M50 503H218M176 384V552M50 510H218M183 384V552M50 517H218M190 384V552M50 524H218M197 384V552M50 531H218M204 384V552M50 538H218M211 384V552M50 545H218M218 384V552M50 552H218" stroke="#7d4a9c" stroke-width="1" fill="none"/>
+<text x="134" y="578" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">FP32</text>
+<text x="134" y="600" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">576</text>
+<rect x="290" y="475" width="77" height="77" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M290 475V552M290 475H367M297 475V552M290 482H367M304 475V552M290 489H367M311 475V552M290 496H367M318 475V552M290 503H367M325 475V552M290 510H367M332 475V552M290 517H367M339 475V552M290 524H367M346 475V552M290 531H367M353 475V552M290 538H367M360 475V552M290 545H367M367 475V552M290 552H367" stroke="#7d4a9c" stroke-width="1" fill="none"/>
+<text x="328.5" y="578" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">FP16</text>
+<text x="328.5" y="600" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">121</text>
+<rect x="440" y="496" width="56" height="56" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M440 496V552M440 496H496M447 496V552M440 503H496M454 496V552M440 510H496M461 496V552M440 517H496M468 496V552M440 524H496M475 496V552M440 531H496M482 496V552M440 538H496M489 496V552M440 545H496M496 496V552M440 552H496" stroke="#7d4a9c" stroke-width="1" fill="none"/>
+<text x="468" y="578" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">BF16</text>
+<text x="468" y="600" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">64</text>
+<rect x="570" y="524" width="28" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M570 524V552M570 524H598M577 524V552M570 531H598M584 524V552M570 538H598M591 524V552M570 545H598M598 524V552M570 552H598" stroke="#7d4a9c" stroke-width="1" fill="none"/>
+<text x="584" y="578" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">FP8, E4M3</text>
+<text x="584" y="600" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">16</text>
+<rect x="700" y="531" width="21" height="21" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M700 531V552M700 531H721M707 531V552M700 538H721M714 531V552M700 545H721M721 531V552M700 552H721" stroke="#7d4a9c" stroke-width="1" fill="none"/>
+<text x="710.5" y="578" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">FP8, E5M2</text>
+<text x="710.5" y="600" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">9</text>
+</svg>

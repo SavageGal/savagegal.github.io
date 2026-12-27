@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 425" width="660" height="425" role="img" aria-labelledby="dates-moved-title dates-moved-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="dates-moved-title">The date for high-risk uses on the EU’s list has moved</title>
+<desc id="dates-moved-desc">A line of months. An empty circle near its left end marks the first plan for the high-risk uses on the list of the EU's AI Act, August 2, 2026. A pink curved arrow leads from it to a pink dot near the right end, the date that counts now, December 2, 2027. It is 16 months later. The change has been in force since July 27, 2026, six days before the first date. The dates are as IBM reports them. They were not read in the law itself.</desc>
+<rect x="0" y="0" width="660" height="425" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0" />
+<text x="330" y="44" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">High-risk uses on the EU’s list</text>
+<path d="M40 230H620" stroke="#24142f" stroke-width="5" fill="none" />
+<path d="M60 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M90 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M120 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M150 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M180 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M210 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M240 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M270 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M300 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M330 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M360 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M390 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M420 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M450 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M480 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M510 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M540 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M570 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<path d="M600 222V238" stroke="#24142f" stroke-width="2" fill="none" />
+<circle cx="91" cy="230" r="13" fill="#ffffff" stroke="#24142f" stroke-width="5"/>
+<circle cx="571" cy="230" r="15" fill="#c4175c"/>
+<path d="M91 206C171 105 481 105 562 196" stroke="#c4175c" stroke-width="5" fill="none" />
+<path d="M567.9 209.0L568.6 186.2L549.0 196.2Z" fill="#c4175c"/>
+<text x="330" y="112" font-size="26" text-anchor="middle" fill="#c4175c" font-weight="700">moved by 16 months</text>
+<text x="30" y="285" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">first plan</text>
+<text x="30" y="318" font-size="26" text-anchor="start" fill="#24142f" font-weight="400">August 2, 2026</text>
+<text x="630" y="285" font-size="26" text-anchor="end" fill="#c4175c" font-weight="700">now</text>
+<text x="630" y="318" font-size="26" text-anchor="end" fill="#24142f" font-weight="400">December 2, 2027</text>
+<text x="330" y="362" font-size="26" text-anchor="middle" fill="#24142f" font-weight="400">Changed six days before the first date</text>
+<text x="330" y="400" font-size="24" text-anchor="middle" fill="#24142f" font-weight="400">Dates as IBM reports them, not read in the law</text>
+</svg>

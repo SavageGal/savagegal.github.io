@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 190" width="660" height="380" role="img" aria-labelledby="l4-cycles-title l4-cycles-desc">
+<title id="l4-cycles-title">Cycles for each cache level of AMD’s Zen 4</title>
+<desc id="l4-cycles-desc">Three bars compare the cache levels of AMD’s Zen 4, as Jason Patterson lists them: about 4 clock cycles for level 1, about 14 for level 2 and about 49 for level 3. The lengths of the bars are to scale. Main memory is not drawn.</desc>
+<rect width="330" height="190" fill="#43235a"/>
+<text x="18" y="47" font-size="16" font-family="Arial" font-weight="700" fill="#f3ecf8">level 1</text>
+<rect x="82" y="28" width="16" height="28" fill="#e8b441"/>
+<text x="106" y="48" font-size="17" font-family="Arial" font-weight="700" fill="#f3ecf8">4</text>
+<text x="18" y="91" font-size="16" font-family="Arial" font-weight="700" fill="#f3ecf8">level 2</text>
+<rect x="82" y="72" width="56" height="28" fill="#e8b441"/>
+<text x="146" y="92" font-size="17" font-family="Arial" font-weight="700" fill="#f3ecf8">14</text>
+<text x="18" y="135" font-size="16" font-family="Arial" font-weight="700" fill="#f3ecf8">level 3</text>
+<rect x="82" y="116" width="196" height="28" fill="#e8b441"/>
+<text x="286" y="136" font-size="17" font-family="Arial" font-weight="700" fill="#f3ecf8">49</text>
+<text x="165" y="174" font-size="15" font-family="Arial" font-weight="700" fill="#f3ecf8" text-anchor="middle">clock cycles, AMD Zen 4 (about)</text>
+</svg>

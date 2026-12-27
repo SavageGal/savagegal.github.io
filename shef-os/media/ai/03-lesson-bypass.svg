@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="bypass-title bypass-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="bypass-title">A block of layers with a bypass</title>
+<desc id="bypass-desc">An arrow, the input, splits at a black dot. One way runs through a white box of two columns of joined units, the layers, and comes out as a correction. The other way, a pink line, runs over the box and is the bypass, which has nothing to learn. Both meet in a yellow circle with a plus sign, so the output is the input plus the correction. If the correction is zero, the output is the same as the input. The drawing is simplified: real blocks have more units.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0" />
+<text x="330" y="40" font-size="27" text-anchor="middle" fill="#24142f" font-weight="700">A block with a bypass</text>
+<path d="M24 235L181.6 235.0" stroke="#24142f" stroke-width="5" fill="none" stroke-linejoin="round" /><path d="M196 235L178.0 224.2L178.0 245.8Z" fill="#24142f"/>
+<path d="M110 235V110H510V198" stroke="#c4175c" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path d="M510 211L522.0 191.0L498.0 191.0Z" fill="#c4175c"/>
+<circle cx="110" cy="235" r="8" fill="#24142f" stroke="#24142f" stroke-width="0"/>
+<rect x="200" y="165" width="150" height="140" rx="10" fill="#ffffff" stroke="#24142f" stroke-width="4" />
+<path d="M240 190L310 190" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 190L310 235" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 190L310 280" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 235L310 190" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 235L310 235" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 235L310 280" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 280L310 190" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 280L310 235" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M240 280L310 280" stroke="#8a7a96" stroke-width="2" fill="none" stroke-linejoin="round" />
+<circle cx="240" cy="190" r="12" fill="#b98ad4" stroke="#24142f" stroke-width="2.5"/>
+<circle cx="240" cy="235" r="12" fill="#b98ad4" stroke="#24142f" stroke-width="2.5"/>
+<circle cx="240" cy="280" r="12" fill="#b98ad4" stroke="#24142f" stroke-width="2.5"/>
+<circle cx="310" cy="190" r="12" fill="#b98ad4" stroke="#24142f" stroke-width="2.5"/>
+<circle cx="310" cy="235" r="12" fill="#b98ad4" stroke="#24142f" stroke-width="2.5"/>
+<circle cx="310" cy="280" r="12" fill="#b98ad4" stroke="#24142f" stroke-width="2.5"/>
+<path d="M352 235L469.6 235.0" stroke="#24142f" stroke-width="5" fill="none" stroke-linejoin="round" /><path d="M484 235L466.0 224.2L466.0 245.8Z" fill="#24142f"/>
+<circle cx="510" cy="235" r="24" fill="#e8b441" stroke="#24142f" stroke-width="4"/>
+<path d="M498 235L522 235" stroke="#24142f" stroke-width="4" fill="none" stroke-linejoin="round" />
+<path d="M510 223L510 247" stroke="#24142f" stroke-width="4" fill="none" stroke-linejoin="round" />
+<path d="M536 235L625.6 235.0" stroke="#24142f" stroke-width="5" fill="none" stroke-linejoin="round" /><path d="M640 235L622.0 224.2L622.0 245.8Z" fill="#24142f"/>
+<text x="310" y="94" font-size="26" text-anchor="middle" fill="#c4175c" font-weight="700">bypass: nothing to learn</text>
+<text x="75" y="280" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">input</text>
+<text x="275" y="341" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">layers</text>
+<text x="425" y="280" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">correction</text>
+<text x="588" y="280" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">output</text>
+<text x="505" y="345" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">= input + correction</text>
+</svg>
