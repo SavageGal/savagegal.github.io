@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" role="img" aria-labelledby="lesson-compact-list-title lesson-compact-list-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="lesson-compact-list-title">The same list, stored in eight words and in four</title>
+<desc id="lesson-compact-list-desc">Above, an ordinary list of four items, A to D. Each cell has two boxes, one for the item and one for the pointer to the next cell. An arrow runs from each second box to the next cell, and the last second box is crossed out because the list ends there. That takes 8 words. Below, the compact form: four boxes in a row, each with a narrow green field for the CDR code. In the first three, the code says that the next one follows in memory, and in the last that the list ends. That takes 4 words. The drawing is simplified, and the width of the fields is not to scale.</desc>
+<rect x="0" y="0" width="660" height="380" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0" />
+<text x="24" y="40" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">Ordinary list: 8 words</text>
+<rect x="24" y="64" width="56" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<rect x="80" y="64" width="56" height="60" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3" />
+<text x="52" y="103" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<circle cx="108" cy="94" r="7" fill="#24142f" stroke="none" stroke-width="0"/>
+<path d="M108 94H170" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M182.0 94.0L167.0 85.0L167.0 103.0Z" fill="#24142f"/>
+<rect x="182" y="64" width="56" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<rect x="238" y="64" width="56" height="60" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3" />
+<text x="210" y="103" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<circle cx="266" cy="94" r="7" fill="#24142f" stroke="none" stroke-width="0"/>
+<path d="M266 94H328" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M340.0 94.0L325.0 85.0L325.0 103.0Z" fill="#24142f"/>
+<rect x="340" y="64" width="56" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<rect x="396" y="64" width="56" height="60" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3" />
+<text x="368" y="103" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">C</text>
+<circle cx="424" cy="94" r="7" fill="#24142f" stroke="none" stroke-width="0"/>
+<path d="M424 94H486" stroke="#24142f" stroke-width="4" fill="none" />
+<path d="M498.0 94.0L483.0 85.0L483.0 103.0Z" fill="#24142f"/>
+<rect x="498" y="64" width="56" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<rect x="554" y="64" width="56" height="60" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3" />
+<text x="526" y="103" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">D</text>
+<path d="M554 124L610 64" stroke="#24142f" stroke-width="3" fill="none" />
+<text x="52" y="158" font-size="22" text-anchor="middle" fill="#24142f" font-weight="400">item</text>
+<text x="122" y="158" font-size="22" text-anchor="middle" fill="#24142f" font-weight="400">next</text>
+<text x="24" y="226" font-size="26" text-anchor="start" fill="#24142f" font-weight="700">Compact list: 4 words</text>
+<rect x="24" y="250" width="28" height="60" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="3" />
+<rect x="52" y="250" width="84" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<text x="94" y="289" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">A</text>
+<rect x="136" y="250" width="28" height="60" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="3" />
+<rect x="164" y="250" width="84" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<text x="206" y="289" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">B</text>
+<rect x="248" y="250" width="28" height="60" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="3" />
+<rect x="276" y="250" width="84" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<text x="318" y="289" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">C</text>
+<rect x="360" y="250" width="28" height="60" rx="0" fill="#7fd1ae" stroke="#24142f" stroke-width="3" />
+<rect x="388" y="250" width="84" height="60" rx="0" fill="#b98ad4" stroke="#24142f" stroke-width="3" />
+<text x="430" y="289" font-size="26" text-anchor="middle" fill="#24142f" font-weight="700">D</text>
+<path d="M38 312V334" stroke="#24142f" stroke-width="2.5" fill="none" />
+<text x="24" y="358" font-size="22" text-anchor="start" fill="#24142f" font-weight="400">2-bit CDR code: “the next one follows”</text>
+<path d="M374 248V232H486" stroke="#24142f" stroke-width="2.5" fill="none" />
+<text x="496" y="239" font-size="22" text-anchor="start" fill="#24142f" font-weight="400">code: “end”</text>
+</svg>

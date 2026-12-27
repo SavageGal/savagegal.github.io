@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rules and winters | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Much early AI wrote knowledge down as symbols and let a program search through the possible steps. For most problems search alone fails, because the number of choices multiplies at every step.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Rules and winters"><meta property="og:description" content="Much early AI wrote knowledge down as symbols and let a program search through the possible steps. For most problems search alone fails, because the number of choices multiplies at every step."><meta property="og:url" content="https://savagegal.github.io/shef-os/ai-notes-2.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/ai-notes-2.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav><h1>Rules and winters</h1><p class="facts">Full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its logged claims with quotations from the sources and the text around them. It did not read whole papers. The agents run on models made by Anthropic, one of the companies in this story. <a href="ai.html#ai-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#ai-notes-2-thinking-as-search">Thinking as search</a></li><li><a href="#ai-notes-2-why-more-computer-power-did-not-rescue-search">Why more computer power did not rescue search</a></li><li><a href="#ai-notes-2-how-an-expert-system-matches-its-rules">How an expert system matches its rules</a></li><li><a href="#ai-notes-2-what-r1-did-for-digital-and-who-says-so">What R1 did for Digital, and who says so</a></li><li><a href="#ai-notes-2-why-the-lisp-machine-was-built">Why the Lisp machine was built</a></li><li><a href="#ai-notes-2-what-lighthill-criticised-and-who-answered">What Lighthill criticised, and who answered</a></li><li><a href="#ai-notes-2-what-was-cut-in-britain-and-in-the-united-states">What was cut in Britain and in the United States</a></li><li><a href="#ai-notes-2-japan-s-fifth-generation">Japan's Fifth Generation</a></li><li><a href="#ai-notes-2-what-ended-the-boom-of-the-1980s">What ended the boom of the 1980s</a></li><li><a href="#ai-notes-2-where-the-sources-disagree">Where the sources disagree</a></li></ol></details></aside><article><p class="see"><a class="btn" href="ai-lesson-2.html" aria-label="Open the visual lesson: Rules and winters">Open the visual lesson</a> <span><b>Rules and winters.</b> Can a machine think by trying possibilities? In 1950 Claude Shannon showed with numbers why trying them all is hopeless in chess. This lesson follows the answer that came next: write down what experts know as rules, so that the search stays small. It also shows what that answer cost, from special computers to rules that never stopped changing.</span></p><p><strong>In short:</strong> Much early AI wrote knowledge down as symbols and let a program search through
+the possible steps. For most problems search alone fails, because the number of choices
+multiplies at every step. Rules written by experts can keep the search small, and by 1980 one
+such program was doing useful daily work at a computer maker. But the rules had to be rewritten
+without end, and the special computers built for this work lost their lead to ordinary ones.
+Histories speak of two &quot;winters&quot;, one in the 1970s and one from the late 1980s. Sources disagree
+on the dates, the causes, and even on whether money fell everywhere.</p>
+<h2 id="ai-notes-2-thinking-as-search">Thinking as search</h2>
+<p>Symbolic AI rests on one idea: knowledge can be <a href="https://spectrum.ieee.org/history-of-ai">put into rules, and a program can reason with
+those rules by logic</a>. A symbol here is a name the program can compare and move about, such as
+&quot;white rook&quot;. In its plain form nothing is learned from examples: a person writes the knowledge
+in.</p>
+<p>To solve a problem, such a program needs a state, which describes how things stand now, and
+operators, which turn one state into another. In chess <a href="https://archive.org/stream/bitsavers_randiplP15roblemSolvingProgramFeb59_1757450/P-1584_Report_On_A_General_Problem-Solving_Program_Feb59_djvu.txt">each position is a state and each legal
+move an operator</a>. The program looks for a path from the present state to the goal. The possible
+paths form a tree that branches at every step.</p>
+<p>So the program needs a rule of thumb for which branch to try first, called a heuristic. The
+General Problem Solver, a program described by Newell, Shaw and Simon in 1959, used a plain one:
+<a href="https://archive.org/stream/bitsavers_randiplP15roblemSolvingProgramFeb59_1757450/P-1584_Report_On_A_General_Problem-Solving_Program_Feb59_djvu.txt">&quot;What's the difference between what I have and what I want?&quot;</a> It then looked for an operator
+that reduces that difference. If the operator could not be used yet, <a href="https://archive.org/stream/bitsavers_randiplP15roblemSolvingProgramFeb59_1757450/P-1584_Report_On_A_General_Problem-Solving_Program_Feb59_djvu.txt">making it usable</a> became a
+smaller problem of its own.</p>
+<p>Allen Newell later wrote that one method lay under the main AI programs of 1965: <a href="https://archive.org/stream/DTIC_ADA125318/DTIC_ADA125318_djvu.txt">heuristic
+search</a>. By the mid 1970s some researchers declared <a href="https://archive.org/stream/DTIC_ADA125318/DTIC_ADA125318_djvu.txt">a shift from search to knowledge</a>. The new
+programs leaned on <a href="https://archive.org/stream/DTIC_ADA125318/DTIC_ADA125318_djvu.txt">facts about their subject, at times with little searching</a>. Newell doubted
+that this was <a href="https://archive.org/stream/DTIC_ADA125318/DTIC_ADA125318_djvu.txt">a true change of paradigm</a>, because <a href="https://archive.org/stream/DTIC_ADA125318/DTIC_ADA125318_djvu.txt">search kept turning up in the new programs
+too</a>.</p>
+<h2 id="ai-notes-2-why-more-computer-power-did-not-rescue-search">Why more computer power did not rescue search</h2>
+<p>In 1950 Claude Shannon worked out what a chess program would face. His figures show the
+combinatorial explosion, the growth that comes from multiplying choices.</p>
+<p>He took <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">about 30 legal moves</a> in a typical position and a game of <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">about 40 moves</a> by each side.</p>
+<p><strong>Worked example.</strong> One move by White and one by Black give 30 x 30 = 900 possibilities, which
+Shannon rounds to <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">a thousand</a>. Forty such pairs give 1,000 multiplied by itself 40 times, which
+is 10&lt;sup&gt;120&lt;/sup&gt;, <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">the number Shannon gives</a>. Let a machine finish one line of play every
+microsecond, a million a second. It needs 10&lt;sup&gt;120&lt;/sup&gt; / 10&lt;sup&gt;6&lt;/sup&gt; = 10&lt;sup&gt;114&lt;/sup&gt;
+seconds. A year has about 3.15 x 10&lt;sup&gt;7&lt;/sup&gt; seconds, so that is about 3 x 10&lt;sup&gt;106&lt;/sup&gt;
+years. Shannon himself wrote only <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">over 10&lt;sup&gt;90&lt;/sup&gt; years</a>.</p>
+<p>A program can stop early instead and judge the position it has reached. Looking three moves
+ahead for each side takes about a thousand million judgements. At one microsecond each that is
+1,000 seconds, or <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">more than 16 minutes for one move</a>.</p>
+<p><strong>Worked example.</strong> Now make the machine 1,000 times faster. In the same 16 minutes it can
+judge 1,000 times as many positions. One more move by each side multiplies the work by about
+900. So a thousandfold gain in hardware buys one extra move for each player.</p>
+<p>This holds for a program that looks at every branch, which Shannon calls <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">type A</a>. James
+Lighthill, whose report appears below, passed on the same complaint about programs that prove
+theorems: <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">the explosion soon ate up whatever a faster computer gave</a>.</p>
+<p>A strong human player may search far less. Shannon cites an experiment in which one chess
+master considered <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">44 positions in all</a> before choosing. His advice was to pick the lines worth
+following, so that the machine <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">&quot;does not waste its time in totally pointless variations&quot;</a>. Yet
+search was not beaten. Newell notes that chess programs were highly successful by 1975 with
+<a href="https://archive.org/stream/DTIC_ADA125318/DTIC_ADA125318_djvu.txt">about a million positions examined for each move</a>.</p>
+<p><strong>Deep Blue, 1997.</strong> In <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">May 1997</a> IBM's machine beat the world champion, Garry Kasparov,
+<a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">by 3.5 to 2.5</a>. It joined 30 ordinary processors to <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">480 chess chips</a>, each with
+<a href="https://spectrum.ieee.org/chip-hall-of-fame-ibm-deep-blue-2-chess-chip">1.5 million transistors</a> and able to <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">run a chess search by itself</a>. For a search twelve
+half-moves deep, software did <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">eight</a> and the chips <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">four</a>, with
+<a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">over 99 percent of the positions</a>.</p>
+<p><strong>Worked example.</strong> Designer Feng-hsiung Hsu gives <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">2 to 2.5 million positions a second</a> a
+chip, so 960 to 1,200 million for 480. The machine sustained <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">200 million</a>, about a fifth.</p>
+<p>Kasparov <a href="https://www.ibm.com/history/deep-blue">won in 1996</a>. In Hsu's view, <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">speed by itself had apparently not been enough</a>. One goal for the chip was therefore to <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-4.IBM's_deep_blue_chess_grandmaster_chips/5-4.IBM's_deep_blue_chess_grandmaster_chips.hsu-fh.1999.IEEE.062303055.sm.pdf">build in all the chess knowledge that would fit</a>.</p>
+<p>Where the search has to stay small, the question is where the knowledge for the choice should come from.</p>
+<h2 id="ai-notes-2-how-an-expert-system-matches-its-rules">How an expert system matches its rules</h2>
+<p>An expert system has an answer: ask a human expert and write down the answers as rules. Each
+rule has the form &quot;if these conditions hold, do this&quot;. Such a system has three parts.</p>
+<ul>
+<li><strong>Rule memory</strong> <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">holds the rules</a>.</li>
+<li><strong>Working memory</strong> <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">holds the facts of the present case</a>.</li>
+<li><strong>The interpreter</strong> is the engine that joins the two. It can be
+<a href="https://archive.org/stream/DTIC_ADA175456/DTIC_ADA175456_djvu.txt">kept apart from the knowledge of the subject</a>.</li>
+</ul>
+<h3>Forward, from facts to result</h3>
+<p>The manual of OPS5, a language for such systems, gives a cycle of three steps.</p>
+<ol>
+<li><strong>Match.</strong> <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">Compare the rules with working memory</a> and note all that fit.</li>
+<li><strong>Choose.</strong> <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">Pick one</a>.</li>
+<li><strong>Act.</strong> <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">Do what it says</a>, which usually changes working memory. Then start again.</li>
+</ol>
+<p>The second step needs a policy, since several rules may fit at once. OPS5 <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">never runs the same
+rule twice on the same data</a>, prefers rules that <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">fit the most recent facts</a>, and prefers rules
+with <a href="https://archive.org/stream/DTIC_ADA106558/DTIC_ADA106558_djvu.txt">narrower conditions</a>. So an author can add a special case without touching the general
+rule.</p>
+<p>R1, a program that planned computer orders, worked in this forward direction. One of its rules
+says <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">roughly this</a>. Suppose the task is to place modules and the next one is a terminal
+multiplexer with no panel space assigned yet. Suppose too that a backplane in a known position
+has enough free slots of the right type, and that the electrical load already on it is known.
+Then go on to check the panel space.</p>
+<p>On average <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">about three rules could follow each one</a>, so a blind search would have exploded here
+too. R1 escaped because its conditions held enough knowledge to be right at each step. In its
+author's words, <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">&quot;false paths are never generated&quot;</a>, and the program does not need to go back.
+There was <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">a single exception</a>, the placing of modules on one of the machine's buses, where it
+sometimes had to try several orders.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/02-lesson-search-tree.svg" alt="On the left, one chess position branches into 30 moves and then into 900 positions. On the right, a tree in which three rules could follow at each step, but only one branch, drawn in green, is taken." width="800" height="460" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Every branch, or one path chosen by knowledge. Which branch is green is only an illustration, and the bus modules are not drawn. Sources: <a href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf">Shannon</a>, <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">R1</a>.</figcaption></figure>
+<p>The price was time. One cycle took <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">about 150 milliseconds</a>.</p>
+<p><strong>Worked example.</strong> An average order needed <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">1,056 rule firings</a> and <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">2.5 minutes of processor
+time</a>. 150 seconds / 1,056 = 0.142 seconds for each firing, which agrees with the stated cycle
+time. R1's time grew with <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">the length of one path</a>, not with the size of a tree, except when <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">it
+had to retry the bus modules</a>.</p>
+<h3>Backward, from question to facts</h3>
+<p>MYCIN, built at Stanford, gave advice on infections, <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">in particular bacterial infections of the
+blood</a>. It ran the other way. It <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">starts from a goal and works back</a> through the rules that could
+establish it. If a condition of such a rule is not known, finding it <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">becomes a new goal</a>. When
+no rule can settle the matter, the program <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">asks the user</a>. So it asks only what a rule in use
+needs to know. For laboratory results the order is reversed: <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">it asks first, and reasons only if
+the user cannot answer</a>.</p>
+<p>Each rule carries a strength. In a published example,
+three conditions about the infection, the place the sample came from and the likely point of
+entry <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">suggest the organism bacteroides with strength 0.7</a>.</p>
+<p><strong>Worked example.</strong> Suppose the three conditions are believed at 1.0, 0.8 and 0.6. (We invented
+these numbers.) Conditions joined by &quot;and&quot; take <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">the value of the weakest</a>, here 0.6. The program
+then <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">multiplies this by the strength of the rule</a>: 0.6 x 0.7 = 0.42. Values between -0.2 and 0.2
+<a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">count as &quot;still unknown&quot;</a>, a limit its authors set by trial. The limit applies to <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">the total
+after every relevant rule has been tried</a>, for and against. If no other rule speaks either way,
+0.42 lies above the limit and the answer counts as known. The authors warn that these numbers
+<a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">are distinct from probabilities</a>.</p>
+<p>MYCIN had <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">200 rules</a> in 1975. No single goal used more than <a href="https://archive.org/stream/DTIC_ADA019641/DTIC_ADA019641_djvu.txt">about 30 of them</a>, so trying all
+the relevant ones was possible.</p>
+<h2 id="ai-notes-2-what-r1-did-for-digital-and-who-says-so">What R1 did for Digital, and who says so</h2>
+<p>Digital Equipment Corporation sold its VAX-11/780 computer as a set of parts chosen by the
+customer. R1 took <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">a customer's order and returned diagrams</a> showing where everything went. It
+knew <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">420 components</a> and had <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">772 rules</a> in 1980.</p>
+<p>These figures come from its author, John McDermott of Carnegie-Mellon University, whose work
+<a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">Digital supported</a>. The trial he describes had <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">50 orders and a team of six experts</a> to check
+them. They found <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">12 errors in what it knew</a>. After repair, and a second run, <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">all the orders
+were right</a>. By the time of the paper R1 had handled <a href="https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf">more than 500 orders</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Claim</th>
+<th>Who says so</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://archive.org/stream/DTIC_ADA175456/DTIC_ADA175456_djvu.txt">Over 85 percent</a> of more than 3,000 configurations in three months needed no change, and small fixes made the others usable</td>
+<td>A US Air Force laboratory review, 1986, without saying who counted</td>
+</tr>
+<tr>
+<td>It saved Digital <a href="https://archive.org/stream/DTIC_ADA175456/DTIC_ADA175456_djvu.txt">about $18 million a year</a></td>
+<td>An author named Manuel, 1985, quoted in that same review</td>
+</tr>
+<tr>
+<td><a href="https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf">6,200 rules</a> and <a href="https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf">about 20,000 parts</a> by 1987</td>
+<td>A paper by <a href="https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf">two Digital employees and a Yale researcher</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Treat the saving with care: we did not find Digital's own calculation. A 2021 history has
+another figure: <a href="https://arxiv.org/pdf/2109.01517">$40 million of added revenue in nearly four years</a>. Revenue is not a saving.</p>
+<p>The 1987 paper also shows the hidden cost. About <a href="https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf">half of the rules changed every year</a>. The
+difficulty <a href="https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf">did not rise in simple proportion</a> to the number of rules. The authors warn that
+years of changes can turn an orderly set of rules into <a href="https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf">&quot;a rat's nest of special rules&quot;</a>. Ford's
+team later turned away from a design made only of rules for its factories, and pointed to the
+fact that in this program <a href="https://cdn.aaai.org/IAAI/1999/IAAI99-116.pdf">more than half the rules changed</a> in any year.</p>
+<h2 id="ai-notes-2-why-the-lisp-machine-was-built">Why the Lisp machine was built</h2>
+<p>Up to the mid 1990s <a href="https://arxiv.org/pdf/2009.06489">Lisp and Prolog were the usual choice of AI workers</a>. Lisp's basic
+structure is the list. A list is a chain of cells, each with two pointers: one to an item, one
+to the next cell.</p>
+<p>At MIT, Lisp programs ran on a shared PDP-10. Richard Greenblatt, who says he <a href="https://archive.computerhistory.org/resources/text/Oral_History/Greenblatt_Richard/greenblatt.oral_history_transcript.2005.102657935.pdf">began the Lisp machine in
+1973</a>, gives the reason: 256K addresses <a href="https://archive.computerhistory.org/resources/text/Oral_History/Greenblatt_Richard/greenblatt.oral_history_transcript.2005.102657935.pdf">were no longer enough</a>. The project's 1977 report agrees
+that large programs <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">did not fit well into 18-bit addresses</a>. It adds a second reason. The users
+of one machine crowded each other out of memory, and it lost much time <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">moving pages to and from
+the disk</a>. So the group built <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">a personal computer</a>, one for each user at a time.</p>
+<p>The special hardware was mostly a matter of bits.</p>
+<ul>
+<li><strong>Addresses.</strong> It had <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">24-bit virtual addresses</a>.</li>
+<li><strong>Tags.</strong> Every object carries
+<a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">a 5-bit type beside its 24-bit pointer</a>. <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">The basic operations all check types</a>,
+so an &quot;add&quot; can refuse something that is not a number.</li>
+<li><strong>Compact lists.</strong> Two more bits, the CDR code, say where the next cell is. If it simply
+follows in memory, the second pointer can be left out, and the list takes
+<a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">half the usual space</a>.</li>
+<li><strong>A stack buffer.</strong> The machine had no cache. A small memory held the top of the stack,
+<a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">the part of memory that Lisp programs touch most</a>.</li>
+<li><strong>Microcode.</strong> The processor itself was
+<a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">very unspecialised</a>. A <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">large microcode memory</a>, for its inner instructions, made it a Lisp computer. Special hardware
+<a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">took bit fields out of words and put them back</a>, which is what tags need.</li>
+</ul>
+<p><strong>Worked example.</strong> From 18 to 24 bits is 2&lt;sup&gt;6&lt;/sup&gt; = 64 times as many addresses. Type,
+pointer and CDR code take 5 + 24 + 2 = 31 bits of a 32-bit word. A list of 1,000 items needs
+2,000 words as ordinary cells and 1,000 words in compact form.</p>
+<figure class="tall"><img src="media/ai/02-lesson-compact-list.svg" alt="Above, an ordinary list of four items: each cell has one box for the item and one for the pointer to the next cell, 8 words in all. Below, the compact list: the four items stand side by side, each with a narrow field for the CDR code, 4 words in all." width="660" height="380" data-size="tall" loading="lazy"><figcaption>The same saving with four items. The width of the fields is not to scale. Source: <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">the project's report of 1977</a>.</figcaption></figure>
+<p>Garbage collection, the hunt for memory no longer in use, could <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">freeze the machine for minutes</a>
+in a large address space. The group had designed a method that works in small steps, but in 1977
+it wrote: <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">&quot;We have not implemented it yet&quot;</a>.</p>
+<p>The group moved two large programs from its PDP-10. LUNAR, which answers English questions, ran
+<a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">about three times as fast</a> as in the older Lisp there. Macsyma, for algebra, not yet fully
+adapted, ran <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">at about the same speed</a>. These were the group's own tests, and <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">the clocks
+differed</a>: full elapsed time on the new machine, processor time alone on the PDP-10, which
+favours the PDP-10. The group estimated in 1977 that a commercial copy would cost <a href="https://archive.org/stream/DTIC_ADA062178/DTIC_ADA062178_djvu.txt">about
+$80,000</a>.</p>
+<p>Symbolics says that it <a href="https://archive.org/stream/Symbolics_Symbolics_Press_Release1986/Symbolics_Symbolics_Press_Release1986_djvu.txt">began in 1980 and that its founders came from the MIT laboratory</a>. It
+says that its 3600 model had <a href="https://archive.org/stream/bitsavers_symbolicsb_5367253/3600_Jul83_djvu.txt">a tagged 36-bit design</a> and that <a href="https://archive.org/stream/bitsavers_symbolicsb_5367253/3600_Jul83_djvu.txt">hardware helped to catch wrong
+types and array overruns</a> while a program ran.</p>
+<h2 id="ai-notes-2-what-lighthill-criticised-and-who-answered">What Lighthill criticised, and who answered</h2>
+<p>In September 1971 the British Science Research Council <a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter">asked James Lighthill</a>, a mathematician
+from outside the field, to survey AI. The report carries the date July 1972 and <a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter">was published
+the next year</a>. Lighthill had spent <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">two months reading</a> and <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">talking or writing to people in the
+field</a>, and called the result <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">&quot;highly personal&quot;</a>.</p>
+<p>He sorted the field into three parts. A was advanced automation, such as reading characters or
+planning. C was the use of computers to study the brain. B was the supposed bridge between them,
+and it stood <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">for building robots too</a>.</p>
+<p>His criticism had three layers.</p>
+<ul>
+<li><strong>Promise against result.</strong> In no part of the field had discoveries had
+<a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">&quot;the major impact that was then promised&quot;</a>.</li>
+<li><strong>The explosion.</strong> Researchers had
+<a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">failed to see what multiplying choices would do</a>. Automation worked
+<a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">only where the program was told a great deal about its subject</a>, not with general methods. The best chess
+programs were at <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">experienced amateur</a> level.</li>
+<li><strong>The bridge.</strong> The attempt to join A and C through B
+<a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">had not worked</a>.</li>
+</ul>
+<p>In our reading, the second point is not hostility to all of AI: it is close to what the
+builders of expert systems concluded in the same years. The third goes deeper, because it denied
+that AI was one subject. Lighthill also stated that he offered <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">no worked-out plan with costs</a>.</p>
+<p>John McCarthy of Stanford answered in a debate at the Royal Institution in London <a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter">on 9 May
+1973</a>, which the BBC <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/">showed in June</a>. He backed Donald Michie of Edinburgh, who held that AI
+<a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter">stood as a subject by itself</a>. It was more than a link between automation and brain-like robots.
+McCarthy also <a href="https://arxiv.org/pdf/0904.3036">wrote a review of the report</a>. We could not open it, so this account of his answer
+rests on one sentence in a later article and is incomplete.</p>
+<p>Of the replies printed with the report, one asked for <a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter">more money for category B</a>, and another
+mostly agreed with Lighthill.</p>
+<h2 id="ai-notes-2-what-was-cut-in-britain-and-in-the-united-states">What was cut in Britain and in the United States</h2>
+<p><strong>Britain.</strong> According to a history in IEEE Spectrum, the council <a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter">accepted Lighthill's view
+and cut deeply into AI and robotics</a>. Michie's laboratory shrank to <a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter">three people, himself
+included</a>. An American history written for the US defence research agency reports something else:
+a committee under Lighthill <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">refused AI a large grant</a> when Britain was choosing fields to
+promote. They may be two decisions, and both accounts can be true. We found no table of the
+sums.</p>
+<p><strong>The United States.</strong> Three things happened.</p>
+<p>First came a change in the law. <a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">In 1969</a> the Mansfield amendment limited military money for
+basic research to projects with <a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">a direct</a> and visible <a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">link to a particular military task</a>. It
+was <a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">short-lived</a>. Another volume of the same agency history says it <a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">mostly confirmed what the
+agency, ARPA, already did</a>, but kept <a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">pushing it towards quick, practical results</a>.</p>
+<p>Second came the end of a speech project. The goal was to understand connected speech with <a href="https://archive.org/stream/DTIC_ADA066161/DTIC_ADA066161_djvu.txt">a
+vocabulary of 1,000 words</a>. One system, Harpy, reached <a href="https://archive.org/stream/DTIC_ADA066161/DTIC_ADA066161_djvu.txt">95 percent correct understanding on 184
+sentences from five speakers</a>, with <a href="https://archive.org/stream/DTIC_ADA066161/DTIC_ADA066161_djvu.txt">tightly limited grammar</a>. The goal itself <a href="https://archive.org/stream/DTIC_ADA066161/DTIC_ADA066161_djvu.txt">allowed an
+artificial grammar</a>. So the target was broadly met, though a 1979 review said that tests with about a
+hundred sentences <a href="https://archive.org/stream/DTIC_ADA066161/DTIC_ADA066161_djvu.txt">can give only an incomplete picture of a system</a>. Yet the second phase <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">was not carried out</a>.
+Some people blamed <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">a weak result from the first phase</a>. The <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">slow computers of the time</a> had also
+limited it.</p>
+<p>Third came a new director, George Heilmeier, in 1975. He asked every programme <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">what was new in
+it and how success would be measured</a>. &quot;For AI&quot;, he recalled, <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">&quot;I didn't get any answers&quot;</a>. The
+agency's history says that its <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">AI budget as a whole did not shrink</a> under him. The balance moved
+from basic to applied work.</p>
+<h2 id="ai-notes-2-japan-s-fifth-generation">Japan's Fifth Generation</h2>
+<p>In 1982 Japan's trade ministry <a href="https://arxiv.org/pdf/2201.10816">started a project to strengthen its computer industry</a>:
+large parallel computers for AI, <a href="https://arxiv.org/pdf/2201.10816">programmed in logic</a>. The target was
+<a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">about 1,000 processors</a> and <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">100 million to 1 billion logical inferences a second</a>. By the project's own report of 1992, it was to last <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">11 years</a> on a budget of <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">about 54 billion yen</a>.</p>
+<p>In March 1992 a 256-processor machine <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">had just begun test programs</a>. Its builders
+expected peaks <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">above 100 million inferences a second</a>, with real programs
+<a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">perhaps much slower</a>.</p>
+<p>Ordinary chips were gaining quickly: by 1992 some passed <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">50 million instructions a second</a>. <strong>Worked example.</strong> The project counted one inference as <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">about 100 instructions</a>. By that rule, one of its processors running at 500,000 inferences a second is worth 500,000 x 100 = 50 million instructions a second. The report itself warns that <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">so simple a comparison means little</a>, because logic programs use a processor and its memory differently.</p>
+<p>Did it fail? Research director Kazuhiro Fuchi claimed
+<a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">as much as he expected, or more</a>, and said critics judged <a href="https://archive.org/stream/bitsavers_icotFifthGstems1992Volume1_41406875/Fifth_Generation_Computer_Systems_1992_Volume_1_djvu.txt">an exaggerated image</a>.
+A 2018 review says Japan stopped paying because <a href="https://arxiv.org/pdf/1803.10813">the goals were not reached</a>. Carl Hewitt, who
+favours a rival method, says Japanese companies
+<a href="https://arxiv.org/pdf/0904.3036">would not turn the machines into products</a>. A 2022 history of the language Prolog says that <a href="https://arxiv.org/pdf/2201.10816">a case for success can be made</a>, perhaps above all because the project <a href="https://arxiv.org/pdf/2201.10816">sped up work elsewhere</a>.</p>
+<h2 id="ai-notes-2-what-ended-the-boom-of-the-1980s">What ended the boom of the 1980s</h2>
+<p>The boom had two engines, public and commercial money. In 1983 the US agency, by then DARPA,
+planned a programme called Strategic Computing, <a href="https://arxiv.org/pdf/2104.12871">an answer to Japan's project</a> by one later account, and estimated its first five years at <a href="https://archive.org/stream/DTIC_ADA141982/DTIC_ADA141982_djvu.txt">about $600
+million</a>. In May 1986 Symbolics said it expected <a href="https://archive.org/stream/Symbolics_Symbolics_Press_Release1986/Symbolics_Symbolics_Press_Release1986_djvu.txt">more than $100 million</a> of revenue that year.</p>
+<p>DARPA's plan said existing systems had <a href="https://archive.org/stream/DTIC_ADA141982/DTIC_ADA141982_djvu.txt">about 2,000 rules on average</a>, and that running one rule
+could take <a href="https://archive.org/stream/DTIC_ADA141982/DTIC_ADA141982_djvu.txt">tens of thousands of instructions</a>. It aimed at <a href="https://archive.org/stream/DTIC_ADA141982/DTIC_ADA141982_djvu.txt">30,000 rules and 12,000 rules a
+second</a>. A forecast repeated in 1986 had AI software growing to <a href="https://archive.org/stream/DTIC_ADA175456/DTIC_ADA175456_djvu.txt">more than $1.7 billion in 1990</a>,
+from under $100 million in 1985. A 1990 history repeats an estimate of <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">about $600 million</a> for
+the commercial AI market. Guess: the forecast was too high, though the two figures may not count
+the same things.</p>
+<p>Three causes are given for the end.</p>
+<ol>
+<li><strong>Ordinary computers became good enough.</strong> In 1985 a Lisp machine cost
+<a href="https://archive.org/stream/DTIC_ADA175456/DTIC_ADA175456_djvu.txt">$55,000</a>, with 2 megabytes of memory, a disk and a display. The Air Force review said that newer personal computers with 32-bit
+processors gave <a href="https://archive.org/stream/DTIC_ADA175456/DTIC_ADA175456_djvu.txt">about half the performance</a> and could already stand in for it. By 1990 a US
+Navy laboratory reported useful expert systems
+<a href="https://archive.org/stream/DTIC_ADA233124/DTIC_ADA233124_djvu.txt">being built on cheap PCs</a>. IEEE Spectrum names this
+<a href="https://spectrum.ieee.org/history-of-ai">as the reason the market crashed</a>.</li>
+<li><strong>Rules were costly to keep.</strong> A 2018 review blames
+<a href="https://arxiv.org/pdf/1803.10813">high maintenance costs</a>, which fits what Digital saw.</li>
+<li><strong>Public money moved.</strong> The same 2018 review says DARPA
+<a href="https://arxiv.org/pdf/1803.10813">stopped Strategic Computing</a>, without giving a date. The agency's own commissioned history calls it
+<a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">the leading technology effort</a> of 1986 to 1990, the last years it covers. One part, a
+vehicle that drove itself, <a href="https://archive.org/stream/DTIC_ADA241725/DTIC_ADA241725_djvu.txt">was suspended</a>. The plan of 1983 had itself expected
+<a href="https://archive.org/stream/DTIC_ADA141982/DTIC_ADA141982_djvu.txt">a peak near 1990 and then a decline</a>. Guess: both accounts hold if AI lost its share while
+parallel computers gained. No source we read shows that.</li>
+</ol>
+<p>Size was a practical limit too. The Navy report advised <a href="https://archive.org/stream/DTIC_ADA233124/DTIC_ADA233124_djvu.txt">staying below about 2,000 rules</a>, since
+much larger systems were <a href="https://archive.org/stream/DTIC_ADA233124/DTIC_ADA233124_djvu.txt">often slow and could be hard to test</a>.</p>
+<p>Greenblatt's company, LMI, went bankrupt, <a href="https://archive.computerhistory.org/resources/text/Oral_History/Greenblatt_Richard/greenblatt.oral_history_transcript.2005.102657935.pdf">in 1986 as he remembers it</a>. We found no papers that
+date the decline of Symbolics.</p>
+<p>The method did not vanish. The Navy report of 1990 saw many expert systems being made on cheap
+computers by <a href="https://archive.org/stream/DTIC_ADA233124/DTIC_ADA233124_djvu.txt">engineers and scientists who had not been trained for it</a>.</p>
+<h2 id="ai-notes-2-where-the-sources-disagree">Where the sources disagree</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Question</th>
+<th>One answer</th>
+<th>Another answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When was the first winter?</td>
+<td><a href="https://arxiv.org/pdf/1803.10813">1974 to 1980</a>, or <a href="https://arxiv.org/pdf/2306.09145">to 1981</a></td>
+<td>Cuts <a href="https://arxiv.org/pdf/2109.01517">in the late 1960s</a>, lasting until the 1980s</td>
+</tr>
+<tr>
+<td>When was the second?</td>
+<td><a href="https://arxiv.org/pdf/1803.10813">1987 to 1993</a></td>
+<td>A 2021 history ends it <a href="https://arxiv.org/pdf/2109.01517">in the mid 1990s</a> but the boom before it at the end of the 1990s, which cannot both be true</td>
+</tr>
+<tr>
+<td>Did US money fall in the 1970s?</td>
+<td>A 2018 review: <a href="https://arxiv.org/pdf/1803.10813">DARPA and other agencies abruptly stopped paying</a>. A 2021 history: <a href="https://arxiv.org/pdf/2109.01517">universities got less</a></td>
+<td>DARPA's AI budget as a whole <a href="https://archive.org/stream/DTIC_ADA239925/DTIC_ADA239925_djvu.txt">did not shrink</a> under Heilmeier, from 1975</td>
+</tr>
+<tr>
+<td>What did Lighthill and the US report of 1966, known as ALPAC, attack?</td>
+<td>A 2021 history: mostly <a href="https://arxiv.org/pdf/2109.01517">neural networks</a></td>
+<td>Lighthill's report itself aims <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf">at the bridge and at robots</a>. ALPAC judged <a href="https://aclanthology.org/www.mt-archive.info/90/MTNI-1996-Hutchins.pdf">machine translation</a></td>
+</tr>
+<tr>
+<td>Did Strategic Computing stop?</td>
+<td>A 2018 review <a href="https://arxiv.org/pdf/1803.10813">says so</a>, without a date</td>
+<td>A history up to 1990 <a href="https://archive.org/stream/DTIC_ADA241680/DTIC_ADA241680_djvu.txt">reports no end</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>One study counts papers. In computer science, AI papers were <a href="https://arxiv.org/pdf/2306.09145">3.7 percent
+in 1970, 1.9 percent in 1980 and 6.9 percent in 1990</a>. The first dip is visible. The second is
+not, but one figure for every ten years could hide it.</p>
+<p>On causes, a 2026 paper lists the usual ones: <a href="https://arxiv.org/pdf/2606.12610">sellers who promised too much, machines that
+were too weak, systems that broke easily, and backers who lost faith</a>.</p>
+<p>Guess: the first winter was less one fall in money than a change in who received it and for
+what purpose. Edinburgh's loss was real, while one history says the American agency's total held
+up under Heilmeier. The 2018 review in the table speaks against this guess.</p>
+<p>Our own view: when work multiplies with every step, faster hardware buys only a little more
+depth, though chess shows that this, with knowledge added, can be enough. Knowledge can cut the work itself, and then
+someone has to keep that knowledge up to date.</p>
+<p>Written with AI help. A second AI agent compared every logged claim that has a source with the quotation and the text around it, in a saved copy of the page. A program found every logged quotation in those copies.</p>
+<p>AI agents wrote and checked this. They run on models made by Anthropic, one of the companies in
+this story.</p>
+<p>Looked up 26 December 2026</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="ai-read-1.html">Promise and proof: what the machines did when somebody checked</a>, 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

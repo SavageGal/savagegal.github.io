@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Which industry uses which memory, and why | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The same few kinds of memory turn up almost everywhere, but in different mixes. Guess: what decides is mostly what happens if a bit is lost, how often data is written, how hot it gets and how long the product must be repairable.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Which industry uses which memory, and why"><meta property="og:description" content="The same few kinds of memory turn up almost everywhere, but in different mixes. Guess: what decides is mostly what happens if a bit is lost, how often data is written, how hot it gets and how long the product must be repairable."><meta property="og:url" content="https://savagegal.github.io/shef-os/memory-notes-7.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/memory-notes-7.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav><h1>Which industry uses which memory, and why</h1><p class="facts">Full notes, about 20 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. Other AI agents compared its claims with quotations from the sources, and read the words around those quotations. <a href="memory.html#memory-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#memory-notes-7-how-to-read-the-map">How to read the map</a></li><li><a href="#memory-notes-7-seven-questions-that-decide">Seven questions that decide</a></li><li><a href="#memory-notes-7-cars">Cars</a></li><li><a href="#memory-notes-7-phones">Phones</a></li><li><a href="#memory-notes-7-servers-and-ai">Servers and AI</a></li><li><a href="#memory-notes-7-industrial-products-and-microcontrollers">Industrial products and microcontrollers</a></li><li><a href="#memory-notes-7-medical-devices">Medical devices</a></li><li><a href="#memory-notes-7-spacecraft">Spacecraft</a></li><li><a href="#memory-notes-7-aircraft">Aircraft</a></li><li><a href="#memory-notes-7-consumer-products">Consumer products</a></li><li><a href="#memory-notes-7-the-map-in-one-table">The map in one table</a></li><li><a href="#memory-notes-7-who-makes-what-as-of-december-2026">Who makes what, as of December 2026</a></li><li><a href="#memory-notes-7-what-the-shortage-means-for-a-new-board">What the shortage means for a new board</a></li><li><a href="#memory-notes-7-what-stayed-open">What stayed open</a></li><li><a href="#memory-notes-7-how-this-was-made">How this was made</a></li></ol></details></aside><article><p class="see"><a class="btn" href="memory-lesson-7.html" aria-label="Open the visual lesson: Which industry uses which memory, and why">Open the visual lesson</a> <span><b>Which industry uses which memory, and why.</b> A car, a phone, a server and a satellite choose from the same few kinds of memory, yet each ends up with a different mix. The reasons are mostly the same few questions: what a lost bit costs, how often data is written, how hot it gets and how long the product must be repairable. That short list is a guess, and so are many reasons below. Each one says so.</span></p><p><strong>In short:</strong> The same few kinds of memory turn up almost everywhere, but in different mixes. Guess: what decides
+is mostly what happens if a bit is lost, how often data is written, how hot it gets and how long the
+product must be repairable. Every entry says how strong the evidence is.
+For several of
+them a teardown, a study or a service manual shows the chip. For industrial controllers there are only offers, and
+aircraft stay almost empty. The last part lists who makes what, and what the shortage of 2026 means for a new board.</p>
+<h2 id="memory-notes-7-how-to-read-the-map">How to read the map</h2>
+<p>Makers of memory say what a chip is for. They seldom say who uses it. So each entry has one of three marks.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Seen</strong></td>
+<td>A report, a paper or a teardown shows this memory in a real product or mission, or the service manual or specification of a product that is or was on sale lists it as built in</td>
+</tr>
+<tr>
+<td><strong>Offered</strong></td>
+<td>A maker, of memory or of parts or products that work with it, says that it is for this use, or sells it as an option. That does not prove that anyone uses it</td>
+</tr>
+<tr>
+<td><strong>Guess</strong></td>
+<td>Neither was found. The reason for the guess is given</td>
+</tr>
+</tbody>
+</table></div>
+<p>&quot;Seen&quot; means seen at least once. It does not mean usual or current. The table gives the years.</p>
+<h2 id="memory-notes-7-seven-questions-that-decide">Seven questions that decide</h2>
+<p>Guess: these seven questions settle most choices. They are this note's summary of sections 2 to 6.</p>
+<ol>
+<li><strong>What is it for?</strong> Working data, program code, bulk data, or a few settings? A trade article gives the
+rule of thumb: <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">DRAM for computing, NAND for data, NOR for code</a>.</li>
+<li><strong>How large and how fast?</strong> Kilobytes fit inside a microcontroller. Gigabytes mean DRAM and NAND. If one chip cannot
+deliver enough data each second, the choice moves to GDDR or HBM (section 5).</li>
+<li><strong>How often is it written?</strong> Multiply the data written a day by the days of life, add the extra writes of housekeeping, and divide by the size of
+the memory. With even wear, that is how often each block is erased. Compare it with the endurance (the worked example in section 6).</li>
+<li><strong>How hot does it get?</strong> Heat drains DRAM faster and shortens how long flash keeps its data (section 6).</li>
+<li><strong>What if the power fails, or a bit flips?</strong> This decides on error correction, a back-up supply and
+the order of writing (section 6).</li>
+<li><strong>How long must it be available?</strong> A phone is replaced after some years. A machine tool or a train has to be repaired for decades.</li>
+<li><strong>What may it cost?</strong> For each bit, the newer memories cost far more than DRAM or NAND. Figures are at the end.</li>
+</ol>
+<h2 id="memory-notes-7-cars">Cars</h2>
+<p>A vice president of Winbond, which sells flash,
+said in September 2023 that a typical car has <a href="https://semiengineering.com/reram-seeks-to-replace-nor/">about 20 flash devices</a>. Guess: he may count flash inside controllers too.</p>
+<p><strong>The main screen and its storage.</strong> The best-known case is a failure. On 15 January 2021 the trade press
+reported that Tesla had to recall <a href="https://semiengineering.com/week-in-review-auto-security-pervasive-computing-50/">158,000 Model S and Model X cars of 2012 to 2018 because of an e.MMC chip</a>, a
+managed flash part. At that time the US road safety agency was still <a href="https://semiengineering.com/week-in-review-auto-security-pervasive-computing-50/">insisting on the recall</a>, so this is not
+a count of cars recalled in the end. When it reached its limit of writes, <a href="https://semiengineering.com/week-in-review-auto-security-pervasive-computing-50/">the touchscreen could stop working</a>. An
+owner quoted in a study of complaints describes a failing e.MMC and <a href="https://arxiv.org/html/2208.00249v1">a main screen that went black for minutes while driving</a>.
+Section 6 shows how to estimate that limit before production.</p>
+<p><strong>The airbag unit.</strong> A paper of 2026 opened the airbag controller of <a href="https://arxiv.org/pdf/2608.10152">a crashed 2021 Mercedes-Benz Sprinter</a>,
+made by Bosch. Its memory is <a href="https://arxiv.org/pdf/2608.10152">an M95128</a>, a serial EEPROM of 16 KB. It holds the crash record together
+with <a href="https://arxiv.org/pdf/2608.10152">settings, calibration values and security data</a>. The chip was
+electrically damaged, yet <a href="https://arxiv.org/pdf/2608.10152">its data survived</a>. Guess: EEPROM suits this job because the data is small, must be
+changed in pieces, and must still be there after years without power.</p>
+<p><strong>Boot code and working memory.</strong> Micron offers NOR flash for <a href="https://www.micron.com/products/storage/nor-flash">instrument clusters, infotainment and driver
+assistance</a>, and LPDDR4 for <a href="https://www.micron.com/markets-industries/automotive">industrial and automotive use</a>. SK hynix wrote in 2020 that digital
+clusters, sensors and cabin cameras <a href="https://news.skhynix.com/en/a-look-at-automotive-memory-in-the-e-mobility-era/">need LPDDR5</a>. For storage Micron offers <a href="https://www.micron.com/markets-industries/automotive">UFS 4.1 made for cars</a>. It also names <a href="https://www.micron.com/markets-industries/automotive">ordinary DRAM</a> among the memory types used in cars. These are offers. No teardown that names
+the DRAM or the NOR chip of a car could be opened.</p>
+<p><strong>What an analyst counts.</strong> Yole Group, a market analyst, gives a fuller list, quoted in March 2026:</p>
+<ul>
+<li>LPDDR4, LPDDR5 and GDDR6 for <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">driver assistance, central computers and the cockpit</a></li>
+<li>e.MMC and UFS for <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">infotainment, the mobile connection and stored software</a></li>
+<li>NOR for <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">boot and secure code</a></li>
+<li>NVMe drives and SLC NAND for <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">autonomous driving, event records and logs</a></li>
+<li>EEPROM, FRAM and nvSRAM, an SRAM that <a href="https://archive.org/stream/manualzz-id-961242/961242_djvu.txt">saves its data into lasting cells when power fails</a>, for <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">calibration, settings and small logs</a></li>
+</ul>
+<p>HBM is missing. The same article calls it <a href="https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices/">no option for cars at present</a>, because of
+vibration and the upright connections through its chips.</p>
+<h2 id="memory-notes-7-phones">Phones</h2>
+<p>A phone needs two large memories: DRAM to work in, and NAND to store in.</p>
+<ul>
+<li><strong>DRAM.</strong> A paper of December 2026 lists its test phone, a Galaxy S25, with <a href="https://arxiv.org/html/2612.27983">12 GB of LPDDR5X</a>. The
+newer LPDDR6 is on sale too: IEEE Spectrum reports that Xiaomi has sold <a href="https://spectrum.ieee.org/chinese-memory-industry">a version of one phone with CXMT's LPDDR6 since September 2026</a>. No second source was found (section 5).</li>
+<li><strong>Storage.</strong> In 2016 a Cambridge researcher took the flash out of an iPhone 5c. It was
+<a href="https://arxiv.org/pdf/1609.04327">an 8 GB NAND chip from SK hynix</a>. Another paper of December 2026 measured a OnePlus 13 with <a href="https://arxiv.org/html/2612.36185">UFS</a>.</li>
+</ul>
+<p>Guess, from sections 3 and 5: LPDDR wins because it saves energy and board space, and UFS because it can send
+and receive at once. A phone needs so much code that it lives in the cheapest memory and is copied to DRAM
+to run.</p>
+<p>Reading data from storage takes time. In the OnePlus test, a search program that made its reads one after another spent
+<a href="https://arxiv.org/html/2612.36185">most of its time waiting for storage</a>. <a href="https://arxiv.org/html/2612.36185">Overlapping the reads</a> shortened the wait.</p>
+<p>No current teardown was open. The Galaxy entry is only the authors' table.</p>
+<h2 id="memory-notes-7-servers-and-ai">Servers and AI</h2>
+<p><strong>Main memory: DDR modules.</strong> Facebook studied <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">its entire fleet, with DDR3, over fourteen months</a> in 2013 and 2014. Huawei's cloud
+study covers <a href="https://arxiv.org/pdf/2406.05354">more than 90,000 DDR4 modules with recorded errors</a>, from 2023. No study of a DDR5 fleet was found.</p>
+<p><strong>Storage: solid-state drives.</strong> Facebook also followed <a href="https://ar5iv.labs.arxiv.org/html/1901.03401">most of its flash drives for almost four years</a>. At
+LinkedIn, <a href="https://arxiv.org/html/2003.11267v1">77.9% of the solid-state drives used NVMe</a> in the second quarter of 2019. IBM built
+<a href="https://arxiv.org/pdf/2502.10167">MRAM chips from Everspin into its FlashCore Module</a>, a solid-state drive for companies, says a paper of 2025.</p>
+<p><strong>AI accelerators: HBM.</strong> The Delta system at <a href="https://arxiv.org/html/2503.11901v4">a supercomputing centre in Illinois</a> has GPUs with
+<a href="https://arxiv.org/html/2503.11901v4">40 GB of HBM2e or 96 GB of HBM3</a>. On the newer GPU, errors that could not be corrected
+came <a href="https://arxiv.org/html/2503.11901v4">3.2 times as often per GPU</a>. Per gigabyte, <a href="https://arxiv.org/html/2503.11901v4">the time between such errors was 24% shorter</a>,
+which means about a third more errors. The authors <a href="https://arxiv.org/html/2503.11901v4">mainly suspect the larger capacity</a>.</p>
+<p><strong>LPDDR is on sale here, GDDR is an offer.</strong> For its Vera Rubin rack of 72 GPUs, NVIDIA lists <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">288 GB of HBM4 on each GPU</a> and
+<a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">up to 54 TB of LPDDR5X</a> for the processors beside them. This is NVIDIA's own
+specification, and the page says <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">&quot;Available Now&quot;</a>. Rambus, which sells
+memory controllers, wrote in January 2026 that a coming Samsung GDDR7 chip is aimed <a href="https://semiengineering.com/gddr7-momentum-accelerates-as-a-key-solution-for-ai-inference/">at data-centre GPUs too</a>.</p>
+<p>What LPDDR and HBM give up is chipkill, the code that survives the loss of a whole chip: <a href="https://arxiv.org/html/2605.02220v2">one chip serves a whole channel</a> (section 6).</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/07-lesson-dead-chip.svg" alt="Left, a DDR module with chipkill: 18 chips, two of them for check bits, share one channel. One data chip is dead, and the code rebuilds the lost part. Right, LPDDR or HBM: one chip serves the whole channel. It is dead, and nothing is left to rebuild from." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The module is a DDR4 module with four-bit chips. Which chip is dead is only an example, and nothing is to scale. Sources: the link in this paragraph and those in section 6.</figcaption></figure>
+<p>Guess, from sections 5 and 6: DDR stays because modules can be exchanged, reach a large capacity and allow chipkill. HBM is bought only where bandwidth decides. The firm SemiAnalysis
+estimates, in an article of February 2026, that HBM costs <a href="https://spectrum.ieee.org/dram-shortage">about three times as much as other memory, and half or more of the
+packaged GPU</a>.</p>
+<h2 id="memory-notes-7-industrial-products-and-microcontrollers">Industrial products and microcontrollers</h2>
+<p>A machine controller must not forget its program when the power goes, and spare parts must exist for years.</p>
+<p><strong>An older controller shows the pattern.</strong> The Allen-Bradley SLC 500 is a family of programmable controllers for machines. Its data sheet of
+<a href="https://archive.org/stream/manualzz-id-1354258/1354258_djvu.txt">November 1997</a> lists RAM that a <a href="https://archive.org/stream/manualzz-id-1354258/1354258_djvu.txt">lithium battery keeps alive for two years</a> on most models. As a back-up it offers
+<a href="https://archive.org/stream/manualzz-id-1354258/1354258_djvu.txt">EEPROM or UV-erasable PROM on some models and flash EPROM on others</a>. These were options in 1997, so
+the map says &quot;Offered&quot;. What such controllers hold today is open.</p>
+<p><strong>What is offered now.</strong> Micron offers industry <a href="https://www.micron.com/markets-industries/industrial">DRAM modules</a>, <a href="https://www.micron.com/markets-industries/industrial">NAND of several kinds</a>, NOR for <a href="https://www.micron.com/products/storage/nor-flash">factory automation</a>, and
+the LPDDR4 named above.</p>
+<p><strong>What could replace the battery.</strong> Everspin sells MRAM chips. In a passage about toggle MRAM, the oldest kind, for logging data, its head of sales says that it needs <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">no wear levelling, and no
+battery or capacitor to watch</a>. He named no industry. Guess: machines would suit such chips, because a battery has to be replaced by hand. For memory inside a controller chip, Everspin's
+chief executive says that <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">industrial and automotive customers pick MRAM</a>, where performance and reliability count.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/07-lesson-battery-or-not.svg" alt="Left, RAM with a battery: the main supply and a lithium battery each reach the RAM through a diode, so the battery takes over when the main supply is gone. Right, toggle MRAM: only the main supply is connected, and the data stays without it." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Simplified: only the supply lines are drawn. The two diodes are a drawing choice for the switch-over, not taken from a source. Sources for the rest: the links in this section.</figcaption></figure>
+<p><strong>Inside a microcontroller.</strong> Guess: a small product may need no separate memory chip. In the Schlage FE575, an electronic
+door lock, researchers call <a href="https://arxiv.org/pdf/2201.07462">one MSP430 microcontroller</a> its brain and mention no memory chip. They add that memory on
+the controller is <a href="https://arxiv.org/pdf/2201.07462">limited and expensive</a>, so many devices put a flash or EEPROM chip beside it. Section 4 lists
+the controllers with FRAM, MRAM or ReRAM inside.</p>
+<p>No current teardown of an industrial controller, a drive or an electricity meter could be opened.</p>
+<h2 id="memory-notes-7-medical-devices">Medical devices</h2>
+<p>The evidence is four service manuals and a teardown, from 2001 to 2017. What is built in today is open. They cover devices beside or on
+a patient. <strong>For implants such as pacemakers nothing was found.</strong></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:5">
+<thead>
+<tr>
+<th>Device and source</th>
+<th>Program</th>
+<th>Working memory</th>
+<th>Settings</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passport 2 patient monitor, manual of 2008</td>
+<td><a href="https://archive.org/stream/manual_Mindray_Datascope_Passport_2_2LT_Service_Manual/Mindray_Datascope_Passport_2_2LT_Service_Manual_djvu.txt">Eight flash chips</a></td>
+<td><a href="https://archive.org/stream/manual_Mindray_Datascope_Passport_2_2LT_Service_Manual/Mindray_Datascope_Passport_2_2LT_Service_Manual_djvu.txt">Two DRAM chips</a></td>
+<td><a href="https://archive.org/stream/manual_Mindray_Datascope_Passport_2_2LT_Service_Manual/Mindray_Datascope_Passport_2_2LT_Service_Manual_djvu.txt">SRAM with a battery</a>, and <a href="https://archive.org/stream/manual_Mindray_Datascope_Passport_2_2LT_Service_Manual/Mindray_Datascope_Passport_2_2LT_Service_Manual_djvu.txt">512 bytes of EEPROM for the network</a></td>
+<td>Not looked up</td>
+</tr>
+<tr>
+<td>Zoll R Series defibrillator, manual of 2016</td>
+<td><a href="https://archive.org/stream/manual_Zoll_R_Series_Service_Manual/Zoll_R_Series_Service_Manual_djvu.txt">Flash to start, then SDRAM</a></td>
+<td>SDRAM</td>
+<td>Not found</td>
+<td><a href="https://archive.org/stream/manual_Zoll_R_Series_Service_Manual/Zoll_R_Series_Service_Manual_djvu.txt">Fixed flash disk, with a CompactFlash slot</a></td>
+</tr>
+<tr>
+<td>Corpuls 3 defibrillator and monitor, manual of 2008</td>
+<td>Not found</td>
+<td>Not found</td>
+<td>Not found</td>
+<td><a href="https://archive.org/stream/manual_GS_Corpuls_3_Defibrillator_Service_Manual/GS_Corpuls_3_Defibrillator_Service_Manual_djvu.txt">CompactFlash card with the ECG</a></td>
+</tr>
+<tr>
+<td>Omnipod insulin pump, the worn part, teardown of 2017</td>
+<td><a href="https://arxiv.org/pdf/1709.06026">48 kB of flash and 4 kB of RAM in one chip</a></td>
+<td>In the same chip</td>
+<td><a href="https://arxiv.org/pdf/1709.06026">Pairing data in the same flash</a></td>
+<td><a href="https://arxiv.org/pdf/1709.06026">Event log in the same flash</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A fourth manual, for the Lifepak 500 defibrillator (2001), names no memory chip in the text that could be read, but its fault table has codes for
+<a href="https://archive.org/stream/manual_Lifepak_500_Service_Manual/Lifepak_500_Service_Manual_djvu.txt">EEPROM errors and damaged settings</a>.</p>
+<p>Two warnings for a designer:</p>
+<ul>
+<li><strong>Power loss.</strong> If the Zoll loses battery and mains while it erases a report, its flash disk <a href="https://archive.org/stream/manual_Zoll_R_Series_Service_Manual/Zoll_R_Series_Service_Manual_djvu.txt">may, rarely, need to be
+formatted, and that erases the patient data on it</a>. Section 6 explains how that happens.</li>
+<li><strong>Cards.</strong> The maker of the Corpuls 3 warns that <a href="https://archive.org/stream/manual_GS_Corpuls_3_Defibrillator_Service_Manual/GS_Corpuls_3_Defibrillator_Service_Manual_djvu.txt">memory cards of other brands can upset the unit</a>.
+Guess: a removable card is a part that somebody else will choose, so test several.</li>
+</ul>
+<p>Guess about the reasons: settings sit in small memories that
+can be changed byte by byte, and records on cards that can be carried away.</p>
+<h2 id="memory-notes-7-spacecraft">Spacecraft</h2>
+<p>In space, radiation decides (section 6). A NASA talk of 2010 by Kenneth LaBel describes a common arrangement: the program is
+<a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">kept in non-volatile memory, copied to RAM at start and run there</a>. Recorders for
+measurements moved <a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">from SRAM to DRAM in the mid-1990s</a>. EEPROM had been <a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">in use since the 1990s despite
+concerns about radiation</a>. For working memory made to withstand radiation, there was then <a href="https://archive.org/stream/NASA_NTRS_Archive_20100021966/NASA_NTRS_Archive_20100021966_djvu.txt">only SRAM on offer</a>.
+This is SRAM specially made for radiation; section 6 speaks of ordinary SRAM.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/07-lesson-copy-to-run.svg" alt="Three rows, each with a lasting memory, an arrow marked copy, a working memory and a processor. Spacecraft, talk of 2010: non-volatile memory, then RAM. Defibrillator, manual of 2016: flash, then SDRAM. Phone, in dashed frames: UFS, then LPDDR." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The phone row is a guess. The boxes show the order of the steps, not the size of the chips. Sources: the first link in this paragraph and the Zoll row under Medical devices.</figcaption></figure>
+<p>Three missions show the parts:</p>
+<ul>
+<li><strong>Curiosity, on Mars since <a href="https://spectrum.ieee.org/curiosity-rover-jpl-mars-science">August 2012</a>.</strong> It has two computers. Around its 200th day it moved to the second one because of
+<a href="https://spectrum.ieee.org/curiosity-rover-jpl-mars-science">a fault in the NAND memory</a>. When the second had trouble years later, the first still had <a href="https://spectrum.ieee.org/curiosity-rover-jpl-mars-science">only two of its four
+gigabytes</a>, and soon acted up as it had before. The team gave up old copies of the flight software and
+<a href="https://spectrum.ieee.org/curiosity-rover-jpl-mars-science">used their 64 MB of NOR flash as the file system</a>. This is the account of one team member, given in 2026.</li>
+<li><strong>SVOM, a French and Chinese satellite,</strong> launched in <a href="https://arxiv.org/html/2604.24255v1">June 2024</a>. The computer that looks for gamma-ray bursts has
+<a href="https://arxiv.org/html/2604.24255v1">256 MB of SDRAM to work in, and 8 MB of MRAM that holds its software and settings</a>.</li>
+<li><strong>Phobos-Grunt, a Russian Mars probe.</strong> It was launched on 9 November and <a href="https://spectrum.ieee.org/did-bad-memory-chips-down-russias-mars-probe">fell to Earth on 15 January</a>, says an article of February 2012. The official report blamed
+<a href="https://spectrum.ieee.org/did-bad-memory-chips-down-russias-mars-probe">memory chips damaged by cosmic rays</a>. A radiation specialist at JPL, Steven McClure, recognised the part as <a href="https://spectrum.ieee.org/did-bad-memory-chips-down-russias-mars-probe">a module of SRAM</a>
+that is <a href="https://spectrum.ieee.org/did-bad-memory-chips-down-russias-mars-probe">sold for aircraft, not for space</a>. He found two such failures within two hours <a href="https://spectrum.ieee.org/did-bad-memory-chips-down-russias-mars-probe">unlikely, and suspected the software</a>.</li>
+</ul>
+<p>Guess: spacecraft mix many kinds because each fails in its own way. Curiosity's first
+computer can still help because its NOR flash went on working when its NAND did not.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/07-lesson-curiosity.svg" alt="The memory of Curiosity's first computer. Before: 4 GB of NAND flash holds the file system, with 2 GB left, and 64 MB of NOR flash holds old copies of the flight software. After: the NAND no longer holds the file system, and the 64 MB of NOR do." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The boxes are not to scale: the NAND was many times larger than this NOR space. Which half of the NAND is lost has no meaning. Sources: the links under Curiosity above.</figcaption></figure>
+<h2 id="memory-notes-7-aircraft">Aircraft</h2>
+<p>No opened source shows the memory of an airliner in service. Two hints:</p>
+<ul>
+<li>In the 1980s an experimental flight recorder with <a href="https://archive.org/stream/NASA_NTRS_Archive_19860012474/NASA_NTRS_Archive_19860012474_djvu.txt">EEPROM chips</a> went through a deliberate crash of a
+Boeing 720. Afterwards its test pattern was <a href="https://archive.org/stream/NASA_NTRS_Archive_19860012474/NASA_NTRS_Archive_19860012474_djvu.txt">read without errors</a>. It was a trial, not a product.</li>
+<li>McClure's remark above says that the SRAM module was sold for aircraft.</li>
+</ul>
+<p>A manager at the chip factory UMC also names <a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">aerospace among the places for MRAM inside a chip</a>, where the surroundings are well controlled. Guess: aircraft use SRAM, DRAM and flash with error
+correction, since section 6 gives about 500 times the neutron flux of sea level at 40,000 feet above 60 degrees latitude. EEPROM is a guess from the trial recorder.</p>
+<h2 id="memory-notes-7-consumer-products">Consumer products</h2>
+<p>Researchers take cheap devices apart, so the evidence is good.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Product</th>
+<th>Working memory</th>
+<th>Code and storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amazon Echo Show 15 of <a href="https://arxiv.org/html/2408.15768v1">2021</a>, smart display</td>
+<td><a href="https://arxiv.org/html/2408.15768v1">3 GB of LPDDR4 and LPDDR4X</a></td>
+<td><a href="https://arxiv.org/html/2408.15768v1">16 GB e.MMC</a></td>
+</tr>
+<tr>
+<td>Bosch Nyon of 2021, e-bike computer</td>
+<td><a href="https://arxiv.org/html/2404.12864v1">Two DDR3(L) chips</a></td>
+<td><a href="https://arxiv.org/html/2404.12864v1">e.MMC</a></td>
+</tr>
+<tr>
+<td>TP-Link Tapo C100, camera</td>
+<td>Not looked up</td>
+<td><a href="https://arxiv.org/pdf/2201.07462">8 MiB of serial flash</a></td>
+</tr>
+<tr>
+<td>Three Holy Stone drones</td>
+<td>Not looked up</td>
+<td><a href="https://arxiv.org/html/2605.11040">8 to 16 MiB of serial flash</a>, of the <a href="https://arxiv.org/html/2605.11040">NOR kind</a></td>
+</tr>
+<tr>
+<td>NVIDIA RTX 5090, graphics card</td>
+<td><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/">32 GB of GDDR7</a>. The series <a href="https://semiengineering.com/gddr7-momentum-accelerates-as-a-key-solution-for-ai-inference/">has shipped</a></td>
+<td>Not looked up</td>
+</tr>
+</tbody>
+</table></div>
+<p>Guess: the size of the software draws the line. One of the drones <a href="https://arxiv.org/html/2605.11040">holds Linux in 16 MiB of serial flash</a>. A
+product with a large screen, apps and gigabytes of data needs managed flash. Whether the small ones have DRAM was not looked up.</p>
+<h2 id="memory-notes-7-the-map-in-one-table">The map in one table</h2>
+<p>&quot;–&quot; means that nothing was found, not that it is never used. The column &quot;Code flash&quot; covers NOR flash and
+flash for program code whose kind the source does not name.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:10">
+<thead>
+<tr>
+<th>Industry</th>
+<th>SRAM chip</th>
+<th>DDR and SDRAM</th>
+<th>LPDDR</th>
+<th>GDDR</th>
+<th>HBM</th>
+<th>Code flash</th>
+<th>NAND, card or drive</th>
+<th>EEPROM</th>
+<th>FRAM or MRAM chip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cars</strong></td>
+<td>Guess</td>
+<td>Offered</td>
+<td>Offered</td>
+<td>Guess</td>
+<td>–</td>
+<td>Offered</td>
+<td>Seen, 2012–2018</td>
+<td>Seen, 2021</td>
+<td>Guess</td>
+</tr>
+<tr>
+<td><strong>Phones</strong></td>
+<td>–</td>
+<td>–</td>
+<td>Seen, 2026</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Seen, 2016 and 2026</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Servers and AI</strong></td>
+<td>–</td>
+<td>Seen, 2013–2023</td>
+<td>Seen, 2026</td>
+<td>Offered</td>
+<td>Seen, 2025</td>
+<td>–</td>
+<td>Seen, 2019</td>
+<td>–</td>
+<td>Seen, 2025</td>
+</tr>
+<tr>
+<td><strong>Industrial</strong></td>
+<td>–</td>
+<td>Offered</td>
+<td>Offered</td>
+<td>–</td>
+<td>–</td>
+<td>Offered</td>
+<td>Offered</td>
+<td>Offered, 1997</td>
+<td>Guess</td>
+</tr>
+<tr>
+<td><strong>Medical</strong></td>
+<td>Seen, 2008</td>
+<td>Seen, 2016</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Seen, 2008 and 2016</td>
+<td>Seen, 2008 and 2016</td>
+<td>Seen, 2008</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Spacecraft</strong></td>
+<td>Seen, 2012</td>
+<td>Seen, 2024</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Seen, 2012</td>
+<td>Seen, 2012</td>
+<td>Seen, 2010</td>
+<td>Seen, 2024</td>
+</tr>
+<tr>
+<td><strong>Aircraft</strong></td>
+<td>Guess</td>
+<td>Guess</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Guess</td>
+<td>–</td>
+<td>Guess</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Consumer</strong></td>
+<td>–</td>
+<td>Seen, 2021</td>
+<td>Seen, 2021</td>
+<td>Seen, 2026</td>
+<td>–</td>
+<td>Seen, 2022 and 2026</td>
+<td>Seen, 2021</td>
+<td>Seen, 2026</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/memory/07-lesson-map.svg" alt="The table above as a grid of eight industries and nine kinds of memory. A yellow disc with a check mark means seen, with the year below. A white ring means offered, a pink question mark a guess, and a short grey line that nothing was found. Aircraft has guesses only, and Industrial has nothing seen." width="1200" height="934" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Drawn from the table above. Nothing found does not mean never used, and memory inside processors and microcontrollers is left out. Sources: the links in the sections on each industry.</figcaption></figure>
+<p>A year is that of the product, or of the source where the product's year is not given. Where only older years stand, today is open. Notes on single entries:</p>
+<ul>
+<li><strong>Cars.</strong> GDDR, FRAM and nvSRAM, which stands under SRAM, rest on Yole's list alone, so they are guesses.</li>
+<li><strong>Industrial.</strong> Nothing was seen in a product. EEPROM rests on the options of 1997 alone. The working RAM of that controller is not entered, because
+the sheet does not say which kind it is. FRAM and MRAM chips are a guess, because the remarks that were found name no machine.</li>
+<li><strong>Medical.</strong> The Passport 2 has an older kind of DRAM, so DDR and SDRAM rest on the Zoll alone.</li>
+<li><strong>Spacecraft.</strong> NOR and NAND are Curiosity's, by an account of 2026.</li>
+<li><strong>Consumer.</strong> EEPROM rests on one paper of 2026, whose authors <a href="https://arxiv.org/html/2605.11040">tried to read such a chip</a> in the remote control of a Holy Stone drone, the HS175D. Another paper calls such chips common <a href="https://arxiv.org/pdf/2201.07462">in very small products, for example smartwatches</a>.</li>
+<li>Memory inside processors and microcontrollers is left out.</li>
+</ul>
+<h2 id="memory-notes-7-who-makes-what-as-of-december-2026">Who makes what, as of December 2026</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Type</th>
+<th>Makers found</th>
+<th>Counted by, and date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRAM of all kinds</td>
+<td><a href="https://semiengineering.com/chip-industry-week-in-review-142/">Samsung 38%, SK hynix 29%, Micron 22%, CXMT 8%</a></td>
+<td>Counterpoint, first quarter of 2026. The report does not say if it counts revenue. For the second quarter Counterpoint gives CXMT <a href="https://spectrum.ieee.org/chinese-memory-industry">10% of revenue</a></td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>SK hynix, Samsung, Micron (section 2); CXMT, so far in <a href="https://spectrum.ieee.org/chinese-memory-industry">limited amounts</a></td>
+<td>No share opened</td>
+</tr>
+<tr>
+<td>GDDR7</td>
+<td><a href="https://semiengineering.com/gddr7-momentum-accelerates-as-a-key-solution-for-ai-inference/">Samsung, SK hynix, Micron</a></td>
+<td>Named by Rambus, January 2026</td>
+</tr>
+<tr>
+<td>NAND</td>
+<td><a href="https://spectrum.ieee.org/chinese-memory-industry">Micron, Samsung and SK hynix, together over 60% of revenue</a>; <a href="https://spectrum.ieee.org/chinese-memory-industry">Kioxia and Sandisk</a>; <a href="https://spectrum.ieee.org/chinese-memory-industry">YMTC, 14% of bits</a></td>
+<td>IEEE Spectrum, December 2026. Revenue and bits cannot be added up</td>
+</tr>
+<tr>
+<td>NOR, and small DRAM and NAND</td>
+<td><a href="https://semiengineering.com/ai-demand-resets-memory-market-priorities-tightening-nor-flash-availability/">Winbond, Macronix, GigaDevice, AP Memory, Nanya, ISSI</a>; <a href="https://semiengineering.com/ai-demand-resets-memory-market-priorities-tightening-nor-flash-availability/">Infineon</a>; <a href="https://www.micron.com/products/storage/nor-flash">Micron</a></td>
+<td>Named by Infineon in April 2026 and by Micron. Who makes which type is not stated</td>
+</tr>
+<tr>
+<td>FRAM</td>
+<td><a href="https://arxiv.org/pdf/2502.10167">Infineon</a>; Fujitsu, by data sheets of the 2000s (section 4)</td>
+<td>Distributor list of November 2024. Whether Fujitsu still makes it was not looked up</td>
+</tr>
+<tr>
+<td>MRAM as a separate chip</td>
+<td><a href="https://semiengineering.com/new-nonvolatile-memory-winners-emerge/">Everspin, the only one by one account</a>; <a href="https://arxiv.org/pdf/2409.05584">Avalanche by another</a></td>
+<td>2026 and 2024</td>
+</tr>
+</tbody>
+</table></div>
+<p>Separate SRAM and EEPROM chips were not looked up. The airbag unit above has an EEPROM from STMicroelectronics. Infineon agreed in September 2026 to sell its NOR and FRAM
+lines to Winbond. Regulators must approve, says <a href="microprocessors-notes-8.html">section 8 of the first topic</a>, looked up on 24 December 2026.</p>
+<p><strong>Price for each bit.</strong> One paper compared listings <a href="https://arxiv.org/pdf/2502.10167">at DigiKey in November 2024</a>. In US dollars per gigabit, FRAM from
+Infineon cost <a href="https://arxiv.org/pdf/2502.10167">3,125</a>, STT-MRAM from Everspin <a href="https://arxiv.org/pdf/2502.10167">100</a>, DRAM from Micron <a href="https://arxiv.org/pdf/2502.10167">0.42 and NAND from Kioxia 0.0165</a>. Each price is for
+one part. By that list FRAM cost <a href="https://arxiv.org/pdf/2502.10167">about 7,400 times as much per bit as DRAM, and DRAM about 25 times as much as NAND</a>, which is a calculation. The DRAM
+figure is out of date, as the next part shows.</p>
+<h2 id="memory-notes-7-what-the-shortage-means-for-a-new-board">What the shortage means for a new board</h2>
+<p>On 10 February 2026 IEEE Spectrum reported, from Counterpoint, that DRAM prices had risen <a href="https://spectrum.ieee.org/dram-shortage">80 to 90% since the start of the quarter</a>. The head
+of Raspberry Pi explains why AI affects everybody: in general, <a href="https://spectrum.ieee.org/ram-shortage-price-increase">the same production capacity can make DDR, LPDDR or HBM</a>. SK hynix
+expects demand to stay <a href="https://news.skhynix.com/en/q3-2026-business-results/">above supply through 2030</a>. That is a seller's forecast.</p>
+<p>Infineon, which sells NOR, wrote in April 2026 that buyers from smaller makers <a href="https://semiengineering.com/ai-demand-resets-memory-market-priorities-tightening-nor-flash-availability/">wait longer, get less than they ask for and pay more</a>,
+most of all <a href="https://semiengineering.com/ai-demand-resets-memory-market-priorities-tightening-nor-flash-availability/">for low-end DRAM and special NAND</a>. NOR, it says, <a href="https://semiengineering.com/ai-demand-resets-memory-market-priorities-tightening-nor-flash-availability/">gets lower priority</a>, because it shares their factories. It thinks that makers of cars and industrial goods will probably <a href="https://semiengineering.com/ai-demand-resets-memory-market-priorities-tightening-nor-flash-availability/">feel it last, but most</a>: they build the same product for years and
+<a href="https://semiengineering.com/ai-demand-resets-memory-market-priorities-tightening-nor-flash-availability/">cannot easily approve another part</a>.</p>
+<p>Micron's longevity programme promises, for selected parts, <a href="https://www.micron.com/products/product-lifecycle-solutions">at least 10 years of the same form, fit and function</a>, counted
+from the part's introduction, and <a href="https://www.micron.com/products/product-lifecycle-solutions">two years to change over</a> when it ends. Its standard parts are meant for <a href="https://www.micron.com/products/product-lifecycle-solutions">product lives of up to 7 years</a>.
+Guess: a part that has been on sale for six years may have used up most of that time.</p>
+<p>Raspberry Pi <a href="https://spectrum.ieee.org/ram-shortage-price-increase">solders its memory</a>, so buyers cannot change it. It redesigned one model for
+<a href="https://spectrum.ieee.org/ram-shortage-price-increase">two smaller chips instead of one large one</a>, which gives <a href="https://spectrum.ieee.org/ram-shortage-price-increase">more suppliers to choose from</a>.</p>
+<p>Guess, as advice for a new design:</p>
+<ol>
+<li>Ask for the introduction date and the planned end of the part, not only for today's stock.</li>
+<li>Choose a type and package that at least two makers sell, and test both before production. If only one
+maker exists, plan the last purchase at the start.</li>
+<li>If space allows, lay out for a second density, or for two small chips.</li>
+<li>Keep the driver open to other parts: read the flash's own table (section 5) and do not fix one maker's commands.</li>
+<li>For a product with a long life, plan the last purchase and the storage of parts from the start.</li>
+</ol>
+<h2 id="memory-notes-7-what-stayed-open">What stayed open</h2>
+<ul>
+<li>The memory of an airliner in service, and of any implant.</li>
+<li>A teardown that names the DRAM and NOR chips of a current car, and one of a current phone, industrial controller or medical device.</li>
+<li>How many cars Tesla recalled in the end. The agency's report was closed.</li>
+<li>How MRAM, FRAM and flash compare under radiation. A JPL report of 2013 says that MRAM's <a href="https://archive.org/stream/NASA_NTRS_Archive_20140000668/NASA_NTRS_Archive_20140000668_djvu.txt">storage elements are immune, but the circuits
+around them may not be</a>. Why SVOM uses MRAM was not found.</li>
+<li>Dates for the last orders of DDR4 and LPDDR4.</li>
+<li>Shares for HBM, NOR, FRAM and MRAM.</li>
+</ul>
+<p>These sources would strengthen the rows. They were closed to the reading program, or no readable text was found:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Row</th>
+<th>Source that would help</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cars</td>
+<td>Tesla's recall report at the road safety agency NHTSA; TechInsights teardowns</td>
+</tr>
+<tr>
+<td>Phones, consumer</td>
+<td>Teardowns by TechInsights and iFixit</td>
+</tr>
+<tr>
+<td>Servers and AI, makers</td>
+<td>TrendForce's market counts; the makers' annual filings</td>
+</tr>
+<tr>
+<td>Industrial</td>
+<td>Service manuals of current controllers; a teardown of an electricity meter</td>
+</tr>
+<tr>
+<td>Medical</td>
+<td>The FDA's recall lists; a teardown of an implant</td>
+</tr>
+<tr>
+<td>Spacecraft, aircraft</td>
+<td>Pages of NASA and JPL; accident reports; maintenance manuals</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-notes-7-how-this-was-made">How this was made</h2>
+<p>Written with AI help. The sources are research papers and teardowns, scanned service manuals and NASA reports kept by the Internet Archive, trade
+articles, and the makers' own pages. What a maker says is marked as its word. Sentences that begin with &quot;Guess&quot; are
+conclusions of this note, not of a source. The reasons rest on sections 2 to 6, where their sources are linked.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="memory-read-4.html">What does a lost bit cost?</a>, 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="memory.html">Back to memory</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

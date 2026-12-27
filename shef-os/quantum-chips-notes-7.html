@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Error correction as a design problem | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An error-correcting code is a specification for the chip. It fixes how many neighbours each qubit has, how good the gates must be, how often every check is read, and how fast an ordinary computer must keep up.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Error correction as a design problem"><meta property="og:description" content="An error-correcting code is a specification for the chip. It fixes how many neighbours each qubit has, how good the gates must be, how often every check is read, and how fast an ordinary computer must keep up."><meta property="og:url" content="https://savagegal.github.io/shef-os/quantum-chips-notes-7.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/quantum-chips-notes-7.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav><h1>Error correction as a design problem</h1><p class="facts">Full notes, about 19 minutes.</p><p class="made">AI agents wrote this page. A second agent compared its claims with quotations from the sources and the words around them, not with each paper from start to end. <a href="quantum-chips.html#quantum-chips-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#quantum-chips-notes-7-what-a-code-asks-of-the-hardware">What a code asks of the hardware</a></li><li><a href="#quantum-chips-notes-7-the-surface-code-on-a-chip">The surface code on a chip</a></li><li><a href="#quantum-chips-notes-7-fewer-qubits-longer-couplers">Fewer qubits, longer couplers</a></li><li><a href="#quantum-chips-notes-7-moving-work-into-the-qubit">Moving work into the qubit</a></li><li><a href="#quantum-chips-notes-7-movement-instead-of-wires">Movement instead of wires</a></li><li><a href="#quantum-chips-notes-7-what-a-decoder-must-deliver">What a decoder must deliver</a></li><li><a href="#quantum-chips-notes-7-logical-gates-change-the-floor-plan">Logical gates change the floor plan</a></li><li><a href="#quantum-chips-notes-7-what-has-been-shown">What has been shown</a></li><li><a href="#quantum-chips-notes-7-open-problems-and-dated-plans">Open problems and dated plans</a></li></ol></details></aside><article><p class="see"><a class="btn" href="quantum-chips-lesson-7.html" aria-label="Open the visual lesson: Error correction as a design problem">Open the visual lesson</a> <span><b>Error correction as a design problem.</b> An error-correcting code spreads protected qubits, the parts that hold quantum information, over many physical ones and keeps checking them. For the designer, a code is a specification: it fixes the wiring, the quality of the gates, the time for each round of checks and the speed of the computer beside the chip. This lesson shows what several codes ask for, and what has been shown as of December 2026.</span></p><p><strong>In short:</strong> An error-correcting code is a specification for the chip. It fixes how many neighbours each qubit has, how good the gates must be, how often every check is read, and how fast an ordinary computer must keep up. The surface code asks for the simplest wiring and pays in qubits. Newer codes ask for far fewer qubits and pay in long couplers and extra layers. Other designs move part of the work into the qubit itself, or replace wires with movement. As of December 2026, storing a logical qubit better by making the code larger has been shown on several kinds of hardware. For gates between logical qubits, we found two papers that show a gain: one on trapped ions, one on neutral atoms. In superconducting chips such gates have been run, but they still fail often.</p>
+<p>The <a href="microprocessors-notes-9.html">first topic</a> explains why correction is needed and lists the companies. This section asks what it does to the design. The nearest thing on a board is error-correcting memory. That comparison is ours, and it breaks down in two places: the stored state cannot be copied or looked at, and the checks themselves can be wrong, so they must be repeated.</p>
+<p>A † marks a paper for which we found no journal version. Results that a company reports about its own hardware are named as its claim.</p>
+<h2 id="quantum-chips-notes-7-what-a-code-asks-of-the-hardware">What a code asks of the hardware</h2>
+<p>A few terms first. <strong>Data qubits</strong> hold the protected state, the <strong>logical qubit</strong>. <strong>Check qubits</strong> repeatedly measure parities of small groups of data qubits (whether the number of 1s is even or odd). One round of all checks is a <strong>cycle</strong>, and its results are the <strong>syndrome</strong>. An ordinary computer, the <strong>decoder</strong>, works out from the syndrome what probably went wrong. The <strong>distance</strong> d is the size of the code: the smallest number of errors that can do harm unseen.</p>
+<p>The 2012 paper that set out the surface code for engineers reads like a requirements list:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Demand</th>
+<th>Figure in the 2012 paper</th>
+<th>What it means for the designer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wiring</td>
+<td><a href="https://arxiv.org/abs/1208.0928">Gates between nearest neighbours only</a></td>
+<td>A flat grid, four couplers for each inner qubit</td>
+</tr>
+<tr>
+<td>Error rate</td>
+<td>A threshold of <a href="https://arxiv.org/abs/1208.0928">0.57% for each step</a>, with <a href="https://arxiv.org/abs/1208.0928">99.9% fidelity or better</a> as a sensible target</td>
+<td>Just meeting the threshold is useless, because <a href="https://arxiv.org/abs/1208.0928">the qubit count climbs steeply near it</a></td>
+</tr>
+<tr>
+<td>Cycle time</td>
+<td><a href="https://arxiv.org/abs/1208.0928">About 200 ns</a> as a target</td>
+<td>Little time is left for reading and resetting</td>
+</tr>
+<tr>
+<td>Decoder</td>
+<td><a href="https://arxiv.org/abs/1208.0928">Ordinary logic much faster than the qubits</a></td>
+<td>A real-time computing problem beside the refrigerator</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>threshold</strong> is the physical error rate below which a larger code gives a better logical qubit. It depends on the code, the circuit and the assumed mix of errors, so thresholds from different papers should not be ranked against each other.</p>
+<p>Errors do not all count equally. In the 2012 paper, two-qubit gates alone could fail <a href="https://arxiv.org/abs/1208.0928">1.25% of the time</a> before the code broke down, and the other classes of error could be more frequent. <a href="quantum-chips-notes-2.html">Section 2</a> shows a modern budget split the same way.</p>
+<p>A qubit that has <a href="quantum-chips-notes-2.html">leaked</a> out of its two levels can cause linked errors later, so the hardware must remove leakage routinely. Google's distance-7 chip spends <a href="https://arxiv.org/abs/2408.13687">four extra qubits</a> on it.</p>
+<h2 id="quantum-chips-notes-7-the-surface-code-on-a-chip">The surface code on a chip</h2>
+<p>On the chequerboard, data qubits sit on corners of squares, with a check qubit in each, joined to two or four neighbours. Half the checks find <a href="https://arxiv.org/abs/1208.0928">bit flips</a>, which swap 0 and 1, the others <a href="https://arxiv.org/abs/1208.0928">phase flips</a>. A distance-d patch needs d² data qubits and d² − 1 check qubits. Nothing crosses: one plane of couplers is enough.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/07-lesson-patch.svg" alt="Nine white data qubits stand in three rows of three. Four square tiles lie between them like a chequerboard, and four half tiles lie at the edges. Each tile holds one check qubit, joined by short lines to the data qubits at its corners. No lines cross." width="900" height="700" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>A patch of distance 3. Blue tiles watch for phase flips and yellow tiles for bit flips. Not to scale. Source: <a href="https://arxiv.org/abs/1208.0928">the 2012 paper</a>.</figcaption></figure>
+<p>By changing the pattern of checks from one round to the next, Google ran the code on <a href="https://arxiv.org/abs/2412.14360">a hexagonal grid with three couplers for each qubit instead of four</a>, and reports the same benefit from growth: <a href="https://arxiv.org/abs/2412.14360">a factor of 2.15</a> from distance 3 to 5.</p>
+<h3>Worked example: what distance costs</h3>
+<p>This is our own calculation. The inputs are three figures that Google reports for its own chip: <a href="https://arxiv.org/abs/2408.13687">0.143% logical error per cycle at distance 7, a gain of 2.14 for each step of two in distance</a>, and <a href="https://arxiv.org/abs/2408.13687">a 1.1 µs cycle</a>.</p>
+<p><strong>Step 1: the distance.</strong> The aim is one error in a million cycles. That is 0.00143 / 0.000001 = 1,430 times better. Each step gives 2.14, so ln 1,430 / ln 2.14 = 9.5, rounded up to 10 steps. The distance is 7 + 2 × 10 = 27.</p>
+<p><strong>Step 2: the parts.</strong></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>d = 7</th>
+<th>d = 27</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data and check qubits</td>
+<td>2d² − 1</td>
+<td>97</td>
+<td>1,457</td>
+</tr>
+<tr>
+<td>Couplers</td>
+<td>4d(d − 1)</td>
+<td>168</td>
+<td>2,808</td>
+</tr>
+<tr>
+<td>Check results in each cycle</td>
+<td>d² − 1</td>
+<td>48</td>
+<td>728</td>
+</tr>
+<tr>
+<td>Raw data to the decoder, one bit for each check</td>
+<td>(d² − 1) / 1.1 µs</td>
+<td>44 Mbit/s</td>
+<td>662 Mbit/s</td>
+</tr>
+<tr>
+<td>Signal lines</td>
+<td>See below</td>
+<td>379</td>
+<td>5,965</td>
+</tr>
+</tbody>
+</table></div>
+<p>Google's own estimate for that error rate is also <a href="https://arxiv.org/abs/2408.13687">distance 27 and 1,457 qubits</a>.</p>
+<p>For the lines we borrow the scheme of Google's 2019 chip: <a href="https://arxiv.org/abs/1910.11333">one microwave line and one flux line for each qubit, one flux line for each coupler</a>, and <a href="https://arxiv.org/abs/1910.11333">one readout line for six qubits</a>. For d = 27 that is 1,457 × 2 + 2,808 + 243 = 5,965, or about four for each qubit.</p>
+<p><strong>Step 3: compare with the refrigerator.</strong> <a href="quantum-chips-notes-6.html">Section 6</a> finds that about 500 steel coaxial cables would use up the heat allowance of the cold plate by conduction alone. One such logical qubit would need roughly twelve times that, if every line were such a cable. That heat figure is itself uncertain by half or more. A hundred of them would need 145,700 qubits and send 66 Gbit/s of raw checks to the decoder.</p>
+<p><strong>Step 4: change the physics instead.</strong> Suppose the same starting error, but a larger gain for each step.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Gain for each step</th>
+<th>Steps</th>
+<th>Distance</th>
+<th>Qubits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.14</td>
+<td>10</td>
+<td>27</td>
+<td>1,457</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6</td>
+<td>19</td>
+<td>721</td>
+</tr>
+<tr>
+<td>12</td>
+<td>3</td>
+<td>13</td>
+<td>337</td>
+</tr>
+</tbody>
+</table></div>
+<p>In this sum, a gain of 12 instead of 2.14 cuts the qubit count to less than a quarter.</p>
+<p>The example covers storage only, assumes the gain stays constant up to distance 27, and leaves out spare qubits, leakage qubits and any sharing of lines.</p>
+<h2 id="quantum-chips-notes-7-fewer-qubits-longer-couplers">Fewer qubits, longer couplers</h2>
+<p>A 2009 proof says that if checks reach only nearby qubits on a plane, then the number of logical qubits k, the distance d and the qubit count n obey <a href="https://arxiv.org/abs/0909.5200">kd² = O(n)</a>: k times d² can grow no faster than n. The surface code <a href="https://arxiv.org/abs/0909.5200">already reaches that scaling</a>. To do much better, some couplers must be long.</p>
+<p>One way out is IBM's <strong>gross code</strong>, one of the <strong>bivariate bicycle</strong> codes. These belong to the qLDPC family: quantum versions of the low-density parity-check codes used in communications, in which each check still touches only a few qubits.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>For 12 logical qubits at distance 12 or similar</th>
+<th>Surface code</th>
+<th>Gross code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical qubits, by <a href="https://arxiv.org/abs/2308.07915">IBM's estimate</a></td>
+<td><a href="https://arxiv.org/abs/2308.07915">Nearly 3,000</a></td>
+<td><a href="https://arxiv.org/abs/2308.07915">288</a></td>
+</tr>
+<tr>
+<td>Couplers for each inner qubit</td>
+<td>4</td>
+<td><a href="https://arxiv.org/abs/2308.07915">6</a>, of which two are long</td>
+</tr>
+<tr>
+<td>Planes of couplers without crossings</td>
+<td>1</td>
+<td><a href="https://arxiv.org/abs/2308.07915">2 in theory</a></td>
+</tr>
+<tr>
+<td>Check results in each cycle, our own calculation</td>
+<td>12 patches at d = 11: 1,440</td>
+<td>144</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/07-lesson-reach.svg" alt="Two pictures of one check qubit. On the left, the surface code: four short couplers lead to near neighbours. On the right, the gross code: four short couplers lead to near neighbours, and two long pink ones lead to data qubits farther away." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Directions and lengths are only an illustration, not to scale. Sources: <a href="https://arxiv.org/abs/1208.0928">surface code</a>, <a href="https://arxiv.org/abs/2308.07915">gross code</a>.</figcaption></figure>
+<p>The wiring can be split into two planar layers, but that says nothing about length. Researchers at MIT wrote a place-and-route program for such chips and tried it on the gross code. It used <a href="https://arxiv.org/abs/2507.23011">five tiers: the qubit tier and four more for routing</a>. On the routing tiers, an average coupler passed through <a href="https://arxiv.org/abs/2507.23011">about three through-silicon vias, and about five bump bonds in the worst tier</a>. A code whose checks reach less far fitted in <a href="https://arxiv.org/abs/2507.23011">two fewer tiers</a>, but it uses more qubits to hold fewer logical ones, at a smaller distance. In 2025 the authors knew of <a href="https://arxiv.org/abs/2507.23011">no published two-qubit coupler that runs through such a via</a>.</p>
+<p>IBM is now altering its code and its chips together. In November 2026 it said that:</p>
+<ul>
+<li>a revised code needs <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">five connections for each qubit instead of six</a>, with fewer logical errors;</li>
+<li>with that code and new couplers, the junctions on a chip fall <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">from about 5,000 to 2,000</a>;</li>
+<li>the layers for long couplers have gone <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">from two to three, with four or more planned</a>, and the couplers now reach <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">20 mm</a>.</li>
+</ul>
+<p>The junction count is a yield argument. If 99.95% of junctions are good, IBM expects <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">one chip in twelve to be perfect with 5,000 junctions, and one in three with 2,000</a>. Our own calculation agrees: 0.9995⁵⁰⁰⁰ is 8% and 0.9995²⁰⁰⁰ is 37%.</p>
+<p>A group at Zhejiang and Tsinghua universities built a chip with 32 qubits and <a href="https://arxiv.org/abs/2505.09684">84 couplers from 1 to 6.5 mm long</a>, which cross on <a href="https://arxiv.org/abs/2505.09684">air bridges, up to 15 in one coupler</a>. It ran a small code of this kind, but physical errors were <a href="https://arxiv.org/abs/2505.09684">still above the threshold</a>, and the logical qubits were worse than the physical ones.</p>
+<h2 id="quantum-chips-notes-7-moving-work-into-the-qubit">Moving work into the qubit</h2>
+<p>A second route makes the qubit's errors lopsided, so that the code has less to do. <a href="quantum-chips-notes-2.html">Section 2</a> introduces both kinds of qubit.</p>
+<p><strong>Cat qubits</strong> flip between 0 and 1 far less often than they lose phase. If only phase errors need correcting, a simple line of qubits, a <strong>repetition code</strong>, can replace the square patch. The qubit count then grows with d and not with d². Amazon built one with <a href="https://arxiv.org/abs/2409.13025">five cat qubits and four transmons as checks</a>. At the best settings, it reports <a href="https://arxiv.org/abs/2409.13025">1.65% logical error per cycle at distance 5, against 1.75% on average at distance 3</a>.</p>
+<p>The design risk moves with the work. In such a line, <a href="https://arxiv.org/abs/2409.13025">one bit flip in any cat qubit is a logical error</a>. The bias must therefore survive every gate and every check, on every qubit. Amazon projects an error <a href="https://arxiv.org/abs/2409.13025">below one in 100,000 per cycle from only 11 cat qubits</a>, given better parts, and itself calls such examples <a href="https://arxiv.org/abs/2409.13025">idealised</a>.</p>
+<p><strong>Erasure qubits</strong> fail loudly: the hardware flags where an error happened. A decoder that knows the place needs less evidence. For ytterbium atoms, a 2022 study estimated that <a href="https://arxiv.org/abs/2201.03540">98% of errors could be turned into erasures</a>, and its simulated threshold rose <a href="https://arxiv.org/abs/2201.03540">from 0.937% to 4.15%</a>. A later experiment with such atoms used the flags to <a href="https://arxiv.org/abs/2506.13724">correct errors in a code too small to correct any without them</a>.</p>
+<p>The price is hardware that looks for the flag. Amazon's superconducting version uses <a href="https://arxiv.org/abs/2307.08737">three transmons for each qubit</a>. We found no superconducting erasure qubits run as a repeated surface or repetition code, though this was a limited search.</p>
+<h2 id="quantum-chips-notes-7-movement-instead-of-wires">Movement instead of wires</h2>
+<p>Trapped ions and neutral atoms can be carried to one another, as <a href="quantum-chips-notes-5.html">section 5</a> describes. For a code this has two effects.</p>
+<p><strong>Any check pattern can be wired.</strong> Quantinuum runs a <strong>colour code</strong> on its Helios machine. This relative of the surface code allows <a href="https://arxiv.org/abs/2610.24077">a whole class of logical gates to be done qubit by qubit</a>†, which the company credits partly to the fact that any ion can meet any other. It reports <a href="https://arxiv.org/abs/2610.24077">13, 37 and 73 qubits for distances 3, 5 and 7</a>†, and a gain of <a href="https://arxiv.org/abs/2610.24077">about 12 for each step</a>†.</p>
+<p><strong>A logical gate can be one motion.</strong> In a 2023 experiment by Harvard and its partners, two blocks of atoms were picked up, interleaved, and joined by one laser pulse, giving a logical gate <a href="https://arxiv.org/abs/2312.03982">in a single parallel step</a>. Moving a whole block took <a href="https://arxiv.org/abs/2312.03982">two voltage waveforms, one for each axis</a>, and not a pair of lines for each qubit.</p>
+<p>The costs are time and added errors. Quantinuum estimated its error budget with a software model of its machine: 43% comes from two-qubit gates and <a href="https://arxiv.org/abs/2610.24077">36% from qubits losing their state, chiefly while being moved</a>†. Atoms are also lost. Atom Computing reports <a href="https://arxiv.org/abs/2606.04079">up to 90 cycles</a>† in a code whose atoms were replaced and reloaded while it ran. Two full cycles of its larger code took <a href="https://arxiv.org/abs/2606.04079">about 400 ms</a>†. So one cycle is some 180,000 times Google's 1.1 µs, by our own calculation. One cycle of Quantinuum's code takes <a href="microprocessors-notes-9.html">about a fifth of a second</a>, as analyst Marin Ivezic reads its chart. A slow cycle relaxes the decoder and lengthens the program.</p>
+<h2 id="quantum-chips-notes-7-what-a-decoder-must-deliver">What a decoder must deliver</h2>
+<p>The decoder has two separate specifications.</p>
+<p><strong>Throughput.</strong> It must process checks at least as fast as they arrive. If it falls behind, <a href="https://arxiv.org/abs/2408.13687">the backlog can make the computation exponentially slower</a>. For a superconducting chip that means about one microsecond for each cycle, whatever the distance, while the data grows <a href="https://arxiv.org/abs/2408.13687">with the square of the distance</a>.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/07-lesson-backlog.svg" alt="Two pairs of rows along a line of time. In the first pair, five check results are each followed by a decoding job a little shorter than a cycle, so the decoder keeps up. In the second pair each job is longer than a cycle, and after five cycles the decoder is still working on the third." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Above, a decoder that keeps up; below, one that falls behind. The lengths are only an illustration, not to scale. Source: <a href="https://arxiv.org/abs/2408.13687">Google</a>.</figcaption></figure>
+<p><strong>Latency.</strong> For storage and many gates, a late answer does no harm: software can <a href="https://arxiv.org/abs/1208.0928">note the error and flip the sign of a later measurement</a>. Some gates need the answer before the next pulse can be chosen. Google compares the inverse of this reaction time to <a href="https://arxiv.org/abs/2408.13687">the clock speed of a quantum computer</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Decoder</th>
+<th>Where it runs</th>
+<th>Speed</th>
+<th>Tested on qubits?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google, distance 5, its claim</td>
+<td><a href="https://arxiv.org/abs/2408.13687">A workstation on fast Ethernet</a></td>
+<td>Kept up with 1.1 µs cycles; <a href="https://arxiv.org/abs/2408.13687">63 µs average latency</a></td>
+<td>Yes, but <a href="https://arxiv.org/abs/2408.13687">with no feedback into the circuit</a></td>
+</tr>
+<tr>
+<td>Riverlane and Rigetti, 8 qubits, their claim</td>
+<td><a href="https://arxiv.org/abs/2410.05202">An FPGA in the control system</a>†</td>
+<td><a href="https://arxiv.org/abs/2410.05202">9.6 µs to respond to nine rounds</a>†</td>
+<td>Yes, with feedback, in a small test and not a full logical qubit</td>
+</tr>
+<tr>
+<td>Group in Shenzhen, distance 3, May 2026</td>
+<td><a href="https://arxiv.org/abs/2605.04892">An FPGA in the control system</a>†</td>
+<td><a href="https://arxiv.org/abs/2605.04892">550 ns for the whole loop, 124 ns of it decoding</a>†</td>
+<td>Yes, with correction inside a 1.25 µs cycle</td>
+</tr>
+<tr>
+<td>IBM, gross code, October 2025, its claim</td>
+<td><a href="https://arxiv.org/abs/2510.21600">One very large FPGA</a>†</td>
+<td><a href="https://arxiv.org/abs/2510.21600">Under 1 µs per cycle on average</a>†, if physical errors stay below 0.3%</td>
+<td>No, <a href="https://arxiv.org/abs/2510.21600">synthetic data</a>†</td>
+</tr>
+<tr>
+<td>Google, AlphaQubit 2, March 2026, its claim</td>
+<td><a href="https://arxiv.org/abs/2512.07737">Commercial accelerator chips</a>†</td>
+<td><a href="https://arxiv.org/abs/2512.07737">Under 1 µs per cycle, up to distance 11</a>†</td>
+<td>On <a href="https://arxiv.org/abs/2512.07737">recorded data from Google's chip</a>†; we found no live loop in the paper</td>
+</tr>
+</tbody>
+</table></div>
+<p>Of the Shenzhen group's 550 ns, 426 ns went on capturing the signal, moving data and other electronics, by our own subtraction. A 2025 plan for breaking RSA encryption assumes a reaction in <a href="https://arxiv.org/abs/2505.15917">10 µs</a>†, with decoding only part of it.</p>
+<p>Accuracy competes with speed. On the same data, Google's slower neural decoder reached 0.269% error per cycle at distance 5, where its real-time one <a href="https://arxiv.org/abs/2408.13687">reached 0.35%</a>, but it needed <a href="https://arxiv.org/abs/2408.13687">24 µs for each cycle</a>.</p>
+<p>Where should it run? Opinions differ. IBM's engineers argue that graphics chips lose too much time <a href="https://arxiv.org/abs/2510.21600">in data transfer and start-up</a>†, and the company is designing <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">a custom 2 nm chip</a>. With slower qubits the question eases: Quantinuum suggests that <a href="https://arxiv.org/abs/2610.24077">a few hundred microseconds for each round</a>† is a route to real time, though all decoding in its paper was <a href="https://arxiv.org/abs/2610.24077">done afterwards</a>†.</p>
+<h2 id="quantum-chips-notes-7-logical-gates-change-the-floor-plan">Logical gates change the floor plan</h2>
+<p>On a fixed grid, the usual two-qubit logical operation is <strong>lattice surgery</strong>: switch on checks in the gap between two patches so that they merge, then switch them off. Repeating the checks to trust them takes <a href="https://arxiv.org/abs/1808.02892">about d cycles</a>. So the gate costs area and time, and the gap must contain working qubits.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/07-lesson-surgery.svg" alt="Three pictures from left to right. Two blue patches stand side by side with a grey gap between them. Then the gap turns pink and the patches are merged. Then the gap is grey again and the patches are separate." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Grey: the checks in the gap are off. Pink: they are on. Sizes are only an illustration, not to scale. Source: <a href="https://arxiv.org/abs/1808.02892">a 2019 scheme for layouts</a>.</figcaption></figure>
+<p>An experiment by USTC and Tsinghua, posted in July 2026 and <a href="microprocessors-notes-9.html">published in <em>Science</em> in December</a>, shows the scale. A CNOT gate flips one qubit if another is 1. Theirs, between two distance-3 logical qubits, needed <a href="https://arxiv.org/abs/2607.01473">a region of up to 7 × 7 data qubits, over six cycles</a>. By our own calculation, a filled 7 × 7 block holds 49 + 48 = 97 qubits. Storing the two logical qubits alone would take 2 × 17 = 34.</p>
+<p>The floor plan also trades area against time. In a scheme published in 2019, a compact layout stores n logical qubits in <a href="https://arxiv.org/abs/1808.02892">1.5n + 3 patches</a>, and a faster one needs <a href="https://arxiv.org/abs/1808.02892">2n + √(8n) + 1</a>. For n = 100 that is 153 patches against 230, by our own calculation.</p>
+<p>Then there is the gate that these codes lack. A useful program needs at least one kind of gate outside the easy <strong>Clifford</strong> set. The common answer is a <strong>magic state</strong>, prepared separately and used up by the gate. To use one, the compact layout may need <a href="https://arxiv.org/abs/1808.02892">up to nine time steps</a>, each of roughly d cycles, where the fast one needs one. The state has to be made in its own area, the factory. In the RSA plan, 897,864 physical qubits divide as follows. The shares are our own calculation:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Region</th>
+<th>Physical qubits</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.15917">Dense storage for idle qubits</a>†</td>
+<td>550,400</td>
+<td>61%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.15917">Ordinary storage for active qubits</a>†</td>
+<td>177,112</td>
+<td>20%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.15917">Computing area, with six factories</a>†</td>
+<td>170,352</td>
+<td>19%</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the plan is mostly memory. It is a calculation, not a machine.</p>
+<p>For the gross code, logic needs added hardware. IBM's 2025 design puts <a href="https://arxiv.org/abs/2506.03094">90 qubits of logic and a 22-qubit adapter</a>† beside each 288-qubit memory. That makes 400 for a module, by our own addition, and <a href="https://arxiv.org/abs/2506.03094">11 of its 12 logical qubits hold data</a>†. The authors single out operations <a href="https://arxiv.org/abs/2506.03094">between modules</a>† as a main limit on what the machine could do.</p>
+<p>Atoms change the sum again. If the decoder looks at both blocks together, theory from Harvard and QuEra says that the rounds of checks between one-motion gates can fall <a href="https://arxiv.org/abs/2403.03272">from about d to a constant number</a>. Movement thus saves cycles as well as wires, for Clifford circuits at least.</p>
+<h2 id="quantum-chips-notes-7-what-has-been-shown">What has been shown</h2>
+<p>As of December 2026. &quot;Reviewed&quot; means that a journal published it. &quot;Repeated&quot; means that an independent group showed the same effect, not the same number. &quot;Not found&quot; describes our search only. Journal names came mostly from web searches, not from the journals' own pages.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
+<thead>
+<tr>
+<th>Result</th>
+<th>By</th>
+<th>Reviewed?</th>
+<th>Repeated?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored superconducting logical qubit gains <a href="https://arxiv.org/abs/2408.13687">2.14 for each step, up to distance 7</a></td>
+<td>Google, its claim</td>
+<td>Yes, <em>Nature</em>, 2025</td>
+<td>Yes, in effect: USTC, <em>Physical Review Letters</em>, 2025, <a href="https://arxiv.org/abs/2607.01473">as a later USTC paper lists it</a>, with <a href="microprocessors-notes-9.html">a smaller factor</a>. In part, a US laboratory <a href="https://arxiv.org/abs/2610.23840">on an IBM chip</a>†: it lengthened only one side of the patch, and the gain faded in long runs</td>
+</tr>
+<tr>
+<td>Atoms: distance 5 is <a href="https://arxiv.org/abs/2506.20661">2.14 times better than distance 3</a>, over four rounds</td>
+<td>Harvard and partners</td>
+<td>Yes, <em>Nature</em>, 2026</td>
+<td>Partly: Atom Computing saw <a href="https://arxiv.org/abs/2606.04079">1.30 at four cycles</a>† in another code, and <a href="https://arxiv.org/abs/2606.04079">urges care in extrapolating it</a>†</td>
+</tr>
+<tr>
+<td>Ions: colour code gains <a href="https://arxiv.org/abs/2610.24077">about 12 for each step</a>†, though distance 7 rests on 3 failures</td>
+<td>Quantinuum, its claim</td>
+<td>Not found</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Ions: two-qubit logical gates gain <a href="https://arxiv.org/abs/2610.24077">about 9 from distance 3 to 5</a>†</td>
+<td>Quantinuum, its claim</td>
+<td>Not found</td>
+<td>In effect, earlier: Harvard and partners, next row</td>
+</tr>
+<tr>
+<td>Atoms: the error of a logical pair joined by one gate <a href="https://arxiv.org/abs/2312.03982">falls from distance 3 to 7</a>, if both blocks are decoded together. Preparation was <a href="https://arxiv.org/abs/2312.03982">not fault-tolerant beyond distance 3</a>, and readout followed directly</td>
+<td>Harvard and partners</td>
+<td>Yes, <em>Nature</em>, 2024</td>
+<td>In effect: Quantinuum, row above</td>
+</tr>
+<tr>
+<td>Colour code in superconductors gains <a href="https://arxiv.org/abs/2412.14256">1.56 from distance 3 to 5</a></td>
+<td>Google, its claim</td>
+<td>Yes, <em>Nature</em>, 2025</td>
+<td>Not found in superconductors</td>
+</tr>
+<tr>
+<td>Cat qubits in a line of five: at best <a href="https://arxiv.org/abs/2409.13025">1.65% error per cycle, against 1.75% on average for three</a></td>
+<td>Amazon, its claim</td>
+<td>Yes, <em>Nature</em>, 2025</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Small bicycle code: <a href="https://arxiv.org/abs/2505.09684">8.91%</a>, later <a href="https://arxiv.org/abs/2612.22522">5.83%</a>†, error per logical qubit per cycle, with leaked runs discarded</td>
+<td>Zhejiang and Tsinghua</td>
+<td>First yes, <em>Nature Physics</em>, 2026; second not found</td>
+<td>Same group twice, on two chips</td>
+</tr>
+<tr>
+<td>Full set of Clifford gates by lattice surgery, no runs discarded; <a href="https://arxiv.org/abs/2607.01473">CNOT fidelity 0.643</a></td>
+<td>USTC and Tsinghua</td>
+<td>Yes, <em>Science</em>, 2026</td>
+<td>Lattice surgery yes: <a href="https://arxiv.org/abs/2606.06598">Zhejiang</a>†, <a href="https://arxiv.org/abs/2611.23165">ETH Zurich</a>†, <a href="https://arxiv.org/abs/2610.11658">Sydney with IBM</a>†. All three discarded runs for at least some results</td>
+</tr>
+<tr>
+<td>Logical gates on a bicycle code, adding <a href="https://arxiv.org/abs/2612.22522">1.17% error for each transversal gate</a>† (done qubit by qubit)</td>
+<td>Zhejiang and Tsinghua</td>
+<td>Not found</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Magic state improved <a href="https://arxiv.org/abs/2512.13908">40-fold, keeping 8% of attempts</a></td>
+<td>Google, its claim</td>
+<td>Yes, <em>Science</em>, 2026</td>
+<td>Not found</td>
+</tr>
+</tbody>
+</table></div>
+<p>Storage is ahead of logic, most clearly in superconductors. There the USTC group names <a href="https://arxiv.org/abs/2607.01473">a logical gate that improves as the code grows</a> as the next milestone, and calculates that its own physical errors would have to fall by about half.</p>
+<p>By our own reasoning, if each cycle loses a fixed share of runs, the share kept shrinks as a program grows. Any logical fidelity should be read together with the fraction of runs behind it.</p>
+<h2 id="quantum-chips-notes-7-open-problems-and-dated-plans">Open problems and dated plans</h2>
+<p>These questions looked open to us in December 2026:</p>
+<ul>
+<li><strong>Rare bursts.</strong> Google saw a floor near one error in ten billion cycles, set by <a href="https://arxiv.org/abs/2408.13687">linked bursts about once an hour</a>. It appeared in a simpler repetition code. More distance alone does not remove it.</li>
+<li><strong>Broken parts.</strong> A large chip will have bad qubits. On a 156-qubit IBM chip, routing the checks around the worst parts, a better noise model and discarding runs that had probably leaked cut logical errors by <a href="https://arxiv.org/abs/2610.11658">up to 35%</a>†.</li>
+<li><strong>Couplers through many layers,</strong> at the error rates the codes need. IBM's test chip Loon had median gate errors <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">near 0.3%, against an aim in the low 0.01% range</a>.</li>
+<li><strong>Links between modules.</strong> IBM reports <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">1% error on average and 0.7% at best, and says it needs over 100 links for each module at 0.1%</a>.</li>
+<li><strong>Decoding during logic.</strong> Google names faster decoding at larger distances as <a href="https://arxiv.org/abs/2408.13687">a problem still to be solved</a>.</li>
+</ul>
+<p>IBM's plan has the most detailed dates we found. They are plans, not evidence:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
+<thead>
+<tr>
+<th>Year</th>
+<th>IBM's stated step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026</td>
+<td><a href="https://www.ibm.com/roadmaps/quantum/2026/">Kookaburra: one module with memory and logic</a>, and a prototype decoder</td>
+</tr>
+<tr>
+<td>2027</td>
+<td><a href="https://www.ibm.com/roadmaps/quantum/2028/">Cockatoo: two modules entangled</a></td>
+</tr>
+<tr>
+<td>2028</td>
+<td><a href="https://www.ibm.com/roadmaps/quantum/2028/">Several modules, with magic states</a></td>
+</tr>
+<tr>
+<td>2029</td>
+<td><a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">Starling: 200 logical qubits, 100 million operations</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The 2026 page, last updated in March, still marked its goals <a href="https://www.ibm.com/roadmaps/quantum/2026/">as in progress</a> when we read it. IBM's November update on Starling <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">does not mention Kookaburra</a>. It says that the modular processors <a href="https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling">have been redesigned</a>, and that Starling's main architecture has not changed. We found no published Kookaburra result as of 26 December 2026.</p>
+<p>When the plan was announced in June 2025, Mark Horvath of the analyst firm Gartner told IEEE Spectrum that linking modules would probably work in the end, but <a href="https://spectrum.ieee.org/ibm-quantum-error-correction-starling">much later than people expect</a>.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="quantum-chips-read-3.html">There and back: one signal&#39;s trip to a quantum chip</a>, 22 minutes</p><p><a href="quantum-chips-read-4.html">The code draws the chip</a>, 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

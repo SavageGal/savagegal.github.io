@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Materials, process and yield | Shef OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A superconducting quantum chip needs only a few layers, but it asks two hard things of them. Surfaces must lose almost no energy, and a barrier only one to a few nanometres thick must come out the same every time.">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Materials, process and yield"><meta property="og:description" content="A superconducting quantum chip needs only a few layers, but it asks two hard things of them. Surfaces must lose almost no energy, and a barrier only one to a few nanometres thick must come out the same every time."><meta property="og:url" content="https://savagegal.github.io/shef-os/quantum-chips-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/quantum-chips-notes-4.html">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav><h1>Materials, process and yield</h1><p class="facts">Full notes, about 19 minutes.</p><p class="made">AI agents wrote this page. A second agent compared its claims with quotations from the sources and the words around them, not with each paper from start to end. <a href="quantum-chips.html#quantum-chips-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#quantum-chips-notes-4-making-a-superconducting-chip-step-by-step">Making a superconducting chip, step by step</a></li><li><a href="#quantum-chips-notes-4-where-the-energy-goes">Where the energy goes</a></li><li><a href="#quantum-chips-notes-4-the-junction-making-spread-and-trimming">The junction: making, spread and trimming</a></li><li><a href="#quantum-chips-notes-4-from-the-laboratory-to-300-mm">From the laboratory to 300 mm</a></li><li><a href="#quantum-chips-notes-4-stacking-and-joining-chips">Stacking and joining chips</a></li><li><a href="#quantum-chips-notes-4-designing-a-silicon-spin-qubit">Designing a silicon spin qubit</a></li><li><a href="#quantum-chips-notes-4-making-and-testing-spin-qubits-on-wafers">Making and testing spin qubits on wafers</a></li><li><a href="#quantum-chips-notes-4-which-yields-are-published-and-what-they-count">Which yields are published, and what they count</a></li></ol></details></aside><article><p class="see"><a class="btn" href="quantum-chips-lesson-4.html" aria-label="Open the visual lesson: Materials, process and yield">Open the visual lesson</a> <span><b>Materials, process and yield.</b> A superconducting quantum chip has few layers, but it is hard to make well. Its surfaces must lose almost no energy, and a barrier a few nanometers thick must come out the same every time. Silicon spin qubits are made more like transistors and have other problems. This lesson follows both kinds through the factory, then asks what the published yields really count.</span></p><p><strong>In short:</strong> A superconducting quantum chip needs only a few layers, but it asks two hard things of them. Surfaces must lose almost no energy, and a barrier only one to a few nanometres thick must come out the same every time. New metals and cleaner silicon have lifted qubit lifetimes to about a millisecond in the best case, at 2.4 GHz. Junctions are the weaker point: the best process we found spreads by about 1.8% within a chip-sized area, and others by 2 to 5% or more. That does not reliably hold the ±1.8% limit from section 2, so companies such as IBM and Rigetti trim junctions after making them. Silicon spin qubits have the opposite character: their making is close to that of transistors, and wafer-scale tests are good, but those tests mostly count working dots, not working qubits.</p>
+<p><a href="quantum-chips-notes-2.html">Section 2</a> turned a wanted qubit into circuit values, and <a href="quantum-chips-notes-3.html">section 3</a> into shapes. This section turns shapes into chips. Wiring in the package and the refrigerator is in <a href="quantum-chips-notes-6.html">section 6</a>, and other kinds of qubit are in <a href="quantum-chips-notes-5.html">section 5</a>.</p>
+<p>The sources are research papers, linked to their free arXiv copies. A † marks a paper for which we found no journal version. Results that a company reports about its own chip are named as its claim.</p>
+<h2 id="quantum-chips-notes-4-making-a-superconducting-chip-step-by-step">Making a superconducting chip, step by step</h2>
+<p>The parts are few: a metal film for capacitors, resonators and ground, and <a href="https://arxiv.org/abs/2106.06173">two overlapping metal layers with an oxide barrier between them</a> for each Josephson junction. A 2025 Princeton process shows the usual laboratory order:</p>
+<ol>
+<li><strong>Clean.</strong> <a href="https://arxiv.org/abs/2503.14798">Hydrofluoric acid strips the native oxide</a> from a silicon wafer of high resistivity.</li>
+<li><strong>Base metal.</strong> <a href="https://arxiv.org/abs/2503.14798">Tantalum is sputtered on the hot wafer</a>. Many others use aluminium or niobium.</li>
+<li><strong>Pattern.</strong> <a href="https://arxiv.org/abs/2503.14798">Optical lithography and a chlorine etch</a> cut out everything except the junctions.</li>
+<li><strong>Clean again</strong>, with <a href="https://arxiv.org/abs/2503.14798">strong acid and an oxide etch</a>.</li>
+<li><strong>Junctions.</strong> An electron beam writes a resist mask. After an argon-ion clean, <a href="https://arxiv.org/abs/2503.14798">20 nm of aluminium goes down at one angle, oxygen is let in for 15 minutes, and 70 nm goes down at another</a>.</li>
+<li><strong>Lift-off.</strong> Dissolving the resist <a href="https://arxiv.org/abs/2503.14798">removes the unwanted aluminium</a>.</li>
+<li><strong>Finish.</strong> The chip is <a href="https://arxiv.org/abs/2503.14798">wire-bonded</a> into its package.</li>
+</ol>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/04-lesson-two-angles.svg" alt="Three side views of the same place under a blue bridge of resist. First, metal arrives from the upper left and reaches under the bridge. Then oxygen fills the space, and a thin pink oxide covers the metal. Last, metal arrives from the upper right and overlaps the first layer, with the oxide between them." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Step 5, the junction. The bridge is one common type of mask. Metal that lands on it is not drawn, and nothing is to scale. Sources: <a href="https://arxiv.org/abs/2503.14798">Princeton</a> for thicknesses and time, <a href="https://arxiv.org/abs/2106.05919">a materials review</a> for the bridge.</figcaption></figure>
+<p>Bigger chips add steps. <strong>Airbridges</strong>, small metal arches, <a href="https://arxiv.org/abs/1310.2325">join ground areas on either side of a line</a>. Google reports that its 2019 processor needed <a href="https://arxiv.org/abs/1910.11333">14 lithography layers, optical and electron-beam, over two chips</a>.</p>
+<p>Ordinary chips fill the space between wires with deposited glass. Here, such <a href="https://arxiv.org/abs/1912.10942">insulating layers shorten qubit life</a>, so qubits are left facing vacuum and bare crystal.</p>
+<h2 id="quantum-chips-notes-4-where-the-energy-goes">Where the energy goes</h2>
+<p>Section 2 treated the capacitor as ideal. A real one loses energy, and its <strong>loss tangent</strong>, familiar from board laminates, says how much. At these temperatures and signal levels, much of the loss comes from <a href="https://arxiv.org/abs/1705.01108"><strong>two-level systems</strong></a>: defects that can absorb the qubit's energy. <a href="https://arxiv.org/abs/2106.05919">Amorphous materials are the main suspects</a>. What these defects are, atom by atom, was <a href="https://arxiv.org/abs/1705.01108">still an open question in a 2019 review</a>.</p>
+<p>Each material counts by its loss tangent multiplied by its <strong>participation ratio</strong>, the share of the electric field's energy inside it. For a flat design:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Place</th>
+<th>Share of field energy</th>
+<th>Loss tangent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bulk substrate</td>
+<td><a href="https://arxiv.org/abs/2106.06173">about 90%</a></td>
+<td><a href="https://arxiv.org/abs/2106.06173">about 10⁻⁷ or below, for crystalline sapphire or silicon</a></td>
+</tr>
+<tr>
+<td>Surface layers a few nanometres thick</td>
+<td><a href="https://arxiv.org/abs/2106.06173">a small fraction</a></td>
+<td><a href="https://arxiv.org/abs/2106.06173">about 10⁻³ to 10⁻²</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The thin layers are <a href="https://arxiv.org/abs/2106.06173">often what limits the qubit</a>. The designer's answer is a larger capacitor, because their share <a href="https://arxiv.org/abs/2106.06173">falls as the features grow</a>. The process engineer's answer is better surfaces.</p>
+<p><strong>Metals.</strong> Princeton replaced niobium with tantalum on sapphire and reported in 2020 <a href="https://arxiv.org/abs/2003.00024">an average lifetime of 0.23 ms over its devices, and above 0.3 ms in the best</a>. The authors' hypothesis was that <a href="https://arxiv.org/abs/2003.00024">niobium's mixed surface oxides</a> add loss. A higher superconducting temperature is probably not the reason: <a href="https://arxiv.org/abs/2106.05919">it seems not to decide quality</a>, and an IBM author's review judged that processing <a href="https://arxiv.org/abs/2106.05919">may matter more than the metal's own properties</a>.</p>
+<p><strong>Substrates.</strong> With the metal improved, the crystal and the surfaces <a href="https://arxiv.org/abs/2503.14798">lost about equally</a>. The sapphire's own loss caps the <a href="https://arxiv.org/abs/2503.14798">quality factor at 7.7 million</a>. For our 5.21 GHz example that is a lifetime of 7.7 × 10⁶ / (2π × 5.21 × 10⁹) ≈ 235 µs, by our own calculation. On high-resistivity silicon the <a href="https://arxiv.org/abs/2503.14798">mean over 45 qubits was 0.45 ms</a>, and the best single measurement <a href="https://arxiv.org/abs/2503.14798">1.68 ms</a>. That best qubit averaged <a href="https://arxiv.org/abs/2503.14798">1.0 ms</a> over days.</p>
+<p>These times cannot be set directly against 235 µs. The silicon qubits ran at <a href="https://arxiv.org/abs/2503.14798">2.4 to 5.0 GHz</a>, the best at 2.4 GHz, and at equal quality factor a lower frequency means a longer life. At 5.21 GHz, by our own calculation, their mean quality factor of <a href="https://arxiv.org/abs/2503.14798">9.7 million</a> gives about 300 µs, and the best qubit's average of <a href="https://arxiv.org/abs/2503.14798">15 million</a> about 458 µs. The 235 µs is also a ceiling for sapphire at that one frequency, not an average. The 2020 tantalum qubits ran at <a href="https://arxiv.org/abs/2003.00024">3.1 to 5.5 GHz</a>, so their best of above 0.3 ms need not contradict it.</p>
+<p><strong>What limits it now.</strong> Princeton blames surface defects, <a href="https://arxiv.org/abs/2503.14798">mainly in the tantalum's own oxide</a>. Defects also drift, so one number for a lifetime is never enough. The middle half of each qubit's readings spanned, on average, <a href="https://arxiv.org/abs/2503.14798">36%</a> of its mean lifetime.</p>
+<p>Processing can undo good materials. Ion milling can raise the loss of the substrate <a href="https://arxiv.org/abs/2106.05919">by orders of magnitude</a>, and lift-off with organic resist <a href="https://arxiv.org/abs/2106.05919">can lower the quality of aluminium resonators</a>.</p>
+<h2 id="quantum-chips-notes-4-the-junction-making-spread-and-trimming">The junction: making, spread and trimming</h2>
+<p>Most qubit junctions are <a href="https://arxiv.org/abs/2106.05919">oxidised aluminium</a>. The barrier forms by letting a little oxygen onto fresh metal, then covering it <a href="https://arxiv.org/abs/2403.01312">without breaking vacuum</a>. There are two common mask shapes. The <strong>Dolan</strong> type hangs <a href="https://arxiv.org/abs/2106.05919">a resist bridge</a> over the gap. The <strong>Manhattan</strong> type uses <a href="https://arxiv.org/abs/2106.05919">two crossing trenches</a> and no bridge, which makes its area <a href="https://arxiv.org/abs/1909.09165">independent of resist thickness</a>.</p>
+<p>Two things set the critical current: <a href="https://arxiv.org/abs/2009.00781">area and barrier thickness</a>. Thickness is the dangerous one, because the resistance <a href="https://arxiv.org/abs/2106.05919">rises exponentially with it</a>, and the oxide is <a href="https://arxiv.org/abs/2106.05919">thicker over the boundaries between metal grains</a>.</p>
+<p>At room temperature the junction <a href="https://arxiv.org/abs/2106.06173">behaves as a resistor</a>, and that resistance predicts the critical current when cold, by the <a href="https://arxiv.org/abs/2009.00781"><strong>Ambegaokar–Baratoff</strong> relation</a>. A probe station can therefore grade every junction before any cooling. Critical current goes as one over resistance, so a 1% spread in one is about a 1% spread in the other and in E_J, and half that in frequency.</p>
+<h3>Does a process hold ±1.8%?</h3>
+<p>Section 2 asked for E_J within about ±1.8%, to keep our qubit within ±50 MHz. Published spreads, each one standard deviation, except IBM's, which its paper calls only a &quot;variation&quot;:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Who</th>
+<th>What was measured</th>
+<th>Spread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berkeley, 2020, best process</td>
+<td>Critical current, inferred at room temperature, test wafers</td>
+<td><a href="https://arxiv.org/abs/1909.09165">1.8% on average within 1 cm × 1 cm</a>; <a href="https://arxiv.org/abs/1909.09165">under 3.5% across 49 cm²</a></td>
+</tr>
+<tr>
+<td>Berkeley, same recipe, real 8-qubit chips</td>
+<td>The same, 64 chips on one wafer</td>
+<td><a href="https://arxiv.org/abs/1909.09165">6.9% across the wafer</a></td>
+</tr>
+<tr>
+<td>SUNY and Maryland, 2019</td>
+<td>Resistance, 48 working junctions over 25 mm × 16 mm, three runs</td>
+<td><a href="https://arxiv.org/abs/1902.08501">2.8 to 3.6%</a></td>
+</tr>
+<tr>
+<td>IBM, 2020</td>
+<td>Resistance, stated as typical</td>
+<td><a href="https://arxiv.org/abs/2012.08475">2 to 4%</a></td>
+</tr>
+<tr>
+<td>Rigetti, 2026</td>
+<td>Resistance before trimming, averages of 14 and of 10 wafers of 150 mm</td>
+<td><a href="https://arxiv.org/abs/2608.27789">3.3% and 3.7%</a>†; on one wafer, <a href="https://arxiv.org/abs/2608.27789">4.2% as made and 3.2% after unsuitable chips were removed</a>†</td>
+</tr>
+<tr>
+<td>imec, 2024</td>
+<td>Frequency across one 300 mm wafer, cold, for each of nine junction sizes; up to 24 qubits a size</td>
+<td><a href="https://arxiv.org/abs/2403.01312">5 to 7%</a>, so about 10 to 14% in E_J</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The answer is no, not reliably.</strong> The best figure equals our limit, but a standard deviation is not a limit. With a spread of 1.8%, about 68% of junctions fall within ±1.8%. If errors are random and independent, all eight qubits of a small chip do so with probability 0.683⁸, about 5%. At 4% it is about 0.02%. To put 99.7% of junctions inside, the spread would have to be 0.6%. This is our own calculation, and it assumes that nothing else is wrong.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/04-lesson-spread.svg" alt="A bell curve with its peak at the target value. The middle part, from 1.8 per cent below to 1.8 per cent above, is yellow and marked 68 percent fit. The outer parts are pink and marked too low and too high." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The curve for a standard deviation of 1.8%. The shares are our own calculation, for random and independent errors. Source for the spread: <a href="https://arxiv.org/abs/1909.09165">Berkeley, 2020</a>.</figcaption></figure>
+<p>Three other effects use up the margin:</p>
+<ul>
+<li><strong>Ageing.</strong> Berkeley's test junctions changed in resistance by <a href="https://arxiv.org/abs/1909.09165">5.5% over about a month in air</a>, and cleaning the chip added <a href="https://arxiv.org/abs/1909.09165">4.3% in critical current</a>. Each is more than twice our limit.</li>
+<li><strong>Extra steps.</strong> Berkeley suggests that the real wafer's wider spread may come from <a href="https://arxiv.org/abs/1909.09165">a further round of lithography after the junctions, or from a differently treated silicon surface</a>.</li>
+<li><strong>Prediction.</strong> In two cooled samples the frequency differed from the room-temperature prediction by <a href="https://arxiv.org/abs/1909.09165">−2.6% and +0.4%</a>. The first is about 135 MHz on our example.</li>
+</ul>
+<h3>Trimming</h3>
+<p>The remedy is the one used for thin-film resistors: make every value low, measure it, and trim it up. The comparison is ours, and it breaks down in that nothing is cut away. Annealing changes the barrier itself.</p>
+<ul>
+<li><strong>Laser.</strong> IBM heats junctions one by one. The resistance <a href="https://arxiv.org/abs/2009.00781">only goes up</a>, so it is made low on purpose. IBM reports that <a href="https://arxiv.org/abs/2012.08475">349 of 390 qubits</a> reached a target within 0.3% of resistance, at room temperature. On 241 trimmed qubits measured cold, frequencies scattered by <a href="https://arxiv.org/abs/2012.08475">18.5 MHz</a> about a curve fitted to each chip, which removes any offset common to the chip.</li>
+<li><strong>Voltage pulses.</strong> Rigetti applies alternating pulses with ordinary test equipment. It reports <a href="https://arxiv.org/abs/2407.06425">18.4 MHz</a> on three nine-qubit chips, after removing each chip's common offset. Untrimmed chips gave <a href="https://arxiv.org/abs/2407.06425">93.5 MHz</a>.</li>
+</ul>
+<p>A spread of 18.5 MHz puts ±50 MHz at 2.7 standard deviations, so about 99.3% of qubits would fit, if the chip's average is exactly on target. By our own calculation an eight-qubit chip then succeeds about 95% of the time, and a 100-qubit chip about half the time.</p>
+<p>Trimming fixes the spread, not every error. On a 36-qubit processor of four chips, Rigetti reports that the measured frequencies missed the design by <a href="https://arxiv.org/abs/2608.27789">132 MHz on average, with a spread of 30 MHz</a>†, although resistance alone had predicted <a href="https://arxiv.org/abs/2608.27789">9 ± 12 MHz</a>†. The company attributes the common shift to <a href="https://arxiv.org/abs/2608.27789">the capacitance of the bonded chip and the calibration of the resistance formula</a>†. A small shift shared by all qubits does <a href="https://arxiv.org/abs/2407.06425">little harm to the gaps between neighbours</a>, which are <a href="https://arxiv.org/abs/2608.27789">critical for two-qubit gates</a>†. On this processor those gaps missed the design by only <a href="https://arxiv.org/abs/2608.27789">1 MHz on average, with a spread of 32 MHz</a>†.</p>
+<p>So the handover to design is this: assume 2 to 4% as made, plan for trimming or a tunable qubit, and specify neighbours by their difference rather than each by its absolute frequency.</p>
+<h2 id="quantum-chips-notes-4-from-the-laboratory-to-300-mm">From the laboratory to 300 mm</h2>
+<p>Angled evaporation and lift-off bring <a href="https://arxiv.org/abs/2505.08424">gradients across the wafer, and resist close to the junction</a>†. A 2019 study from SUNY and Maryland printed transmons with <a href="https://arxiv.org/abs/1902.08501">193 nm optical lithography on 300 mm wafers</a>, but <a href="https://arxiv.org/abs/1902.08501">cut the wafer into pieces</a> before evaporating the junctions.</p>
+<p>The research centre imec removed both steps. Its <strong>overlap junction</strong> is made like ordinary chip wiring:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
+<thead>
+<tr>
+<th>Step</th>
+<th>Laboratory</th>
+<th>imec, 300 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing the junction</td>
+<td><a href="https://arxiv.org/abs/2106.06173">Electron beam</a></td>
+<td><a href="https://arxiv.org/abs/2403.01312">193 nm immersion lithography</a></td>
+</tr>
+<tr>
+<td>Shaping the metal</td>
+<td><a href="https://arxiv.org/abs/2503.14798">Evaporation at two angles, then lift-off</a></td>
+<td><a href="https://arxiv.org/abs/2403.01312">Sputtering over the whole wafer, then plasma etching</a></td>
+</tr>
+<tr>
+<td>Making the barrier</td>
+<td>Oxidation inside the resist mask, <a href="https://arxiv.org/abs/2403.01312">without breaking vacuum</a></td>
+<td><a href="https://arxiv.org/abs/2403.01312">Argon milling removes the old oxide, then controlled oxidation</a>, with <a href="https://arxiv.org/abs/2403.01312">no organic material present</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The price is that the lower electrode meets air and must be cleaned by ion milling. That seems bearable: imec found that <a href="https://arxiv.org/abs/2403.01312">losses at the capacitor's surfaces, not the junction</a>, governed lifetime. The best qubits on each measured die had a <a href="https://arxiv.org/abs/2403.01312">median of 75 µs</a>. A similar etched process at Fraunhofer, on 200 mm wafers, reached a median of <a href="https://arxiv.org/abs/2505.08424">about 100 µs</a>† in its better group, counting every qubit measured. Both are well below the best laboratory values.</p>
+<p>The gains are in numbers and stability. Resistance fell by <a href="https://arxiv.org/abs/2403.01312">3.7% between day 5 and day 146</a>, so any faster change in the first days is not counted. Shadow-evaporated junctions are <a href="https://arxiv.org/abs/2403.01312">reported to rise by as much as tens of per cent</a> in days to weeks. Uniformity is not yet a gain. About half the resistance spread was <a href="https://arxiv.org/abs/2403.01312">a trend from centre to edge</a>, and imec names <a href="https://arxiv.org/abs/2403.01312">the oxidation step</a> as a main cause.</p>
+<h2 id="quantum-chips-notes-4-stacking-and-joining-chips">Stacking and joining chips</h2>
+<p>On one flat chip, control lines must reach inner qubits from the edge, and <a href="https://arxiv.org/abs/1912.10942">they run out of room</a>. The common answer is a <strong>flip chip</strong>: qubits on one chip, wiring and readout on another, face to face, joined by indium bumps. Indium is soft, superconducts, and can be <a href="https://arxiv.org/abs/2112.02717">bonded by pressure at room temperature</a>, which spares the junctions.</p>
+<p>A diffusion barrier sits under each bump, because aluminium and indium otherwise <a href="https://arxiv.org/abs/2112.02717">form an alloy</a>. The Chalmers and VTT version uses <a href="https://arxiv.org/abs/2112.02717">niobium nitride</a>, and its chain of 1,200 bump pairs showed <a href="https://arxiv.org/abs/2112.02717">no measurable resistance below about 1.2 K</a>. Superconducting joints cannot be taken for granted: in a Fraunhofer process, about <a href="https://arxiv.org/abs/2505.04337">20 Ω remained at 10 mK</a>† along the tested path.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/04-lesson-flip-chip.svg" alt="Two grey chips, one above the other, with a dark gap between them. The upper one carries the qubit on its underside: two yellow pads and a junction. The lower one carries the wiring and a readout line. Two indium bumps join them, with a white barrier layer at both ends of each. A lined slot, the through-silicon via, runs down through the lower chip." width="900" height="700" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>A flip chip from the side. The via is explained at the end of this part. Nothing is to scale, and the arrangement is only an illustration. Sources: <a href="https://arxiv.org/abs/2112.02717">Chalmers and VTT</a> for bumps, barrier and gap, <a href="https://arxiv.org/abs/1912.10942">MIT Lincoln Laboratory</a> for the via.</figcaption></figure>
+<p>Does the second chip hurt? Not necessarily. Most of the single-qubit Chalmers devices averaged <a href="https://arxiv.org/abs/2112.02717">over 90 µs</a>, no worse than its flat chips. The same paper notes another group whose lifetime fell from <a href="https://arxiv.org/abs/2112.02717">about 160 to 60 µs</a>.</p>
+<p>The new tolerance is the gap. The facing metal is part of the qubit's capacitance, so by simulation a change of 1 µm moved it by <a href="https://arxiv.org/abs/2112.02717">2.6%</a>, and the coupling to the readout resonator by <a href="https://arxiv.org/abs/2112.02717">12%</a>. Over 17 modules the gap was <a href="https://arxiv.org/abs/2112.02717">7.8 ± 0.8 µm</a>. Applied to our example, where 1% of capacitance is worth about 25 MHz, 0.8 µm is worth 0.8 × 2.6 × 25 ≈ 52 MHz. This is our own estimate for a different design, but it shows that assembly alone could use the whole ±50 MHz. We take most of that shift to be shared across a chip. Tilt, measured at <a href="https://arxiv.org/abs/2112.02717">1.7 µm between corners</a> on average, is not.</p>
+<p><strong>Through-silicon vias</strong> go further and carry signals through a chip. MIT Lincoln Laboratory made <a href="https://arxiv.org/abs/1912.10942">slots 10 by 20 µm across and 200 µm deep</a>, lined with superconducting <a href="https://arxiv.org/abs/1912.10942">titanium nitride</a>. Four qubits built on such a chip averaged <a href="https://arxiv.org/abs/1912.10942">12.5 µs</a>, similar to <a href="https://arxiv.org/abs/1912.10942">others of their design</a> without vias. These were flux qubits meant for annealing, so the result does not show that vias are safe at 100 µs or more.</p>
+<h2 id="quantum-chips-notes-4-designing-a-silicon-spin-qubit">Designing a silicon spin qubit</h2>
+<p>A spin qubit stores its state in the spin of one electron, held in a <strong>quantum dot</strong>: a pocket about <a href="https://arxiv.org/abs/2112.08863">100 nm</a> wide, shaped by voltages. Its structure is <a href="https://arxiv.org/abs/2101.12650">close to that of a transistor</a>, but its gates admit electrons singly. The designer has four main choices.</p>
+<p><strong>Where the electron sits.</strong> In a MOS device it is held <a href="https://arxiv.org/abs/2112.08863">against the oxide</a>, as in an ordinary transistor. In Si/SiGe it lies in <a href="https://arxiv.org/abs/2112.08863">a buried layer of strained silicon</a>, away from the oxide's disorder. The first is closer to a standard process. Intel describes the second as <a href="https://arxiv.org/abs/2307.04812">less disordered, but harder to fit into one</a>.</p>
+<p><strong>Gates.</strong> A <strong>plunger</strong> gate above each dot sets <a href="https://arxiv.org/abs/2307.04812">how many electrons it holds</a>. <strong>Barrier</strong> gates beside it <a href="https://arxiv.org/abs/2112.08863">set the coupling to its neighbours</a>. That coupling depends <a href="https://arxiv.org/abs/2112.08863">roughly exponentially on the barrier</a>, which gives a wide range and also great sensitivity. Gates affect each other's dots, so controllers apply <a href="https://arxiv.org/abs/2112.08863">corrected combinations called virtual gates</a>.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/quantum-chips/04-lesson-spin-dots.svg" alt="Layers seen from the side. Seven gates stand in a row on a thin insulator: four narrow blue barrier gates with three wide yellow plunger gates between them. Below, a thin silicon layer lies between two layers of silicon-germanium. In it, a dashed outline with one pink electron marks a dot under each plunger gate." width="900" height="500" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Three dots of the Si/SiGe kind. Nothing is to scale, and the arrangement is only an illustration. Sources: <a href="https://arxiv.org/abs/2112.08863">a review of spin qubits</a> for layers and barrier gates, <a href="https://arxiv.org/abs/2307.04812">Intel</a> for the plunger gates.</figcaption></figure>
+<p><strong>Valleys.</strong> Silicon's conduction band has <a href="https://arxiv.org/abs/2112.08863">six equal minima, called valleys</a>. Confinement splits the lowest ones by a small energy. If this <strong>valley splitting</strong> is too small, the electron has a second state close by, and spin is no longer a clean two-level system. It is <a href="https://arxiv.org/abs/2112.08863">typically the lowest excitation</a> in a dot with one electron.</p>
+<ul>
+<li>One review gives <a href="https://arxiv.org/abs/2112.08863">50 to 500 µeV</a> for MOS, and values <a href="https://arxiv.org/abs/2112.08863">up to 200 to 300 µeV</a> for good Si/SiGe.</li>
+<li>Intel reports a mean of <a href="https://arxiv.org/abs/2410.16583">78 µeV</a> in Si/SiGe devices from one wafer.</li>
+<li>A field of 0.67 T splits the spin states by <a href="https://arxiv.org/abs/2410.15590">about 77 µeV</a>, and the splitting grows in proportion to the field. So the spin and valley energies can meet, and where they do the spin <a href="https://arxiv.org/abs/2101.12650">relaxes fast</a>.</li>
+</ul>
+<p>In MOS the splitting can be <a href="https://arxiv.org/abs/2112.08863">tuned with a vertical electric field</a>. In Si/SiGe it depends mostly on <a href="https://arxiv.org/abs/2112.08863">the quality of the interface and the width of the well</a>, and even a good interface leaves a spread, which a Delft-led study explains by <a href="https://arxiv.org/abs/2112.09606">the random placing of silicon and germanium atoms</a>.</p>
+<p><strong>Purified silicon.</strong> Natural silicon contains <a href="https://arxiv.org/abs/2112.08863">about 5%</a> of silicon-29, whose nuclei are magnetic and disturb the spin. Growing a layer enriched in silicon-28 removes most of it. CEA-Leti reported purity <a href="https://arxiv.org/abs/1912.09807">above 99.992% on 300 mm wafers</a>. Intel measured the benefit on its own devices: the time for which a spin kept its phase rose from <a href="https://arxiv.org/abs/2307.04812">0.6 to 5 µs</a>. Even at 400 parts per million of silicon-29, the Diraq and imec team still blames <a href="https://arxiv.org/abs/2410.15590">the remaining magnetic nuclei</a> for most errors.</p>
+<p>The designer also places a drive and a sensor. Spins are turned either by <a href="https://arxiv.org/abs/2410.15590">a metal strip that carries microwave current</a>, or by moving the electron in the field gradient of <a href="https://arxiv.org/abs/2202.09252">a small magnet on top</a>. Readout uses a nearby charge sensor, and its contacts are <a href="https://arxiv.org/abs/2512.07131">many times larger than the dot</a>†.</p>
+<h2 id="quantum-chips-notes-4-making-and-testing-spin-qubits-on-wafers">Making and testing spin qubits on wafers</h2>
+<p>Most devices are still built by <a href="https://arxiv.org/abs/2410.16583">electron-beam writing and lift-off, with overlapping gates</a>. Delft's six-qubit chip has <a href="https://arxiv.org/abs/2202.09252">three metal layers, separated by 5 nm of insulator, on a purified silicon well 8 nm thick</a>. For its gates, Intel instead uses <a href="https://arxiv.org/abs/2410.16583">etching and polishing</a>.</p>
+<p>Intel's process for its 12-dot chip runs as follows, in its own account: <a href="https://arxiv.org/abs/2410.16583">grow the SiGe and the thin silicon well</a>; deposit the gate insulator; form buried screening gates; implant the contacts; then print all the fine gates <a href="https://arxiv.org/abs/2410.16583">in one extreme-ultraviolet exposure</a> and make them by the replacement-metal method used for transistors. A layer of copper wiring and, where needed, cobalt magnets finish it. The company counts <a href="https://arxiv.org/abs/2410.16583">more than 24,000 testable devices</a> on a wafer.</p>
+<p>To test so many, Intel uses a <strong>cryogenic wafer prober</strong>. It cools a whole 300 mm wafer in <a href="https://arxiv.org/abs/2307.04812">about two hours, to an electron temperature of 1.6 K</a>. That is cold enough to count electrons in dots. It is not a test of qubits, which Intel ran on <a href="https://arxiv.org/abs/2410.16583">a 12-dot device in a refrigerator at 20 mK</a>.</p>
+<p>Variation is still large. Intel found that gate thresholds within a device varied at random with a standard deviation of <a href="https://arxiv.org/abs/2307.04812">59 mV</a>. By its estimate, one shared voltage could bring a median of <a href="https://arxiv.org/abs/2307.04812">63% of the dots</a> in a device to one electron. The rest need individual settings, and so individual wires.</p>
+<p>Intel and Delft made qubits with <a href="https://arxiv.org/abs/2101.12650">optical lithography only</a> and found relaxation times <a href="https://arxiv.org/abs/2101.12650">above 1 s at 1 T</a>, similar to other devices. Diraq and imec report one- and two-qubit fidelities <a href="https://arxiv.org/abs/2410.15590">above 99%</a> for one device, and say that statistics over many are <a href="https://arxiv.org/abs/2410.15590">not yet available</a>.</p>
+<h2 id="quantum-chips-notes-4-which-yields-are-published-and-what-they-count">Which yields are published, and what they count</h2>
+<p>&quot;Yield&quot; has no agreed meaning here.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:5">
+<thead>
+<tr>
+<th>Who</th>
+<th>Yield</th>
+<th>What was counted</th>
+<th>On how many</th>
+<th>Temperature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>imec, 2024</td>
+<td><a href="https://arxiv.org/abs/2403.01312">98.5%</a> in the arXiv version; the <a href="microprocessors-notes-9.html">first topic</a> gives 98.25%, from the journal version</td>
+<td>Transmons that worked and were fully measured, without preselection</td>
+<td>394 of 400, 56 chips, one wafer</td>
+<td>10 mK</td>
+</tr>
+<tr>
+<td>Princeton, 2025</td>
+<td>83%, our own calculation</td>
+<td><a href="https://arxiv.org/abs/2503.14798">Usable qubits</a>; some lost to shorts, others to a poor operating range</td>
+<td>45 of 54, nine chips</td>
+<td>13 mK</td>
+</tr>
+<tr>
+<td>Fraunhofer, 2025</td>
+<td>81%, our own calculation</td>
+<td><a href="https://arxiv.org/abs/2505.04337">Qubits seen in two kinds of measurement</a>†, in flip chips</td>
+<td>29 of 36; five were lost with their resonators</td>
+<td>about 10 mK</td>
+</tr>
+<tr>
+<td>Fraunhofer, 2025</td>
+<td><a href="https://arxiv.org/abs/2505.08424">99.7%</a>†</td>
+<td>Junctions neither shorted nor open, from 1 to 50 kΩ; wafer edge left out</td>
+<td>About 10,000 on eight wafers, 30 failures</td>
+<td>Room temperature</td>
+</tr>
+<tr>
+<td>IBM, 2020, its claim</td>
+<td><a href="https://arxiv.org/abs/2012.08475">89.5%</a></td>
+<td>Junctions trimmed to within 0.3% of target resistance</td>
+<td>349 of 390</td>
+<td>Room temperature</td>
+</tr>
+<tr>
+<td>Rigetti, 2026, its claim</td>
+<td><a href="https://arxiv.org/abs/2608.27789">98.8%</a>†</td>
+<td>Qubits not shorted by trimming</td>
+<td>738 of 747, on chips that had passed screening, one wafer</td>
+<td>Room temperature</td>
+</tr>
+<tr>
+<td>Berkeley, 2020</td>
+<td><a href="https://arxiv.org/abs/1909.09165">3 of 64</a></td>
+<td>Eight-qubit chips with suitable frequencies, as predicted from resistance</td>
+<td>One wafer</td>
+<td>Room temperature</td>
+</tr>
+<tr>
+<td>Intel, 2024, its claim</td>
+<td><a href="https://arxiv.org/abs/2307.04812">99.8%</a></td>
+<td>Dots that could be formed, sensor dots included</td>
+<td>3,703 of 3,712, one wafer</td>
+<td>1.6 K</td>
+</tr>
+<tr>
+<td>Intel, 2024, its claim</td>
+<td><a href="https://arxiv.org/abs/2307.04812">96%</a></td>
+<td>Whole 12-dot arrays with their four sensors</td>
+<td>223 of 232, same wafer</td>
+<td>1.6 K</td>
+</tr>
+<tr>
+<td>Intel, 2024, its claim</td>
+<td><a href="https://arxiv.org/abs/2307.04812">91%</a></td>
+<td>Dots with clear one-electron steps, judged by eye; Intel says the measuring routine was the main limit</td>
+<td>696 dots, 58 dies, one wafer</td>
+<td>1.6 K</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The denominator, and what is left out of it, decide the figure.</strong> Rigetti's 98.8% leaves out the chips rejected before trimming. Of 136 nine-qubit chips on that wafer, <a href="https://arxiv.org/abs/2608.27789">83 passed screening and 74 were trimmed without a short</a>†. That is 54% of the wafer's chips, by our own calculation. Intel's count leaves out <a href="https://arxiv.org/abs/2307.04812">the outermost ring of dies</a>.</p>
+<p><strong>&quot;Works&quot; is not &quot;on target&quot;.</strong> A transmon can function and still sit at the wrong frequency. IBM modelled this for lattices with fixed frequencies. At its untrimmed spread of 132 MHz, only <a href="https://arxiv.org/abs/2009.00781">0.1%</a> of 23-qubit chips would avoid every collision between frequencies. At 14 MHz the figure was <a href="https://arxiv.org/abs/2009.00781">70%, but 8% for 127 qubits</a>. These are simulations, not counts of chips, and IBM's later 18.5 MHz would do worse.</p>
+<p><strong>Small losses multiply.</strong> If failures are independent, 98.5% per qubit gives 0.985¹⁰⁰ ≈ 22% for a perfect 100-qubit chip. This is our own calculation. The same multiplication is why Rigetti <a href="https://arxiv.org/abs/2608.27789">builds from small tested chips</a>†. But failures are not always independent: all nine of Intel's lost dots were <a href="https://arxiv.org/abs/2307.04812">on the sensor side, which it puts down to one known fault</a>.</p>
+<p><strong>Dots are not qubits.</strong> We found no published count of how many spin qubits on a wafer reach a stated gate fidelity. Intel itself notes that published spin qubits are mostly <a href="https://arxiv.org/abs/2307.04812">picked out by screening</a>. We conclude that they say little about yield.</p>
+<p>Looked up 26 December 2026.</p>
+
+<section class="more"><h2>Told as a story</h2><p><a href="quantum-chips-read-1.html">Found or drawn: two ways to get a qubit</a>, 22 minutes</p><p><a href="quantum-chips-read-2.html">One number&#39;s journey: how a qubit gets its frequency</a>, 21 minutes</p></section>
+<nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="quantum-chips.html">Back to quantum chips</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, recoloured and rebranded.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
+<p>Factory arm meshes from the <a href="https://pypi.org/project/rtb-data/">rtb-data</a> package. MIT licence.</p>
+</details></div></footer>
+<dialog id="garage" aria-label="The garage"><button type="button" class="btn" data-close>Back to the home page</button></dialog><script src="site.js"></script></body></html>

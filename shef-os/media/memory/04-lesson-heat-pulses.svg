@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 476" width="900" height="476" role="img" aria-labelledby="m4-heat-pulses-title m4-heat-pulses-desc"><title id="m4-heat-pulses-title">How phase change memory is written with heat</title><desc id="m4-heat-pulses-desc">A graph of temperature against time with three pulses. RESET is short: it rises above a dashed line marked melting point, about 630 °C, then drops abruptly, which leaves glass. SET is long and stays below the dashed line, hot enough and long enough to grow crystal. Read uses a low voltage and is drawn as a small bump that changes nothing. The shapes show the idea. Heights and lengths are not to scale.</desc>
+<rect x="0" y="0" width="900" height="476" rx="14" fill="#43235a" />
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="24" y="24" width="852" height="330" rx="10" fill="#24142f" />
+<path d="M80 320L80 54M71.3 66.7L80 54L88.7 66.7" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M80 320L850 320M837.3 311.3L850 320L837.3 328.7" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="100" y="62" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">temperature</text>
+<text x="846" y="346" font-size="20" fill="#f3ecf8" text-anchor="end" font-weight="700">time</text>
+<path d="M80 130H850" fill="none" stroke="#f8e6b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 9"/>
+<text x="846" y="118" font-size="22" fill="#f8e6b8" text-anchor="end" font-weight="700">melting point, about 630 °C</text>
+<path d="M110 320L150 84H196L204 320" fill="none" stroke="#ff5c96" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M290 320C305 200 310 176 335 176H545C575 176 590 260 610 320" fill="none" stroke="#e8b441" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M700 320L712 296H762L774 320" fill="none" stroke="#f3ecf8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text x="157" y="392" font-size="26" fill="#ff8fb8" text-anchor="middle" font-weight="700">RESET</text>
+<text x="157" y="422" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">melt, stop abruptly</text>
+<text x="157" y="449" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">leaves glass</text>
+<text x="450" y="392" font-size="26" fill="#e8b441" text-anchor="middle" font-weight="700">SET</text>
+<text x="450" y="422" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">hold hot, below melting</text>
+<text x="450" y="449" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">grows crystal</text>
+<text x="737" y="392" font-size="26" fill="#f3ecf8" text-anchor="middle" font-weight="700">Read</text>
+<text x="737" y="422" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">a low voltage</text>
+<text x="737" y="449" font-size="21" fill="#f3ecf8" text-anchor="middle" font-weight="700">changes nothing</text>
+</g></svg>

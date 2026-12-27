@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.953
+A weight is one number in a neural network.
+
+2
+00:00:03.233 --> 00:00:07.201
+An input is multiplied by it, and the product joins a running sum.
+
+3
+00:00:07.481 --> 00:00:08.868
+That is all a weight does.
+
+4
+00:00:09.148 --> 00:00:13.095
+The number can be the angle of a shaft, a charge, or a pattern of bits.
+
+5
+00:00:13.375 --> 00:00:16.297
+So where should a weight live, and what does moving it cost?
+
+6
+00:00:17.047 --> 00:00:21.207
+This is one weight of the Mark I, whose manual is dated 1960.
+
+7
+00:00:21.487 --> 00:00:25.093
+A motor turned a potentiometer, one step for each correction.
+
+8
+00:00:25.373 --> 00:00:28.679
+A guess: the wiper set the weight, and stayed put without power.
+
+9
+00:00:28.959 --> 00:00:32.266
+If so, the weight was stored exactly where it was multiplied.
+
+10
+00:00:32.546 --> 00:00:38.199
+But for very large systems, its inventor counted such parts among the "intolerable solutions".
+
+11
+00:00:38.949 --> 00:00:42.875
+Around 1990, an Intel chip held each weight as a charge.
+
+12
+00:00:43.155 --> 00:00:46.227
+A voltage came in, and the product left as a current.
+
+13
+00:00:46.507 --> 00:00:48.405
+The currents added up on one line.
+
+14
+00:00:48.685 --> 00:00:50.008
+No weight was fetched.
+
+15
+00:00:50.288 --> 00:00:54.085
+But an Air Force thesis put a weight at about 7.5 bits.
+
+16
+00:00:54.365 --> 00:00:58.803
+After ten years, in the worst case, the processing might be good for as few as 4.
+
+17
+00:00:59.553 --> 00:01:02.027
+In a digital machine, the weight has to travel.
+
+18
+00:01:02.307 --> 00:01:05.230
+These bars compare the energy for one chip process.
+
+19
+00:01:05.510 --> 00:01:09.414
+The thin line is one multiplication of two floating-point numbers.
+
+20
+00:01:09.694 --> 00:01:15.155
+The long bar is one reading from DRAM, the large memory outside the processor.
+
+21
+00:01:15.435 --> 00:01:17.974
+It takes about 170 times as much.
+
+22
+00:01:18.254 --> 00:01:22.777
+Newer processes change the figures, but not the aim: fetch once, use often.
+
+23
+00:01:23.527 --> 00:01:27.111
+Google's first TPU applies that aim inside the chip.
+
+24
+00:01:27.391 --> 00:01:29.929
+The weights are loaded into a grid and stay there.
+
+25
+00:01:30.209 --> 00:01:32.556
+Inputs move right, and sums move down.
+
+26
+00:01:32.836 --> 00:01:37.551
+In the real grid, each input is read once and used 256 times.
+
+27
+00:01:37.831 --> 00:01:39.687
+But the weights must be brought in first.
+
+28
+00:01:39.967 --> 00:01:45.385
+For one main network, Google found the grid active in 12.7 percent of the cycles.
+
+29
+00:01:46.135 --> 00:01:48.546
+If the road is narrow, make the load smaller.
+
+30
+00:01:48.826 --> 00:01:53.647
+Numbers have shrunk from 32 bits to 16, 8, and in some cases 4.
+
+31
+00:01:53.927 --> 00:01:54.994
+What gets lost?
+
+32
+00:01:55.274 --> 00:01:59.370
+One format with four bits offers only eight sizes, each with a sign.
+
+33
+00:01:59.650 --> 00:02:04.002
+Take 16 weights that share one scale, the largest being 0.3.
+
+34
+00:02:04.282 --> 00:02:07.930
+A weight of 0.01 is then stored as 0.
+
+35
+00:02:08.680 --> 00:02:10.003
+So where should a weight live?
+
+36
+00:02:10.283 --> 00:02:14.315
+Some designs store it in the circuit that multiplies, as this chip did.
+
+37
+00:02:14.595 --> 00:02:17.731
+Their troubles are noise, and cells that are not all alike.
+
+38
+00:02:18.011 --> 00:02:19.333
+Their record is mixed.
+
+39
+00:02:19.613 --> 00:02:26.141
+In 2025, the magazine IEEE Spectrum wrote that low-power digital chips were succeeding.
+
+40
+00:02:26.421 --> 00:02:30.645
+Which would you give up first: fine steps, easy changes, or a short trip?

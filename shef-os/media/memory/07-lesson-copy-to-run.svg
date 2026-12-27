@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-labelledby="m7-copy-to-run-title m7-copy-to-run-desc"><title id="m7-copy-to-run-title">Program kept in one memory and run from another</title><desc id="m7-copy-to-run-desc">Three rows, each with a lasting memory on the left, an arrow marked copy at start, a working memory in the middle, a double arrow and a processor on the right. Spacecraft, by a talk of 2010: non-volatile memory, then RAM. Zoll defibrillator, by its manual of 2016: flash, then SDRAM. Phone, with dashed frames because this row is a guess: UFS, then LPDDR. The boxes show the order of the steps, not the size of the chips.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect width="900" height="500" rx="14" fill="#43235a"/>
+<text x="170" y="42" font-size="21" fill="#e8b441" text-anchor="middle" font-weight="700">keeps the program</text>
+<text x="500" y="42" font-size="21" fill="#e8b441" text-anchor="middle" font-weight="700">program runs from here</text>
+<rect x="16" y="64" width="868" height="122" rx="10" fill="#24142f"/>
+<text x="36" y="94" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">Spacecraft, talk of 2010</text>
+<rect x="60" y="110" width="220" height="58" rx="6" fill="#cfd6de" stroke="#cfd6de" stroke-width="3"/>
+<text x="170" y="147" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">non-volatile</text>
+<path d="M286 139H384" fill="none" stroke="#e8b441" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M378 129L394 139L378 149Z" fill="#e8b441" stroke="#e8b441" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340" y="124" font-size="20" fill="#f3ecf8" text-anchor="middle" font-weight="700">copy</text>
+<rect x="400" y="110" width="200" height="58" rx="6" fill="#b98ad4" stroke="#b98ad4" stroke-width="3"/>
+<text x="500" y="147" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">RAM</text>
+<path d="M622 139H698" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M622 129L606 139L622 149Z" fill="#f3ecf8" stroke="#f3ecf8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M698 129L714 139L698 149Z" fill="#f3ecf8" stroke="#f3ecf8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="720" y="110" width="140" height="58" rx="6" fill="#0f5257"/>
+<text x="790" y="147" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">processor</text>
+<rect x="16" y="198" width="868" height="122" rx="10" fill="#24142f"/>
+<text x="36" y="228" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">Defibrillator, manual of 2016</text>
+<rect x="60" y="244" width="220" height="58" rx="6" fill="#cfd6de" stroke="#cfd6de" stroke-width="3"/>
+<text x="170" y="281" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">flash</text>
+<path d="M286 273H384" fill="none" stroke="#e8b441" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M378 263L394 273L378 283Z" fill="#e8b441" stroke="#e8b441" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340" y="258" font-size="20" fill="#f3ecf8" text-anchor="middle" font-weight="700">copy</text>
+<rect x="400" y="244" width="200" height="58" rx="6" fill="#b98ad4" stroke="#b98ad4" stroke-width="3"/>
+<text x="500" y="281" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">SDRAM</text>
+<path d="M622 273H698" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M622 263L606 273L622 283Z" fill="#f3ecf8" stroke="#f3ecf8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M698 263L714 273L698 283Z" fill="#f3ecf8" stroke="#f3ecf8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="720" y="244" width="140" height="58" rx="6" fill="#0f5257"/>
+<text x="790" y="281" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">processor</text>
+<rect x="16" y="332" width="868" height="122" rx="10" fill="#24142f"/>
+<text x="36" y="362" font-size="20" fill="#ff8fb8" text-anchor="start" font-weight="700">Phone, a guess</text>
+<rect x="60" y="378" width="220" height="58" rx="6" fill="none" stroke="#cfd6de" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="170" y="415" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">UFS</text>
+<path d="M286 407H384" fill="none" stroke="#e8b441" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M378 397L394 407L378 417Z" fill="#e8b441" stroke="#e8b441" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340" y="392" font-size="20" fill="#f3ecf8" text-anchor="middle" font-weight="700">copy</text>
+<rect x="400" y="378" width="200" height="58" rx="6" fill="none" stroke="#b98ad4" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="500" y="415" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">LPDDR</text>
+<path d="M622 407H698" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M622 397L606 407L622 417Z" fill="#f3ecf8" stroke="#f3ecf8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M698 397L714 407L698 417Z" fill="#f3ecf8" stroke="#f3ecf8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="720" y="378" width="140" height="58" rx="6" fill="#0f5257"/>
+<text x="790" y="415" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">processor</text>
+<text x="450" y="486" font-size="19" fill="#f3ecf8" text-anchor="middle" font-weight="400">Dashed frames mark the guess. Boxes are not to scale.</text>
+</g></svg>

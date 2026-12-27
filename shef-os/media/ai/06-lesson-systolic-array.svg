@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 740" width="900" height="740" role="img" aria-labelledby="systolic-array-title systolic-array-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="systolic-array-title">A 2 × 2 systolic array in clock 3</title>
+<desc id="systolic-array-desc">Four square cells in two rows. Each holds a weight in a yellow box: 1 and 2 above, 3 and 4 below. In each cell a pink input line runs to the right into a small register, with a branch down to a multiplier. An adder adds the product to the sum that comes from above, and the new sum goes into a register at the bottom. At the left, small boxes show what enters each row in clocks 1, 2 and 3: 5, 7 and nothing in the top row; nothing, 6 and 8 in the bottom row. Clock 3 is drawn. The upper left cell is gray and idle. The upper right cell gets 7 from the left and works out 0 plus 7 times 2, which is 14. The lower left cell gets 7 from above and 8 from the left and works out 7 plus 8 times 3, which is 31. The lower right cell gets 10 from above and 6 from the left and works out 10 plus 6 times 4, which is 34. The numbers between the cells come out of registers that were filled in clock 2. The results 31 and 34 leave at the bottom along dashed lines, because they step out of their registers when clock 3 ends. The drawing is simplified. The wires that load the weights, the clock line and the widths of the numbers are not drawn.</desc>
+<rect x="0" y="0" width="900" height="740" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="450" y="38" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">A 2 × 2 systolic array in clock 3</text>
+<text x="115" y="132" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">Inputs</text>
+<text x="65" y="154" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">1</text>
+<rect x="40" y="165" width="50" height="46" rx="0" fill="#d9cfe2" stroke="#8a7a96" stroke-width="2"/>
+<text x="65" y="195" font-size="20" text-anchor="middle" fill="#24142f" font-weight="400">5</text>
+<text x="115" y="154" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">2</text>
+<rect x="90" y="165" width="50" height="46" rx="0" fill="#d9cfe2" stroke="#8a7a96" stroke-width="2"/>
+<text x="115" y="195" font-size="20" text-anchor="middle" fill="#24142f" font-weight="400">7</text>
+<text x="165" y="154" font-size="15" text-anchor="middle" fill="#24142f" font-weight="700">3</text>
+<rect x="140" y="165" width="50" height="46" rx="0" fill="#ffffff" stroke="#c4175c" stroke-width="4"/>
+<text x="165" y="195" font-size="20" text-anchor="middle" fill="#c4175c" font-weight="700">–</text>
+<text x="65" y="434" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">1</text>
+<rect x="40" y="445" width="50" height="46" rx="0" fill="#d9cfe2" stroke="#8a7a96" stroke-width="2"/>
+<text x="65" y="475" font-size="20" text-anchor="middle" fill="#24142f" font-weight="400">–</text>
+<text x="115" y="434" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">2</text>
+<rect x="90" y="445" width="50" height="46" rx="0" fill="#d9cfe2" stroke="#8a7a96" stroke-width="2"/>
+<text x="115" y="475" font-size="20" text-anchor="middle" fill="#24142f" font-weight="400">6</text>
+<text x="165" y="434" font-size="15" text-anchor="middle" fill="#24142f" font-weight="700">3</text>
+<rect x="140" y="445" width="50" height="46" rx="0" fill="#ffffff" stroke="#c4175c" stroke-width="4"/>
+<text x="165" y="475" font-size="20" text-anchor="middle" fill="#c4175c" font-weight="700">8</text>
+<text x="115" y="238" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">number of the clock</text>
+<text x="115" y="257" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">above each box</text>
+<path d="M194 468L254 468" stroke="#c4175c" stroke-width="4" fill="none"/><path d="M268 468L254 475.7L254 460.3Z" fill="#c4175c"/>
+<rect x="207" y="453" width="42" height="30" rx="15" fill="#ffffff" stroke="#c4175c" stroke-width="3"/><text x="228" y="474" font-size="18" text-anchor="middle" fill="#c4175c" font-weight="700">8</text>
+<path d="M194 188H270" stroke="#8a7a96" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<rect x="270" y="160" width="230" height="170" rx="10" fill="#d9cfe2" stroke="#8a7a96" stroke-width="3"/>
+<path d="M450 160V180A8 8 0 0 1 450 196V232" stroke="#8a7a96" stroke-width="4" fill="none"/>
+<path d="M450 258V282" stroke="#8a7a96" stroke-width="4" fill="none"/>
+<path d="M450 304V330" stroke="#8a7a96" stroke-width="4" fill="none"/>
+<path d="M270 188H476" stroke="#8a7a96" stroke-width="4" fill="none"/>
+<path d="M365 188V230" stroke="#8a7a96" stroke-width="4" fill="none"/>
+<circle cx="365" cy="188" r="5" fill="#8a7a96" stroke="#8a7a96" stroke-width="0"/>
+<rect x="476" y="177" width="16" height="24" rx="0" fill="#ffffff" stroke="#8a7a96" stroke-width="3"/>
+<path d="M316 245H350" stroke="#8a7a96" stroke-width="3" fill="none"/>
+<rect x="282" y="228" width="36" height="34" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="300" y="252" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">1</text>
+<path d="M380 245H436" stroke="#8a7a96" stroke-width="3" fill="none"/>
+<circle cx="365" cy="245" r="15" fill="#ffffff" stroke="#8a7a96" stroke-width="3"/>
+<text x="365" y="252" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">×</text>
+<circle cx="450" cy="245" r="14" fill="#ffffff" stroke="#8a7a96" stroke-width="3"/>
+<text x="450" y="252" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<rect x="430" y="282" width="40" height="22" rx="0" fill="#ffffff" stroke="#8a7a96" stroke-width="3"/>
+<text x="350" y="306" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">idle</text>
+<rect x="620" y="160" width="230" height="170" rx="10" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M800 160V180A8 8 0 0 1 800 196V232" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M800 258V282" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M800 304V330" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M620 188H826" stroke="#c4175c" stroke-width="4" fill="none"/>
+<path d="M715 188V230" stroke="#c4175c" stroke-width="4" fill="none"/>
+<circle cx="715" cy="188" r="5" fill="#c4175c" stroke="#c4175c" stroke-width="0"/>
+<rect x="826" y="177" width="16" height="24" rx="0" fill="#ffffff" stroke="#c4175c" stroke-width="3"/>
+<path d="M666 245H700" stroke="#24142f" stroke-width="3" fill="none"/>
+<rect x="632" y="228" width="36" height="34" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="650" y="252" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">2</text>
+<path d="M730 245H786" stroke="#24142f" stroke-width="3" fill="none"/>
+<circle cx="715" cy="245" r="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="715" y="252" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">×</text>
+<circle cx="800" cy="245" r="14" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="800" y="252" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<rect x="780" y="282" width="40" height="22" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="700" y="306" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">0 + 7 × 2 = 14</text>
+<rect x="270" y="440" width="230" height="170" rx="10" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M450 440V460A8 8 0 0 1 450 476V512" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M450 538V562" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M450 584V610" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M270 468H476" stroke="#c4175c" stroke-width="4" fill="none"/>
+<path d="M365 468V510" stroke="#c4175c" stroke-width="4" fill="none"/>
+<circle cx="365" cy="468" r="5" fill="#c4175c" stroke="#c4175c" stroke-width="0"/>
+<rect x="476" y="457" width="16" height="24" rx="0" fill="#ffffff" stroke="#c4175c" stroke-width="3"/>
+<path d="M316 525H350" stroke="#24142f" stroke-width="3" fill="none"/>
+<rect x="282" y="508" width="36" height="34" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="300" y="532" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">3</text>
+<path d="M380 525H436" stroke="#24142f" stroke-width="3" fill="none"/>
+<circle cx="365" cy="525" r="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="365" y="532" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">×</text>
+<circle cx="450" cy="525" r="14" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="450" y="532" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<rect x="430" y="562" width="40" height="22" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="350" y="586" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">7 + 8 × 3 = 31</text>
+<rect x="620" y="440" width="230" height="170" rx="10" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<path d="M800 440V460A8 8 0 0 1 800 476V512" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M800 538V562" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M800 584V610" stroke="#24142f" stroke-width="4" fill="none"/>
+<path d="M620 468H826" stroke="#c4175c" stroke-width="4" fill="none"/>
+<path d="M715 468V510" stroke="#c4175c" stroke-width="4" fill="none"/>
+<circle cx="715" cy="468" r="5" fill="#c4175c" stroke="#c4175c" stroke-width="0"/>
+<rect x="826" y="457" width="16" height="24" rx="0" fill="#ffffff" stroke="#c4175c" stroke-width="3"/>
+<path d="M666 525H700" stroke="#24142f" stroke-width="3" fill="none"/>
+<rect x="632" y="508" width="36" height="34" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<text x="650" y="532" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">4</text>
+<path d="M730 525H786" stroke="#24142f" stroke-width="3" fill="none"/>
+<circle cx="715" cy="525" r="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="715" y="532" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">×</text>
+<circle cx="800" cy="525" r="14" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="800" y="532" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<rect x="780" y="562" width="40" height="22" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="700" y="586" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">10 + 6 × 4 = 34</text>
+<path d="M450 104V160" stroke="#8a7a96" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<path d="M800 104L800 144" stroke="#24142f" stroke-width="4" fill="none"/><path d="M800 158L792.3 144L807.7 144Z" fill="#24142f"/>
+<rect x="779" y="97" width="42" height="30" rx="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/><text x="800" y="118" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<path d="M492 188H500" stroke="#c4175c" stroke-width="4" fill="none"/>
+<path d="M500 188L604 188" stroke="#c4175c" stroke-width="4" fill="none"/><path d="M618 188L604 195.7L604 180.3Z" fill="#c4175c"/>
+<rect x="534" y="173" width="42" height="30" rx="15" fill="#ffffff" stroke="#c4175c" stroke-width="3"/><text x="555" y="194" font-size="18" text-anchor="middle" fill="#c4175c" font-weight="700">7</text>
+<path d="M492 468H500" stroke="#c4175c" stroke-width="4" fill="none"/>
+<path d="M500 468L604 468" stroke="#c4175c" stroke-width="4" fill="none"/><path d="M618 468L604 475.7L604 460.3Z" fill="#c4175c"/>
+<rect x="534" y="453" width="42" height="30" rx="15" fill="#ffffff" stroke="#c4175c" stroke-width="3"/><text x="555" y="474" font-size="18" text-anchor="middle" fill="#c4175c" font-weight="700">6</text>
+<path d="M450 330L450 424" stroke="#24142f" stroke-width="4" fill="none"/><path d="M450 438L442.3 424L457.7 424Z" fill="#24142f"/>
+<rect x="429" y="363" width="42" height="30" rx="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/><text x="450" y="384" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">7</text>
+<path d="M800 330L800 424" stroke="#24142f" stroke-width="4" fill="none"/><path d="M800 438L792.3 424L807.7 424Z" fill="#24142f"/>
+<rect x="779" y="363" width="42" height="30" rx="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/><text x="800" y="384" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">10</text>
+<path d="M450 610V690" stroke="#24142f" stroke-width="4" fill="none" stroke-dasharray="7 5"/>
+<path d="M450 688L450 692" stroke="#24142f" stroke-width="4" fill="none"/><path d="M450 706L442.3 692L457.7 692Z" fill="#24142f"/>
+<rect x="429" y="633" width="42" height="30" rx="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/><text x="450" y="654" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">31</text>
+<path d="M800 610V690" stroke="#24142f" stroke-width="4" fill="none" stroke-dasharray="7 5"/>
+<path d="M800 688L800 692" stroke="#24142f" stroke-width="4" fill="none"/><path d="M800 706L792.3 692L807.7 692Z" fill="#24142f"/>
+<rect x="779" y="633" width="42" height="30" rx="15" fill="#ffffff" stroke="#24142f" stroke-width="3"/><text x="800" y="654" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">34</text>
+<text x="560" y="301" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">weight</text>
+<path d="M588 293L622.672065083737 260.8045109936728" stroke="#24142f" stroke-width="2" fill="none"/><path d="M630 254L626.4145461302571 264.83487519761746L618.929584037217 256.77414678972815Z" fill="#24142f"/>
+<text x="560" y="584" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">multiply, add</text>
+<path d="M512 572L481.6491119811705 546.4413574578278" stroke="#24142f" stroke-width="2" fill="none"/><path d="M474 540L485.1918585829758 542.234345868184L478.10636537936523 550.6483690474716Z" fill="#24142f"/>
+<text x="625" y="702" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">Results</text>
+<text x="625" y="722" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">when clock 3 ends</text>
+<path d="M30 610H70" stroke="#c4175c" stroke-width="4" fill="none"/>
+<text x="82" y="615" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">input, moving right</text>
+<path d="M30 640H70" stroke="#24142f" stroke-width="4" fill="none"/>
+<text x="82" y="645" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">sum, moving down</text>
+<rect x="36" y="659" width="28" height="24" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2"/>
+<text x="82" y="676" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">weight, stays in place</text>
+<rect x="42" y="692" width="16" height="24" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2"/>
+<text x="82" y="709" font-size="15" text-anchor="start" fill="#24142f" font-weight="400">register, one clock</text>
+</svg>

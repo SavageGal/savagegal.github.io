@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.001
+In 2021, the trade press reported a fault in two Tesla models.
+
+2
+00:00:05.281 --> 00:00:09.335
+A flash chip could reach its limit of writes, and the touchscreen could go dead.
+
+3
+00:00:09.615 --> 00:00:13.348
+Researchers also opened the airbag controller of a crashed van.
+
+4
+00:00:13.628 --> 00:00:17.169
+Its small memory was damaged, but still held the crash record.
+
+5
+00:00:17.449 --> 00:00:19.156
+So what does a lost bit cost?
+
+6
+00:00:19.436 --> 00:00:21.783
+And does that decide which memory is used?
+
+7
+00:00:22.533 --> 00:00:24.005
+Losing bits is normal.
+
+8
+00:00:24.285 --> 00:00:28.786
+DRAM, a computer's working memory, keeps each bit as a charge that leaks.
+
+9
+00:00:29.066 --> 00:00:31.029
+The yellow line is the weakest cell.
+
+10
+00:00:31.309 --> 00:00:34.253
+It has to be rewritten before it falls to the pink line.
+
+11
+00:00:34.533 --> 00:00:36.986
+Here, that is every 64 milliseconds.
+
+12
+00:00:37.266 --> 00:00:41.938
+For DDR4, from 85 °C, it is twice as often.
+
+13
+00:00:42.218 --> 00:00:44.351
+So how much protection is each bit worth?
+
+14
+00:00:45.101 --> 00:00:47.064
+Owners of many servers have numbers.
+
+15
+00:00:47.344 --> 00:00:50.928
+Facebook followed its own in 2013 and 2014.
+
+16
+00:00:51.208 --> 00:00:55.325
+Each month, 3 in 10,000 had a memory error beyond repair.
+
+17
+00:00:55.605 --> 00:00:58.421
+With 100,000 machines, that would be 30.
+
+18
+00:00:58.701 --> 00:01:00.984
+The usual code repairs one wrong bit.
+
+19
+00:01:01.264 --> 00:01:03.653
+When a whole chip fails, it may be helpless.
+
+20
+00:01:03.933 --> 00:01:07.624
+A stronger code, chipkill, can rebuild what that chip supplied.
+
+21
+00:01:08.374 --> 00:01:11.233
+Machines for artificial intelligence are different.
+
+22
+00:01:11.513 --> 00:01:14.734
+Their GPUs use stacked memory, called HBM.
+
+23
+00:01:15.014 --> 00:01:16.721
+One chip serves a whole channel.
+
+24
+00:01:17.001 --> 00:01:20.201
+If it dies, that channel has nothing left to rebuild from.
+
+25
+00:01:20.481 --> 00:01:22.081
+So chipkill cannot be used.
+
+26
+00:01:22.361 --> 00:01:23.513
+Why accept that?
+
+27
+00:01:23.793 --> 00:01:26.865
+A guess: this memory is bought for moving a lot of data.
+
+28
+00:01:27.145 --> 00:01:30.046
+The lost bit has a cost, but something else counts more.
+
+29
+00:01:30.796 --> 00:01:32.759
+A phone may be the clearest example.
+
+30
+00:01:33.039 --> 00:01:37.071
+The check marks show low-power memory to work in, and flash to store in.
+
+31
+00:01:37.351 --> 00:01:38.375
+Why these two?
+
+32
+00:01:38.655 --> 00:01:43.305
+A guess: one saves energy and space, the other can send and receive at once.
+
+33
+00:01:43.585 --> 00:01:45.356
+A lost bit is not on that list.
+
+34
+00:01:45.636 --> 00:01:47.023
+The data still matters.
+
+35
+00:01:47.303 --> 00:01:49.841
+It just does not seem to decide between memories.
+
+36
+00:01:50.591 --> 00:01:53.087
+On Mars, no technician can change a chip.
+
+37
+00:01:53.367 --> 00:01:57.975
+The first computer of the rover Curiosity had lost half of its large flash.
+
+38
+00:01:58.255 --> 00:02:00.901
+When it was needed again, the old trouble returned.
+
+39
+00:02:01.181 --> 00:02:04.338
+So the team moved the file system to another kind of flash.
+
+40
+00:02:04.618 --> 00:02:06.431
+It was far smaller, but it worked.
+
+41
+00:02:06.711 --> 00:02:10.935
+A guess: what counted was not size, but a second memory that still worked.
+
+42
+00:02:11.685 --> 00:02:15.333
+The cost depends on whose bit it is, and how many machines there are.
+
+43
+00:02:15.613 --> 00:02:18.707
+A large fleet has good reason to want the stronger code.
+
+44
+00:02:18.987 --> 00:02:22.720
+In a phone or an AI machine, something else seems to count for more.
+
+45
+00:02:23.000 --> 00:02:25.688
+These are examples, not proof of what is usual.
+
+46
+00:02:25.968 --> 00:02:28.187
+So ask two questions of every memory.
+
+47
+00:02:28.467 --> 00:02:31.091
+What does a lost bit cost, and what else decides?

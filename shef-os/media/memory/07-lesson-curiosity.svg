@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-labelledby="m7-curiosity-title m7-curiosity-desc"><title id="m7-curiosity-title">How NOR flash became the file system in Curiosity’s first computer</title><desc id="m7-curiosity-desc">The memory of Curiosity’s first computer, before and after the repair. Before: NAND flash of four gigabytes holds the file system, with two gigabytes usable and two crossed out, and NOR flash of 64 megabytes holds old copies of the flight software. After: the NAND is no longer used for the file system, shown by a dashed frame, and the 64 megabytes of NOR flash hold the file system. The boxes are not to scale: the NAND was many times larger than this NOR space.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect width="900" height="500" rx="14" fill="#43235a"/>
+<rect x="16" y="16" width="426" height="428" rx="10" fill="#24142f"/>
+<rect x="458" y="16" width="426" height="428" rx="10" fill="#24142f"/>
+<text x="229" y="54" font-size="24" fill="#e8b441" text-anchor="middle" font-weight="700">Before</text>
+<text x="671" y="54" font-size="24" fill="#e8b441" text-anchor="middle" font-weight="700">After</text>
+<text x="40" y="96" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">NAND, 4 GB</text>
+<rect x="40" y="110" width="186" height="110" rx="6" fill="#b98ad4"/>
+<text x="133" y="158" font-size="22" fill="#24142f" text-anchor="middle" font-weight="700">file system</text>
+<text x="133" y="190" font-size="22" fill="#24142f" text-anchor="middle" font-weight="700">2 GB left</text>
+<rect x="236" y="110" width="182" height="110" rx="6" fill="#24142f" stroke="#ff8fb8" stroke-width="3"/>
+<path d="M242 118L412 212M412 118L242 212" fill="none" stroke="#ff8fb8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="278" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">64 MB of NOR</text>
+<rect x="40" y="292" width="378" height="84" rx="6" fill="#cfd6de"/>
+<text x="229" y="342" font-size="22" fill="#24142f" text-anchor="middle" font-weight="700">old copies of flight software</text>
+<text x="482" y="96" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">NAND, 4 GB</text>
+<rect x="482" y="110" width="378" height="110" rx="6" fill="none" stroke="#cfd6de" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="671" y="172" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">not the file system now</text>
+<text x="482" y="278" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">64 MB of NOR</text>
+<rect x="482" y="292" width="378" height="84" rx="6" fill="#e8b441"/>
+<text x="671" y="342" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">file system</text>
+<text x="229" y="418" font-size="22" fill="#ff8fb8" text-anchor="middle" font-weight="700">The old trouble returns</text>
+<text x="671" y="418" font-size="22" fill="#e8b441" text-anchor="middle" font-weight="700">A smaller store that works</text>
+<text x="450" y="478" font-size="19" fill="#f3ecf8" text-anchor="middle" font-weight="400">Boxes are not to scale.</text>
+</g></svg>

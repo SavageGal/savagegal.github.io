@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 824" width="1200" height="824" role="img" aria-labelledby="m6-one-read-title m6-one-read-desc"><title id="m6-one-read-title">One DRAM read, and where it can go wrong</title><desc id="m6-one-read-desc">A DRAM chip, a check chip and a memory controller, joined by a bus. Inside the DRAM chip is a small array: four rows run across from a row decoder and five bit lines run down to the sense amplifiers. Yellow cells are charged, dark cells are empty, and pink cells with a cross hold a wrong value. One cell is half empty and an arrow shows charge leaving it. One row is drawn thick and pink because it is opened again and again, and a cell in the row below it has flipped. An arrow stands for a particle. It strikes a cell of the top row, which has flipped too. Data goes from the sense amplifiers through a bar marked on-die ECC and over the data wires to the controller. A separate check chip below sends check bits over its own dashed wires. The controller holds the code that uses them, SEC-DED or chipkill. Simplified: a real chip has very many more cells, a module has several data chips, and command wires are left out. Not to scale.</desc>
+<rect x="0" y="0" width="1200" height="824" rx="14" fill="#43235a" />
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="30" y="40" width="800" height="540" rx="12" fill="#5a3575" stroke="#b98ad4" stroke-width="3"/>
+<text x="56" y="82" font-size="26" fill="#f3ecf8" text-anchor="start" font-weight="700">DRAM chip</text>
+<rect x="60" y="150" width="80" height="270" rx="6" fill="#7d6689" />
+<g transform="translate(108 285) rotate(-90)"><text x="0" y="0" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">Row decoder</text></g>
+<path d="M140 180H560" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M140 250H560" fill="none" stroke="#ff5c96" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M140 320H560" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M140 390H560" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M190 148V440" fill="none" stroke="#b98ad4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M275 148V440" fill="none" stroke="#b98ad4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M360 148V440" fill="none" stroke="#b98ad4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M445 148V440" fill="none" stroke="#b98ad4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M530 148V440" fill="none" stroke="#b98ad4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="190" cy="180" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="190" cy="250" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="190" cy="320" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="190" cy="390" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="275" cy="180" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="275" cy="250" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="275" cy="320" r="20" fill="#ff5c96" stroke="#f3ecf8" stroke-width="3"/><path d="M266 311L284 329M284 311L266 329" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="275" cy="390" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="360" cy="180" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="360" cy="250" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="360" cy="320" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="360" cy="390" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="445" cy="180" r="20" fill="#ff5c96" stroke="#f3ecf8" stroke-width="3"/><path d="M436 171L454 189M454 171L436 189" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="445" cy="250" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="445" cy="320" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="445" cy="390" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="530" cy="180" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="530" cy="250" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="530" cy="320" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="530" cy="390" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="530" cy="390" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<path d="M513 390A17 17 0 0 0 547 390Z" fill="#e8b441"/>
+<path d="M552 398L586 414M580.3 404.3L586 414L574.9 415.8" fill="none" stroke="#e8b441" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M420 66L438 150M444.4 134.5L438 150L425.8 138.4" fill="none" stroke="#f3ecf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text x="408" y="82" font-size="24" fill="#f3ecf8" text-anchor="end" font-weight="700">Particle</text>
+<text x="690" y="244" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Hammered</text>
+<text x="690" y="272" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">row</text>
+<text x="690" y="396" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Leaking</text>
+<text x="690" y="424" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">cell</text>
+<rect x="160" y="440" width="400" height="40" rx="6" fill="#7d6689" />
+<text x="360" y="468" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">Sense amplifiers</text>
+<path d="M360 482L360 508M367.1 497.6L360 508L352.9 497.6" fill="none" stroke="#f3ecf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="160" y="512" width="670" height="52" rx="6" fill="#e8b441" />
+<text x="500" y="546" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">On-die ECC</text>
+<rect x="30" y="620" width="800" height="130" rx="12" fill="#5a3575" stroke="#b98ad4" stroke-width="3"/>
+<text x="134" y="678" font-size="24" fill="#f3ecf8" text-anchor="start" font-weight="700">Check chip on the module</text>
+<text x="134" y="710" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">side-band ECC: the check bits of each word</text>
+<rect x="970" y="40" width="200" height="710" rx="12" fill="#7d6689" />
+<text x="1070" y="170" font-size="26" fill="#f3ecf8" text-anchor="middle" font-weight="700">Memory</text>
+<text x="1070" y="202" font-size="26" fill="#f3ecf8" text-anchor="middle" font-weight="700">controller</text>
+<rect x="988" y="500" width="164" height="190" rx="8" fill="#e8b441" />
+<text x="1070" y="546" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">Its code:</text>
+<text x="1070" y="590" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">SEC-DED</text>
+<text x="1070" y="622" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">or</text>
+<text x="1070" y="654" font-size="24" fill="#24142f" text-anchor="middle" font-weight="700">chipkill</text>
+<path d="M830 522H988" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M830 538H988" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M830 554H988" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M830 664H988" fill="none" stroke="#e8b441" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 8"/>
+<path d="M830 680H988" fill="none" stroke="#e8b441" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 8"/>
+<text x="906" y="500" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">Data</text>
+<text x="906" y="644" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">Check bits</text>
+<text x="906" y="408" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">The bus</text>
+<circle cx="60" cy="792" r="13" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<text x="82" y="800" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">charged</text>
+<circle cx="220" cy="792" r="13" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<text x="242" y="800" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">empty</text>
+<circle cx="350" cy="792" r="15" fill="#ff5c96" stroke="#f3ecf8" stroke-width="3"/>
+<path d="M343 785L357 799M357 785L343 799" fill="none" stroke="#24142f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="374" y="800" font-size="22" fill="#f3ecf8" text-anchor="start" font-weight="700">wrong value</text>
+<text x="1170" y="800" font-size="22" fill="#f3ecf8" text-anchor="end" font-weight="700">Simplified, not to scale</text>
+</g></svg>

@@ -31,21 +31,41 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .say p{margin-top:16px;font-size:clamp(17px,1.4vw,20px);max-width:24em}
 
 .research{background:var(--paint);padding:clamp(56px,7vw,104px) 0}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,72px);align-items:center}
 .research h2,.crew h2,.about h2{font-size:clamp(34px,4vw,56px)}
-.lead .big{margin-top:18px}
-.sheet{display:block;background:#fbfbf8;border-radius:6px;padding:10px;box-shadow:0 24px 50px #1d020999}
-.sheet img{display:block;width:100%}
-.topic{margin-top:clamp(44px,5vw,72px)}
-.topic h3{font-size:28px;margin-bottom:12px}
-.topic ol{list-style:none;padding:0;border-bottom:1px solid #f8eef044}
-.topic li{border-top:1px solid #f8eef044}
-.soon{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;padding:14px 0;text-decoration:none}
-.t{font:600 24px/1.2 var(--head)}
-.topic a .w{color:#ffd48a;font-weight:600}
-.files{margin-top:20px}
-.files a{color:#ffd48a;font-weight:600}
-.soon{color:#e2bcc4}
+.research .big{margin-top:14px;max-width:38em}
+/* The four topics on the home page: one picture, one sentence and what the topic holds. */
+.topics{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,68px) clamp(24px,4vw,64px)}
+.topics a{display:block;text-decoration:none}
+.topics img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--tint,#44235a);border-radius:8px}
+.topics h3{margin-top:18px;font-size:clamp(27px,2.6vw,36px)}
+.topics p{margin-top:6px;max-width:34em}
+.topics small{display:block;margin-top:8px;font-size:16px;font-weight:600;color:#ffd48a}
+.topics a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* The page of one topic: its reads as a list, its lessons and notes as pictures, then how it was checked. */
+.hub{padding-top:104px}
+.hub h1{font-size:clamp(40px,5vw,72px);margin:8px 0 0}
+.hub h2{margin-top:clamp(48px,6vw,84px)}
+.hub .w{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;font-weight:600;color:#ffd48a}
+.hub .w a{display:inline-flex;align-items:center;min-height:44px}
+.hub h3{font-size:26px;line-height:1.12}
+.hub h3 a{text-decoration:none}
+.hub h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.reads{list-style:none;padding:0;margin-top:22px;border-bottom:1px solid #f8eef044}
+.reads li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 40px;align-items:center;padding:18px 0;border-top:1px solid #f8eef044}
+.reads p{margin-top:6px;max-width:44em}
+.lessons{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,3vw,40px)}
+/* When one lesson would stand alone in the last row, the first one takes a whole row instead. */
+@media(min-width:961px){.lessons li:first-child:nth-last-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}}
+@media(min-width:641px) and (max-width:960px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.lessons li:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}}
+.lessons img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--tint,#44235a);border-radius:8px}
+.lessons h3{margin-top:14px}
+.lessons p{margin-top:6px;font-size:16px;line-height:1.5}
+.files{margin-top:36px}
+.files a{display:inline-flex;align-items:center;min-height:44px;color:#ffd48a;font-weight:600}
+.checks{padding:clamp(48px,6vw,88px) 0}
+.checks h2{font-size:clamp(32px,3.4vw,46px);margin-top:0;max-width:20em}
+.checks h3{font-size:26px;margin:1.4em 0 .5em}
 
 .crew{padding:clamp(56px,7vw,104px) 0}
 .crew .big{margin-top:14px;max-width:38em}
@@ -125,6 +145,7 @@ figure.wide figcaption{max-width:50em}
 article .on{display:flex;flex-wrap:wrap;gap:0 22px}
 .on a{padding:8px 0}
 .more h2{margin-top:2em}
+.more p+p{margin-top:10px}
 .note{background:#ffe3a3;border-radius:10px;padding:12px 16px;font-size:16px!important}
 /* A table too wide for the screen scrolls sideways. A shade at its edge shows that there is more. */
 .scroll{overflow-x:auto;margin:24px 0;background:linear-gradient(90deg,var(--paper) 40%,#0000) 0 0/48px 100% local no-repeat,linear-gradient(270deg,var(--paper) 40%,#0000) 100% 0/48px 100% local no-repeat,linear-gradient(90deg,#5b0f2240,#0000) 0 0/16px 100% no-repeat,linear-gradient(270deg,#5b0f2240,#0000) 100% 0/16px 100% no-repeat}
@@ -142,7 +163,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .hero{display:flex;flex-direction:column-reverse}
   .say{width:auto;padding:92px clamp(16px,4vw,48px) 28px}
   .hero h1{font-size:clamp(40px,9vw,60px);max-width:11em}
-  .lead,.about .in,.cols{grid-template-columns:minmax(0,1fr)}
+  .about .in,.cols{grid-template-columns:minmax(0,1fr)}
   .about .in>div{margin-top:0!important}
   .crew ol{grid-template-columns:minmax(0,1fr);gap:14px;padding-inline:clamp(16px,4vw,48px)}
   .crew li{display:grid;grid-template-columns:clamp(120px,34vw,220px) minmax(0,1fr);align-items:center}
@@ -152,6 +173,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .cols{gap:24px}
   table{width:100%;min-width:calc(var(--c)*104px)}
 }
+@media(max-width:640px){.topics,.lessons,.reads li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.bar nav a:last-child{display:none}.crew small{display:block;margin:10px 0 0}.short{padding:20px 18px}.mark{font-size:30px}}
 /* Smooth only after the page has opened, so that a link from another page lands on its place at once. */
 @media(prefers-reduced-motion:no-preference){.opened{scroll-behavior:smooth}}
@@ -162,21 +184,6 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
   .hero h1{font-size:clamp(38px,4.2vw,68px);max-width:8.6em}
 }
 @media(max-width:700px){.pan img{min-width:680px}.pan img[width="1600"]{min-width:860px}.slide{display:block}.sources table{min-width:0}.sources :is(th,td):first-child{display:none}th,td{padding-right:12px;font-size:14px}}
-.art{padding:0;background:#43235a;overflow:hidden}
-.ready{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px;padding:6px 0}
-.ready .w{display:flex;flex-wrap:wrap;gap:0 22px}
-.ready .w a{padding:8px 0}
-.ready .wait{padding:8px 0;color:#e2bcc4}
-.ready ul{flex-basis:100%;list-style:none;margin:0;padding:0 0 8px}
-.ready li{border:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px;padding:6px 0}
-.ready li .w{font-size:16px}
-.others{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px clamp(24px,4vw,56px)}
-.others a{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:20px;align-items:center;text-decoration:none}
-.others img{display:block;width:100%;border-radius:6px}
-.others span{font-size:16px;line-height:1.45;max-width:36em}
-.others b{display:block;font:600 24px/1.2 var(--head,inherit);margin-bottom:6px}
-.others a:hover b{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:560px){.others a{grid-template-columns:minmax(0,1fr);gap:14px}}
 .see{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:28px}
 article .see .btn{color:#1a0a10;text-decoration:none}
 .see span{flex:1 1 280px;font-size:16px;line-height:1.45}

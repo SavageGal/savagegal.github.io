@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 615" width="1200" height="615" role="img" aria-labelledby="m6-power-fail-title m6-power-fail-desc"><title id="m6-power-fail-title">A flash write when the supply goes away</title><desc id="m6-power-fail-desc">A timing diagram with four lines. The supply is flat until the input power is lost, then sinks slowly because stored energy holds it up. After a short time it passes the point where the supply monitor warns, and much later it falls below the lowest supply that the flash allows, a pink dotted line. New commands are allowed until the warning and none are sent after it. The flash is busy with an erase that began before the warning, finishes it, and is then idle. Only then does the write-protect pin go low, which blocks writing. An arrow between the warning and the point where the supply is too low says that this time must be longer than the longest erase. The shapes show the order only. Time and voltage are not to scale.</desc>
+<rect x="0" y="0" width="1200" height="615" rx="14" fill="#43235a" />
+<g font-family="Arial, Helvetica, sans-serif">
+<path d="M250 90H400C520 104 780 160 930 200S1090 252 1150 262" fill="none" stroke="#e8b441" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M250 200H1150" fill="none" stroke="#ff5c96" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 9"/>
+<text x="516" y="228" font-size="20" fill="#ff5c96" text-anchor="start" font-weight="700">lowest supply the flash allows</text>
+<text x="226" y="98" font-size="22" fill="#f3ecf8" text-anchor="end" font-weight="700">Supply</text>
+<text x="400" y="62" font-size="20" fill="#f3ecf8" text-anchor="middle" font-weight="700">input power lost</text>
+<path d="M400 70L400 86M404.7 79.1L400 86L395.3 79.1" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500 104V560" fill="none" stroke="#7d6689" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M930 104V560" fill="none" stroke="#7d6689" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<text x="508" y="96" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">monitor warns</text>
+<text x="938" y="186" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">too low</text>
+<text x="226" y="306" font-size="22" fill="#f3ecf8" text-anchor="end" font-weight="700">New commands</text>
+<rect x="250" y="282" width="250" height="36" rx="4" fill="#7d6689" />
+<text x="375.0" y="307" font-size="20" fill="#f3ecf8" text-anchor="middle" font-weight="700">allowed</text>
+<text x="518" y="307" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">none</text>
+<text x="226" y="386" font-size="22" fill="#f3ecf8" text-anchor="end" font-weight="700">Flash</text>
+<rect x="420" y="362" width="310" height="36" rx="4" fill="#e8b441" />
+<text x="575.0" y="387" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">erase, already running</text>
+<text x="748" y="387" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">idle</text>
+<text x="226" y="452" font-size="22" fill="#f3ecf8" text-anchor="end" font-weight="700">Write-protect</text>
+<text x="226" y="478" font-size="20" fill="#f3ecf8" text-anchor="end" font-weight="700">pin</text>
+<path d="M250 440H782L798 486H1150" fill="none" stroke="#f3ecf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text x="944" y="470" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">low: writing is blocked</text>
+<path d="M705 536L504 536M515.6 543.9L504 536L515.6 528.1" fill="none" stroke="#e8b441" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M725 536L926 536M914.4 528.1L926 536L914.4 543.9" fill="none" stroke="#e8b441" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="560" y="514" width="310" height="44" rx="0" fill="#43235a" />
+<text x="715" y="543" font-size="20" fill="#e8b441" text-anchor="middle" font-weight="700">longer than the longest erase</text>
+<text x="1150" y="592" font-size="20" fill="#f3ecf8" text-anchor="end" font-weight="700">Shapes only: time and voltage are not to scale</text>
+<text x="250" y="592" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">time</text>
+<path d="M300 586L350 586M340.8 579.7L350 586L340.8 592.3" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g></svg>

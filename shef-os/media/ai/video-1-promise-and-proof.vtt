@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.047
+In 1958, the New York Times wrote of a machine that would be "conscious of its existence".
+
+2
+00:00:06.327 --> 00:00:08.204
+A later paper quotes these words.
+
+3
+00:00:08.484 --> 00:00:12.303
+They say what the US Navy expected of the perceptron.
+
+4
+00:00:12.583 --> 00:00:16.423
+This is one small part of the version built in hardware, the Mark I.
+
+5
+00:00:16.703 --> 00:00:19.391
+So what was left of the promise when somebody checked?
+
+6
+00:00:20.141 --> 00:00:22.893
+On the left, 400 photocells look at a letter.
+
+7
+00:00:23.173 --> 00:00:27.397
+Random wires lead to 512 units, and four of them are drawn.
+
+8
+00:00:27.677 --> 00:00:30.407
+A unit fires when its total passes a threshold.
+
+9
+00:00:30.687 --> 00:00:34.485
+Its pulse is multiplied by a weight, and the sum gives the answer.
+
+10
+00:00:34.765 --> 00:00:39.373
+If the answer is wrong, the weights of the units that fired move by one fixed step.
+
+11
+00:00:40.123 --> 00:00:43.003
+Each weight was a potentiometer, and a motor turned it.
+
+12
+00:00:43.283 --> 00:00:44.947
+What did the machine learn that way?
+
+13
+00:00:45.227 --> 00:00:50.773
+By its inventor's account, it learned the 26 block letters, each in one fixed position.
+
+14
+00:00:51.053 --> 00:00:52.888
+It saw every letter fifteen times.
+
+15
+00:00:53.168 --> 00:00:54.875
+With that, it was nearly full.
+
+16
+00:00:55.155 --> 00:00:59.656
+With two typefaces at once, it never did better than about 85 percent.
+
+17
+00:01:00.406 --> 00:01:02.283
+A test shows what one machine did.
+
+18
+00:01:02.563 --> 00:01:05.294
+A proof can say what no machine of its kind will do.
+
+19
+00:01:05.574 --> 00:01:08.027
+For example, is a figure all one piece?
+
+20
+00:01:08.307 --> 00:01:11.721
+Here, each unit sees only what lies in one yellow circle.
+
+21
+00:01:12.001 --> 00:01:16.310
+Two critics proved that a perceptron with such a narrow view cannot always tell.
+
+22
+00:01:16.590 --> 00:01:20.835
+With no limit on units, one design can, at a huge cost in units.
+
+23
+00:01:21.585 --> 00:01:23.633
+Other programs did not learn at all.
+
+24
+00:01:23.913 --> 00:01:25.513
+People wrote the knowledge down.
+
+25
+00:01:25.793 --> 00:01:31.169
+On the left is chess, where some 30 moves and 30 answers make about 900 positions.
+
+26
+00:01:31.449 --> 00:01:35.908
+On the right, a program called R1 planned where the parts of a computer go.
+
+27
+00:01:36.188 --> 00:01:39.431
+On average, about three rules could come next at each step.
+
+28
+00:01:39.711 --> 00:01:42.868
+Mostly it did not search, because it knew enough to pick one.
+
+29
+00:01:43.618 --> 00:01:47.693
+The rules in this picture are made up, but the test of R1 was real.
+
+30
+00:01:47.973 --> 00:01:51.279
+Six experts checked its work on 50 customer orders.
+
+31
+00:01:51.559 --> 00:01:53.799
+They found 12 mistakes in its knowledge.
+
+32
+00:01:54.079 --> 00:01:57.429
+After repairs, every order came out right on a second run.
+
+33
+00:01:57.709 --> 00:01:59.949
+That is the account of the program's author.
+
+34
+00:02:00.229 --> 00:02:04.175
+By 1987, about half of its rules were changed in any year.
+
+35
+00:02:04.925 --> 00:02:06.568
+So what was left of the promise?
+
+36
+00:02:06.848 --> 00:02:09.472
+Something smaller, with its conditions attached.
+
+37
+00:02:09.752 --> 00:02:14.061
+That the Mark I learned 26 letters in a fixed position is a result.
+
+38
+00:02:14.341 --> 00:02:16.368
+That it learned to read would be a promise.
+
+39
+00:02:16.648 --> 00:02:20.360
+Fifty orders out of fifty is a result too, on the second run.
+
+40
+00:02:20.640 --> 00:02:24.075
+Leave out the conditions, and a result says more than the test did.
+
+41
+00:02:24.355 --> 00:02:26.211
+Which condition would you check first?

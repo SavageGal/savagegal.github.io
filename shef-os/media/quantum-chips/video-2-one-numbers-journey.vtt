@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.340
+Take one number: about 5.2 billion cycles a second.
+
+2
+00:00:04.620 --> 00:00:08.929
+It is the frequency of a qubit, the basic part of a quantum computer.
+
+3
+00:00:09.209 --> 00:00:12.665
+This qubit is an example that exists only on paper.
+
+4
+00:00:12.945 --> 00:00:17.319
+On the right, a signal at its frequency fits only the first step in energy.
+
+5
+00:00:17.599 --> 00:00:21.076
+Will a real chip get the frequency that its designer asks for?
+
+6
+00:00:21.826 --> 00:00:24.322
+Nobody can draw a frequency, only metal.
+
+7
+00:00:24.602 --> 00:00:27.247
+Two parts set it: a capacitor and a junction.
+
+8
+00:00:27.527 --> 00:00:31.026
+The yellow pads form the capacitor, and their shapes set its value.
+
+9
+00:00:31.306 --> 00:00:36.383
+The junction, in pink, is a thin barrier between metals without resistance when cold.
+
+10
+00:00:36.663 --> 00:00:39.437
+For the junction, a layout fixes only the area.
+
+11
+00:00:39.717 --> 00:00:41.423
+The factory decides the rest.
+
+12
+00:00:42.173 --> 00:00:45.501
+In one process, a junction is built up like a sandwich.
+
+13
+00:00:45.781 --> 00:00:47.659
+First comes a layer of aluminum.
+
+14
+00:00:47.939 --> 00:00:51.843
+Then oxygen is let in, and a thin barrier forms, shown in pink.
+
+15
+00:00:52.123 --> 00:00:55.216
+A second layer of aluminum follows at another angle.
+
+16
+00:00:55.496 --> 00:00:58.269
+The thickness of the barrier is the dangerous part.
+
+17
+00:00:58.549 --> 00:01:02.091
+The resistance of the junction rises exponentially with it.
+
+18
+00:01:02.841 --> 00:01:06.510
+Say the example must land within 50 megahertz of its target.
+
+19
+00:01:06.790 --> 00:01:12.955
+By calculation, its junction must then be right to about 1.8%, all else perfect.
+
+20
+00:01:13.235 --> 00:01:18.441
+Berkeley's best test wafers had a spread of that size, on average within a square centimeter.
+
+21
+00:01:18.721 --> 00:01:23.499
+With random, independent errors, about 68% of junctions would fit.
+
+22
+00:01:23.779 --> 00:01:27.683
+All eight on a small chip would fit in about 5% of cases.
+
+23
+00:01:28.433 --> 00:01:29.521
+Why so strict?
+
+24
+00:01:29.801 --> 00:01:33.279
+Qubits have neighbors, and this is a plan for them, from IBM.
+
+25
+00:01:33.559 --> 00:01:35.628
+A neighbor in a pink zone is too close.
+
+26
+00:01:35.908 --> 00:01:38.895
+So junctions are trimmed, one at a time, with a laser.
+
+27
+00:01:39.175 --> 00:01:46.193
+The company reports that the frequencies of 241 trimmed qubits scattered by 18.5 megahertz.
+
+28
+00:01:46.473 --> 00:01:49.353
+That leaves out any error that a whole chip has in common.
+
+29
+00:01:50.103 --> 00:01:53.645
+Once the chip is cold, its frequency has to be found again.
+
+30
+00:01:53.925 --> 00:01:56.058
+The third row shows a test called Ramsey.
+
+31
+00:01:56.338 --> 00:01:59.687
+It sends half a pulse, waits, and sends a second half pulse.
+
+32
+00:01:59.967 --> 00:02:03.701
+During the wait, the qubit and the signal source run like two clocks.
+
+33
+00:02:03.981 --> 00:02:08.461
+If their frequencies differ, they drift apart, and the test shows by how much.
+
+34
+00:02:08.741 --> 00:02:10.447
+The wish has become a measurement.
+
+35
+00:02:11.197 --> 00:02:13.885
+So will a chip get the frequency that was asked for?
+
+36
+00:02:14.165 --> 00:02:15.424
+Seldom exactly.
+
+37
+00:02:15.704 --> 00:02:21.400
+Rigetti reports a machine that missed its design by 132 megahertz on average.
+
+38
+00:02:21.680 --> 00:02:26.949
+But the gaps between neighbors missed by only 1 megahertz on average, with a spread of 32.
+
+39
+00:02:27.229 --> 00:02:30.707
+Those gaps are what operations between two qubits depend on.
+
+40
+00:02:30.987 --> 00:02:34.187
+The designer proposes, and somebody has to keep measuring.

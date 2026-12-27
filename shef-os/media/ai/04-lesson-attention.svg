@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 650" width="940" height="650" role="img" aria-labelledby="attention-title attention-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="attention-title">Attention as a grid, for the text chip fan it</title>
+<desc id="attention-desc">A grid with three rows and three columns, both named chip, fan and it. Rows are the tokens that ask, columns the tokens that are looked at. Above each column stands its key: chip 2, 0; fan 0, 2; it 1, 1. Beside the last row stands the query of it: 2, 1. The three cells above the diagonal are hatched and hold a 0, because a token must not see later tokens. The rows of chip and fan are not worked out. The last row, in a pink frame, holds the scores 4, 2 and 3 and the weights 0.576, 0.140 and 0.284, each with a yellow bar of matching length. Below, each weight multiplies the value of its token: chip 1, 0; fan 0, 1; it 0, 0. Lines as thick as the weights lead to a plus sign, and from there to the output 0.576, 0.140, the new vector of it. The numbers are invented. The drawing shows one head, and the division by the square root of 2 and the softmax function between score and weight are not drawn.</desc>
+<rect x="0" y="0" width="940" height="650" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="470" y="36" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">Attention: “it” looks back at “chip fan it”</text>
+<defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#ded3e6"/><rect width="4" height="12" fill="#c3b3cf"/></pattern></defs>
+<text x="230" y="140" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">queries</text>
+<text x="385" y="88" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">chip</text>
+<rect x="337" y="100" width="48" height="32" rx="0" fill="#d8efe4" stroke="#24142f" stroke-width="2.5"/>
+<text x="361.0" y="122.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">2</text>
+<rect x="385" y="100" width="48" height="32" rx="0" fill="#d8efe4" stroke="#24142f" stroke-width="2.5"/>
+<text x="409.0" y="122.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<text x="535" y="88" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">fan</text>
+<rect x="487" y="100" width="48" height="32" rx="0" fill="#d8efe4" stroke="#24142f" stroke-width="2.5"/>
+<text x="511.0" y="122.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<rect x="535" y="100" width="48" height="32" rx="0" fill="#d8efe4" stroke="#24142f" stroke-width="2.5"/>
+<text x="559.0" y="122.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">2</text>
+<text x="685" y="88" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">it</text>
+<rect x="637" y="100" width="48" height="32" rx="0" fill="#d8efe4" stroke="#24142f" stroke-width="2.5"/>
+<text x="661.0" y="122.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">1</text>
+<rect x="685" y="100" width="48" height="32" rx="0" fill="#d8efe4" stroke="#24142f" stroke-width="2.5"/>
+<text x="709.0" y="122.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">1</text>
+<text x="165" y="198.5" font-size="18" text-anchor="end" fill="#24142f" font-weight="700">chip</text>
+<rect x="182" y="176.5" width="48" height="32" rx="0" fill="#ffffff" stroke="#8a7a96" stroke-width="2.5"/>
+<text x="206.0" y="198.5" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">?</text>
+<rect x="230" y="176.5" width="48" height="32" rx="0" fill="#ffffff" stroke="#8a7a96" stroke-width="2.5"/>
+<text x="254.0" y="198.5" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">?</text>
+<rect x="310" y="155" width="150" height="75" rx="0" fill="#faf7fc" stroke="#24142f" stroke-width="2.5"/>
+<text x="385" y="197.5" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">not worked out</text>
+<rect x="460" y="155" width="150" height="75" rx="0" fill="url(#hatch)" stroke="#24142f" stroke-width="2.5"/>
+<rect x="497" y="177.5" width="76" height="30" rx="6" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="535" y="198.5" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<rect x="610" y="155" width="150" height="75" rx="0" fill="url(#hatch)" stroke="#24142f" stroke-width="2.5"/>
+<rect x="647" y="177.5" width="76" height="30" rx="6" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="685" y="198.5" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<text x="165" y="273.5" font-size="18" text-anchor="end" fill="#24142f" font-weight="700">fan</text>
+<rect x="182" y="251.5" width="48" height="32" rx="0" fill="#ffffff" stroke="#8a7a96" stroke-width="2.5"/>
+<text x="206.0" y="273.5" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">?</text>
+<rect x="230" y="251.5" width="48" height="32" rx="0" fill="#ffffff" stroke="#8a7a96" stroke-width="2.5"/>
+<text x="254.0" y="273.5" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">?</text>
+<rect x="310" y="230" width="150" height="75" rx="0" fill="#faf7fc" stroke="#24142f" stroke-width="2.5"/>
+<text x="385" y="272.5" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">not worked out</text>
+<rect x="460" y="230" width="150" height="75" rx="0" fill="#faf7fc" stroke="#24142f" stroke-width="2.5"/>
+<text x="535" y="272.5" font-size="15" text-anchor="middle" fill="#24142f" font-weight="400">not worked out</text>
+<rect x="610" y="230" width="150" height="75" rx="0" fill="url(#hatch)" stroke="#24142f" stroke-width="2.5"/>
+<rect x="647" y="252.5" width="76" height="30" rx="6" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="685" y="273.5" font-size="16" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<text x="165" y="368.5" font-size="18" text-anchor="end" fill="#24142f" font-weight="700">it</text>
+<rect x="182" y="346.5" width="48" height="32" rx="0" fill="#ffd3e3" stroke="#24142f" stroke-width="2.5"/>
+<text x="206.0" y="368.5" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">2</text>
+<rect x="230" y="346.5" width="48" height="32" rx="0" fill="#ffd3e3" stroke="#24142f" stroke-width="2.5"/>
+<text x="254.0" y="368.5" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">1</text>
+<rect x="310" y="305" width="150" height="115" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2.5"/>
+<text x="385" y="331" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">score 4</text>
+<text x="385" y="364" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">0.576</text>
+<rect x="323" y="379" width="124" height="24" rx="0" fill="#efe6f5" stroke="#24142f" stroke-width="2"/>
+<rect x="324" y="380" width="70.3" height="22" rx="0" fill="#e8b441" stroke="none" stroke-width="0"/>
+<rect x="460" y="305" width="150" height="115" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2.5"/>
+<text x="535" y="331" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">score 2</text>
+<text x="535" y="364" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">0.140</text>
+<rect x="473" y="379" width="124" height="24" rx="0" fill="#efe6f5" stroke="#24142f" stroke-width="2"/>
+<rect x="474" y="380" width="17.1" height="22" rx="0" fill="#e8b441" stroke="none" stroke-width="0"/>
+<rect x="610" y="305" width="150" height="115" rx="0" fill="#ffffff" stroke="#24142f" stroke-width="2.5"/>
+<text x="685" y="331" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">score 3</text>
+<text x="685" y="364" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">0.284</text>
+<rect x="623" y="379" width="124" height="24" rx="0" fill="#efe6f5" stroke="#24142f" stroke-width="2"/>
+<rect x="624" y="380" width="34.6" height="22" rx="0" fill="#e8b441" stroke="none" stroke-width="0"/>
+<rect x="310" y="305" width="450" height="115" rx="0" fill="none" stroke="#c4175c" stroke-width="5"/>
+<path d="M385 423L385 462" stroke="#24142f" stroke-width="11.5" fill="none" />
+<rect x="401" y="430" width="24" height="24" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="413" y="449" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">×</text>
+<rect x="337" y="464" width="48" height="32" rx="0" fill="#dfe6fb" stroke="#24142f" stroke-width="2.5"/>
+<text x="361.0" y="486.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">1</text>
+<rect x="385" y="464" width="48" height="32" rx="0" fill="#dfe6fb" stroke="#24142f" stroke-width="2.5"/>
+<text x="409.0" y="486.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<path d="M535 423L535 462" stroke="#24142f" stroke-width="2.8" fill="none" />
+<rect x="551" y="430" width="24" height="24" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="563" y="449" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">×</text>
+<rect x="487" y="464" width="48" height="32" rx="0" fill="#dfe6fb" stroke="#24142f" stroke-width="2.5"/>
+<text x="511.0" y="486.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<rect x="535" y="464" width="48" height="32" rx="0" fill="#dfe6fb" stroke="#24142f" stroke-width="2.5"/>
+<text x="559.0" y="486.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">1</text>
+<path d="M685 423L685 462" stroke="#24142f" stroke-width="5.7" fill="none" />
+<rect x="701" y="430" width="24" height="24" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="713" y="449" font-size="20" text-anchor="middle" fill="#24142f" font-weight="700">×</text>
+<rect x="637" y="464" width="48" height="32" rx="0" fill="#dfe6fb" stroke="#24142f" stroke-width="2.5"/>
+<text x="661.0" y="486.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<rect x="685" y="464" width="48" height="32" rx="0" fill="#dfe6fb" stroke="#24142f" stroke-width="2.5"/>
+<text x="709.0" y="486.0" font-size="17" text-anchor="middle" fill="#24142f" font-weight="700">0</text>
+<path d="M385 497V550H513" stroke="#24142f" stroke-width="11.5" fill="none" stroke-linejoin="round" />
+<path d="M685 497V550H557" stroke="#24142f" stroke-width="5.7" fill="none" stroke-linejoin="round" />
+<path d="M535 497L535 530" stroke="#24142f" stroke-width="2.8" fill="none" />
+<circle cx="535" cy="550" r="21" fill="#ffffff" stroke="#24142f" stroke-width="3"/>
+<text x="535" y="558" font-size="24" text-anchor="middle" fill="#24142f" font-weight="700">+</text>
+<path d="M535 572L535 586" stroke="#24142f" stroke-width="3" fill="none" />
+<path d="M535 594L542.2 582.0L527.8 582.0Z" fill="#24142f"/>
+<rect x="455" y="596" width="80" height="34" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2.5"/>
+<text x="495.0" y="619.0" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">0.576</text>
+<rect x="535" y="596" width="80" height="34" rx="0" fill="#e8b441" stroke="#24142f" stroke-width="2.5"/>
+<text x="575.0" y="619.0" font-size="18" text-anchor="middle" fill="#24142f" font-weight="700">0.140</text>
+<text x="440" y="619" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">new vector of “it”</text>
+<text x="778" y="122" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">keys</text>
+<text x="778" y="199" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">blocked</text>
+<text x="778" y="328" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">scores</text>
+<text x="778" y="406" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">weights</text>
+<text x="778" y="486" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">values</text>
+<text x="778" y="619" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">output</text>
+</svg>

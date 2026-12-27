@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 526" width="800" height="526" role="img" aria-labelledby="roofline-title roofline-desc" font-family="Arial, Helvetica, sans-serif">
+<title id="roofline-title">The roofline of the first TPU</title>
+<desc id="roofline-desc">A graph with logarithmic scales. Across: MACs done for each byte fetched, from 10 to 10,000. Upward: trillion MACs per second, from 0.1 to 100. A pink line rises from the left: the ceiling set by memory at 34 gigabytes per second. At 1,350 MACs per byte it meets a flat dark line, the ceiling of the arithmetic at 45.9 trillion MACs per second. A yellow point marks the network MLP0 at 200 MACs per byte. It lies on the rising line at 6.8, about 15 percent of the peak, and an arrow shows the gap up to the peak. The point is a calculated ceiling, not a measured speed.</desc>
+<rect x="0" y="0" width="800" height="526" rx="0" fill="#f3ecf8" stroke="none" stroke-width="0"/>
+<text x="400" y="34" font-size="22" text-anchor="middle" fill="#24142f" font-weight="700">The roofline of the first TPU</text>
+<path d="M110 450V386.22252995492937L557.3700913839513 130.5824777355287H740V450Z" fill="#ffffff"/>
+<path d="M110 90V450" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="110" y="474" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">10</text>
+<path d="M320 90V450" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="320" y="474" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">100</text>
+<path d="M530 90V450" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="530" y="474" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">1,000</text>
+<path d="M740 90V450" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="740" y="474" font-size="16" text-anchor="middle" fill="#24142f" font-weight="400">10,000</text>
+<path d="M110 450H740" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="98" y="456" font-size="16" text-anchor="end" fill="#24142f" font-weight="400">0.1</text>
+<path d="M110 330H740" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="98" y="336" font-size="16" text-anchor="end" fill="#24142f" font-weight="400">1</text>
+<path d="M110 210H740" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="98" y="216" font-size="16" text-anchor="end" fill="#24142f" font-weight="400">10</text>
+<path d="M110 90H740" stroke="#cbbdd6" stroke-width="1.5" fill="none"/>
+<text x="98" y="96" font-size="16" text-anchor="end" fill="#24142f" font-weight="400">100</text>
+<path d="M110 90V450H740" stroke="#24142f" stroke-width="2.5" fill="none"/>
+<path d="M110 386.22252995492937L557.3700913839513 130.5824777355287" stroke="#c4175c" stroke-width="6" fill="none"/>
+<path d="M557.3700913839513 130.5824777355287H740" stroke="#24142f" stroke-width="6" fill="none"/>
+<path d="M383.21629908943606 450V230.09893047525162" stroke="#24142f" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path d="M557.3700913839513 450V130.5824777355287" stroke="#24142f" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path d="M383.21629908943606 218.09893047525162L383.21629908943606 144.5824777355287" stroke="#24142f" stroke-width="3" fill="none"/><path d="M383.21629908943606 132.5824777355287L389.8162990894361 144.5824777355287L376.61629908943604 144.5824777355287Z" fill="#24142f"/>
+<circle cx="383.21629908943606" cy="230.09893047525162" r="9" fill="#e8b441" stroke="#24142f" stroke-width="3"/>
+<path d="M323.21629908943606 130.5824777355287H557.3700913839513" stroke="#24142f" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<text x="399.21629908943606" y="254.09893047525162" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">MLP0:</text>
+<text x="399.21629908943606" y="275.0989304752516" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">at most 6.8,</text>
+<text x="399.21629908943606" y="296.0989304752516" font-size="17" text-anchor="start" fill="#24142f" font-weight="700">15% of peak</text>
+<text x="181.90876297266334" y="329.13180825626466" font-size="17" text-anchor="middle" fill="#c4175c" font-weight="700" transform="rotate(-29.7 181.90876297266334 329.13180825626466)">memory: 34 GB/s</text>
+<text x="728" y="116.5824777355287" font-size="17" text-anchor="end" fill="#24142f" font-weight="700">arithmetic: 45.9</text>
+<text x="391.21629908943606" y="440" font-size="16" text-anchor="start" fill="#24142f" font-weight="700">200</text>
+<text x="565.3700913839513" y="440" font-size="16" text-anchor="start" fill="#24142f" font-weight="700">1,350</text>
+<text x="425" y="506" font-size="17" text-anchor="middle" fill="#24142f" font-weight="400">MACs done for each byte fetched from memory</text>
+<text x="36" y="270" font-size="17" text-anchor="middle" fill="#24142f" font-weight="400" transform="rotate(-90 36 270)">trillion MACs per second</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" role="img" aria-labelledby="m6-row-hammer-title m6-row-hammer-desc"><title id="m6-row-hammer-title">Row hammer, and a counter for each row</title><desc id="m6-row-hammer-desc">Five DRAM rows drawn as lines with eight cells each. The second and the fourth row are thick and pink: they are opened again and again. The row between them, which nobody opens, is the victim. Pink arrows point into it from both sides, and two of its cells carry a cross because their bits have flipped. To the right each row has a counter, as in a DDR5 chip with per-row activation counting, or PRAC. The counters of the two hammered rows are high and the others low. A line leads from the high counters to a box: back-off signal, the controller gives time for repairs. Simplified and not to scale. Which cells flip is only an example.</desc>
+<rect x="0" y="0" width="1200" height="570" rx="14" fill="#43235a" />
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="300" y="44" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">DRAM rows, seen from above</text>
+<path d="M60 100H760" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="110" cy="100" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="192" cy="100" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="274" cy="100" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="356" cy="100" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="438" cy="100" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="520" cy="100" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="602" cy="100" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="684" cy="100" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<path d="M60 190H760" fill="none" stroke="#ff5c96" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="110" cy="190" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="192" cy="190" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="274" cy="190" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="356" cy="190" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="438" cy="190" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="520" cy="190" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="602" cy="190" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="684" cy="190" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<path d="M60 280H760" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="110" cy="280" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="192" cy="280" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="274" cy="280" r="20" fill="#ff5c96" stroke="#f3ecf8" stroke-width="3"/><path d="M265 271L283 289M283 271L265 289" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="356" cy="280" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="438" cy="280" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="520" cy="280" r="20" fill="#ff5c96" stroke="#f3ecf8" stroke-width="3"/><path d="M511 271L529 289M529 271L511 289" fill="none" stroke="#24142f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="602" cy="280" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="684" cy="280" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<path d="M60 370H760" fill="none" stroke="#ff5c96" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="110" cy="370" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="192" cy="370" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="274" cy="370" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="356" cy="370" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="438" cy="370" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="520" cy="370" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="602" cy="370" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="684" cy="370" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<path d="M60 460H760" fill="none" stroke="#f3ecf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="110" cy="460" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="192" cy="460" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="274" cy="460" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="356" cy="460" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="438" cy="460" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="520" cy="460" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="602" cy="460" r="17" fill="#24142f" stroke="#f3ecf8" stroke-width="3"/>
+<circle cx="684" cy="460" r="17" fill="#e8b441" stroke="#f3ecf8" stroke-width="3"/>
+<path d="M274 212L274 252M282.7 239.3L274 252L265.3 239.3" fill="none" stroke="#ff5c96" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M274 348L274 308M265.3 320.7L274 308L282.7 320.7" fill="none" stroke="#ff5c96" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M520 212L520 252M528.7 239.3L520 252L511.3 239.3" fill="none" stroke="#ff5c96" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M520 348L520 308M511.3 320.7L520 308L528.7 320.7" fill="none" stroke="#ff5c96" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text x="970" y="44" font-size="24" fill="#f3ecf8" text-anchor="middle" font-weight="700">With DDR5 counters (PRAC)</text>
+<rect x="790" y="76" width="90" height="48" rx="6" fill="#7d6689" />
+<text x="835" y="108" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">low</text>
+<path d="M760 100H790" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="790" y="166" width="90" height="48" rx="6" fill="#e8b441" />
+<text x="835" y="198" font-size="22" fill="#24142f" text-anchor="middle" font-weight="700">high</text>
+<path d="M760 190H790" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="790" y="256" width="90" height="48" rx="6" fill="#7d6689" />
+<text x="835" y="288" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">low</text>
+<path d="M760 280H790" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="790" y="346" width="90" height="48" rx="6" fill="#e8b441" />
+<text x="835" y="378" font-size="22" fill="#24142f" text-anchor="middle" font-weight="700">high</text>
+<path d="M760 370H790" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="790" y="436" width="90" height="48" rx="6" fill="#7d6689" />
+<text x="835" y="468" font-size="22" fill="#f3ecf8" text-anchor="middle" font-weight="700">low</text>
+<path d="M760 460H790" fill="none" stroke="#f3ecf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="900" y="107" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">one count for each row</text>
+<path d="M884 190H930V370H884" fill="none" stroke="#e8b441" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M930 280L968 280M956.4 272.1L968 280L956.4 287.9" fill="none" stroke="#e8b441" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="972" y="216" width="200" height="128" rx="8" fill="#f3ecf8" />
+<text x="1072" y="250" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">Back-off signal:</text>
+<text x="1072" y="280" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">the controller</text>
+<text x="1072" y="306" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">gives time</text>
+<text x="1072" y="332" font-size="20" fill="#24142f" text-anchor="middle" font-weight="700">for repairs</text>
+<text x="60" y="520" font-size="20" fill="#f3ecf8" text-anchor="start" font-weight="700">Pink rows: opened again and again.  Crossed cells: flipped bits in the row between them.</text>
+<text x="1172" y="550" font-size="20" fill="#f3ecf8" text-anchor="end" font-weight="700">Simplified, not to scale</text>
+</g></svg>

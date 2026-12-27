@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.852
+The blue circles in this picture are ions, atoms with an electric charge.
+
+2
+00:00:05.132 --> 00:00:09.015
+Each can serve as a qubit, the unit of data in a quantum computer.
+
+3
+00:00:09.295 --> 00:00:14.521
+Ions of the same element and weight are exactly alike, and nobody had to make them so.
+
+4
+00:00:14.801 --> 00:00:17.596
+Other qubits are circuits that an engineer draws.
+
+5
+00:00:17.876 --> 00:00:21.417
+So which is better, a qubit that is found, or one that is drawn?
+
+6
+00:00:22.167 --> 00:00:24.642
+Here is the drawn kind, in two versions.
+
+7
+00:00:24.922 --> 00:00:30.191
+The pink square with a cross is a junction, a very thin barrier between two superconductors.
+
+8
+00:00:30.471 --> 00:00:34.269
+Superconductors carry current without resistance when they are cold.
+
+9
+00:00:34.549 --> 00:00:38.197
+The older circuit, on the left, was disturbed by stray charge.
+
+10
+00:00:38.477 --> 00:00:42.594
+In 2007, a large capacitor was added, shown in yellow.
+
+11
+00:00:42.874 --> 00:00:45.839
+The new circuit, the transmon, is far less sensitive.
+
+12
+00:00:46.589 --> 00:00:51.475
+A drawn qubit can go anywhere, but junctions drawn alike do not come out quite alike.
+
+13
+00:00:51.755 --> 00:00:55.317
+Suppose each may miss its target by 1.8%.
+
+14
+00:00:55.597 --> 00:00:59.992
+The best test wafers found had that spread, on average within a square centimeter.
+
+15
+00:01:00.272 --> 00:01:06.523
+By calculation, about 68% of junctions then fit, if errors are random and independent.
+
+16
+00:01:06.803 --> 00:01:10.323
+For all eight qubits on a small chip, it is about 5%.
+
+17
+00:01:11.073 --> 00:01:14.059
+In some chips, each qubit has a fixed frequency.
+
+18
+00:01:14.339 --> 00:01:16.601
+This plan uses three, shown in yellow.
+
+19
+00:01:16.881 --> 00:01:18.950
+A neighbor in a pink zone is too close.
+
+20
+00:01:19.230 --> 00:01:22.729
+A signal may then drive an energy step it was not meant for.
+
+21
+00:01:23.009 --> 00:01:27.446
+So a junction can be made slightly wrong on purpose, then measured and adjusted.
+
+22
+00:01:27.726 --> 00:01:29.518
+IBM does that with a laser.
+
+23
+00:01:30.268 --> 00:01:32.231
+Found qubits need a place to stand.
+
+24
+00:01:32.511 --> 00:01:36.308
+Here, atoms without a charge are held by focused laser beams.
+
+25
+00:01:36.588 --> 00:01:39.852
+They are carried between zones for storage, gates and reading.
+
+26
+00:01:40.132 --> 00:01:42.393
+A gate is an operation on qubits.
+
+27
+00:01:42.673 --> 00:01:48.135
+In this machine of 2023, a two-atom gate takes 270 nanoseconds.
+
+28
+00:01:48.415 --> 00:01:53.001
+A move takes roughly 200 microseconds, without picking up and setting down.
+
+29
+00:01:53.751 --> 00:01:55.863
+A drawing can do what an atom cannot.
+
+30
+00:01:56.143 --> 00:02:00.943
+Google says that 54 transmons on its 2019 chip serve as qubits.
+
+31
+00:02:01.223 --> 00:02:04.637
+Another 88, shown in pink, tune the links between them.
+
+32
+00:02:04.917 --> 00:02:08.991
+The company reports 12 nanoseconds for a gate between two qubits.
+
+33
+00:02:09.271 --> 00:02:13.730
+The price is wiring: 196 lines before any reading is done.
+
+34
+00:02:14.480 --> 00:02:15.632
+So which is better?
+
+35
+00:02:15.912 --> 00:02:20.328
+As of December 2026, the notes behind this video show no winner.
+
+36
+00:02:20.608 --> 00:02:23.616
+Makers of drawn qubits try to make them more alike.
+
+37
+00:02:23.896 --> 00:02:26.584
+Users of atoms try to hold and steer more of them.
+
+38
+00:02:26.864 --> 00:02:28.336
+On this chip the two meet.
+
+39
+00:02:28.616 --> 00:02:31.773
+The ions were found, and the metal below them was drawn.
+
+40
+00:02:32.053 --> 00:02:33.717
+The question is not settled.
