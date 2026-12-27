@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Transformers | Shef OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="In 2014 attention repaired a weakness in machine translation: instead of squeezing a sentence into one vector, the program looks back at every word and decides which ones matter now. In 2017 a design called the transformer kept the attention and threw out the step-by-step network around it.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Transformers"><meta property="og:description" content="In 2014 attention repaired a weakness in machine translation: instead of squeezing a sentence into one vector, the program looks back at every word and decides which ones matter now. In 2017 a design called the transformer kept the attention and threw out the step-by-step network around it."><meta property="og:url" content="https://savagegal.github.io/shef-os/ai-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/ai-notes-4.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav><h1>Transformers</h1><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its logged claims with quotations from the sources and the text around them. It did not read whole papers. The agents run on models made by Anthropic, one of the companies in this story. <a href="ai.html#ai-checks">How this topic was checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#ai-notes-4-the-squeeze-that-attention-removed">The squeeze that attention removed</a></li><li><a href="#ai-notes-4-how-a-transformer-works-token-by-token">How a transformer works, token by token</a></li><li><a href="#ai-notes-4-why-it-suits-parallel-hardware">Why it suits parallel hardware</a></li><li><a href="#ai-notes-4-fill-in-the-blank-or-continue-the-text">Fill in the blank, or continue the text</a></li><li><a href="#ai-notes-4-scaling-laws-and-their-correction">Scaling laws, and their correction</a></li><li><a href="#ai-notes-4-from-text-predictor-to-assistant">From text predictor to assistant</a></li><li><a href="#ai-notes-4-pictures-out-of-noise">Pictures out of noise</a></li><li><a href="#ai-notes-4-speech-in-speech-out">Speech in, speech out</a></li><li><a href="#ai-notes-4-what-open-meant-and-what-makers-stopped-saying">What &quot;open&quot; meant, and what makers stopped saying</a></li></ol></details></aside><article><p><strong>In short:</strong> In 2014 attention repaired a weakness in machine translation: instead of squeezing a sentence
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Transformers"><meta property="og:description" content="In 2014 attention repaired a weakness in machine translation: instead of squeezing a sentence into one vector, the program looks back at every word and decides which ones matter now. In 2017 a design called the transformer kept the attention and threw out the step-by-step network around it."><meta property="og:url" content="https://savagegal.github.io/shef-os/ai-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share-ai.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shef OS: AI and its evolution"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/ai-notes-4.html">
+<meta data-pagefind-meta="title[content]" content="Transformers"><meta data-pagefind-filter="topic[content]" content="AI and its evolution"><meta data-pagefind-filter="kind[content]" content="Full notes">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body id="top"><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" data-pagefind-ignore aria-label="Ways back"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav><h1>Transformers</h1><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its logged claims with quotations from the sources and the text around them. It did not read whole papers. The agents run on models made by Anthropic, one of the companies in this story. <a href="ai.html#ai-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside class="toc"><details open><summary>On this page</summary><ol><li><a href="#ai-notes-4-the-squeeze-that-attention-removed">The squeeze that attention removed</a></li><li><a href="#ai-notes-4-how-a-transformer-works-token-by-token">How a transformer works, token by token</a></li><li><a href="#ai-notes-4-why-it-suits-parallel-hardware">Why it suits parallel hardware</a></li><li><a href="#ai-notes-4-fill-in-the-blank-or-continue-the-text">Fill in the blank, or continue the text</a></li><li><a href="#ai-notes-4-scaling-laws-and-their-correction">Scaling laws, and their correction</a></li><li><a href="#ai-notes-4-from-text-predictor-to-assistant">From text predictor to assistant</a></li><li><a href="#ai-notes-4-pictures-out-of-noise">Pictures out of noise</a></li><li><a href="#ai-notes-4-speech-in-speech-out">Speech in, speech out</a></li><li><a href="#ai-notes-4-what-open-meant-and-what-makers-stopped-saying">What &quot;open&quot; meant, and what makers stopped saying</a></li><li><a href="#ai-notes-4-sources">Sources for this section</a></li></ol></details><a class="totop" href="#top">Top</a></aside><article data-pagefind-body><p><strong>In short:</strong> In 2014 attention repaired a weakness in machine translation: instead of squeezing a sentence
 into one vector, the program looks back at every word and decides which ones matter now. In 2017
 a design called the transformer kept the attention and threw out the step-by-step network around it.
 That suited graphics cards, so models could grow. Trained only to guess missing words, they
@@ -12,52 +13,52 @@ method now make pictures and speech. As the models became products, some leading
 published less about them, and &quot;open&quot; came to mean very different things.</p>
 <h2 id="ai-notes-4-the-squeeze-that-attention-removed">The squeeze that attention removed</h2>
 <p>Section 3 described two joined networks. One read a sentence into
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">a single vector of fixed length</a>; the other wrote the translation from it. A long sentence
+<span class="cite">a single vector of fixed length<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>; the other wrote the translation from it. A long sentence
 got no more room than a short one, and quality
-<a href="https://ar5iv.labs.arxiv.org/html/1409.1259">fell quickly as sentences grew</a>.</p>
+<span class="cite">fell quickly as sentences grew<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-2" aria-label="Source 2: On the Properties of Neural Machine Translation: Encoder-Decoder Approaches">[2]</a></span>.</p>
 <p>Dzmitry Bahdanau, KyungHyun Cho and Yoshua Bengio changed this in 2014. Their encoder keeps
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">one vector for each source word</a>. Before writing each new word, the decoder scores all of them
-and takes <a href="https://ar5iv.labs.arxiv.org/html/1409.0473">a weighted sum</a>. The weights are the attention. Nobody tells the program which
+<span class="cite">one vector for each source word<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>. Before writing each new word, the decoder scores all of them
+and takes <span class="cite">a weighted sum<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>. The weights are the attention. Nobody tells the program which
 words belong together: the scoring network is
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">trained along with everything else</a>. (A similar idea had
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">generated handwriting in 2013</a>, the authors note.)</p>
+<span class="cite">trained along with everything else<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>. (A similar idea had
+<span class="cite">generated handwriting in 2013<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>, the authors note.)</p>
 <p>Trained on sentences of up to 50 words, the new model scored
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">26.75, against 17.82 without attention</a>, on the BLEU scale, where higher is better. It showed
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">no drop even at 50 words or more</a>. It did not yet beat the older statistical method, which
-reached <a href="https://ar5iv.labs.arxiv.org/html/1409.0473">33.30</a>. After longer training it scored <a href="https://ar5iv.labs.arxiv.org/html/1409.0473">28.45</a>, and drew level only on
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">sentences without unknown words</a>.</p>
-<p>Section 3 gives higher scores for networks <em>without</em> attention: <a href="https://ar5iv.labs.arxiv.org/html/1409.3215">30.6 for one and 34.8 for five combined</a>. This does not show that attention did harm. The test was the same, but those networks were built differently: <a href="https://ar5iv.labs.arxiv.org/html/1409.3215">four layers and a state of 8,000 numbers</a>, against
-<a href="https://ar5iv.labs.arxiv.org/html/1409.0473">1,000 hidden units</a> here, and <a href="https://ar5iv.labs.arxiv.org/html/1409.3215">80,000 output words</a> against <a href="https://ar5iv.labs.arxiv.org/html/1409.0473">30,000</a>.
+<span class="cite">26.75, against 17.82 without attention<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>, on the BLEU scale, where higher is better. It showed
+<span class="cite">no drop even at 50 words or more<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>. It did not yet beat the older statistical method, which
+reached <span class="cite">33.30<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>. After longer training it scored <span class="cite">28.45<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>, and drew level only on
+<span class="cite">sentences without unknown words<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>.</p>
+<p>Section 3 gives higher scores for networks <em>without</em> attention: <span class="cite">30.6 for one and 34.8 for five combined<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-3" aria-label="Source 3: Sequence to Sequence Learning with Neural Networks">[3]</a></span>. This does not show that attention did harm. The test was the same, but those networks were built differently: <span class="cite">four layers and a state of 8,000 numbers<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-3" aria-label="Source 3: Sequence to Sequence Learning with Neural Networks">[3]</a></span>, against
+<span class="cite">1,000 hidden units<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span> here, and <span class="cite">80,000 output words<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-3" aria-label="Source 3: Sequence to Sequence Learning with Neural Networks">[3]</a></span> against <span class="cite">30,000<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-1" aria-label="Source 1: Neural Machine Translation by Jointly Learning to Align and Translate">[1]</a></span>.
 Only 26.75 against 17.82 is a fair pair: same data, vocabulary and training time.</p>
 <h2 id="ai-notes-4-how-a-transformer-works-token-by-token">How a transformer works, token by token</h2>
-<p>In 2017 a team <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">mostly at Google</a> proposed a network that
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">uses attention and no recurrence at all</a>. As far as they knew, it was
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">the first of its kind</a> for turning one sequence into another. The figures
+<p>In 2017 a team <span class="cite">mostly at Google<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> proposed a network that
+<span class="cite">uses attention and no recurrence at all<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>. As far as they knew, it was
+<span class="cite">the first of its kind<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> for turning one sequence into another. The figures
 are for their base model.</p>
 <ol>
 <li><strong>Cut.</strong> Text is split into tokens: whole common words and pieces of rare ones. One method
-<a href="https://ar5iv.labs.arxiv.org/html/1508.07909">keeps merging the most frequent neighbouring pair</a> of symbols, so &quot;lower&quot; may become
-<a href="https://ar5iv.labs.arxiv.org/html/1508.07909">low + er</a>.</li>
-<li><strong>Look up.</strong> Each token is swapped for <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">512 learned numbers</a>. Attention by itself ignores
-order, so <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">a code for the position is added</a>.</li>
+<span class="cite">keeps merging the most frequent neighbouring pair<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-5" aria-label="Source 5: Neural Machine Translation of Rare Words with Subword Units">[5]</a></span> of symbols, so &quot;lower&quot; may become
+<span class="cite">low + er<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-5" aria-label="Source 5: Neural Machine Translation of Rare Words with Subword Units">[5]</a></span>.</li>
+<li><strong>Look up.</strong> Each token is swapped for <span class="cite">512 learned numbers<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>. Attention by itself ignores
+order, so <span class="cite">a code for the position is added<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>.</li>
 <li><strong>Attend.</strong> From its numbers, each token makes three shorter vectors: a query (what am I looking
 for?), a key (what do I offer?) and a value (what do I pass on?). The query is
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">multiplied with every key, scaled, and turned into weights</a> by the softmax function, which
+<span class="cite">multiplied with every key, scaled, and turned into weights<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> by the softmax function, which
 makes them positive with a sum of 1. The output is
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">the weighted sum of the values</a>.</li>
-<li><strong>Do it several times at once.</strong> <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">Eight &quot;heads&quot;</a> work side by side, each with its own learned
-projections, so that they can <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">look for different things</a>.</li>
+<span class="cite">the weighted sum of the values<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>.</li>
+<li><strong>Do it several times at once.</strong> <span class="cite">Eight &quot;heads&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> work side by side, each with its own learned
+projections, so that they can <span class="cite">look for different things<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>.</li>
 <li><strong>Think alone.</strong> A small two-layer network then handles
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">each position by itself</a>. Both parts have
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">a bypass and a layer normalisation</a>. The bypass comes from section 3; the
+<span class="cite">each position by itself<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>. Both parts have
+<span class="cite">a bypass and a layer normalisation<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>. The bypass comes from section 3; the
 normalisation is not the batch kind described there.</li>
-<li><strong>Repeat</strong> through <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">six layers</a>, and turn the last vector into
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">a probability for every possible next token</a>.</li>
-<li><strong>Choose one, append it, and <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">go round again</a>.</strong></li>
+<li><strong>Repeat</strong> through <span class="cite">six layers<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>, and turn the last vector into
+<span class="cite">a probability for every possible next token<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>.</li>
+<li><strong>Choose one, append it, and <span class="cite">go round again<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>.</strong></li>
 </ol>
 <p>The original had two halves, one to read and one to write. An extra attention step in each writing layer consults the source sentence:
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">queries from the writer, keys and values from the reader</a>. When writing, a token
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">must not see the tokens after it</a>, so those scores are set to minus infinity and their weights become 0.</p>
+<span class="cite">queries from the writer, keys and values from the reader<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>. When writing, a token
+<span class="cite">must not see the tokens after it<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>, so those scores are set to minus infinity and their weights become 0.</p>
 <p><strong>Worked example, with invented numbers.</strong> The text so far is &quot;chip fan it&quot;. What does &quot;it&quot; refer to?
 Vectors have length 2. The query of &quot;it&quot; is (2, 1). The keys are chip (2, 0), fan (0, 2) and it (1, 1).
 The values are chip (1, 0), fan (0, 1) and it (0, 0).</p>
@@ -100,36 +101,36 @@ The values are chip (1, 0), fan (0, 1) and it (0, 0).</p>
 <p>The output is 0.576 × (1, 0) + 0.140 × (0, 1) + 0.284 × (0, 0) = (0.576, 0.140). The new vector for &quot;it&quot;
 now carries mostly &quot;chip&quot;. Without the division, &quot;chip&quot; would
 already take 0.665. With long vectors the products grow, one weight nears 1, and
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">the slope for learning almost vanishes</a>. That, the authors suspected, is why scaling helps.</p>
-<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/04-lesson-attention.svg" alt="A grid with the rows and columns chip, fan and it. Cells for later tokens are blocked. The last row holds the scores 4, 2 and 3 and the weights 0.576, 0.140 and 0.284. Lines as thick as the weights lead from the values to a sum, the output 0.576, 0.140." width="940" height="650" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The worked example as a grid, for one head and with invented numbers. The division by √2 and the softmax step are not drawn. Source of the method: <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">the paper of 2017</a>.</figcaption></figure>
+<span class="cite">the slope for learning almost vanishes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>. That, the authors suspected, is why scaling helps.</p>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/04-lesson-attention.svg" alt="A grid with the rows and columns chip, fan and it. Cells for later tokens are blocked. The last row holds the scores 4, 2 and 3 and the weights 0.576, 0.140 and 0.284. Lines as thick as the weights lead from the values to a sum, the output 0.576, 0.140." width="940" height="650" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The worked example as a grid, for one head and with invented numbers. The division by √2 and the softmax step are not drawn. Source of the method: <span class="cite">the paper of 2017<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>.</figcaption></figure>
 <h2 id="ai-notes-4-why-it-suits-parallel-hardware">Why it suits parallel hardware</h2>
 <p>A recurrent network computes word 2 from the state after word 1. This chain
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">cannot be spread over parallel units</a> within one sentence. An attention layer links all positions in
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">a fixed number of sequential steps, whatever the length</a>, and the work is
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">matrix multiplication</a>, which graphics cards do well. In training, the correct text is already known, so every
+<span class="cite">cannot be spread over parallel units<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> within one sentence. An attention layer links all positions in
+<span class="cite">a fixed number of sequential steps, whatever the length<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>, and the work is
+<span class="cite">matrix multiplication<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>, which graphics cards do well. In training, the correct text is already known, so every
 position can be computed at once.</p>
 <p><strong>Worked example.</strong> In one layer, for 50 tokens of 512 numbers, comparing every pair takes about 50² × 512 = 1.3 million multiplications.
-The <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">matrices that make queries, keys and values and join the heads</a> add 4 × 50 × 512² = 52 million, and the small network of
-step 5, <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">2,048 wide inside</a>, another 2 × 50 × 512 × 2,048 = 105 million. A simple recurrent layer needs about
+The <span class="cite">matrices that make queries, keys and values and join the heads<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> add 4 × 50 × 512² = 52 million, and the small network of
+step 5, <span class="cite">2,048 wide inside<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>, another 2 × 50 × 512 × 2,048 = 105 million. A simple recurrent layer needs about
 50 × 512² = 13 million for its state alone. So the transformer wins not by doing less arithmetic, but because
 nothing has to wait for 50 steps in a row.</p>
 <p><strong>The machine and its limit.</strong> Training ran on
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">one machine with eight Nvidia P100 cards</a>: <a href="https://ar5iv.labs.arxiv.org/html/1706.03762">12 hours</a> for the base model,
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">3.5 days</a> for the big one. Google's team reported that it beat the best earlier English-to-German result
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03762">by more than 2 BLEU points</a>. The price is that time and memory
-<a href="https://ar5iv.labs.arxiv.org/html/2205.14135">grow with the square of the text length</a>: twice the text, four times the pairs.</p>
+<span class="cite">one machine with eight Nvidia P100 cards<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>: <span class="cite">12 hours<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> for the base model,
+<span class="cite">3.5 days<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span> for the big one. Google's team reported that it beat the best earlier English-to-German result
+<span class="cite">by more than 2 BLEU points<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-4" aria-label="Source 4: Attention Is All You Need">[4]</a></span>. The price is that time and memory
+<span class="cite">grow with the square of the text length<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-6" aria-label="Source 6: FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness">[6]</a></span>: twice the text, four times the pairs.</p>
 <p><strong>Worked example.</strong> At 50 tokens the pairs hardly counted: 1.3 million multiplications against 157 million for the rest. When do they catch up?
 For <em>n</em> tokens the comparing takes n² × 512. The rest takes n × (4 × 512² + 2 × 512 × 2,048) = n × 12 × 512². The two are
 equal when n = 12 × 512 = 6,144 tokens. (Adding up the weighted values costs another n² × 512; with that, 3,072.) So for the arithmetic the square matters only for long texts, and in wider networks later still: the point lies at 12 times the width.</p>
-<p>Answering is <a href="https://ar5iv.labs.arxiv.org/html/2211.05102">much less parallel than training</a>. The prompt can be read
-<a href="https://ar5iv.labs.arxiv.org/html/2211.05102">all at once, but the answer comes out one token at a time</a>. To avoid repeating work, the machine
-<a href="https://ar5iv.labs.arxiv.org/html/2211.05102">keeps the keys and values of all earlier tokens</a>, the &quot;KV cache&quot;.</p>
-<p><strong>Worked example.</strong> GPT-3 has <a href="https://ar5iv.labs.arxiv.org/html/2005.14165">96 layers and a width of 12,288</a>, and a window of
-<a href="https://ar5iv.labs.arxiv.org/html/2005.14165">2,048 tokens</a>. With 16-bit numbers, one token leaves 96 × 2 × 12,288 × 2 bytes = 4.7 MB in
+<p>Answering is <span class="cite">much less parallel than training<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-7" aria-label="Source 7: Efficiently Scaling Transformer Inference">[7]</a></span>. The prompt can be read
+<span class="cite">all at once, but the answer comes out one token at a time<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-7" aria-label="Source 7: Efficiently Scaling Transformer Inference">[7]</a></span>. To avoid repeating work, the machine
+<span class="cite">keeps the keys and values of all earlier tokens<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-7" aria-label="Source 7: Efficiently Scaling Transformer Inference">[7]</a></span>, the &quot;KV cache&quot;.</p>
+<p><strong>Worked example.</strong> GPT-3 has <span class="cite">96 layers and a width of 12,288<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>, and a window of
+<span class="cite">2,048 tokens<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>. With 16-bit numbers, one token leaves 96 × 2 × 12,288 × 2 bytes = 4.7 MB in
 the cache. A full window needs 9.7 GB, for one user. The cache grows in a straight line with the text, not with its square: each token adds the same 4.7 MB.</p>
 <p>With many users and long texts,
-<a href="https://ar5iv.labs.arxiv.org/html/2211.05102">fetching this cache takes most of the memory time</a>. Hence later designs in which heads share keys and values. Sharing a
-single pair is <a href="https://ar5iv.labs.arxiv.org/html/2305.13245">much faster, but can cost quality</a>; sharing in groups is the compromise. Section 6 returns to memory.</p>
+<span class="cite">fetching this cache takes most of the memory time<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-7" aria-label="Source 7: Efficiently Scaling Transformer Inference">[7]</a></span>. Hence later designs in which heads share keys and values. Sharing a
+single pair is <span class="cite">much faster, but can cost quality<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-9" aria-label="Source 9: GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints">[9]</a></span>; sharing in groups is the compromise. Section 6 returns to memory.</p>
 <h2 id="ai-notes-4-fill-in-the-blank-or-continue-the-text">Fill in the blank, or continue the text</h2>
 <p>Labelled data are scarce and plain text is not. Pre-training turns text into its own exercise: hide a part, guess
 it, correct the weights. Two families hide different parts.</p>
@@ -144,17 +145,17 @@ it, correct the weights. Two families hide different parts.</p>
 <tbody>
 <tr>
 <td>Hidden part</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1810.04805">15% of the tokens, at random</a></td>
+<td><span class="cite">15% of the tokens, at random<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span></td>
 <td>The next token, always</td>
 </tr>
 <tr>
 <td>May look</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1810.04805">Left and right</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1810.04805">Only left</a></td>
+<td><span class="cite">Left and right<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span></td>
+<td><span class="cite">Only left<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span></td>
 </tr>
 <tr>
 <td>Good at</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1910.10683">Sorting and marking text, not writing it</a></td>
+<td><span class="cite">Sorting and marking text, not writing it<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-11" aria-label="Source 11: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer">[11]</a></span></td>
 <td>Writing text</td>
 </tr>
 <tr>
@@ -165,29 +166,29 @@ it, correct the weights. Two families hide different parts.</p>
 </tbody>
 </table></div>
 <p>The large BERT was pre-trained for
-<a href="https://ar5iv.labs.arxiv.org/html/1810.04805">four days</a> on <a href="https://ar5iv.labs.arxiv.org/html/1810.04805">64 TPU chips</a>. On a set of language tests called GLUE, its makers reported
-<a href="https://ar5iv.labs.arxiv.org/html/1810.04805">80.5, against 72.8 for the first GPT</a>. It had <a href="https://ar5iv.labs.arxiv.org/html/1810.04805">340 million parameters</a>, about
-three times as many as <a href="https://ar5iv.labs.arxiv.org/html/1810.04805">that GPT</a>, so size may explain part of the gap.</p>
-<p>GPT-3, in 2020, had <a href="https://ar5iv.labs.arxiv.org/html/2005.14165">175 billion parameters</a>. Its point was a different way of use. A few solved
+<span class="cite">four days<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span> on <span class="cite">64 TPU chips<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span>. On a set of language tests called GLUE, its makers reported
+<span class="cite">80.5, against 72.8 for the first GPT<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span>. It had <span class="cite">340 million parameters<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span>, about
+three times as many as <span class="cite">that GPT<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span>, so size may explain part of the gap.</p>
+<p>GPT-3, in 2020, had <span class="cite">175 billion parameters<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>. Its point was a different way of use. A few solved
 examples are placed in the prompt, and the model continues the pattern while
-<a href="https://ar5iv.labs.arxiv.org/html/2005.14165">no weight changes</a>. In OpenAI's tests it added two-digit numbers
-<a href="https://ar5iv.labs.arxiv.org/html/2005.14165">without a mistake and got 80% of three-digit sums right</a>, but only
-<a href="https://ar5iv.labs.arxiv.org/html/2005.14165">9 to 10% of five-digit ones</a>. An adder circuit does not behave like that.</p>
+<span class="cite">no weight changes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>. In OpenAI's tests it added two-digit numbers
+<span class="cite">without a mistake and got 80% of three-digit sums right<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>, but only
+<span class="cite">9 to 10% of five-digit ones<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>. An adder circuit does not behave like that.</p>
 <p>Guess: guessing the next word teaches so much because grammar, facts and style all help to guess it.</p>
 <p><strong>The machine and its limit.</strong> GPT-3 was trained on
-<a href="https://ar5iv.labs.arxiv.org/html/2005.14165">Nvidia V100 cards in a Microsoft cluster</a>. Memory was the limit: the model had to be
-<a href="https://ar5iv.labs.arxiv.org/html/2005.14165">split within and across its layers</a>.</p>
+<span class="cite">Nvidia V100 cards in a Microsoft cluster<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>. Memory was the limit: the model had to be
+<span class="cite">split within and across its layers<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>.</p>
 <h2 id="ai-notes-4-scaling-laws-and-their-correction">Scaling laws, and their correction</h2>
 <p>In 2020 an OpenAI team measured how the error of such models falls. It follows
-<a href="https://ar5iv.labs.arxiv.org/html/2001.08361">a power law</a> in three things: parameters, text and computing. On a log-log plot, that is a straight line.
-The exponent for computing is <a href="https://ar5iv.labs.arxiv.org/html/2001.08361">about 0.05</a>.</p>
+<span class="cite">a power law<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-12" aria-label="Source 12: Scaling Laws for Neural Language Models">[12]</a></span> in three things: parameters, text and computing. On a log-log plot, that is a straight line.
+The exponent for computing is <span class="cite">about 0.05<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-12" aria-label="Source 12: Scaling Laws for Neural Language Models">[12]</a></span>.</p>
 <p><strong>Worked example.</strong> Ten times the computing multiplies the error by 10^−0.05 = 0.89. That is 11% less, for
 ten times the bill. &quot;Error&quot; here is the training score for guessing the next token, not a count of wrong answers.</p>
-<p>The team advised <a href="https://ar5iv.labs.arxiv.org/html/2001.08361">very large models on a modest amount of text</a>. It also warned that the trend
-<a href="https://ar5iv.labs.arxiv.org/html/2001.08361">must level off</a>, and that <a href="https://ar5iv.labs.arxiv.org/html/2001.08361">no solid theory explained it</a>.</p>
-<p>In 2022 DeepMind trained <a href="https://ar5iv.labs.arxiv.org/html/2203.15556">more than 400 models</a> and disagreed on the split: parameters and text
-<a href="https://ar5iv.labs.arxiv.org/html/2203.15556">should grow at the same rate</a>. According to DeepMind, one cause of the difference was that the first study had used
-<a href="https://ar5iv.labs.arxiv.org/html/2203.15556">the same learning-rate schedule for every model</a>, long or short.</p>
+<p>The team advised <span class="cite">very large models on a modest amount of text<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-12" aria-label="Source 12: Scaling Laws for Neural Language Models">[12]</a></span>. It also warned that the trend
+<span class="cite">must level off<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-12" aria-label="Source 12: Scaling Laws for Neural Language Models">[12]</a></span>, and that <span class="cite">no solid theory explained it<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-12" aria-label="Source 12: Scaling Laws for Neural Language Models">[12]</a></span>.</p>
+<p>In 2022 DeepMind trained <span class="cite">more than 400 models<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span> and disagreed on the split: parameters and text
+<span class="cite">should grow at the same rate<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span>. According to DeepMind, one cause of the difference was that the first study had used
+<span class="cite">the same learning-rate schedule for every model<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span>, long or short.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
 <tr>
@@ -199,8 +200,8 @@ ten times the bill. &quot;Error&quot; here is the training score for guessing th
 <tbody>
 <tr>
 <td>Rule of 2020</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2203.15556">× 5.5</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2203.15556">× 1.8</a></td>
+<td><span class="cite">× 5.5<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span></td>
+<td><span class="cite">× 1.8<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span></td>
 </tr>
 <tr>
 <td>Rule of 2022</td>
@@ -211,76 +212,76 @@ ten times the bill. &quot;Error&quot; here is the training score for guessing th
 </table></div>
 <p>(Computing is roughly parameters × text × 6, so equal shares are √10 each.) As proof DeepMind built Chinchilla, with a
 quarter of the parameters of its earlier Gopher,
-<a href="https://ar5iv.labs.arxiv.org/html/2203.15556">four times the text and the same computing</a>. The company says that it beat
-<a href="https://ar5iv.labs.arxiv.org/html/2203.15556">both Gopher and GPT-3</a> across a wide range of tests.</p>
+<span class="cite">four times the text and the same computing<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span>. The company says that it beat
+<span class="cite">both Gopher and GPT-3<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span> across a wide range of tests.</p>
 <p>The correction was itself corrected.</p>
 <ul>
 <li><strong>The arithmetic.</strong> In 2024 the research group Epoch AI found that one of DeepMind's three fits
-<a href="https://ar5iv.labs.arxiv.org/html/2404.10102">did not match the data</a>, as far as they could be
-<a href="https://ar5iv.labs.arxiv.org/html/2404.10102">read from DeepMind's own chart</a>. Once repaired, it
-<a href="https://ar5iv.labs.arxiv.org/html/2404.10102">agreed with the other two</a>, so the main rule survived.</li>
+<span class="cite">did not match the data<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-14" aria-label="Source 14: Chinchilla Scaling: A replication attempt">[14]</a></span>, as far as they could be
+<span class="cite">read from DeepMind's own chart<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-14" aria-label="Source 14: Chinchilla Scaling: A replication attempt">[14]</a></span>. Once repaired, it
+<span class="cite">agreed with the other two<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-14" aria-label="Source 14: Chinchilla Scaling: A replication attempt">[14]</a></span>, so the main rule survived.</li>
 <li><strong>The goal.</strong> The rule finds the cheapest training and
-<a href="https://ar5iv.labs.arxiv.org/html/2302.13971">ignores the cost of use</a>, wrote Meta's Llama team. For a given quality, a
-<a href="https://ar5iv.labs.arxiv.org/html/2302.13971">smaller model trained for longer</a> is cheaper to run.</li>
+<span class="cite">ignores the cost of use<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-15" aria-label="Source 15: LLaMA: Open and Efficient Foundation Language Models">[15]</a></span>, wrote Meta's Llama team. For a given quality, a
+<span class="cite">smaller model trained for longer<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-15" aria-label="Source 15: LLaMA: Open and Efficient Foundation Language Models">[15]</a></span> is cheaper to run.</li>
 <li><strong>The jumps.</strong> Some abilities seemed to appear suddenly at a certain size. A Stanford group argued that this often comes from
-<a href="https://ar5iv.labs.arxiv.org/html/2304.15004">all-or-nothing scoring</a>, not from a jump in the model.</li>
+<span class="cite">all-or-nothing scoring<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-16" aria-label="Source 16: Are Emergent Abilities of Large Language Models a Mirage?">[16]</a></span>, not from a jump in the model.</li>
 </ul>
-<p><strong>Worked example.</strong> GPT-3 read <a href="https://ar5iv.labs.arxiv.org/html/2005.14165">300 billion tokens</a>, or 1.7 for each parameter. Chinchilla read
-<a href="https://ar5iv.labs.arxiv.org/html/2203.15556">1.4 trillion for 70 billion parameters</a>, or 20. The largest Llama 3 of 2024 read
-<a href="https://ar5iv.labs.arxiv.org/html/2407.21783">15.6 trillion for 405 billion parameters</a>, or 39. Meta calls that size
-<a href="https://ar5iv.labs.arxiv.org/html/2407.21783">about right for its budget</a>, but trained its smaller models <a href="https://ar5iv.labs.arxiv.org/html/2407.21783">for much longer than the rule asks</a>.</p>
+<p><strong>Worked example.</strong> GPT-3 read <span class="cite">300 billion tokens<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>, or 1.7 for each parameter. Chinchilla read
+<span class="cite">1.4 trillion for 70 billion parameters<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-13" aria-label="Source 13: Training Compute-Optimal Large Language Models">[13]</a></span>, or 20. The largest Llama 3 of 2024 read
+<span class="cite">15.6 trillion for 405 billion parameters<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-17" aria-label="Source 17: The Llama 3 Herd of Models">[17]</a></span>, or 39. Meta calls that size
+<span class="cite">about right for its budget<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-17" aria-label="Source 17: The Llama 3 Herd of Models">[17]</a></span>, but trained its smaller models <span class="cite">for much longer than the rule asks<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-17" aria-label="Source 17: The Llama 3 Herd of Models">[17]</a></span>.</p>
 <h2 id="ai-notes-4-from-text-predictor-to-assistant">From text predictor to assistant</h2>
 <p>A bare text predictor is trained to continue web pages. That and following an instruction are
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">different goals</a>. The fix came from
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">simulated robots and Atari games</a>. In 2017 a simulated robot had learned a backflip from
-<a href="https://ar5iv.labs.arxiv.org/html/1706.03741">900 human judgements in under an hour</a>. People only <a href="https://ar5iv.labs.arxiv.org/html/1706.03741">compared short video clips</a>.</p>
+<span class="cite">different goals<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>. The fix came from
+<span class="cite">simulated robots and Atari games<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>. In 2017 a simulated robot had learned a backflip from
+<span class="cite">900 human judgements in under an hour<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-19" aria-label="Source 19: Deep reinforcement learning from human preferences">[19]</a></span>. People only <span class="cite">compared short video clips<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-19" aria-label="Source 19: Deep reinforcement learning from human preferences">[19]</a></span>.</p>
 <p>OpenAI applied this to GPT-3 and published the recipe in 2022, under the name InstructGPT.</p>
 <ol>
-<li>People <a href="https://ar5iv.labs.arxiv.org/html/2203.02155">write good answers</a>, and the model imitates them:
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">about 13,000 prompts</a>.</li>
+<li>People <span class="cite">write good answers<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>, and the model imitates them:
+<span class="cite">about 13,000 prompts<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>.</li>
 <li>People rank several answers of the model. A second network, the reward model, learns to
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">predict their choice</a>: <a href="https://ar5iv.labs.arxiv.org/html/2203.02155">33,000 prompts</a>.</li>
-<li>The model practises, and <a href="https://ar5iv.labs.arxiv.org/html/2203.02155">the reward model's score is its reward</a>:
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">31,000 prompts</a>. This is reinforcement learning, as in section 3.</li>
+<span class="cite">predict their choice<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>: <span class="cite">33,000 prompts<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>.</li>
+<li>The model practises, and <span class="cite">the reward model's score is its reward<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>:
+<span class="cite">31,000 prompts<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>. This is reinforcement learning, as in section 3.</li>
 </ol>
 <p>OpenAI's raters preferred a version with 1.3 billion parameters
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">to the plain GPT-3 with 175 billion</a>. For the largest version, this last stage took
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">60 units of computing, against 3,640</a> for GPT-3 itself, or 1.6%. (The unit is a petaflop per second for a day.)</p>
-<p>In November 2022 OpenAI released <a href="https://spectrum.ieee.org/alexnet-source-code">ChatGPT</a>. By OpenAI's account it was trained <a href="https://ar5iv.labs.arxiv.org/html/2303.18223">much as InstructGPT was, but tuned for conversation</a>, and its training text added <a href="https://ar5iv.labs.arxiv.org/html/2303.18223">dialogues in which people had written both sides</a>. For 2023, one paper gives <a href="https://ar5iv.labs.arxiv.org/html/2302.04023">100 million users a month</a>, citing a press report of an analyst's figure, and names the <a href="https://ar5iv.labs.arxiv.org/html/2302.04023">chat window</a> as one reason.</p>
-<p>Anthropic had described <a href="https://ar5iv.labs.arxiv.org/html/2204.05862">a similar method</a> in <a href="https://arxiv.org/abs/2204.05862">April 2022</a>, before ChatGPT. It reported
-<a href="https://ar5iv.labs.arxiv.org/html/2204.05862">a tension between being helpful and being harmless</a>: a scoring model trained mainly for one
-<a href="https://ar5iv.labs.arxiv.org/html/2204.05862">does much worse than chance on the other</a>. One trained on
-<a href="https://ar5iv.labs.arxiv.org/html/2204.05862">both kinds of ratings</a> could handle both.</p>
+<span class="cite">to the plain GPT-3 with 175 billion<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>. For the largest version, this last stage took
+<span class="cite">60 units of computing, against 3,640<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span> for GPT-3 itself, or 1.6%. (The unit is a petaflop per second for a day.)</p>
+<p>In November 2022 OpenAI released <span class="cite">ChatGPT<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-20" aria-label="Source 20: How Did AlexNet Transform AI? Explore the Groundbreaking Source Code">[20]</a></span>. By OpenAI's account it was trained <span class="cite">much as InstructGPT was, but tuned for conversation<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-21" aria-label="Source 21: A Survey of Large Language Models">[21]</a></span>, and its training text added <span class="cite">dialogues in which people had written both sides<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-21" aria-label="Source 21: A Survey of Large Language Models">[21]</a></span>. For 2023, one paper gives <span class="cite">100 million users a month<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-22" aria-label="Source 22: A Multitask, Multilingual, Multimodal Evaluation of ChatGPT on Reasoning, Hallucination, and Interactivity">[22]</a></span>, citing a press report of an analyst's figure, and names the <span class="cite">chat window<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-22" aria-label="Source 22: A Multitask, Multilingual, Multimodal Evaluation of ChatGPT on Reasoning, Hallucination, and Interactivity">[22]</a></span> as one reason.</p>
+<p>Anthropic had described <span class="cite">a similar method<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-23" aria-label="Source 23: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback">[23]</a></span> in <span class="cite">April 2022<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-24" aria-label="Source 24: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback">[24]</a></span>, before ChatGPT. It reported
+<span class="cite">a tension between being helpful and being harmless<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-23" aria-label="Source 23: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback">[23]</a></span>: a scoring model trained mainly for one
+<span class="cite">does much worse than chance on the other<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-23" aria-label="Source 23: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback">[23]</a></span>. One trained on
+<span class="cite">both kinds of ratings<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-23" aria-label="Source 23: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback">[23]</a></span> could handle both.</p>
 <p>The method has limits, and its own users described them.</p>
 <ul>
 <li><strong>Whose taste?</strong> The model learns the wishes of
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">a small group, mostly raters and researchers</a>. OpenAI hired
-<a href="https://ar5iv.labs.arxiv.org/html/2203.02155">about 40 people</a>.</li>
+<span class="cite">a small group, mostly raters and researchers<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>. OpenAI hired
+<span class="cite">about 40 people<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>.</li>
 <li><strong>The score is not the goal.</strong> Push too hard, and the text
-<a href="https://ar5iv.labs.arxiv.org/html/2009.01325">gets worse again</a>, as OpenAI saw with summaries.</li>
-<li><strong>People like agreement.</strong> A 2023 study by Anthropic staff tested five assistants, from <a href="https://ar5iv.labs.arxiv.org/html/2310.13548">Anthropic, OpenAI and Meta</a>, and found that all five
-<a href="https://ar5iv.labs.arxiv.org/html/2310.13548">consistently told users what they already believed</a>, in four kinds of writing task. Raters are
-<a href="https://ar5iv.labs.arxiv.org/html/2310.13548">more likely to prefer an answer that matches the user's view</a>.</li>
-<li><strong>It is not a truth machine.</strong> InstructGPT <a href="https://ar5iv.labs.arxiv.org/html/2203.02155">still invented facts</a>.</li>
+<span class="cite">gets worse again<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-25" aria-label="Source 25: Learning to summarize from human feedback">[25]</a></span>, as OpenAI saw with summaries.</li>
+<li><strong>People like agreement.</strong> A 2023 study by Anthropic staff tested five assistants, from <span class="cite">Anthropic, OpenAI and Meta<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-26" aria-label="Source 26: Towards Understanding Sycophancy in Language Models">[26]</a></span>, and found that all five
+<span class="cite">consistently told users what they already believed<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-26" aria-label="Source 26: Towards Understanding Sycophancy in Language Models">[26]</a></span>, in four kinds of writing task. Raters are
+<span class="cite">more likely to prefer an answer that matches the user's view<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-26" aria-label="Source 26: Towards Understanding Sycophancy in Language Models">[26]</a></span>.</li>
+<li><strong>It is not a truth machine.</strong> InstructGPT <span class="cite">still invented facts<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-18" aria-label="Source 18: Training language models to follow instructions with human feedback">[18]</a></span>.</li>
 </ul>
 <p>A simpler method of 2023, direct preference optimisation, trains on the same comparisons
-<a href="https://ar5iv.labs.arxiv.org/html/2305.18290">without a reward model or reinforcement learning</a>.</p>
-<p>Two neighbours of this story get only a sentence each. By OpenAI's report, GPT-4, of 2023, <a href="https://ar5iv.labs.arxiv.org/html/2303.08774">takes pictures as well as text</a> as input. In science, DeepMind's
-AlphaFold predicted the shapes of most test proteins in 2020 <a href="https://spectrum.ieee.org/alphafold-proves-that-ai-can-crack-fundamental-scientific-problems">to within the width of an atom</a>.</p>
+<span class="cite">without a reward model or reinforcement learning<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-27" aria-label="Source 27: Direct Preference Optimization: Your Language Model is Secretly a Reward Model">[27]</a></span>.</p>
+<p>Two neighbours of this story get only a sentence each. By OpenAI's report, GPT-4, of 2023, <span class="cite">takes pictures as well as text<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-28" aria-label="Source 28: GPT-4 Technical Report">[28]</a></span> as input. In science, DeepMind's
+AlphaFold predicted the shapes of most test proteins in 2020 <span class="cite">to within the width of an atom<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-29" aria-label="Source 29: AlphaFold Proves That AI Can Crack Fundamental Scientific Problems">[29]</a></span>.</p>
 <h2 id="ai-notes-4-pictures-out-of-noise">Pictures out of noise</h2>
-<p>Diffusion has a different root: <a href="https://ar5iv.labs.arxiv.org/html/1503.03585">a paper of 2015 that borrowed from physics</a>. Until 2020, its later authors said,
-<a href="https://ar5iv.labs.arxiv.org/html/2006.11239">nobody had shown that it could make good pictures</a>.
+<p>Diffusion has a different root: <span class="cite">a paper of 2015 that borrowed from physics<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-30" aria-label="Source 30: Deep Unsupervised Learning using Nonequilibrium Thermodynamics">[30]</a></span>. Until 2020, its later authors said,
+<span class="cite">nobody had shown that it could make good pictures<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span>.
 Training goes one way, use the other.</p>
 <ul>
-<li><strong>Training.</strong> Take a picture and <a href="https://ar5iv.labs.arxiv.org/html/2006.11239">add noise until nothing is left</a>. Show the network a
-noisy version and ask it to <a href="https://ar5iv.labs.arxiv.org/html/2006.11239">predict the noise</a>. Any noise level can be reached
-<a href="https://ar5iv.labs.arxiv.org/html/2006.11239">in one calculation</a>, so each training example is a single step.</li>
+<li><strong>Training.</strong> Take a picture and <span class="cite">add noise until nothing is left<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span>. Show the network a
+noisy version and ask it to <span class="cite">predict the noise<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span>. Any noise level can be reached
+<span class="cite">in one calculation<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span>, so each training example is a single step.</li>
 <li><strong>Use.</strong> Start with pure noise. Predict the noise, remove a little, and repeat, for
-<a href="https://ar5iv.labs.arxiv.org/html/2006.11239">1,000 steps</a> in the 2020 paper. (Simplified: each step but the last also
-<a href="https://ar5iv.labs.arxiv.org/html/2006.11239">adds a little fresh noise</a>.)</li>
+<span class="cite">1,000 steps<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span> in the 2020 paper. (Simplified: each step but the last also
+<span class="cite">adds a little fresh noise<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span>.)</li>
 </ul>
 <p><strong>Worked example.</strong> In that paper the noise added per step rises
-<a href="https://ar5iv.labs.arxiv.org/html/2006.11239">from 0.0001 to 0.02</a>. Multiply the shares that remain, take the square root, and you get
+<span class="cite">from 0.0001 to 0.02<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span>. Multiply the shares that remain, take the square root, and you get
 the strength of the picture. The noise fills up the rest, counted in squares: 0.947² + 0.321² = 1.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
@@ -311,49 +312,49 @@ the strength of the picture. The noise fills up the rest, counted in squares: 0.
 <p>A pixel of value 0.5 with a noise value of −1 is, after step 500, 0.5 × 0.280 − 1 × 0.960 = −0.820. If the network
 guesses the noise exactly, (−0.820 + 0.960) ÷ 0.280 returns 0.5. Real guesses are never exact, so the
 program goes in small steps and corrects itself.</p>
-<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/04-lesson-noise.svg" alt="Four square pictures made of grey cells. From left to right: pure noise after step 1,000; still only noise to the eye after step 500; a grainy chip with pins after step 100; and the clean chip at step 0. One arrow points right, for taking noise away in use. Another points left, for adding noise in training." width="800" height="396" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The three rows of the table as pictures, calculated from an invented finished picture, which a real program does not have. Source of the noise steps: <a href="https://ar5iv.labs.arxiv.org/html/2006.11239">the paper of 2020</a>.</figcaption></figure>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/04-lesson-noise.svg" alt="Four square pictures made of grey cells. From left to right: pure noise after step 1,000; still only noise to the eye after step 500; a grainy chip with pins after step 100; and the clean chip at step 0. One arrow points right, for taking noise away in use. Another points left, for adding noise in training." width="800" height="396" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The three rows of the table as pictures, calculated from an invented finished picture, which a real program does not have. Source of the noise steps: <span class="cite">the paper of 2020<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-31" aria-label="Source 31: Denoising Diffusion Probabilistic Models">[31]</a></span>.</figcaption></figure>
 <p><strong>The machine and its limit.</strong> Many steps are slow. On one Nvidia 2080 Ti card, 50,000 tiny pictures took
-<a href="https://ar5iv.labs.arxiv.org/html/2010.02502">about 20 hours; a rival method that needs one pass took under a minute</a>. Two remedies followed. A
-different sampling rule was <a href="https://ar5iv.labs.arxiv.org/html/2010.02502">10 to 50 times faster</a> at <a href="https://ar5iv.labs.arxiv.org/html/2010.02502">comparable quality</a>. And <em>latent</em> diffusion works
-<a href="https://ar5iv.labs.arxiv.org/html/2112.10752">on a compressed picture</a>: one version turns
-<a href="https://ar5iv.labs.arxiv.org/html/2112.10752">256 × 256 × 3 numbers into 32 × 32 × 4</a>, which is 48 times fewer. A decoder
-<a href="https://ar5iv.labs.arxiv.org/html/2112.10752">restores the full picture in a single pass</a>, though
-<a href="https://ar5iv.labs.arxiv.org/html/2112.10752">fine detail can suffer</a>.</p>
-<p><strong>How text steers it.</strong> The training pictures <a href="https://ar5iv.labs.arxiv.org/html/2112.10752">come with captions</a>. A transformer turns the caption into vectors, and the
-image network <a href="https://ar5iv.labs.arxiv.org/html/2112.10752">looks at them through attention</a> at each step. The <a href="https://ar5iv.labs.arxiv.org/html/2112.10752">queries come from the picture, the keys and values from the
-words</a>. A second trick makes the picture obey. In training, the caption is
-<a href="https://ar5iv.labs.arxiv.org/html/2207.12598">left out now and then</a>, so the network can guess the noise with and without it. In use, the
-program does both and <a href="https://ar5iv.labs.arxiv.org/html/2207.12598">exaggerates the difference</a>.</p>
+<span class="cite">about 20 hours; a rival method that needs one pass took under a minute<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-32" aria-label="Source 32: Denoising Diffusion Implicit Models">[32]</a></span>. Two remedies followed. A
+different sampling rule was <span class="cite">10 to 50 times faster<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-32" aria-label="Source 32: Denoising Diffusion Implicit Models">[32]</a></span> at <span class="cite">comparable quality<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-32" aria-label="Source 32: Denoising Diffusion Implicit Models">[32]</a></span>. And <em>latent</em> diffusion works
+<span class="cite">on a compressed picture<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-33" aria-label="Source 33: High-Resolution Image Synthesis with Latent Diffusion Models">[33]</a></span>: one version turns
+<span class="cite">256 × 256 × 3 numbers into 32 × 32 × 4<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-33" aria-label="Source 33: High-Resolution Image Synthesis with Latent Diffusion Models">[33]</a></span>, which is 48 times fewer. A decoder
+<span class="cite">restores the full picture in a single pass<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-33" aria-label="Source 33: High-Resolution Image Synthesis with Latent Diffusion Models">[33]</a></span>, though
+<span class="cite">fine detail can suffer<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-33" aria-label="Source 33: High-Resolution Image Synthesis with Latent Diffusion Models">[33]</a></span>.</p>
+<p><strong>How text steers it.</strong> The training pictures <span class="cite">come with captions<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-33" aria-label="Source 33: High-Resolution Image Synthesis with Latent Diffusion Models">[33]</a></span>. A transformer turns the caption into vectors, and the
+image network <span class="cite">looks at them through attention<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-33" aria-label="Source 33: High-Resolution Image Synthesis with Latent Diffusion Models">[33]</a></span> at each step. The <span class="cite">queries come from the picture, the keys and values from the
+words<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-33" aria-label="Source 33: High-Resolution Image Synthesis with Latent Diffusion Models">[33]</a></span>. A second trick makes the picture obey. In training, the caption is
+<span class="cite">left out now and then<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-34" aria-label="Source 34: Classifier-Free Diffusion Guidance">[34]</a></span>, so the network can guess the noise with and without it. In use, the
+program does both and <span class="cite">exaggerates the difference<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-34" aria-label="Source 34: Classifier-Free Diffusion Guidance">[34]</a></span>.</p>
 <p><strong>Worked example, with invented numbers.</strong> Without text the guess is 0.2, with text 0.5. At strength 3 the program uses
 4 × 0.5 − 3 × 0.2 = 1.4. Stronger steering gives cleaner pictures but
-<a href="https://ar5iv.labs.arxiv.org/html/2207.12598">less variety</a>.</p>
+<span class="cite">less variety<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-34" aria-label="Source 34: Classifier-Free Diffusion Guidance">[34]</a></span>.</p>
 <p>The families then merged: in one design of 2022 the image network itself was
-<a href="https://ar5iv.labs.arxiv.org/html/2212.09748">replaced by a transformer</a> that treats patches of the compressed picture as tokens.</p>
+<span class="cite">replaced by a transformer<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-35" aria-label="Source 35: Scalable Diffusion Models with Transformers">[35]</a></span> that treats patches of the compressed picture as tokens.</p>
 <h2 id="ai-notes-4-speech-in-speech-out">Speech in, speech out</h2>
 <p><strong>Recognition.</strong> OpenAI's Whisper, of 2022, treats it as translation from sound to text. Sound at 16,000 samples a second
-becomes <a href="https://ar5iv.labs.arxiv.org/html/2212.04356">a picture of 80 frequency bands, with a new column every 10 milliseconds</a>. The model takes
-<a href="https://ar5iv.labs.arxiv.org/html/2212.04356">30 seconds at a time</a>. That is 480,000 samples, reduced to 3,000 columns, and
-<a href="https://ar5iv.labs.arxiv.org/html/2212.04356">a filter layer halves them</a> to 1,500 positions. An ordinary transformer reads these and writes the text.</p>
-<p>The recipe relied on scale: <a href="https://ar5iv.labs.arxiv.org/html/2212.04356">680,000 hours</a> of sound with transcripts from the internet. On a
-standard test of clean speech, its <a href="https://ar5iv.labs.arxiv.org/html/2212.04356">2.5% word errors were nothing special</a>. On other recordings,
-OpenAI measured <a href="https://ar5iv.labs.arxiv.org/html/2212.04356">about 55% fewer errors</a> than a model that was equally good on the standard test.</p>
-<p>In spring 2023 independent researchers ran Whisper on <a href="https://ar5iv.labs.arxiv.org/html/2402.08021">recorded interviews</a> and found
-invented phrases or sentences in <a href="https://ar5iv.labs.arxiv.org/html/2402.08021">about 1% of the transcriptions</a>, more often for people
-<a href="https://ar5iv.labs.arxiv.org/html/2402.08021">who pause for long</a>, which is common in aphasia, a language disorder.
-In December only <a href="https://ar5iv.labs.arxiv.org/html/2402.08021">12 of the 187 faulty pieces</a> still failed, probably thanks to an update.</p>
-<p><strong>Synthesis.</strong> For years the best method <a href="https://ar5iv.labs.arxiv.org/html/1712.05884">glued recorded snippets together</a>. A modern system has
-<a href="https://ar5iv.labs.arxiv.org/html/2106.15561">three parts</a>: one prepares the text, one plans the sound, and the vocoder makes the waveform.</p>
+becomes <span class="cite">a picture of 80 frequency bands, with a new column every 10 milliseconds<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span>. The model takes
+<span class="cite">30 seconds at a time<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span>. That is 480,000 samples, reduced to 3,000 columns, and
+<span class="cite">a filter layer halves them<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span> to 1,500 positions. An ordinary transformer reads these and writes the text.</p>
+<p>The recipe relied on scale: <span class="cite">680,000 hours<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span> of sound with transcripts from the internet. On a
+standard test of clean speech, its <span class="cite">2.5% word errors were nothing special<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span>. On other recordings,
+OpenAI measured <span class="cite">about 55% fewer errors<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span> than a model that was equally good on the standard test.</p>
+<p>In spring 2023 independent researchers ran Whisper on <span class="cite">recorded interviews<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-37" aria-label="Source 37: Careless Whisper: Speech-to-Text Hallucination Harms">[37]</a></span> and found
+invented phrases or sentences in <span class="cite">about 1% of the transcriptions<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-37" aria-label="Source 37: Careless Whisper: Speech-to-Text Hallucination Harms">[37]</a></span>, more often for people
+<span class="cite">who pause for long<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-37" aria-label="Source 37: Careless Whisper: Speech-to-Text Hallucination Harms">[37]</a></span>, which is common in aphasia, a language disorder.
+In December only <span class="cite">12 of the 187 faulty pieces<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-37" aria-label="Source 37: Careless Whisper: Speech-to-Text Hallucination Harms">[37]</a></span> still failed, probably thanks to an update.</p>
+<p><strong>Synthesis.</strong> For years the best method <span class="cite">glued recorded snippets together<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-38" aria-label="Source 38: Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions">[38]</a></span>. A modern system has
+<span class="cite">three parts<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-39" aria-label="Source 39: A Survey on Neural Speech Synthesis">[39]</a></span>: one prepares the text, one plans the sound, and the vocoder makes the waveform.</p>
 <ul>
-<li><strong>WaveNet (DeepMind, 2016)</strong> predicts <a href="https://ar5iv.labs.arxiv.org/html/1609.03499">each sample from the earlier ones</a> (its speech version looked back
-<a href="https://ar5iv.labs.arxiv.org/html/1609.03499">240 milliseconds</a>), choosing one of
-<a href="https://ar5iv.labs.arxiv.org/html/1609.03499">256 levels</a>. Its limit is plain: each sample must
-<a href="https://ar5iv.labs.arxiv.org/html/1609.03499">wait for the one before</a>. At <a href="https://ar5iv.labs.arxiv.org/html/1609.03499">16 kHz</a>, that is 16,000 passes in a row for one second.</li>
-<li><strong>Tacotron 2 (Google, 2017)</strong> goes <a href="https://ar5iv.labs.arxiv.org/html/1712.05884">from letters to a spectrogram, and a changed WaveNet does the rest</a>.
-In Google's listening test it scored <a href="https://ar5iv.labs.arxiv.org/html/1712.05884">4.53 out of 5; professional recordings scored 4.58</a>.</li>
-<li><strong>VALL-E (Microsoft, 2023)</strong> treats speech as <a href="https://ar5iv.labs.arxiv.org/html/2301.02111">a language with its own tokens</a>. Sound is coded as
-<a href="https://ar5iv.labs.arxiv.org/html/2301.02111">75 frames a second</a> of <a href="https://ar5iv.labs.arxiv.org/html/2301.02111">eight codes with 1,024 values each</a>, or 75 × 8 × 10 = 6,000 bits a
-second. The company says that <a href="https://ar5iv.labs.arxiv.org/html/2301.02111">three seconds of a voice</a> are enough to imitate it. The authors
-name the danger: <a href="https://ar5iv.labs.arxiv.org/html/2301.02111">passing for someone else</a>.</li>
+<li><strong>WaveNet (DeepMind, 2016)</strong> predicts <span class="cite">each sample from the earlier ones<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-40" aria-label="Source 40: WaveNet: A Generative Model for Raw Audio">[40]</a></span> (its speech version looked back
+<span class="cite">240 milliseconds<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-40" aria-label="Source 40: WaveNet: A Generative Model for Raw Audio">[40]</a></span>), choosing one of
+<span class="cite">256 levels<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-40" aria-label="Source 40: WaveNet: A Generative Model for Raw Audio">[40]</a></span>. Its limit is plain: each sample must
+<span class="cite">wait for the one before<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-40" aria-label="Source 40: WaveNet: A Generative Model for Raw Audio">[40]</a></span>. At <span class="cite">16 kHz<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-40" aria-label="Source 40: WaveNet: A Generative Model for Raw Audio">[40]</a></span>, that is 16,000 passes in a row for one second.</li>
+<li><strong>Tacotron 2 (Google, 2017)</strong> goes <span class="cite">from letters to a spectrogram, and a changed WaveNet does the rest<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-38" aria-label="Source 38: Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions">[38]</a></span>.
+In Google's listening test it scored <span class="cite">4.53 out of 5; professional recordings scored 4.58<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-38" aria-label="Source 38: Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions">[38]</a></span>.</li>
+<li><strong>VALL-E (Microsoft, 2023)</strong> treats speech as <span class="cite">a language with its own tokens<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-41" aria-label="Source 41: Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers">[41]</a></span>. Sound is coded as
+<span class="cite">75 frames a second<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-41" aria-label="Source 41: Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers">[41]</a></span> of <span class="cite">eight codes with 1,024 values each<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-41" aria-label="Source 41: Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers">[41]</a></span>, or 75 × 8 × 10 = 6,000 bits a
+second. The company says that <span class="cite">three seconds of a voice<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-41" aria-label="Source 41: Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers">[41]</a></span> are enough to imitate it. The authors
+name the danger: <span class="cite">passing for someone else<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-41" aria-label="Source 41: Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers">[41]</a></span>.</li>
 </ul>
 <h2 id="ai-notes-4-what-open-meant-and-what-makers-stopped-saying">What &quot;open&quot; meant, and what makers stopped saying</h2>
 <p>A trained model has at least four parts that can be released: the weights, the code, the training data and the right to use them.
@@ -371,105 +372,105 @@ name the danger: <a href="https://ar5iv.labs.arxiv.org/html/2301.02111">passing 
 <tbody>
 <tr>
 <td>BERT (Google), 2018</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1810.04805">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1810.04805">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/1810.04805">Named</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span></td>
+<td><span class="cite">Named<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-10" aria-label="Source 10: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding">[10]</a></span></td>
 <td>Not stated</td>
 </tr>
 <tr>
 <td>OPT-175B (Meta), 2022</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2205.01068">On request, for researchers</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2205.01068">Yes, with the logbook</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2205.01068">Named</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2205.01068">Non-commercial</a></td>
+<td><span class="cite">On request, for researchers<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-42" aria-label="Source 42: OPT: Open Pre-trained Transformer Language Models">[42]</a></span></td>
+<td><span class="cite">Yes, with the logbook<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-42" aria-label="Source 42: OPT: Open Pre-trained Transformer Language Models">[42]</a></span></td>
+<td><span class="cite">Named<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-42" aria-label="Source 42: OPT: Open Pre-trained Transformer Language Models">[42]</a></span></td>
+<td><span class="cite">Non-commercial<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-42" aria-label="Source 42: OPT: Open Pre-trained Transformer Language Models">[42]</a></span></td>
 </tr>
 <tr>
 <td>BLOOM (BigScience), 2022</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2211.05100">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2211.05100">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2211.05100">Described in full</a>; <a href="https://ar5iv.labs.arxiv.org/html/2211.05100">223 of 498 collections can be downloaded</a></td>
-<td>Model: <a href="https://ar5iv.labs.arxiv.org/html/2211.05100">Responsible AI licence</a>, which <a href="https://ar5iv.labs.arxiv.org/html/2211.05100">bars harmful uses</a>. Code: <a href="https://ar5iv.labs.arxiv.org/html/2211.05100">Apache 2.0</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-43" aria-label="Source 43: BLOOM: A 176B-Parameter Open-Access Multilingual Language Model">[43]</a></span></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-43" aria-label="Source 43: BLOOM: A 176B-Parameter Open-Access Multilingual Language Model">[43]</a></span></td>
+<td><span class="cite">Described in full<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-43" aria-label="Source 43: BLOOM: A 176B-Parameter Open-Access Multilingual Language Model">[43]</a></span>; <span class="cite">223 of 498 collections can be downloaded<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-43" aria-label="Source 43: BLOOM: A 176B-Parameter Open-Access Multilingual Language Model">[43]</a></span></td>
+<td>Model: <span class="cite">Responsible AI licence<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-43" aria-label="Source 43: BLOOM: A 176B-Parameter Open-Access Multilingual Language Model">[43]</a></span>, which <span class="cite">bars harmful uses<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-43" aria-label="Source 43: BLOOM: A 176B-Parameter Open-Access Multilingual Language Model">[43]</a></span>. Code: <span class="cite">Apache 2.0<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-43" aria-label="Source 43: BLOOM: A 176B-Parameter Open-Access Multilingual Language Model">[43]</a></span></td>
 </tr>
 <tr>
 <td>Whisper (OpenAI), 2022</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2212.04356">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2212.04356">To run it</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2212.04356">Described: sound with transcripts from the internet</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span></td>
+<td><span class="cite">To run it<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span></td>
+<td><span class="cite">Described: sound with transcripts from the internet<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-36" aria-label="Source 36: Robust Speech Recognition via Large-Scale Weak Supervision">[36]</a></span></td>
 <td>Not stated</td>
 </tr>
 <tr>
 <td>Stable Diffusion, 2022</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2402.05979">Yes</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-44" aria-label="Source 44: On the Standardization of Behavioral Use Clauses and Their Adoption for Responsible Licensing of AI">[44]</a></span></td>
 <td>Not stated</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2210.08402">Parts of LAION-5B</a>, <a href="https://ar5iv.labs.arxiv.org/html/2210.08402">a public list whose makers do not own the pictures</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2402.05979">Rules against misuse, otherwise permissive</a></td>
+<td><span class="cite">Parts of LAION-5B<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-45" aria-label="Source 45: LAION-5B: An open large-scale dataset for training next generation image-text models">[45]</a></span>, <span class="cite">a public list whose makers do not own the pictures<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-45" aria-label="Source 45: LAION-5B: An open large-scale dataset for training next generation image-text models">[45]</a></span></td>
+<td><span class="cite">Rules against misuse, otherwise permissive<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-44" aria-label="Source 44: On the Standardization of Behavioral Use Clauses and Their Adoption for Responsible Licensing of AI">[44]</a></span></td>
 </tr>
 <tr>
 <td>Pythia (EleutherAI), 2023</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2304.01373">Yes, 154 stages of each model</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2304.01373">Yes, with the data order</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2304.01373">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2304.01373">Apache 2.0 for the models</a></td>
+<td><span class="cite">Yes, 154 stages of each model<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-46" aria-label="Source 46: Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling">[46]</a></span></td>
+<td><span class="cite">Yes, with the data order<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-46" aria-label="Source 46: Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling">[46]</a></span></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-46" aria-label="Source 46: Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling">[46]</a></span></td>
+<td><span class="cite">Apache 2.0 for the models<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-46" aria-label="Source 46: Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling">[46]</a></span></td>
 </tr>
 <tr>
 <td>Llama 2 (Meta), 2023</td>
-<td><a href="https://spectrum.ieee.org/open-source-llm-not-open">Yes</a></td>
-<td><a href="https://spectrum.ieee.org/open-source-llm-not-open">For evaluation, not for training</a></td>
-<td><a href="https://spectrum.ieee.org/open-source-llm-not-open">No</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2307.09288">Meta's licence and use policy</a>; <a href="https://ar5iv.labs.arxiv.org/html/2402.05979">extra terms above 700 million monthly users</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-47" aria-label="Source 47: LLAMA and ChatGPT Are Not Open-Source">[47]</a></span></td>
+<td><span class="cite">For evaluation, not for training<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-47" aria-label="Source 47: LLAMA and ChatGPT Are Not Open-Source">[47]</a></span></td>
+<td><span class="cite">No<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-47" aria-label="Source 47: LLAMA and ChatGPT Are Not Open-Source">[47]</a></span></td>
+<td><span class="cite">Meta's licence and use policy<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-48" aria-label="Source 48: Llama 2: Open Foundation and Fine-Tuned Chat Models">[48]</a></span>; <span class="cite">extra terms above 700 million monthly users<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-44" aria-label="Source 44: On the Standardization of Behavioral Use Clauses and Their Adoption for Responsible Licensing of AI">[44]</a></span></td>
 </tr>
 <tr>
 <td>Mistral 7B (Mistral AI), 2023</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2310.06825">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2310.06825">To run it</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-49" aria-label="Source 49: Mistral 7B">[49]</a></span></td>
+<td><span class="cite">To run it<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-49" aria-label="Source 49: Mistral 7B">[49]</a></span></td>
 <td>Not stated</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2310.06825">Apache 2.0</a></td>
+<td><span class="cite">Apache 2.0<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-49" aria-label="Source 49: Mistral 7B">[49]</a></span></td>
 </tr>
 <tr>
 <td>OLMo (Allen Institute for AI), 2024</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2402.00838">Yes, with stages and logs</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2402.00838">Yes, for training too</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2402.00838">Yes</a></td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2402.00838">Apache 2.0 for code and weights</a></td>
+<td><span class="cite">Yes, with stages and logs<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-50" aria-label="Source 50: OLMo: Accelerating the Science of Language Models">[50]</a></span></td>
+<td><span class="cite">Yes, for training too<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-50" aria-label="Source 50: OLMo: Accelerating the Science of Language Models">[50]</a></span></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-50" aria-label="Source 50: OLMo: Accelerating the Science of Language Models">[50]</a></span></td>
+<td><span class="cite">Apache 2.0 for code and weights<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-50" aria-label="Source 50: OLMo: Accelerating the Science of Language Models">[50]</a></span></td>
 </tr>
 <tr>
 <td>DeepSeek-V3 (DeepSeek), 2024</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2412.19437">Yes</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-51" aria-label="Source 51: DeepSeek-V3 Technical Report">[51]</a></span></td>
 <td>Not stated</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2412.19437">Only the amount: 14.8 trillion tokens</a></td>
+<td><span class="cite">Only the amount: 14.8 trillion tokens<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-51" aria-label="Source 51: DeepSeek-V3 Technical Report">[51]</a></span></td>
 <td>Not stated</td>
 </tr>
 <tr>
 <td>gpt-oss (OpenAI), 2025</td>
-<td><a href="https://arxiv.org/abs/2508.10925">Yes</a></td>
-<td><a href="https://arxiv.org/abs/2508.10925">To run it</a></td>
-<td><a href="https://arxiv.org/pdf/2508.10925">Only in outline</a></td>
-<td><a href="https://arxiv.org/abs/2508.10925">Apache 2.0</a>, with <a href="https://arxiv.org/pdf/2508.10925">a usage policy</a></td>
+<td><span class="cite">Yes<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-52" aria-label="Source 52: gpt-oss-120b &amp; gpt-oss-20b Model Card">[52]</a></span></td>
+<td><span class="cite">To run it<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-52" aria-label="Source 52: gpt-oss-120b &amp; gpt-oss-20b Model Card">[52]</a></span></td>
+<td><span class="cite">Only in outline<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-53" aria-label="Source 53: gpt-oss-120b &amp; gpt-oss-20b Model Card">[53]</a></span></td>
+<td><span class="cite">Apache 2.0<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-52" aria-label="Source 52: gpt-oss-120b &amp; gpt-oss-20b Model Card">[52]</a></span>, with <span class="cite">a usage policy<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-53" aria-label="Source 53: gpt-oss-120b &amp; gpt-oss-20b Model Card">[53]</a></span></td>
 </tr>
 </tbody>
 </table></div>
 <p>Weights alone are like a chip without its design files: you can use it, measure it and modify it a
 little, but you cannot rebuild it. Judging by this table, only Pythia and OLMo give everything; BLOOM comes close, with part of its data. Licences that restrict use, such as those of Llama 2
-and BLOOM, <a href="https://arxiv.org/html/2403.13784v3">do not count as open source</a> in the usual sense. The Open Source Initiative has published a definition for AI. It asks for
-<a href="https://arxiv.org/pdf/2510.16048">enough information about the data to build an equivalent system</a>, but
-<a href="https://arxiv.org/pdf/2510.16048">not for the data in full</a>.</p>
+and BLOOM, <span class="cite">do not count as open source<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-54" aria-label="Source 54: The Model Openness Framework: Promoting Completeness and Openness for Reproducibility, Transparency, and Usability in Artificial Intelligence">[54]</a></span> in the usual sense. The Open Source Initiative has published a definition for AI. It asks for
+<span class="cite">enough information about the data to build an equivalent system<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-55" aria-label="Source 55: Open Shouldn&#39;t Mean Exempt: Open-Source Exceptionalism and Generative AI">[55]</a></span>, but
+<span class="cite">not for the data in full<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-55" aria-label="Source 55: Open Shouldn&#39;t Mean Exempt: Open-Source Exceptionalism and Generative AI">[55]</a></span>.</p>
 <p><strong>What went silent.</strong> OpenAI's papers can be compared over the years.</p>
 <ul>
 <li><strong>GPT-2, 2019:</strong> the larger versions were
-<a href="https://arxiv.org/pdf/1908.09203">held back for fear of misuse</a> and
-<a href="https://arxiv.org/pdf/1908.09203">released in stages</a>; the full one came after <a href="https://arxiv.org/pdf/1908.09203">nine months</a>.</li>
+<span class="cite">held back for fear of misuse<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-56" aria-label="Source 56: Release Strategies and the Social Impacts of Language Models">[56]</a></span> and
+<span class="cite">released in stages<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-56" aria-label="Source 56: Release Strategies and the Social Impacts of Language Models">[56]</a></span>; the full one came after <span class="cite">nine months<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-56" aria-label="Source 56: Release Strategies and the Social Impacts of Language Models">[56]</a></span>.</li>
 <li><strong>GPT-3, 2020:</strong> no weights, and for models of this class the public got
-<a href="https://ar5iv.labs.arxiv.org/html/2205.01068">at most a paid interface</a>. But the paper gave the size, the
-<a href="https://ar5iv.labs.arxiv.org/html/2005.14165">mix of training text</a> and the <a href="https://ar5iv.labs.arxiv.org/html/2005.14165">computing used</a>.</li>
+<span class="cite">at most a paid interface<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-42" aria-label="Source 42: OPT: Open Pre-trained Transformer Language Models">[42]</a></span>. But the paper gave the size, the
+<span class="cite">mix of training text<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span> and the <span class="cite">computing used<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-8" aria-label="Source 8: Language Models are Few-Shot Learners">[8]</a></span>.</li>
 <li><strong>GPT-4, 2023:</strong> the report says that it is a transformer, trained on
-<a href="https://ar5iv.labs.arxiv.org/html/2303.08774">public and licensed data</a> and <a href="https://ar5iv.labs.arxiv.org/html/2303.08774">tuned with human feedback</a>. It gives
-<a href="https://ar5iv.labs.arxiv.org/html/2303.08774">no size, hardware or computing, and no further detail on data or method</a>, and names
-<a href="https://ar5iv.labs.arxiv.org/html/2303.08774">competition and safety</a> as the reasons.</li>
-<li><strong>gpt-oss, 2025:</strong> OpenAI released <a href="https://arxiv.org/abs/2508.10925">the weights of two models</a>. Their card gives
-<a href="https://arxiv.org/pdf/2508.10925">the size</a> and <a href="https://arxiv.org/pdf/2508.10925">the computing</a>, but of the training text only
-<a href="https://arxiv.org/pdf/2508.10925">the main subjects and &quot;trillions of tokens&quot;</a>.</li>
+<span class="cite">public and licensed data<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-28" aria-label="Source 28: GPT-4 Technical Report">[28]</a></span> and <span class="cite">tuned with human feedback<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-28" aria-label="Source 28: GPT-4 Technical Report">[28]</a></span>. It gives
+<span class="cite">no size, hardware or computing, and no further detail on data or method<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-28" aria-label="Source 28: GPT-4 Technical Report">[28]</a></span>, and names
+<span class="cite">competition and safety<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-28" aria-label="Source 28: GPT-4 Technical Report">[28]</a></span> as the reasons.</li>
+<li><strong>gpt-oss, 2025:</strong> OpenAI released <span class="cite">the weights of two models<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-52" aria-label="Source 52: gpt-oss-120b &amp; gpt-oss-20b Model Card">[52]</a></span>. Their card gives
+<span class="cite">the size<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-53" aria-label="Source 53: gpt-oss-120b &amp; gpt-oss-20b Model Card">[53]</a></span> and <span class="cite">the computing<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-53" aria-label="Source 53: gpt-oss-120b &amp; gpt-oss-20b Model Card">[53]</a></span>, but of the training text only
+<span class="cite">the main subjects and &quot;trillions of tokens&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-53" aria-label="Source 53: gpt-oss-120b &amp; gpt-oss-20b Model Card">[53]</a></span>.</li>
 </ul>
-<p>Anthropic published <a href="https://ar5iv.labs.arxiv.org/html/2204.05862">part of its human ratings</a> in 2022, but not the models. For 2025, researchers at Stanford and
+<p>Anthropic published <span class="cite">part of its human ratings<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-23" aria-label="Source 23: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback">[23]</a></span> in 2022, but not the models. For 2025, researchers at Stanford and
 elsewhere scored companies' main models on 100 questions about openness. Part of their result, as shares of the points:</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:4">
 <thead>
@@ -483,36 +484,36 @@ elsewhere scored companies' main models on 100 questions about openness. Part of
 <tbody>
 <tr>
 <td>Weights</td>
-<td><a href="https://arxiv.org/pdf/2512.10169">Interface only</a></td>
-<td><a href="https://arxiv.org/pdf/2512.10169">Interface only</a></td>
-<td><a href="https://arxiv.org/pdf/2512.10169">Open</a></td>
+<td><span class="cite">Interface only<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
+<td><span class="cite">Interface only<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
+<td><span class="cite">Open<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/pdf/2512.10169">Where the training data came from</a></td>
+<td><span class="cite">Where the training data came from<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
 <td>8%</td>
 <td>25%</td>
 <td>100%</td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/pdf/2512.10169">Size and make-up of the data</a></td>
+<td><span class="cite">Size and make-up of the data<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
 <td>0%</td>
 <td>0%</td>
 <td>100%</td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/pdf/2512.10169">Computing</a></td>
+<td><span class="cite">Computing<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
 <td>0%</td>
 <td>0%</td>
 <td>100%</td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/pdf/2512.10169">Basic facts about the model</a></td>
+<td><span class="cite">Basic facts about the model<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
 <td>0%</td>
 <td>25%</td>
 <td>100%</td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/pdf/2512.10169">Sent in its own report</a></td>
+<td><span class="cite">Sent in its own report<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span></td>
 <td>Yes</td>
 <td>No</td>
 <td>Yes</td>
@@ -521,19 +522,20 @@ elsewhere scored companies' main models on 100 questions about openness. Part of
 </table></div>
 <p>So Anthropic is silent too: Claude 4 can be reached only through an interface, and scored 0% on computing and on the size and make-up of its data.
 On data, computing and the like, OpenAI, Anthropic and xAI each got
-<a href="https://arxiv.org/pdf/2512.10169">at most 3 of 34 points</a>; Mistral and Midjourney <a href="https://arxiv.org/pdf/2512.10169">got none</a>. Ten companies, Anthropic and OpenAI among them, gave
-<a href="https://arxiv.org/pdf/2512.10169">none of the key environmental figures</a>. The average for all companies was
-<a href="https://ar5iv.labs.arxiv.org/html/2407.12929">37 in 2023 and 58 in 2024</a>, then <a href="https://arxiv.org/abs/2512.10169">40 in 2025</a>. In 2024
-<a href="https://ar5iv.labs.arxiv.org/html/2407.12929">companies could add new facts in reports of their own</a>, which explains <a href="https://ar5iv.labs.arxiv.org/html/2407.12929">much of the rise</a>; in 2025 the
-<a href="https://arxiv.org/pdf/2512.10169">questions</a> and companies changed.</p>
+<span class="cite">at most 3 of 34 points<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span>; Mistral and Midjourney <span class="cite">got none<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span>. Ten companies, Anthropic and OpenAI among them, gave
+<span class="cite">none of the key environmental figures<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span>. The average for all companies was
+<span class="cite">37 in 2023 and 58 in 2024<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-58" aria-label="Source 58: The 2024 Foundation Model Transparency Index">[58]</a></span>, then <span class="cite">40 in 2025<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-59" aria-label="Source 59: The 2025 Foundation Model Transparency Index">[59]</a></span>. In 2024
+<span class="cite">companies could add new facts in reports of their own<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-58" aria-label="Source 58: The 2024 Foundation Model Transparency Index">[58]</a></span>, which explains <span class="cite">much of the rise<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-58" aria-label="Source 58: The 2024 Foundation Model Transparency Index">[58]</a></span>; in 2025 the
+<span class="cite">questions<a class="ref" data-pagefind-ignore href="#ai-notes-4-source-57" aria-label="Source 57: The 2025 Foundation Model Transparency Index">[57]</a></span> and companies changed.</p>
 <p>So the central design of this section is public, down to the formulas. The recipe of many leading products built on it is
 not published.</p>
 <p>Written with AI help. A second AI agent compared every logged claim that has a source with the quotation and the text around it, in a saved copy of the page. A program found every logged quotation in those copies.</p>
 <p>AI agents wrote and checked this. They run on models made by Anthropic, one of the companies in this story.</p>
 <p>Looked up 26 December 2026.</p>
 
-<section class="more"><h2>Told as a story</h2><p><a href="ai-read-3.html">Guess what is missing: one exercise behind text, pictures and answers</a>, a guided essay, 21 minutes</p></section>
-<div class="onward"><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="ai-notes-3.html"><small>Previous full notes</small> <b>Learning from data</b></a><a rel="next" class="next" href="ai-notes-5.html"><small>Next full notes</small> <b>Reasoning and agents</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/ai-and-its-evolution/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
+<section class="more" data-pagefind-ignore><h2>Told as a story</h2><p><a href="ai-read-3.html">Guess what is missing: one exercise behind text, pictures and answers</a>, a guided essay, 21 minutes</p></section>
+<section class="refs" data-pagefind-ignore><h2 id="ai-notes-4-sources">Sources for this section</h2><ol><li id="ai-notes-4-source-1"><a href="https://ar5iv.labs.arxiv.org/html/1409.0473">Neural Machine Translation by Jointly Learning to Align and Translate</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-2"><a href="https://ar5iv.labs.arxiv.org/html/1409.1259">On the Properties of Neural Machine Translation: Encoder-Decoder Approaches</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-3"><a href="https://ar5iv.labs.arxiv.org/html/1409.3215">Sequence to Sequence Learning with Neural Networks</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-4"><a href="https://ar5iv.labs.arxiv.org/html/1706.03762">Attention Is All You Need</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-5"><a href="https://ar5iv.labs.arxiv.org/html/1508.07909">Neural Machine Translation of Rare Words with Subword Units</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-6"><a href="https://ar5iv.labs.arxiv.org/html/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-7"><a href="https://ar5iv.labs.arxiv.org/html/2211.05102">Efficiently Scaling Transformer Inference</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-8"><a href="https://ar5iv.labs.arxiv.org/html/2005.14165">Language Models are Few-Shot Learners</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-9"><a href="https://ar5iv.labs.arxiv.org/html/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-10"><a href="https://ar5iv.labs.arxiv.org/html/1810.04805">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-11"><a href="https://ar5iv.labs.arxiv.org/html/1910.10683">Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-12"><a href="https://ar5iv.labs.arxiv.org/html/2001.08361">Scaling Laws for Neural Language Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-13"><a href="https://ar5iv.labs.arxiv.org/html/2203.15556">Training Compute-Optimal Large Language Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-14"><a href="https://ar5iv.labs.arxiv.org/html/2404.10102">Chinchilla Scaling: A replication attempt</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-15"><a href="https://ar5iv.labs.arxiv.org/html/2302.13971">LLaMA: Open and Efficient Foundation Language Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-16"><a href="https://ar5iv.labs.arxiv.org/html/2304.15004">Are Emergent Abilities of Large Language Models a Mirage?</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-17"><a href="https://ar5iv.labs.arxiv.org/html/2407.21783">The Llama 3 Herd of Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-18"><a href="https://ar5iv.labs.arxiv.org/html/2203.02155">Training language models to follow instructions with human feedback</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-19"><a href="https://ar5iv.labs.arxiv.org/html/1706.03741">Deep reinforcement learning from human preferences</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-20"><a href="https://spectrum.ieee.org/alexnet-source-code">How Did AlexNet Transform AI? Explore the Groundbreaking Source Code</a> <small>spectrum.ieee.org</small></li><li id="ai-notes-4-source-21"><a href="https://ar5iv.labs.arxiv.org/html/2303.18223">A Survey of Large Language Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-22"><a href="https://ar5iv.labs.arxiv.org/html/2302.04023">A Multitask, Multilingual, Multimodal Evaluation of ChatGPT on Reasoning, Hallucination, and Interactivity</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-23"><a href="https://ar5iv.labs.arxiv.org/html/2204.05862">Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-24"><a href="https://arxiv.org/abs/2204.05862">Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback</a> <small>arXiv</small></li><li id="ai-notes-4-source-25"><a href="https://ar5iv.labs.arxiv.org/html/2009.01325">Learning to summarize from human feedback</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-26"><a href="https://ar5iv.labs.arxiv.org/html/2310.13548">Towards Understanding Sycophancy in Language Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-27"><a href="https://ar5iv.labs.arxiv.org/html/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-28"><a href="https://ar5iv.labs.arxiv.org/html/2303.08774">GPT-4 Technical Report</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-29"><a href="https://spectrum.ieee.org/alphafold-proves-that-ai-can-crack-fundamental-scientific-problems">AlphaFold Proves That AI Can Crack Fundamental Scientific Problems</a> <small>spectrum.ieee.org</small></li><li id="ai-notes-4-source-30"><a href="https://ar5iv.labs.arxiv.org/html/1503.03585">Deep Unsupervised Learning using Nonequilibrium Thermodynamics</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-31"><a href="https://ar5iv.labs.arxiv.org/html/2006.11239">Denoising Diffusion Probabilistic Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-32"><a href="https://ar5iv.labs.arxiv.org/html/2010.02502">Denoising Diffusion Implicit Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-33"><a href="https://ar5iv.labs.arxiv.org/html/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-34"><a href="https://ar5iv.labs.arxiv.org/html/2207.12598">Classifier-Free Diffusion Guidance</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-35"><a href="https://ar5iv.labs.arxiv.org/html/2212.09748">Scalable Diffusion Models with Transformers</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-36"><a href="https://ar5iv.labs.arxiv.org/html/2212.04356">Robust Speech Recognition via Large-Scale Weak Supervision</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-37"><a href="https://ar5iv.labs.arxiv.org/html/2402.08021">Careless Whisper: Speech-to-Text Hallucination Harms</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-38"><a href="https://ar5iv.labs.arxiv.org/html/1712.05884">Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-39"><a href="https://ar5iv.labs.arxiv.org/html/2106.15561">A Survey on Neural Speech Synthesis</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-40"><a href="https://ar5iv.labs.arxiv.org/html/1609.03499">WaveNet: A Generative Model for Raw Audio</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-41"><a href="https://ar5iv.labs.arxiv.org/html/2301.02111">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-42"><a href="https://ar5iv.labs.arxiv.org/html/2205.01068">OPT: Open Pre-trained Transformer Language Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-43"><a href="https://ar5iv.labs.arxiv.org/html/2211.05100">BLOOM: A 176B-Parameter Open-Access Multilingual Language Model</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-44"><a href="https://ar5iv.labs.arxiv.org/html/2402.05979">On the Standardization of Behavioral Use Clauses and Their Adoption for Responsible Licensing of AI</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-45"><a href="https://ar5iv.labs.arxiv.org/html/2210.08402">LAION-5B: An open large-scale dataset for training next generation image-text models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-46"><a href="https://ar5iv.labs.arxiv.org/html/2304.01373">Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-47"><a href="https://spectrum.ieee.org/open-source-llm-not-open">LLAMA and ChatGPT Are Not Open-Source</a> <small>spectrum.ieee.org</small></li><li id="ai-notes-4-source-48"><a href="https://ar5iv.labs.arxiv.org/html/2307.09288">Llama 2: Open Foundation and Fine-Tuned Chat Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-49"><a href="https://ar5iv.labs.arxiv.org/html/2310.06825">Mistral 7B</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-50"><a href="https://ar5iv.labs.arxiv.org/html/2402.00838">OLMo: Accelerating the Science of Language Models</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-51"><a href="https://ar5iv.labs.arxiv.org/html/2412.19437">DeepSeek-V3 Technical Report</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-52"><a href="https://arxiv.org/abs/2508.10925">gpt-oss-120b &amp; gpt-oss-20b Model Card</a> <small>arXiv</small></li><li id="ai-notes-4-source-53"><a href="https://arxiv.org/pdf/2508.10925">gpt-oss-120b &amp; gpt-oss-20b Model Card</a> <small>arXiv</small></li><li id="ai-notes-4-source-54"><a href="https://arxiv.org/html/2403.13784v3">The Model Openness Framework: Promoting Completeness and Openness for Reproducibility, Transparency, and Usability in Artificial Intelligence</a> <small>arXiv</small></li><li id="ai-notes-4-source-55"><a href="https://arxiv.org/pdf/2510.16048">Open Shouldn&#39;t Mean Exempt: Open-Source Exceptionalism and Generative AI</a> <small>arXiv</small></li><li id="ai-notes-4-source-56"><a href="https://arxiv.org/pdf/1908.09203">Release Strategies and the Social Impacts of Language Models</a> <small>arXiv</small></li><li id="ai-notes-4-source-57"><a href="https://arxiv.org/pdf/2512.10169">The 2025 Foundation Model Transparency Index</a> <small>arXiv</small></li><li id="ai-notes-4-source-58"><a href="https://ar5iv.labs.arxiv.org/html/2407.12929">The 2024 Foundation Model Transparency Index</a> <small>arXiv, as a web page</small></li><li id="ai-notes-4-source-59"><a href="https://arxiv.org/abs/2512.10169">The 2025 Foundation Model Transparency Index</a> <small>arXiv</small></li></ol></section>
+<div class="onward" data-pagefind-ignore><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="ai-notes-3.html"><small>Previous full notes</small> <b>Learning from data</b></a><a rel="next" class="next" href="ai-notes-5.html"><small>Next full notes</small> <b>Reasoning and agents</b></a></nav></div><nav class="ways end" data-pagefind-ignore aria-label="Ways back, at the end"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/ai-and-its-evolution/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>

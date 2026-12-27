@@ -125,41 +125,41 @@ But the operating system has to know that its cores are not alike.
 Again, software picks up part of the cost.
 
 32
-00:01:51.648 --> 00:01:55.765
+00:01:51.648 --> 00:01:55.808
 AMD's new server family goes up to 256 cores.
 
 33
-00:01:56.045 --> 00:02:00.696
+00:01:56.088 --> 00:02:00.739
 As of December 2026, some models are due only in 2027.
 
 34
-00:02:00.976 --> 00:02:06.885
+00:02:01.019 --> 00:02:07.035
 In the example AMD has shown, eight pieces hold the cores, and two handle input and output.
 
 35
-00:02:07.165 --> 00:02:12.691
+00:02:07.315 --> 00:02:12.840
 A guess is that extra cores, among other things, took over from the clock, and ask more of software.
 
 36
-00:02:13.441 --> 00:02:15.681
+00:02:13.590 --> 00:02:15.830
 So why did chip clocks stop racing ahead?
 
 37
-00:02:15.961 --> 00:02:18.051
+00:02:16.110 --> 00:02:18.201
 Because a faster clock made too much heat.
 
 38
-00:02:18.331 --> 00:02:19.270
+00:02:18.481 --> 00:02:19.419
 And who paid?
 
 39
-00:02:19.550 --> 00:02:21.918
+00:02:19.699 --> 00:02:22.067
 First of all, the people who write software.
 
 40
-00:02:22.198 --> 00:02:27.467
+00:02:22.347 --> 00:02:27.617
 A guess, from this chart, is that the number of tiny switches called transistors kept growing.
 
 41
-00:02:27.747 --> 00:02:31.246
+00:02:27.897 --> 00:02:31.395
 Who should pay when the next limit comes is still an open question.

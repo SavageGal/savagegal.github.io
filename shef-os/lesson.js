@@ -64,8 +64,4 @@
     draw(); });
   tell();
 
-  // The list of parts folds on a small window, and closes after a choice there.
-  const parts = document.querySelector('.parts');
-  if (parts) { const small = matchMedia('(max-width:960px)'), fit = () => { parts.open = !small.matches; }; fit(); small.addEventListener('change', fit);
-    parts.addEventListener('click', e => { if (small.matches && e.target.closest('a')) parts.open = false; }); }
 }

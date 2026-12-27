@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Microprocessor architecture, from idea to working chip | Shef OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A processor starts as a list of limits: which programs matter, how much power and silicon they may use, and when the chip must sell. The team then chooses an instruction set, tries out internal designs on models, writes the best one as code, and tries to prove that code wrong, which can take more people than writing it.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Microprocessor architecture, from idea to working chip"><meta property="og:description" content="A processor starts as a list of limits: which programs matter, how much power and silicon they may use, and when the chip must sell. The team then chooses an instruction set, tries out internal designs on models, writes the best one as code, and tries to prove that code wrong, which can take more people than writing it."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-4.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav><h1>Microprocessor architecture, from idea to working chip</h1><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked the claims in its text, but only against short extracts of the sources, not the full pages. <a href="microprocessors.html#microprocessors-checks">How this topic was checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-4-from-a-need-to-a-specification">From a need to a specification</a></li><li><a href="#microprocessors-notes-4-the-instruction-set-what-is-fixed-and-what-is-free">The instruction set: what is fixed and what is free</a></li><li><a href="#microprocessors-notes-4-comparing-ideas-before-hardware-exists">Comparing ideas before hardware exists</a></li><li><a href="#microprocessors-notes-4-one-instruction-from-fetch-to-completion">One instruction, from fetch to completion</a></li><li><a href="#microprocessors-notes-4-keeping-the-core-fed-and-correct">Keeping the core fed and correct</a></li><li><a href="#microprocessors-notes-4-around-the-cores-on-one-die-or-several">Around the cores, on one die or several</a></li><li><a href="#microprocessors-notes-4-writing-the-design-and-trying-to-break-it">Writing the design, and trying to break it</a></li><li><a href="#microprocessors-notes-4-from-code-to-a-layout-that-meets-timing">From code to a layout that meets timing</a></li><li><a href="#microprocessors-notes-4-clock-power-reset-and-test-access">Clock, power, reset and test access</a></li><li><a href="#microprocessors-notes-4-tape-out-first-silicon-and-errata">Tape-out, first silicon and errata</a></li><li><a href="#microprocessors-notes-4-time-people-and-money">Time, people and money</a></li><li><a href="#microprocessors-notes-4-one-open-processor-start-to-finish">One open processor, start to finish</a></li></ol></details></aside><article><p><strong>In short:</strong> a processor starts as a list of limits: which programs matter, how much
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="Microprocessor architecture, from idea to working chip"><meta property="og:description" content="A processor starts as a list of limits: which programs matter, how much power and silicon they may use, and when the chip must sell. The team then chooses an instruction set, tries out internal designs on models, writes the best one as code, and tries to prove that code wrong, which can take more people than writing it."><meta property="og:url" content="https://savagegal.github.io/shef-os/microprocessors-notes-4.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share-microprocessors.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shef OS: Microprocessors and microcontrollers"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/microprocessors-notes-4.html">
+<meta data-pagefind-meta="title[content]" content="Microprocessor architecture, from idea to working chip"><meta data-pagefind-filter="topic[content]" content="Microprocessors and microcontrollers"><meta data-pagefind-filter="kind[content]" content="Full notes">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body id="top"><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" data-pagefind-ignore aria-label="Ways back"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav><h1>Microprocessor architecture, from idea to working chip</h1><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><p class="facts">Source-linked full notes, about 21 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent checked the claims in its text, but only against short extracts of the sources, not the full pages. <a href="microprocessors.html#microprocessors-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside class="toc"><details open><summary>On this page</summary><ol><li><a href="#microprocessors-notes-4-from-a-need-to-a-specification">From a need to a specification</a></li><li><a href="#microprocessors-notes-4-the-instruction-set-what-is-fixed-and-what-is-free">The instruction set: what is fixed and what is free</a></li><li><a href="#microprocessors-notes-4-comparing-ideas-before-hardware-exists">Comparing ideas before hardware exists</a></li><li><a href="#microprocessors-notes-4-one-instruction-from-fetch-to-completion">One instruction, from fetch to completion</a></li><li><a href="#microprocessors-notes-4-keeping-the-core-fed-and-correct">Keeping the core fed and correct</a></li><li><a href="#microprocessors-notes-4-around-the-cores-on-one-die-or-several">Around the cores, on one die or several</a></li><li><a href="#microprocessors-notes-4-writing-the-design-and-trying-to-break-it">Writing the design, and trying to break it</a></li><li><a href="#microprocessors-notes-4-from-code-to-a-layout-that-meets-timing">From code to a layout that meets timing</a></li><li><a href="#microprocessors-notes-4-clock-power-reset-and-test-access">Clock, power, reset and test access</a></li><li><a href="#microprocessors-notes-4-tape-out-first-silicon-and-errata">Tape-out, first silicon and errata</a></li><li><a href="#microprocessors-notes-4-time-people-and-money">Time, people and money</a></li><li><a href="#microprocessors-notes-4-one-open-processor-start-to-finish">One open processor, start to finish</a></li><li><a href="#microprocessors-notes-4-sources">Sources for this section</a></li></ol></details><a class="totop" href="#top">Top</a></aside><article data-pagefind-body><p><strong>In short:</strong> a processor starts as a list of limits: which programs matter, how much
 power and silicon they may use, and when the chip must sell. The team then chooses an
 instruction set, tries out internal designs on models, writes the best one as code, and
 tries to prove that code wrong, which can take more people than writing it. Software
@@ -13,49 +14,49 @@ MB means 1,024 × 1,024 bytes.</p>
 <h2 id="microprocessors-notes-4-from-a-need-to-a-specification">From a need to a specification</h2>
 <p>A specification turns &quot;faster&quot; into numbers. The usual starting point is a program's
 running time, which has
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">three factors: instruction count, clock cycles per instruction and the length of a cycle</a>.
+<span class="cite">three factors: instruction count, clock cycles per instruction and the length of a cycle<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-1" aria-label="Source 1: cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">[1]</a></span>.
 Most of the first is settled by
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">the choice of compiler and instruction set</a>,
+<span class="cite">the choice of compiler and instruction set<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-1" aria-label="Source 1: cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">[1]</a></span>,
 which leaves the hardware team the other two. These are in tension, since a cycle can be
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">only as short as the work packed into it allows</a>.
+<span class="cite">only as short as the work packed into it allows<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-1" aria-label="Source 1: cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">[1]</a></span>.
 Pipelining, which works on several instructions at once,
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">eases that conflict</a>.</p>
+<span class="cite">eases that conflict<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-1" aria-label="Source 1: cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">[1]</a></span>.</p>
 <p>AMD's first Zen core shows how a target is set. AMD's stated aim was
-<a href="https://ir.amd.com/news-events/press-releases/detail/709/amd-demonstrates-breakthrough-performance-of-next-generation-zen-processor-core">40% more instructions in each clock cycle</a>
+<span class="cite">40% more instructions in each clock cycle<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-2" aria-label="Source 2: ir.amd.com/news-events/press-releases/detail/709/amd-demonstrates-breakthrough-per…">[2]</a></span>
 than the generation before,
-<a href="https://www.top500.org/news/optimism-abounds-at-amd-as-zen-flexes-its-performance-muscles/">Excavator</a>.
+<span class="cite">Excavator<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-3" aria-label="Source 3: top500.org/news/optimism-abounds-at-amd-as-zen-flexes-its-performance-muscles">[3]</a></span>.
 By the account of AMD's Mike Clark, power had usually come up late in the company's
 projects, and Zen was to
-<a href="https://www.networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">give it the same rank as speed</a>.
+<span class="cite">give it the same rank as speed<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-4" aria-label="Source 4: networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">[4]</a></span>.
 Work on the design had begun
-<a href="https://www.networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">about four years before that account, published in August 2016</a>.
+<span class="cite">about four years before that account, published in August 2016<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-4" aria-label="Source 4: networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">[4]</a></span>.
 Guess: a team therefore has to aim at the programs and rivals of several years ahead,
 not at those of the day it starts.</p>
 <p>Area is the next limit, because it affects the price. A large die is more likely to
 contain a flaw than a small one, so
-<a href="https://arxiv.org/html/2503.15753v1">a smaller share of large dies work</a>.
-<a href="https://www.intel.com/content/www/us/en/newsroom/news/turning-power-into-intelligence-12th-gen-chips.html">&quot;Area is money&quot;</a>,
+<span class="cite">a smaller share of large dies work<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-5" aria-label="Source 5: CATCH: a Cost Analysis Tool for Co-optimization of chiplet-based Heterogeneous systems">[5]</a></span>.
+<span class="cite">&quot;Area is money&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-6" aria-label="Source 6: Turning Power into Intelligence for 12th Gen Chips">[6]</a></span>,
 says Arik Gihon, who led power management for Intel's 12th-generation Core chips. He gives
 this as one reason why that family mixes large and small cores: the die
-<a href="https://www.intel.com/content/www/us/en/newsroom/news/turning-power-into-intelligence-12th-gen-chips.html">would have been too big if all the speed had come from large ones</a>.</p>
+<span class="cite">would have been too big if all the speed had come from large ones<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-6" aria-label="Source 6: Turning Power into Intelligence for 12th Gen Chips">[6]</a></span>.</p>
 <p>The date matters as much. On the newest processes, a product generation can be
-<a href="https://blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-harder-for-system-companies">lost to one respin</a>,
+<span class="cite">lost to one respin<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-7" aria-label="Source 7: blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-ha…">[7]</a></span>,
 warns Harry Foster of Siemens, which sells verification tools. A respin means making the
 chip again with
-<a href="https://patents.google.com/patent/US10735004B1/en">at least some new masks</a>.</p>
+<span class="cite">at least some new masks<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-8" aria-label="Source 8: Patent US10735004B1">[8]</a></span>.</p>
 <h2 id="microprocessors-notes-4-the-instruction-set-what-is-fixed-and-what-is-free">The instruction set: what is fixed and what is free</h2>
 <p>The instruction set (ISA) is the contract with software.
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">Many different chips can sit behind one such contract</a>,
+<span class="cite">Many different chips can sit behind one such contract<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-9" aria-label="Source 9: docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">[9]</a></span>,
 as the RISC-V manual says of its own. It fixes
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">the operations every chip must offer</a>
-and <a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">the rules for memory</a>.
+<span class="cite">the operations every chip must offer<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-9" aria-label="Source 9: docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">[9]</a></span>
+and <span class="cite">the rules for memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-10" aria-label="Source 10: docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">[10]</a></span>.
 The internal design, or microarchitecture, is
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">left open wherever it can be</a>.
+<span class="cite">left open wherever it can be<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-9" aria-label="Source 9: docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">[9]</a></span>.
 A core may
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">run its instructions in order or out of order</a>.
+<span class="cite">run its instructions in order or out of order<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-9" aria-label="Source 9: docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">[9]</a></span>.
 Guess: this split is why one program can run on both a small core and a large one, with
 only its speed changing.</p>
-<figure class="small"><img src="media/04-lesson-contract.svg" alt="A box marked software stands on a wide bar marked instruction set, with three chips of different widths below the bar." width="330" height="190" data-size="small" loading="lazy"><figcaption>The number and the sizes of the chips are only an illustration. Source: <a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">the RISC-V manual</a>.</figcaption></figure>
+<figure class="small"><img src="media/04-lesson-contract.svg" alt="A box marked software stands on a wide bar marked instruction set, with three chips of different widths below the bar." width="330" height="190" data-size="small" loading="lazy"><figcaption>The number and the sizes of the chips are only an illustration. Source: <span class="cite">the RISC-V manual<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-9" aria-label="Source 9: docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">[9]</a></span>.</figcaption></figure>
 <p>A team has three broad choices.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
@@ -68,209 +69,209 @@ only its speed changing.</p>
 <tbody>
 <tr>
 <td>License a finished core</td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">A ready design, for example from Arm, with settings to choose</a></td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">The internal design stays as supplied</a></td>
+<td><span class="cite">A ready design, for example from Arm, with settings to choose<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span></td>
+<td><span class="cite">The internal design stays as supplied<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span></td>
 </tr>
 <tr>
 <td>License the instruction set</td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">A core entirely of the team's own</a></td>
-<td><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">A larger engineering bill</a>, <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">tests set by Arm</a> and <a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">instructions that stay as Arm defines them</a></td>
+<td><span class="cite">A core entirely of the team's own<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span></td>
+<td><span class="cite">A larger engineering bill<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span>, <span class="cite">tests set by Arm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span> and <span class="cite">instructions that stay as Arm defines them<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-11" aria-label="Source 11: developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…">[11]</a></span></td>
 </tr>
 <tr>
 <td>Build on an open one</td>
-<td><a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">A required base, with optional extensions</a> and <a href="https://docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">code space reserved for private instructions</a></td>
+<td><span class="cite">A required base, with optional extensions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-9" aria-label="Source 9: docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">[9]</a></span> and <span class="cite">code space reserved for private instructions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-12" aria-label="Source 12: docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">[12]</a></span></td>
 <td>Guess: the team must support its private instructions in software itself</td>
 </tr>
 </tbody>
 </table></div>
 <p>The first two rows follow Arm's own description from 2015. Analyst firm
 Futurum describes Qualcomm as holding both kinds of Arm licence. Qualcomm's architecture licence
-<a href="https://futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspension-ruling-to-follow/">lets it build Oryon, a core of its own</a>,
+<span class="cite">lets it build Oryon, a core of its own<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-13" aria-label="Source 13: futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspe…">[13]</a></span>,
 while Arm's ready-made designs
-<a href="https://futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspension-ruling-to-follow/">come under separate agreements</a>.</p>
+<span class="cite">come under separate agreements<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-13" aria-label="Source 13: futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspe…">[13]</a></span>.</p>
 <p>Private instructions need not break everything else. In a passage about research
 prototypes, the RISC-V manual expects that programs which keep to the standard part
-<a href="https://docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">can still be built with the ordinary tools</a>.
+<span class="cite">can still be built with the ordinary tools<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-12" aria-label="Source 12: docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">[12]</a></span>.
 An open instruction set is also not the same as an open core. A commercial product may need
-<a href="https://semiengineering.com/differentiation-and-architecture-licenses-in-risc%e2%80%91v">better quality and easier checking than a free design offers</a>,
+<span class="cite">better quality and easier checking than a free design offers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-14" aria-label="Source 14: Differentiation And Architecture Licenses In RISC‑V">[14]</a></span>,
 warns Rupert Baines of Codasip, which sells RISC-V cores.</p>
 <h2 id="microprocessors-notes-4-comparing-ideas-before-hardware-exists">Comparing ideas before hardware exists</h2>
 <p>Architects first test ideas on a simulator: a program that imitates the planned
 machine and counts its clock cycles. The price is speed. In one set of tests, the gem5
 simulator ran
-<a href="https://ar5iv.labs.arxiv.org/html/2011.04567">about 29,000 times slower than the real machine</a>.
+<span class="cite">about 29,000 times slower than the real machine<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-15" aria-label="Source 15: FPGA-based Hyrbid Memory Emulation System">[15]</a></span>.
 Guess: at that rate, one second of real work takes about eight hours, so architects have
 to work from samples of a program.</p>
 <p>Exactness is the other limit. Christopher Celio argued in his 2018 thesis at Berkeley
 that improvements had become so small that
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">software models may misjudge them</a>.
+<span class="cite">software models may misjudge them<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-16" aria-label="Source 16: www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">[16]</a></span>.
 His answer was
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">to run the design code itself</a>.
+<span class="cite">to run the design code itself<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-16" aria-label="Source 16: www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">[16]</a></span>.
 FireSim, an open tool, does this on programmable chips (FPGAs). Its makers give
-<a href="https://docs.fires.im/en/latest/firesim-basics/">speeds of tens to hundreds of megahertz</a>.</p>
+<span class="cite">speeds of tens to hundreds of megahertz<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-17" aria-label="Source 17: docs.fires.im/en/latest/firesim-basics">[17]</a></span>.</p>
 <p>A model needs programs to run. One set
 comes from the Standard Performance Evaluation Corporation (SPEC). Its newest version
 found, as of December 2026, is SPEC CPU 2026. It
-<a href="https://ftp.spec.org/cpu2026/">was released on 5 May 2026</a>
+<span class="cite">was released on 5 May 2026<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-18" aria-label="Source 18: ftp.spec.org/cpu2026">[18]</a></span>
 and holds
-<a href="https://ftp.spec.org/cpu2026/docs/overview.html">52 benchmarks in four suites</a>.
-<a href="https://ftp.spec.org/cpu2026/docs/overview.html">Memory and compiler shape a score too</a>,
+<span class="cite">52 benchmarks in four suites<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-19" aria-label="Source 19: ftp.spec.org/cpu2026/docs/overview.html">[19]</a></span>.
+<span class="cite">Memory and compiler shape a score too<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-19" aria-label="Source 19: ftp.spec.org/cpu2026/docs/overview.html">[19]</a></span>,
 so it does not rate the processor alone. SPEC also tells buyers that their own machines
 and users
-<a href="https://ftp.spec.org/cpu2026/docs/overview.html">will differ in some way from any standard test</a>.</p>
+<span class="cite">will differ in some way from any standard test<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-19" aria-label="Source 19: ftp.spec.org/cpu2026/docs/overview.html">[19]</a></span>.</p>
 <h2 id="microprocessors-notes-4-one-instruction-from-fetch-to-completion">One instruction, from fetch to completion</h2>
 <p>In an out-of-order core, an instruction that is still waiting for data
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">does not hold up later ones that have theirs</a>.
+<span class="cite">does not hold up later ones that have theirs<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-20" aria-label="Source 20: www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">[20]</a></span>.
 The Berkeley Out-of-Order Machine (BOOM), an
-<a href="https://boom-core.org/">open-source RISC-V core</a>, documents each step in public. The
+<span class="cite">open-source RISC-V core<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-21" aria-label="Source 21: boom-core.org">[21]</a></span>, documents each step in public. The
 steps below describe BOOM, and other cores differ in detail.</p>
 <ol>
 <li><strong>Predict and fetch.</strong> The core must choose the next address before it knows where a
 branch will go. BOOM guesses twice,
-<a href="https://docs.boom-core.org/en/latest/sections/branch-prediction/index.html">the second time with a more complex predictor that needs longer</a>.
+<span class="cite">the second time with a more complex predictor that needs longer<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-22" aria-label="Source 22: docs.boom-core.org/en/latest/sections/branch-prediction/index.html">[22]</a></span>.
 Fetched instructions
-<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">then join a queue</a>.</li>
+<span class="cite">then join a queue<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-23" aria-label="Source 23: docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">[23]</a></span>.</li>
 <li><strong>Decode.</strong> Each instruction becomes
-<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">one or more internal operations</a>,
+<span class="cite">one or more internal operations<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-23" aria-label="Source 23: docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">[23]</a></span>,
 called micro-operations.</li>
 <li><strong>Rename.</strong> Programs reuse a small set of register names, which creates conflicts
 where no data is passed. The core therefore
-<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">maps each name to one of its physical registers</a>,
+<span class="cite">maps each name to one of its physical registers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-23" aria-label="Source 23: docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">[23]</a></span>,
 and
-<a href="https://docs.boom-core.org/en/latest/sections/rename-stage.html">these false conflicts disappear</a>.</li>
+<span class="cite">these false conflicts disappear<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-24" aria-label="Source 24: docs.boom-core.org/en/latest/sections/rename-stage.html">[24]</a></span>.</li>
 <li><strong>Dispatch and issue.</strong> An operation that still lacks an input
-<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">stays in an issue queue</a>,
+<span class="cite">stays in an issue queue<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-23" aria-label="Source 23: docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">[23]</a></span>,
 and a later one
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">can overtake it</a>.
+<span class="cite">can overtake it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-20" aria-label="Source 20: www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">[20]</a></span>.
 If several are ready together, BOOM's age-ordered queue
-<a href="https://docs.boom-core.org/en/latest/sections/issue-units.html">goes by their order in the program</a>.</li>
+<span class="cite">goes by their order in the program<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-25" aria-label="Source 25: docs.boom-core.org/en/latest/sections/issue-units.html">[25]</a></span>.</li>
 <li><strong>Execute.</strong> A result can
-<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">skip the register file</a>
+<span class="cite">skip the register file<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-23" aria-label="Source 23: docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">[23]</a></span>
 and reach the next operation directly, over a bypass network. For a load or a store,
 this step
-<a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">produces the memory address</a>.</li>
+<span class="cite">produces the memory address<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-23" aria-label="Source 23: docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">[23]</a></span>.</li>
 <li><strong>Commit.</strong> Results become final in program order, a sequence that
-<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">the reorder buffer keeps</a>
+<span class="cite">the reorder buffer keeps<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-26" aria-label="Source 26: docs.boom-core.org/en/latest/sections/reorder-buffer.html">[26]</a></span>
 for every unfinished instruction. Instructions leave from its oldest end, and
-<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">one with a fault or unfinished work cannot</a>.</li>
+<span class="cite">one with a fault or unfinished work cannot<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-26" aria-label="Source 26: docs.boom-core.org/en/latest/sections/reorder-buffer.html">[26]</a></span>.</li>
 </ol>
 <figure class="small"><img src="media/04-lesson-overtake.svg" alt="Three columns of numbered instructions. The program order is 1, 2, 3, the running order is 1, 3, 2, and the order of commit is 1, 2, 3 again." width="330" height="190" data-size="small" loading="lazy"></figure>
 <p>Commit hides the shuffling, so a programmer
-<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">can reason as if each instruction had waited its turn</a>.
+<span class="cite">can reason as if each instruction had waited its turn<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-26" aria-label="Source 26: docs.boom-core.org/en/latest/sections/reorder-buffer.html">[26]</a></span>.
 A fault makes BOOM
-<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">throw away the contents of its pipeline</a>,
+<span class="cite">throw away the contents of its pipeline<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-26" aria-label="Source 26: docs.boom-core.org/en/latest/sections/reorder-buffer.html">[26]</a></span>,
 though not until
-<a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">every earlier instruction has committed</a>.
+<span class="cite">every earlier instruction has committed<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-26" aria-label="Source 26: docs.boom-core.org/en/latest/sections/reorder-buffer.html">[26]</a></span>.
 After a wrong branch guess, BOOM needs
-<a href="https://docs.boom-core.org/en/latest/sections/rename-stage.html">one cycle to restore its register map</a>,
+<span class="cite">one cycle to restore its register map<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-24" aria-label="Source 24: docs.boom-core.org/en/latest/sections/rename-stage.html">[24]</a></span>,
 because it saved a copy at the branch.</p>
 <p>Size sets how much waiting can be hidden. AMD's Zen 5 has
-<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">a reorder buffer of 448 entries</a>.
+<span class="cite">a reorder buffer of 448 entries<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-27" aria-label="Source 27: chipsandcheese.com/p/running-gaming-workloads-through">[27]</a></span>.
 In the three games he tested, analyst Chester Lam
-<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">saw it run full on many occasions</a>.
+<span class="cite">saw it run full on many occasions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-27" aria-label="Source 27: chipsandcheese.com/p/running-gaming-workloads-through">[27]</a></span>.
 Often, though, the first thing to run short was
-<a href="https://chipsandcheese.com/p/running-gaming-workloads-through">the integer registers</a>.
+<span class="cite">the integer registers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-27" aria-label="Source 27: chipsandcheese.com/p/running-gaming-workloads-through">[27]</a></span>.
 Writer Jason Patterson puts the gain over a similar in-order core at
-<a href="https://www.lighterra.com/papers/modernmicroprocessors/">roughly 20 to 40%</a>, and names
-<a href="https://www.lighterra.com/papers/modernmicroprocessors/">a harder design job</a> as part of
+<span class="cite">roughly 20 to 40%<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-28" aria-label="Source 28: lighterra.com/papers/modernmicroprocessors">[28]</a></span>, and names
+<span class="cite">a harder design job<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-28" aria-label="Source 28: lighterra.com/papers/modernmicroprocessors">[28]</a></span> as part of
 the price.</p>
 <h2 id="microprocessors-notes-4-keeping-the-core-fed-and-correct">Keeping the core fed and correct</h2>
 <p><strong>Caches.</strong> Fetching from main memory takes
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">several hundred cycles, against about one for a register</a>.
+<span class="cite">several hundred cycles, against about one for a register<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-29" aria-label="Source 29: cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">[29]</a></span>.
 Caches hide the gap because of
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">locality</a>: programs
+<span class="cite">locality<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-29" aria-label="Source 29: cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">[29]</a></span>: programs
 tend to come back to the same data, and to data stored beside it. The average access time
 is
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">the hit time plus the miss rate multiplied by the miss penalty</a>.
+<span class="cite">the hit time plus the miss rate multiplied by the miss penalty<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-29" aria-label="Source 29: cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">[29]</a></span>.
 Guess: chips have several cache levels because no single one can keep all three terms
 low, as a small cache is quick to answer and a large one misses less often. For AMD's
 Zen 4, Patterson lists about
-<a href="https://www.lighterra.com/papers/modernmicroprocessors/">4 cycles for the first level, 14 for the second and 49 for the third</a>.</p>
+<span class="cite">4 cycles for the first level, 14 for the second and 49 for the third<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-28" aria-label="Source 28: lighterra.com/papers/modernmicroprocessors">[28]</a></span>.</p>
 <p><strong>Address translation.</strong> Programs use virtual addresses, and
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">hardware converts them to physical ones</a>
+<span class="cite">hardware converts them to physical ones<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-30" aria-label="Source 30: cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">[30]</a></span>
 using a page table that
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">the operating system prepares</a>.
+<span class="cite">the operating system prepares<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-30" aria-label="Source 30: cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">[30]</a></span>.
 Without help, a single load would need
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">extra trips to memory just to read that table</a>.
+<span class="cite">extra trips to memory just to read that table<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-30" aria-label="Source 30: cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">[30]</a></span>.
 Translations therefore have
-<a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">a cache of their own</a>,
+<span class="cite">a cache of their own<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-30" aria-label="Source 30: cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">[30]</a></span>,
 the translation lookaside buffer (TLB). Ariane, a RISC-V chip described at the end of this
 section, has two, with
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">16 entries each</a>. Even so, lookups in them took
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">up to 27% of the energy of an instruction</a>.</p>
+<span class="cite">16 entries each<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>. Even so, lookups in them took
+<span class="cite">up to 27% of the energy of an instruction<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.</p>
 <figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/04-lesson-core.svg" alt="Two frames. The upper one, a core, holds predict and fetch, decode, rename, issue queue and execute in a row, with the reorder buffer and the physical registers below; the lower one, the way to memory, holds address translation, three cache levels and main memory, with a longer wait towards the right." width="900" height="600" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>A simplified map that follows BOOM; other cores differ in detail. Sizes are not to scale, and not every link is drawn. Sources: the links in this section.</figcaption></figure>
 <p><strong>Coherence.</strong> When cores have private caches, two of them can hold the same line, so a
 write must not leave an old copy in use. In a common scheme, the writing core announces
 its intention and
-<a href="https://archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm">the others mark their copies invalid</a>.
+<span class="cite">the others mark their copies invalid<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-32" aria-label="Source 32: archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm">[32]</a></span>.
 The MESI protocol adds an &quot;exclusive&quot; state for a line that no other cache holds, so the
 core
-<a href="https://archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm">need not announce a write to it</a>.</p>
+<span class="cite">need not announce a write to it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-32" aria-label="Source 32: archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm">[32]</a></span>.</p>
 <p><strong>Memory ordering.</strong> Coherence looks at
-<a href="https://cs.rochester.edu/courses/258/spring2026/notes/02-coherence_etc.txt">one location at a time, and consistency at the order between different ones</a>.
+<span class="cite">one location at a time, and consistency at the order between different ones<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-33" aria-label="Source 33: cs.rochester.edu/courses/258/spring2026/notes/02-coherence_etc.txt">[33]</a></span>.
 A
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">memory consistency model</a>
+<span class="cite">memory consistency model<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-10" aria-label="Source 10: docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">[10]</a></span>
 decides what a core is allowed to see when it reads. RISC-V's own
 model is weak. Two hardware threads
-(<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">one core may run several</a>)
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">can disagree about the order in which one of them used memory</a>.
+(<span class="cite">one core may run several<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-9" aria-label="Source 9: docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">[9]</a></span>)
+<span class="cite">can disagree about the order in which one of them used memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-10" aria-label="Source 10: docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">[10]</a></span>.
 The thread that made the accesses notices nothing odd. This looseness is
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">meant to buy speed and scale in hardware</a>.
+<span class="cite">meant to buy speed and scale in hardware<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-10" aria-label="Source 10: docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">[10]</a></span>.
 Guess: software pays for it, because people who write locks and drivers must ask for order
 where they need it, for example with
-<a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">a FENCE instruction</a>.</p>
+<span class="cite">a FENCE instruction<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-10" aria-label="Source 10: docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">[10]</a></span>.</p>
 <p>Order matters inside one core too. BOOM
-<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">does not make a load wait before going to memory</a>.
+<span class="cite">does not make a load wait before going to memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-34" aria-label="Source 34: docs.boom-core.org/en/latest/sections/load-store-unit.html">[34]</a></span>.
 Meanwhile it looks for
-<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">an older store to the same address</a>.
+<span class="cite">an older store to the same address<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-34" aria-label="Source 34: docs.boom-core.org/en/latest/sections/load-store-unit.html">[34]</a></span>.
 If there is one, the load
-<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">takes that store's data, or tries again later</a>.
+<span class="cite">takes that store's data, or tries again later<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-34" aria-label="Source 34: docs.boom-core.org/en/latest/sections/load-store-unit.html">[34]</a></span>.
 Wrong values are possible all the same, when
-<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">a load beats the store to memory</a>.
+<span class="cite">a load beats the store to memory<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-34" aria-label="Source 34: docs.boom-core.org/en/latest/sections/load-store-unit.html">[34]</a></span>.
 The store's commit
-<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">brings the mistake to light</a>,
+<span class="cite">brings the mistake to light<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-34" aria-label="Source 34: docs.boom-core.org/en/latest/sections/load-store-unit.html">[34]</a></span>,
 and BOOM then has to
-<a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">flush the pipeline</a>.</p>
+<span class="cite">flush the pipeline<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-34" aria-label="Source 34: docs.boom-core.org/en/latest/sections/load-store-unit.html">[34]</a></span>.</p>
 <h2 id="microprocessors-notes-4-around-the-cores-on-one-die-or-several">Around the cores, on one die or several</h2>
 <p>Intel's Xeon 6 shows what surrounds the cores in one server processor. A network called
-<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">a mesh</a> joins them. The
+<span class="cite">a mesh<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-35" aria-label="Source 35: chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">[35]</a></span> joins them. The
 third-level cache has no single home:
-<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">each core's stop on the mesh holds a slice</a>,
+<span class="cite">each core's stop on the mesh holds a slice<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-35" aria-label="Source 35: chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">[35]</a></span>,
 next to a filter that tracks copies.</p>
 <p>The team then decides where to cut. In the largest Xeon 6 models there are
-<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">three compute dies and two I/O dies</a>.
+<span class="cite">three compute dies and two I/O dies<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-35" aria-label="Source 35: chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">[35]</a></span>.
 The compute dies, made on the process Intel calls Intel 3, carry
-<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">the cores and the memory controllers</a>,
+<span class="cite">the cores and the memory controllers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-35" aria-label="Source 35: chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">[35]</a></span>,
 along with third-level cache:
-<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">160 MB on each die</a> in the
+<span class="cite">160 MB on each die<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-35" aria-label="Source 35: chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">[35]</a></span> in the
 96-core model that Chips and Cheese tested. Three questions help to place the
 cut.</p>
 <ul>
 <li><strong>What gains from a new process?</strong> AMD's Sam Naffziger said in 2023 that analogue
 circuits
-<a href="https://spectrum.ieee.org/chiplet">had stopped shrinking and cache memory was getting hard to shrink, while logic still could be</a>.
+<span class="cite">had stopped shrinking and cache memory was getting hard to shrink, while logic still could be<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-36" aria-label="Source 36: What AMD Learned From Its Big Chiplet Push">[36]</a></span>.
 AMD moved the analogue parts
-<a href="https://spectrum.ieee.org/chiplet">to a central I/O die</a>.</li>
+<span class="cite">to a central I/O die<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-36" aria-label="Source 36: What AMD Learned From Its Big Chiplet Push">[36]</a></span>.</li>
 <li><strong>What can bear the delay?</strong> Chips and Cheese measured
-<a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">about 24 ns more</a> on
+<span class="cite">about 24 ns more<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-35" aria-label="Source 35: chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">[35]</a></span> on
 Xeon 6 when the data lay in the third-level cache of the next die. The circuits that carry
 signals between dies also
-<a href="https://arxiv.org/html/2203.12268v4">take up silicon</a>.</li>
+<span class="cite">take up silicon<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-37" aria-label="Source 37: Chiplet Actuary: A Quantitative Cost Model and Multi-Chiplet Architecture Exploration">[37]</a></span>.</li>
 <li><strong>What can be bought or reused?</strong> The UCIe specification for links between dies
-<a href="https://www.synopsys.com/designware-ip/technical-bulletin/ucie-multi-die-socs.html">lets a team keep software written for PCI Express or CXL</a>,
+<span class="cite">lets a team keep software written for PCI Express or CXL<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-38" aria-label="Source 38: synopsys.com/designware-ip/technical-bulletin/ucie-multi-die-socs.html">[38]</a></span>,
 because it carries both, says Synopsys, which sells circuits for such links.</li>
 </ul>
 <h2 id="microprocessors-notes-4-writing-the-design-and-trying-to-break-it">Writing the design, and trying to break it</h2>
 <p>The chosen design is written as register-transfer level (RTL) code. It describes the chip
 as
-<a href="https://ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">a set of transfers: what each register will hold next, and the logic that works it out from other registers</a>.
+<span class="cite">a set of transfers: what each register will hold next, and the logic that works it out from other registers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-39" aria-label="Source 39: ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">[39]</a></span>.
 BOOM is written in
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">Chisel</a>, in which
+<span class="cite">Chisel<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-16" aria-label="Source 16: www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">[16]</a></span>, in which
 one description can generate many versions of a core.</p>
-<figure class="small"><img src="media/04-lesson-rtl.svg" alt="Two registers marked now feed a block of logic, which feeds one register marked next." width="330" height="190" data-size="small" loading="lazy"><figcaption>The number of registers is only an example. Source: <a href="https://ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">Dartmouth, on RTL</a>.</figcaption></figure>
+<figure class="small"><img src="media/04-lesson-rtl.svg" alt="Two registers marked now feed a block of logic, which feeds one register marked next." width="330" height="190" data-size="small" loading="lazy"><figcaption>The number of registers is only an example. Source: <span class="cite">Dartmouth, on RTL<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-39" aria-label="Source 39: ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">[39]</a></span>.</figcaption></figure>
 <p>Checking the RTL can take more people than writing it. A survey by Siemens and Wilson
 Research Group found in 2022 that some processor projects have
-<a href="https://blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-functional-verification-study/">five verification engineers for each designer</a>.
+<span class="cite">five verification engineers for each designer<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-40" aria-label="Source 40: blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-f…">[40]</a></span>.
 Three methods share the work.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:3">
 <thead>
@@ -283,197 +284,197 @@ Three methods share the work.</p>
 <tbody>
 <tr>
 <td>Simulation, which runs the RTL as a program</td>
-<td><a href="https://arxiv.org/html/2508.02236">Can run a whole processor design</a></td>
-<td><a href="https://www.mdpi.com/2079-9292/7/6/81">Cannot try every case</a></td>
+<td><span class="cite">Can run a whole processor design<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-41" aria-label="Source 41: GSIM: Accelerating RTL Simulation for Large-Scale Designs">[41]</a></span></td>
+<td><span class="cite">Cannot try every case<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-42" aria-label="Source 42: mdpi.com/2079-9292/7/6/81">[42]</a></span></td>
 </tr>
 <tr>
 <td>Formal proof, which uses mathematics in place of test cases</td>
-<td><a href="https://www.mdpi.com/2079-9292/7/6/81">Leaves no case out, within what it is asked to prove</a></td>
-<td><a href="https://www.mdpi.com/2079-9292/7/6/81">Large designs can have too many states to handle</a></td>
+<td><span class="cite">Leaves no case out, within what it is asked to prove<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-42" aria-label="Source 42: mdpi.com/2079-9292/7/6/81">[42]</a></span></td>
+<td><span class="cite">Large designs can have too many states to handle<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-42" aria-label="Source 42: mdpi.com/2079-9292/7/6/81">[42]</a></span></td>
 </tr>
 <tr>
 <td>Emulation, which runs the RTL on special hardware</td>
-<td><a href="https://arxiv.org/html/2407.20537">Over 7,000 times the speed of simulation</a> in Zero ASIC's 2024 tests on FPGAs; can <a href="https://arxiv.org/html/2604.15073v1">run an operating system</a></td>
-<td><a href="https://arxiv.org/html/2604.15073v1">Slow to set up: perhaps hours or days for a big chip</a></td>
+<td><span class="cite">Over 7,000 times the speed of simulation<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-43" aria-label="Source 43: Switchboard: An Open-Source Framework for Modular Simulation of Large Hardware Systems">[43]</a></span> in Zero ASIC's 2024 tests on FPGAs; can <span class="cite">run an operating system<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-44" aria-label="Source 44: Emulation-based System-on-Chip Security Verification: Challenges and Opportunities">[44]</a></span></td>
+<td><span class="cite">Slow to set up: perhaps hours or days for a big chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-44" aria-label="Source 44: Emulation-based System-on-Chip Security Verification: Challenges and Opportunities">[44]</a></span></td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Formal proof in use.</strong> Intel
-<a href="https://archive.cps-vo.org/node/1371">relied chiefly on proof</a> to check the execution
+<span class="cite">relied chiefly on proof<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-45" aria-label="Source 45: archive.cps-vo.org/node/1371">[45]</a></span> to check the execution
 cluster of its Core i7, its engineers report. Arm's
 engineers turned
-<a href="https://alastairreid.github.io/papers/CAV_16">the official instruction-set text into code</a>
+<span class="cite">the official instruction-set text into code<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-46" aria-label="Source 46: alastairreid.github.io/papers/CAV_16">[46]</a></span>
 and compared processors with it. They report that this
-<a href="https://alastairreid.github.io/papers/CAV_16">goes where simulation struggles</a>: it turned
+<span class="cite">goes where simulation struggles<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-46" aria-label="Source 46: alastairreid.github.io/papers/CAV_16">[46]</a></span>: it turned
 up bugs in all
-<a href="https://alastairreid.github.io/papers/CAV_16">eight Arm processors tried</a>.
+<span class="cite">eight Arm processors tried<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-46" aria-label="Source 46: alastairreid.github.io/papers/CAV_16">[46]</a></span>.
 The method has gaps. One of its authors, Alastair Reid, lists
-<a href="https://alastairreid.github.io/isa-formal-limitations">the memory system</a>,
-<a href="https://alastairreid.github.io/isa-formal-limitations">instruction fetch</a> and
-<a href="https://alastairreid.github.io/isa-formal-limitations">most floating-point results</a>.
+<span class="cite">the memory system<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-47" aria-label="Source 47: alastairreid.github.io/isa-formal-limitations">[47]</a></span>,
+<span class="cite">instruction fetch<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-47" aria-label="Source 47: alastairreid.github.io/isa-formal-limitations">[47]</a></span> and
+<span class="cite">most floating-point results<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-47" aria-label="Source 47: alastairreid.github.io/isa-formal-limitations">[47]</a></span>.
 A clean result is no proof either, because a bug may lie
-<a href="https://alastairreid.github.io/finding-bugs">beyond the fixed number of cycles that the usual run explores</a>.</p>
+<span class="cite">beyond the fixed number of cycles that the usual run explores<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-48" aria-label="Source 48: alastairreid.github.io/finding-bugs">[48]</a></span>.</p>
 <p><strong>When is it enough?</strong> Never entirely. Sean Safarpour of Synopsys calls complete
 verification
-<a href="https://semiengineering.com/when-is-verification-done-2">&quot;a myth&quot;</a>. Teams set a bar
+<span class="cite">&quot;a myth&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-49" aria-label="Source 49: When Is Verification Complete?">[49]</a></span>. Teams set a bar
 instead. For Pete Hardee of Cadence it is
-<a href="https://semiengineering.com/when-is-verification-done-2">a coverage target that has been met, with no check still failing</a>.
+<span class="cite">a coverage target that has been met, with no check still failing<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-49" aria-label="Source 49: When Is Verification Complete?">[49]</a></span>.
 Coverage comes in two kinds. Code coverage is
-<a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">worked out from the code, while functional coverage counts cases that engineers have written down</a>.
+<span class="cite">worked out from the code, while functional coverage counts cases that engineers have written down<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-50" aria-label="Source 50: opentitan.org/book/doc/contributing/dv/methodology/index.html">[50]</a></span>.
 OpenTitan,
-<a href="https://opentitan.org/book/doc/introduction.html">an open-source project for secure chips</a>,
+<span class="cite">an open-source project for secure chips<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-51" aria-label="Source 51: opentitan.org/book/doc/introduction.html">[51]</a></span>,
 publishes its bar. The final verification stage asks for
-<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">100% code coverage</a>
+<span class="cite">100% code coverage<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-52" aria-label="Source 52: opentitan.org/book/doc/project_governance/checklist/index.html">[52]</a></span>
 and
-<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">100% functional coverage</a>,
-<a href="https://opentitan.org/book/doc/project_governance/development_stages.html">apart from agreed exceptions</a>,
+<span class="cite">100% functional coverage<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-52" aria-label="Source 52: opentitan.org/book/doc/project_governance/checklist/index.html">[52]</a></span>,
+<span class="cite">apart from agreed exceptions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-53" aria-label="Source 53: opentitan.org/book/doc/project_governance/development_stages.html">[53]</a></span>,
 and for
-<a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">at least a week without a failure in the nightly tests</a>.</p>
+<span class="cite">at least a week without a failure in the nightly tests<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-52" aria-label="Source 52: opentitan.org/book/doc/project_governance/checklist/index.html">[52]</a></span>.</p>
 <p>Coverage cannot reveal a wrong intention. The Pentium's 1994 division bug began, by Ken
 Shirriff's analysis, with
-<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">a slip in the mathematics</a>
+<span class="cite">a slip in the mathematics<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-54" aria-label="Source 54: Intel&#39;s $475 million error: the silicon behind the Pentium division bug">[54]</a></span>
 that left entries out of a lookup table. Intel
-<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">blamed a faulty script</a>.
+<span class="cite">blamed a faulty script<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-54" aria-label="Source 54: Intel&#39;s $475 million error: the silicon behind the Pentium division bug">[54]</a></span>.
 The chip could even test its own table, but not see this fault, because
-<a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">the mistake lay in what the table was meant to hold</a>.</p>
+<span class="cite">the mistake lay in what the table was meant to hold<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-54" aria-label="Source 54: Intel&#39;s $475 million error: the silicon behind the Pentium division bug">[54]</a></span>.</p>
 <h2 id="microprocessors-notes-4-from-code-to-a-layout-that-meets-timing">From code to a layout that meets timing</h2>
 <p>Layout is a chain of steps, each run by software.</p>
 <ol>
 <li><strong>Synthesis</strong> picks logic cells that together do what the RTL says. The result is
-<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the netlist</a>.
+<span class="cite">the netlist<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-55" aria-label="Source 55: openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">[55]</a></span>.
 The tools work to
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">limits that the designers set</a>,
+<span class="cite">limits that the designers set<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-56" aria-label="Source 56: openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">[56]</a></span>,
 such as
-<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the clock period</a>.</li>
+<span class="cite">the clock period<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-55" aria-label="Source 55: openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">[55]</a></span>.</li>
 <li><strong>Floorplanning</strong> sets
-<a href="https://openroad.readthedocs.io/en/latest/main/README.html">the chip's area, its outside connections and its power wiring</a>.</li>
-<li><strong>Placement</strong> finds <a href="https://openroad.readthedocs.io/en/latest/main/README.html">a spot for every cell</a>.
+<span class="cite">the chip's area, its outside connections and its power wiring<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-57" aria-label="Source 57: openroad.readthedocs.io/en/latest/main/README.html">[57]</a></span>.</li>
+<li><strong>Placement</strong> finds <span class="cite">a spot for every cell<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-57" aria-label="Source 57: openroad.readthedocs.io/en/latest/main/README.html">[57]</a></span>.
 The software can be told
-<a href="https://openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">to favour timing, or to leave room for the wires</a>.</li>
+<span class="cite">to favour timing, or to leave room for the wires<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-58" aria-label="Source 58: openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">[58]</a></span>.</li>
 <li><strong>Clock tree synthesis</strong>
-<a href="https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html">evens out the clock's arrival</a> by
+<span class="cite">evens out the clock's arrival<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-59" aria-label="Source 59: openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html">[59]</a></span> by
 adding buffers on its way to the registers.</li>
-<li><strong>Routing</strong> <a href="https://openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">draws the wires</a> in the metal layers, after
-<a href="https://openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">a rough plan of where each connection should run</a>.</li>
+<li><strong>Routing</strong> <span class="cite">draws the wires<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-58" aria-label="Source 58: openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">[58]</a></span> in the metal layers, after
+<span class="cite">a rough plan of where each connection should run<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-58" aria-label="Source 58: openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">[58]</a></span>.</li>
 <li><strong>Sign-off</strong> is
-<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">the last check before manufacture</a>.</li>
+<span class="cite">the last check before manufacture<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-55" aria-label="Source 55: openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">[55]</a></span>.</li>
 </ol>
 <p>Static timing analysis
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">looks for paths that break the limits</a>.
+<span class="cite">looks for paths that break the limits<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-56" aria-label="Source 56: openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">[56]</a></span>.
 Data that arrives
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">too late breaks the setup limit, and data that changes too early breaks the hold limit</a>.
+<span class="cite">too late breaks the setup limit, and data that changes too early breaks the hold limit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-56" aria-label="Source 56: openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">[56]</a></span>.
 The remedies are small ones, such as
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">a cell of another size or an added buffer</a>.
+<span class="cite">a cell of another size or an added buffer<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-56" aria-label="Source 56: openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">[56]</a></span>.
 Guess: a setup failure in finished silicon can be escaped with a slower clock, but a hold
 failure cannot, because it does not depend on the length of the cycle.</p>
 <p>When such repairs are not enough, the internal design has to change, as it did for BOOM's
 second version. Its team worked from
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">trial layouts</a>, and
+<span class="cite">trial layouts<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-20" aria-label="Source 20: www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">[20]</a></span>, and
 names the register file as
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">the chief brake on the clock</a>.
+<span class="cite">the chief brake on the clock<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-20" aria-label="Source 20: www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">[20]</a></span>.
 Measured in standard inverter delays, the cycle after layout fell from
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">65 to 50</a>. The bill
+<span class="cite">65 to 50<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-20" aria-label="Source 20: www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">[20]</a></span>. The bill
 was
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">up to 20% fewer instructions per clock</a>.
+<span class="cite">up to 20% fewer instructions per clock<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-20" aria-label="Source 20: www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">[20]</a></span>.
 The same report shows how far an early estimate can be from the layout: after synthesis
 alone, the new design looked like
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">37 delays</a>.</p>
+<span class="cite">37 delays<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-20" aria-label="Source 20: www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">[20]</a></span>.</p>
 <p>Sign-off asks several separate questions. Within the chip's stated limits, would
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_corners.html">heat or a low supply</a> make any
+<span class="cite">heat or a low supply<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-60" aria-label="Source 60: openlane2.readthedocs.io/en/latest/usage/timing_corners.html">[60]</a></span> make any
 path late? Does any shape
-<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">break a rule of the foundry</a>? Is the
+<span class="cite">break a rule of the foundry<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-55" aria-label="Source 55: openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">[55]</a></span>? Is the
 drawing
-<a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">still the circuit in the netlist</a>? Is
-<a href="https://openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">too much voltage lost on the way to the cells</a>?</p>
+<span class="cite">still the circuit in the netlist<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-55" aria-label="Source 55: openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">[55]</a></span>? Is
+<span class="cite">too much voltage lost on the way to the cells<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-58" aria-label="Source 58: openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">[58]</a></span>?</p>
 <h2 id="microprocessors-notes-4-clock-power-reset-and-test-access">Clock, power, reset and test access</h2>
 <p><strong>Clock.</strong> The buffers of the clock tree are there to limit
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">skew</a>, the gap
+<span class="cite">skew<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-56" aria-label="Source 56: openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">[56]</a></span>, the gap
 between the clock's arrival at one register and at another. When a hold limit is broken,
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">skew is usually to blame</a>.</p>
+<span class="cite">skew is usually to blame<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-56" aria-label="Source 56: openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">[56]</a></span>.</p>
 <p><strong>Power delivery.</strong> The cells are fed by
-<a href="https://openlane2.readthedocs.io/en/latest/usage/pdn.html">crossing straps on the upper metal layers</a>.
+<span class="cite">crossing straps on the upper metal layers<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-61" aria-label="Source 61: openlane2.readthedocs.io/en/latest/usage/pdn.html">[61]</a></span>.
 Circuits
-<a href="https://openlane2.readthedocs.io/en/latest/usage/timing_corners.html">slow down</a>
+<span class="cite">slow down<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-60" aria-label="Source 60: openlane2.readthedocs.io/en/latest/usage/timing_corners.html">[60]</a></span>
 when this network's wires
-<a href="https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html">take a share of their voltage</a>.
+<span class="cite">take a share of their voltage<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-59" aria-label="Source 59: openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html">[59]</a></span>.
 Capacitors beside the transistors help, as
-<a href="https://ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design">small reserves of energy</a>.
+<span class="cite">small reserves of energy<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-62" aria-label="Source 62: ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design">[62]</a></span>.
 Against a brief dip, or droop, one defence is a margin. AMD engineers put it at
-<a href="https://search.isc.ac/inventory/49/262082.htm">10 to 15% above the ideal voltage</a>,
+<span class="cite">10 to 15% above the ideal voltage<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-63" aria-label="Source 63: search.isc.ac/inventory/49/262082.htm">[63]</a></span>,
 which wastes power. AMD's Steamroller core, described in 2014,
 cut that margin by
-<a href="https://www.realworldtech.com/steamroller-clocking/">stretching its clock</a>, having sensed
+<span class="cite">stretching its clock<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-64" aria-label="Source 64: realworldtech.com/steamroller-clocking">[64]</a></span>, having sensed
 the droop
-<a href="https://www.realworldtech.com/steamroller-clocking/">within one to three cycles</a>. Real World
+<span class="cite">within one to three cycles<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-64" aria-label="Source 64: realworldtech.com/steamroller-clocking">[64]</a></span>. Real World
 Tech reports
-<a href="https://www.realworldtech.com/steamroller-clocking/">up to 9% less voltage</a> at 4 GHz.</p>
+<span class="cite">up to 9% less voltage<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-64" aria-label="Source 64: realworldtech.com/steamroller-clocking">[64]</a></span> at 4 GHz.</p>
 <p><strong>Reset.</strong> Someone can press a reset button at any moment, so the signal
-<a href="https://patents.google.com/patent/US11681324">pays no regard to the clock</a>. If it changes
+<span class="cite">pays no regard to the clock<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-65" aria-label="Source 65: Patent US11681324">[65]</a></span>. If it changes
 at a bad time,
-<a href="https://patents.google.com/patent/US11681324">one block may start while another is still held</a>.
+<span class="cite">one block may start while another is still held<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-65" aria-label="Source 65: Patent US11681324">[65]</a></span>.
 One remedy is a short chain of registers that
-<a href="https://patents.google.com/patent/US11681324">passes the release on only at a clock edge</a>.</p>
+<span class="cite">passes the release on only at a clock edge<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-65" aria-label="Source 65: Patent US11681324">[65]</a></span>.</p>
 <p><strong>Test access.</strong> To test the chip,
-<a href="https://semiengineering.com/knowledge_centers/test/scan-test-2/">a pattern is fed in and the answer read out</a>
+<span class="cite">a pattern is fed in and the answer read out<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-66" aria-label="Source 66: Scan Test">[66]</a></span>
 through scan chains. These are made of ordinary registers that, in test mode,
-<a href="https://semiengineering.com/knowledge_centers/test/scan-test-2/">pass data from one to the next</a>.
+<span class="cite">pass data from one to the next<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-66" aria-label="Source 66: Scan Test">[66]</a></span>.
 The extra circuitry typically adds
-<a href="https://semiengineering.com/knowledge_centers/test/scan-test-2/">1 to 5% to the gate count</a>.
+<span class="cite">1 to 5% to the gate count<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-66" aria-label="Source 66: Scan Test">[66]</a></span>.
 A test port called JTAG is
-<a href="https://docs.riscv.org/reference/debug/v1.0/dtm.html">one way to reach the debug unit</a>, as
+<span class="cite">one way to reach the debug unit<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-67" aria-label="Source 67: docs.riscv.org/reference/debug/v1.0/dtm.html">[67]</a></span>, as
 the RISC-V debug specification shows.</p>
 <h2 id="microprocessors-notes-4-tape-out-first-silicon-and-errata">Tape-out, first silicon and errata</h2>
 <p>Tape-out is the hand-over of the finished design files, from which
-<a href="https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon">the foundry makes its masks</a>.
+<span class="cite">the foundry makes its masks<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-68" aria-label="Source 68: newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon">[68]</a></span>.
 Intel said in August 2024 that two processors on its 18A process
-<a href="https://intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones.html">could already start an operating system</a>,
-<a href="https://intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones.html">within six months of tape-out</a>.</p>
+<span class="cite">could already start an operating system<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-69" aria-label="Source 69: intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones…">[69]</a></span>,
+<span class="cite">within six months of tape-out<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-69" aria-label="Source 69: intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones…">[69]</a></span>.</p>
 <p>Bring-up is the work of getting those samples to run. Debugging them is hard, because
-<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">little of the inside can be watched</a>. One aid
+<span class="cite">little of the inside can be watched<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-70" aria-label="Source 70: A Communication-Centric Observability Selection for Post-Silicon System-on-Chip Integration Debug">[70]</a></span>. One aid
 is a trace buffer, an on-chip memory whose record of events
-<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">is read out after the run</a>. It
-<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">holds only so much</a>, so engineers need to
+<span class="cite">is read out after the run<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-70" aria-label="Source 70: A Communication-Centric Observability Selection for Post-Silicon System-on-Chip Integration Debug">[70]</a></span>. It
+<span class="cite">holds only so much<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-70" aria-label="Source 70: A Communication-Centric Observability Selection for Post-Silicon System-on-Chip Integration Debug">[70]</a></span>, so engineers need to
 pick
-<a href="https://ar5iv.labs.arxiv.org/html/1907.12901">the events that explain most</a>. Before new
+<span class="cite">the events that explain most<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-70" aria-label="Source 70: A Communication-Centric Observability Selection for Post-Silicon System-on-Chip Integration Debug">[70]</a></span>. Before new
 masks are ordered, a focused ion beam can rewire a sample to
-<a href="https://patents.google.com/patent/US10735004B1/en">show whether a fix works</a>.</p>
+<span class="cite">show whether a fix works<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-8" aria-label="Source 8: Patent US10735004B1">[8]</a></span>.</p>
 <p>In the 2026 Siemens and Wilson survey,
-<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">a second attempt or more</a>
+<span class="cite">a second attempt or more<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-71" aria-label="Source 71: blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study">[71]</a></span>
 was the normal case. Reported success with first silicon
-<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">fell from 14.4% of custom-chip projects in 2024 to 5%</a>.
+<span class="cite">fell from 14.4% of custom-chip projects in 2024 to 5%<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-71" aria-label="Source 71: blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study">[71]</a></span>.
 Faulty logic
-<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">is behind many of the repeats</a>.
+<span class="cite">is behind many of the repeats<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-71" aria-label="Source 71: blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study">[71]</a></span>.
 These figures cover custom chips in general, not processors alone. Siemens sells
 verification tools, and its own Harry Foster says that the first-silicon figure
-<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">should not be taken at face value</a>.</p>
+<span class="cite">should not be taken at face value<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-71" aria-label="Source 71: blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study">[71]</a></span>.</p>
 <p>A revised version is called a stepping. At Intel, a new stepping code does not always mean
-<a href="https://www.intel.com/content/www/us/en/support/articles/000057218/processors.html">a repaired or dropped feature</a>.
+<span class="cite">a repaired or dropped feature<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-72" aria-label="Source 72: What Does Stepping of Intel® Processors Mean?">[72]</a></span>.
 It can also mark
-<a href="https://www.intel.com/content/www/us/en/support/articles/000057218/processors.html">a better way of making the chip</a>.
+<span class="cite">a better way of making the chip<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-72" aria-label="Source 72: What Does Stepping of Intel® Processors Mean?">[72]</a></span>.
 Some repairs leave the transistors as they are and
-<a href="https://blogs.sw.siemens.com/aprisa/2022/04/26/a-cure-for-eco-headaches-aprisa-automates-metal-eco/">change the wiring alone</a>.
+<span class="cite">change the wiring alone<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-73" aria-label="Source 73: blogs.sw.siemens.com/aprisa/2022/04/26/a-cure-for-eco-headaches-aprisa-automates-metal-eco">[73]</a></span>.
 Guess: that is cheaper than a full revision, because the masks for the transistor layers
 can be used again.</p>
 <p>Faults that remain are published as errata. The Linux documentation sorts those in Arm's
 own processors into three classes, which come down to two questions. Would anyone
-<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">meet the fault in ordinary use</a>?
+<span class="cite">meet the fault in ordinary use<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-74" aria-label="Source 74: docs.kernel.org/arch/arm64/silicon-errata.html">[74]</a></span>?
 If so, is there
-<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">a usable way round it</a> or
-<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">none</a>? Software can sometimes be
+<span class="cite">a usable way round it<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-74" aria-label="Source 74: docs.kernel.org/arch/arm64/silicon-errata.html">[74]</a></span> or
+<span class="cite">none<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-74" aria-label="Source 74: docs.kernel.org/arch/arm64/silicon-errata.html">[74]</a></span>? Software can sometimes be
 the way round, by
-<a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">never issuing the instructions in the order that fails</a>.
+<span class="cite">never issuing the instructions in the order that fails<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-74" aria-label="Source 74: docs.kernel.org/arch/arm64/silicon-errata.html">[74]</a></span>.
 A fault can also be left in place.
-<a href="https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processor-specification-update/errata-details/">The BIOS may be able to soften</a>
+<span class="cite">The BIOS may be able to soften<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-75" aria-label="Source 75: edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-…">[75]</a></span>
 one Hyper-Threading fault, but Intel's list for its 13th-generation Core chips, in the
 version of November 2026, marks it
-<a href="https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processor-specification-update/summary-tables-of-changes/">&quot;No Fix&quot;</a>:
+<span class="cite">&quot;No Fix&quot;<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-76" aria-label="Source 76: edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-…">[76]</a></span>:
 no repair is planned.</p>
 <p>A remedy can cost speed. AMD's quad-core Barcelona chips carried a TLB fault,
-<a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/AMD-TLB-Fehler-Auch-bekannt-als-The-Layoff-Bug-1451316/">erratum 298, in their B2 stepping</a>.
+<span class="cite">erratum 298, in their B2 stepping<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-77" aria-label="Source 77: pcgameshardware.de/CPU-CPU-154106/News/AMD-TLB-Fehler-Auch-bekannt-als-The-Layoff-Bug-1451…">[77]</a></span>.
 In one set of tests on the related Phenom, the firmware remedy cost
-<a href="https://www.legitreviews.com/amd-phenom-tlb-patch-benchmarked-and-explained_618/2">2 to 11.7%</a>.
+<span class="cite">2 to 11.7%<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-78" aria-label="Source 78: legitreviews.com/amd-phenom-tlb-patch-benchmarked-and-explained_618/2">[78]</a></span>.
 Replacing chips costs money instead. For the Pentium's division bug, Intel took
-<a href="https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt">a charge of $475 million</a>
+<span class="cite">a charge of $475 million<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-79" aria-label="Source 79: intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt">[79]</a></span>
 in 1994, for replacements and for stock that lost its value.</p>
 <h2 id="microprocessors-notes-4-time-people-and-money">Time, people and money</h2>
 <p>No audited figure for a leading design was found, only estimates that disagree widely. At
@@ -491,88 +492,89 @@ range. For 2 nm, IBS's is the only one found.</p>
 <tbody>
 <tr>
 <td>IBS, 5 nm</td>
-<td><a href="https://semiengineering.com/what-will-that-chip-cost">$542.2 million in 2018</a>, <a href="https://semiengineering.com/5-3nm-war">$436.3 million in 2020</a>, <a href="https://semiengineering.com/transistors-reach-tipping-point-at-3nm/">$416 million in 2022</a></td>
-<td>Not stated in the text of these reports. The 2020 figure is for <a href="https://semiengineering.com/5-3nm-war">a year after production starts</a></td>
+<td><span class="cite">$542.2 million in 2018<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-80" aria-label="Source 80: What Will That Chip Cost?">[80]</a></span>, <span class="cite">$436.3 million in 2020<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-81" aria-label="Source 81: 5/3nm Wars Begin">[81]</a></span>, <span class="cite">$416 million in 2022<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-82" aria-label="Source 82: Transistors Reach Tipping Point At 3nm">[82]</a></span></td>
+<td>Not stated in the text of these reports. The 2020 figure is for <span class="cite">a year after production starts<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-81" aria-label="Source 81: 5/3nm Wars Begin">[81]</a></span></td>
 </tr>
 <tr>
 <td>IBS, 2 nm, quoted in Arm's 2023 share prospectus</td>
-<td><a href="https://www.sec.gov/Archives/edgar/data/1973239/000119312523228059/d393891df1a.htm">$725 million</a></td>
-<td><a href="https://www.sec.gov/Archives/edgar/data/1973239/000119312523228059/d393891df1a.htm">Software, verification and IP qualification are 71%</a></td>
+<td><span class="cite">$725 million<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-83" aria-label="Source 83: sec.gov/Archives/edgar/data/1973239/000119312523228059/d393891df1a.htm">[83]</a></span></td>
+<td><span class="cite">Software, verification and IP qualification are 71%<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-83" aria-label="Source 83: sec.gov/Archives/edgar/data/1973239/000119312523228059/d393891df1a.htm">[83]</a></span></td>
 </tr>
 <tr>
 <td>Gartner, 2019</td>
-<td><a href="https://semiengineering.com/5nm-vs-3nm/">$210 to 680 million at 5 nm</a>; <a href="https://semiengineering.com/5nm-vs-3nm/">$120 to 420 million at 7 nm</a></td>
-<td>For chips in general, <a href="https://semiengineering.com/5nm-vs-3nm/">about two-thirds hardware design, then software, masks and yield work</a></td>
+<td><span class="cite">$210 to 680 million at 5 nm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-84" aria-label="Source 84: 5nm Vs. 3nm">[84]</a></span>; <span class="cite">$120 to 420 million at 7 nm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-84" aria-label="Source 84: 5nm Vs. 3nm">[84]</a></span></td>
+<td>For chips in general, <span class="cite">about two-thirds hardware design, then software, masks and yield work<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-84" aria-label="Source 84: 5nm Vs. 3nm">[84]</a></span></td>
 </tr>
 <tr>
 <td>Dylan Patel, SemiAnalysis, 2022</td>
-<td><a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">$50 to 75 million at 7 nm</a></td>
-<td><a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">Software, design and tape-out</a>, at start-ups his firm worked with</td>
+<td><span class="cite">$50 to 75 million at 7 nm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-85" aria-label="Source 85: newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">[85]</a></span></td>
+<td><span class="cite">Software, design and tape-out<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-85" aria-label="Source 85: newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">[85]</a></span>, at start-ups his firm worked with</td>
 </tr>
 <tr>
 <td>Team led from the University of Washington, 2023</td>
-<td><a href="https://ar5iv.labs.arxiv.org/html/2307.02666">About $35 million at 7 nm</a></td>
-<td>A model for one AI chip: <a href="https://ar5iv.labs.arxiv.org/html/2307.02666">masks, tools, licences, packaging, server design and labour</a>; software is not listed</td>
+<td><span class="cite">About $35 million at 7 nm<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-86" aria-label="Source 86: Chiplet Cloud: Building AI Supercomputers for Serving Large Generative Language Models">[86]</a></span></td>
+<td>A model for one AI chip: <span class="cite">masks, tools, licences, packaging, server design and labour<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-86" aria-label="Source 86: Chiplet Cloud: Building AI Supercomputers for Serving Large Generative Language Models">[86]</a></span>; software is not listed</td>
 </tr>
 </tbody>
 </table></div>
 <p>One reason for the spread is the chip itself: Gartner's Samuel Wang says that cost
-<a href="https://semiengineering.com/5nm-vs-3nm/">depends heavily on complexity</a>. Another is timing,
+<span class="cite">depends heavily on complexity<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-84" aria-label="Source 84: 5nm Vs. 3nm">[84]</a></span>. Another is timing,
 because it also
-<a href="https://semiengineering.com/5nm-vs-3nm/">falls as the years pass</a>. Brian Bailey of
+<span class="cite">falls as the years pass<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-84" aria-label="Source 84: 5nm Vs. 3nm">[84]</a></span>. Brian Bailey of
 Semiconductor Engineering adds that the early figures
-<a href="https://semiengineering.com/what-will-that-chip-cost">were extrapolated, not measured</a>.</p>
+<span class="cite">were extrapolated, not measured<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-80" aria-label="Source 80: What Will That Chip Cost?">[80]</a></span>.</p>
 <p>People and time vary as much. Marc Swinnen of Ansys puts a new Apple chip at
-<a href="https://semiengineering.com/what-will-that-chip-cost">hundreds of designers for 18 months</a>.
+<span class="cite">hundreds of designers for 18 months<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-80" aria-label="Source 80: What Will That Chip Cost?">[80]</a></span>.
 BOOM's test chip was taped out by
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">two graduate students</a>,
+<span class="cite">two graduate students<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-16" aria-label="Source 16: www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">[16]</a></span>,
 who
-<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">started from open tools and designs</a>.
+<span class="cite">started from open tools and designs<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-16" aria-label="Source 16: www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">[16]</a></span>.
 Plans also slip. In the 2026 survey, only about
-<a href="https://blogs.sw.siemens.com/verificationhorizons/2026/10/28/are-we-looking-beyond-the-numbers-in-the-2026-functional-verification-study/">one project in four was keeping to its first schedule</a>,
+<span class="cite">one project in four was keeping to its first schedule<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-87" aria-label="Source 87: blogs.sw.siemens.com/verificationhorizons/2026/10/28/are-we-looking-beyond-the-numbers-in-th…">[87]</a></span>,
 counting custom chips and FPGA designs together.</p>
 <h2 id="microprocessors-notes-4-one-open-processor-start-to-finish">One open processor, start to finish</h2>
 <p>Ariane, from ETH Zurich, is a useful case because
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">anyone can read the whole design, down to its RTL</a>.
+<span class="cite">anyone can read the whole design, down to its RTL<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.
 Unlike BOOM, it
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">starts one instruction at a time, in order</a>.</p>
+<span class="cite">starts one instruction at a time, in order<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.</p>
 <ul>
 <li><strong>Need.</strong> It had to be able to
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">run Linux</a>. Much of an operating system's
+<span class="cite">run Linux<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>. Much of an operating system's
 work
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">cannot be split into parallel parts</a>, so
+<span class="cite">cannot be split into parallel parts<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>, so
 the authors put weight on clock speed.</li>
 <li><strong>Internal design.</strong> The pipeline has
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">six stages</a>, a number the authors reached
+<span class="cite">six stages<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>, a number the authors reached
 by working from synthesis results. A register
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">catches the instruction cache's output</a>, so
+<span class="cite">catches the instruction cache's output<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>, so
 that
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">the slow read</a> does not eat into the time
+<span class="cite">the slow read<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span> does not eat into the time
 for the next step.</li>
 <li><strong>Checking.</strong> An FPGA version
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">comes ready to load</a>, beside support for
+<span class="cite">comes ready to load<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>, beside support for
 simulating the RTL.</li>
 <li><strong>Layout and tape-out.</strong> Commercial tools did the
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">synthesis</a> and
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">layout</a>. The chip was made on
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">GlobalFoundries' 22 nm process</a>.</li>
+<span class="cite">synthesis<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span> and
+<span class="cite">layout<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>. The chip was made on
+<span class="cite">GlobalFoundries' 22 nm process<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.</li>
 <li><strong>Silicon.</strong> The chip ran from
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">220 MHz at 0.5 V to 1.7 GHz at 1.15 V</a>.
+<span class="cite">220 MHz at 0.5 V to 1.7 GHz at 1.15 V<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.
 At lower voltages
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">its caches failed</a>. For power alone, the
+<span class="cite">its caches failed<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>. For power alone, the
 paper also compares estimates from the layout with the silicon. They agree
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">to within 10%, but the authors had calibrated the estimates to the measurements</a>.</li>
+<span class="cite">to within 10%, but the authors had calibrated the estimates to the measurements<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.</li>
 </ul>
 <p>The most telling result is about energy. In simple arithmetic instructions, the
 calculation itself used
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">less than 1% of the energy</a>.
+<span class="cite">less than 1% of the energy<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.
 Guess: the rest is mostly the machinery described in this section, which fetches,
 translates, stores and keeps order. Raising the clock alone, the authors conclude,
-<a href="https://ar5iv.labs.arxiv.org/html/1904.05442">gains less than adding instructions</a>.</p>
+<span class="cite">gains less than adding instructions<a class="ref" data-pagefind-ignore href="#microprocessors-notes-4-source-31" aria-label="Source 31: The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology">[31]</a></span>.</p>
 <p>Looked up 23 and 24 December 2026.</p>
 
-<section class="more"><h2>Told as a story</h2><p><a href="microprocessors-read-3.html">From idea to chip: the doors that close</a>, a guided essay, 22 minutes</p></section>
-<div class="onward"><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="microprocessors-notes-3.html"><small>Previous full notes</small> <b>The science inside a chip</b></a><a rel="next" class="next" href="microprocessors-notes-5.html"><small>Next full notes</small> <b>Microcontroller architecture, from idea to working product</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
+<section class="more" data-pagefind-ignore><h2>Told as a story</h2><p><a href="microprocessors-read-3.html">From idea to chip: the doors that close</a>, a guided essay, 22 minutes</p></section>
+<section class="refs" data-pagefind-ignore><h2 id="microprocessors-notes-4-sources">Sources for this section</h2><ol><li id="microprocessors-notes-4-source-1"><a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html">cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html</a></li><li id="microprocessors-notes-4-source-2"><a href="https://ir.amd.com/news-events/press-releases/detail/709/amd-demonstrates-breakthrough-performance-of-next-generation-zen-processor-core">ir.amd.com/news-events/press-releases/detail/709/amd-demonstrates-breakthrough-per…</a></li><li id="microprocessors-notes-4-source-3"><a href="https://www.top500.org/news/optimism-abounds-at-amd-as-zen-flexes-its-performance-muscles/">top500.org/news/optimism-abounds-at-amd-as-zen-flexes-its-performance-muscles</a></li><li id="microprocessors-notes-4-source-4"><a href="https://www.networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html">networkworld.com/article/954598/inside-amds-development-of-the-zen-cpu.html</a></li><li id="microprocessors-notes-4-source-5"><a href="https://arxiv.org/html/2503.15753v1">CATCH: a Cost Analysis Tool for Co-optimization of chiplet-based Heterogeneous systems</a> <small>arXiv</small></li><li id="microprocessors-notes-4-source-6"><a href="https://www.intel.com/content/www/us/en/newsroom/news/turning-power-into-intelligence-12th-gen-chips.html">Turning Power into Intelligence for 12th Gen Chips</a> <small>intel.com</small></li><li id="microprocessors-notes-4-source-7"><a href="https://blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-harder-for-system-companies">blogs.sw.siemens.com/verificationhorizons/2025/09/03/why-first-silicon-success-is-getting-ha…</a></li><li id="microprocessors-notes-4-source-8"><a href="https://patents.google.com/patent/US10735004B1/en">Patent US10735004B1</a> <small>patents.google.com</small></li><li id="microprocessors-notes-4-source-9"><a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html">docs.riscv.org/reference/isa/v20260120/unpriv/intro.html</a></li><li id="microprocessors-notes-4-source-10"><a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html">docs.riscv.org/reference/isa/v20260120/unpriv/rvwmo.html</a></li><li id="microprocessors-notes-4-source-11"><a href="https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/innovation-on-arm-cortex-processors">developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts…</a></li><li id="microprocessors-notes-4-source-12"><a href="https://docs.riscv.org/reference/isa/v20250508/unpriv/extending.html">docs.riscv.org/reference/isa/v20250508/unpriv/extending.html</a></li><li id="microprocessors-notes-4-source-13"><a href="https://futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspension-ruling-to-follow/">futurumgroup.com/insights/qualcomm-wins-liability-verdict-against-arm-with-royalty-suspe…</a></li><li id="microprocessors-notes-4-source-14"><a href="https://semiengineering.com/differentiation-and-architecture-licenses-in-risc%e2%80%91v">Differentiation And Architecture Licenses In RISC‑V</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-4-source-15"><a href="https://ar5iv.labs.arxiv.org/html/2011.04567">FPGA-based Hyrbid Memory Emulation System</a> <small>arXiv, as a web page</small></li><li id="microprocessors-notes-4-source-16"><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html">www2.eecs.berkeley.edu/Pubs/TechRpts/2018/EECS-2018-151.html</a></li><li id="microprocessors-notes-4-source-17"><a href="https://docs.fires.im/en/latest/firesim-basics/">docs.fires.im/en/latest/firesim-basics</a></li><li id="microprocessors-notes-4-source-18"><a href="https://ftp.spec.org/cpu2026/">ftp.spec.org/cpu2026</a></li><li id="microprocessors-notes-4-source-19"><a href="https://ftp.spec.org/cpu2026/docs/overview.html">ftp.spec.org/cpu2026/docs/overview.html</a></li><li id="microprocessors-notes-4-source-20"><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html">www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-157.html</a></li><li id="microprocessors-notes-4-source-21"><a href="https://boom-core.org/">boom-core.org</a></li><li id="microprocessors-notes-4-source-22"><a href="https://docs.boom-core.org/en/latest/sections/branch-prediction/index.html">docs.boom-core.org/en/latest/sections/branch-prediction/index.html</a></li><li id="microprocessors-notes-4-source-23"><a href="https://docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html">docs.boom-core.org/en/latest/sections/intro-overview/boom-pipeline.html</a></li><li id="microprocessors-notes-4-source-24"><a href="https://docs.boom-core.org/en/latest/sections/rename-stage.html">docs.boom-core.org/en/latest/sections/rename-stage.html</a></li><li id="microprocessors-notes-4-source-25"><a href="https://docs.boom-core.org/en/latest/sections/issue-units.html">docs.boom-core.org/en/latest/sections/issue-units.html</a></li><li id="microprocessors-notes-4-source-26"><a href="https://docs.boom-core.org/en/latest/sections/reorder-buffer.html">docs.boom-core.org/en/latest/sections/reorder-buffer.html</a></li><li id="microprocessors-notes-4-source-27"><a href="https://chipsandcheese.com/p/running-gaming-workloads-through">chipsandcheese.com/p/running-gaming-workloads-through</a></li><li id="microprocessors-notes-4-source-28"><a href="https://www.lighterra.com/papers/modernmicroprocessors/">lighterra.com/papers/modernmicroprocessors</a></li><li id="microprocessors-notes-4-source-29"><a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html</a></li><li id="microprocessors-notes-4-source-30"><a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html">cs.cornell.edu/courses/cs3410/2026sp/notes/vm.html</a></li><li id="microprocessors-notes-4-source-31"><a href="https://ar5iv.labs.arxiv.org/html/1904.05442">The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology</a> <small>arXiv, as a web page</small></li><li id="microprocessors-notes-4-source-32"><a href="https://archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm">archive.nptel.ac.in/content/storage2/courses/106104024/lecture17/17_4.htm</a></li><li id="microprocessors-notes-4-source-33"><a href="https://cs.rochester.edu/courses/258/spring2026/notes/02-coherence_etc.txt">cs.rochester.edu/courses/258/spring2026/notes/02-coherence_etc.txt</a></li><li id="microprocessors-notes-4-source-34"><a href="https://docs.boom-core.org/en/latest/sections/load-store-unit.html">docs.boom-core.org/en/latest/sections/load-store-unit.html</a></li><li id="microprocessors-notes-4-source-35"><a href="https://chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory">chipsandcheese.com/p/a-look-into-intel-xeon-6s-memory</a></li><li id="microprocessors-notes-4-source-36"><a href="https://spectrum.ieee.org/chiplet">What AMD Learned From Its Big Chiplet Push</a> <small>spectrum.ieee.org</small></li><li id="microprocessors-notes-4-source-37"><a href="https://arxiv.org/html/2203.12268v4">Chiplet Actuary: A Quantitative Cost Model and Multi-Chiplet Architecture Exploration</a> <small>arXiv</small></li><li id="microprocessors-notes-4-source-38"><a href="https://www.synopsys.com/designware-ip/technical-bulletin/ucie-multi-die-socs.html">synopsys.com/designware-ip/technical-bulletin/ucie-multi-die-socs.html</a></li><li id="microprocessors-notes-4-source-39"><a href="https://ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html">ewhansen.host.dartmouth.edu/engs31book/section-datapath-RTL.html</a></li><li id="microprocessors-notes-4-source-40"><a href="https://blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-functional-verification-study/">blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-f…</a></li><li id="microprocessors-notes-4-source-41"><a href="https://arxiv.org/html/2508.02236">GSIM: Accelerating RTL Simulation for Large-Scale Designs</a> <small>arXiv</small></li><li id="microprocessors-notes-4-source-42"><a href="https://www.mdpi.com/2079-9292/7/6/81">mdpi.com/2079-9292/7/6/81</a></li><li id="microprocessors-notes-4-source-43"><a href="https://arxiv.org/html/2407.20537">Switchboard: An Open-Source Framework for Modular Simulation of Large Hardware Systems</a> <small>arXiv</small></li><li id="microprocessors-notes-4-source-44"><a href="https://arxiv.org/html/2604.15073v1">Emulation-based System-on-Chip Security Verification: Challenges and Opportunities</a> <small>arXiv</small></li><li id="microprocessors-notes-4-source-45"><a href="https://archive.cps-vo.org/node/1371">archive.cps-vo.org/node/1371</a></li><li id="microprocessors-notes-4-source-46"><a href="https://alastairreid.github.io/papers/CAV_16">alastairreid.github.io/papers/CAV_16</a></li><li id="microprocessors-notes-4-source-47"><a href="https://alastairreid.github.io/isa-formal-limitations">alastairreid.github.io/isa-formal-limitations</a></li><li id="microprocessors-notes-4-source-48"><a href="https://alastairreid.github.io/finding-bugs">alastairreid.github.io/finding-bugs</a></li><li id="microprocessors-notes-4-source-49"><a href="https://semiengineering.com/when-is-verification-done-2">When Is Verification Complete?</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-4-source-50"><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">opentitan.org/book/doc/contributing/dv/methodology/index.html</a></li><li id="microprocessors-notes-4-source-51"><a href="https://opentitan.org/book/doc/introduction.html">opentitan.org/book/doc/introduction.html</a></li><li id="microprocessors-notes-4-source-52"><a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">opentitan.org/book/doc/project_governance/checklist/index.html</a></li><li id="microprocessors-notes-4-source-53"><a href="https://opentitan.org/book/doc/project_governance/development_stages.html">opentitan.org/book/doc/project_governance/development_stages.html</a></li><li id="microprocessors-notes-4-source-54"><a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">Intel&#39;s $475 million error: the silicon behind the Pentium division bug</a> <small>righto.com</small></li><li id="microprocessors-notes-4-source-55"><a href="https://openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html">openlane2.readthedocs.io/en/latest/getting_started/newcomers/index.html</a></li><li id="microprocessors-notes-4-source-56"><a href="https://openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html">openlane2.readthedocs.io/en/latest/usage/timing_closure/index.html</a></li><li id="microprocessors-notes-4-source-57"><a href="https://openroad.readthedocs.io/en/latest/main/README.html">openroad.readthedocs.io/en/latest/main/README.html</a></li><li id="microprocessors-notes-4-source-58"><a href="https://openlane2.readthedocs.io/en/latest/reference/step_config_vars.html">openlane2.readthedocs.io/en/latest/reference/step_config_vars.html</a></li><li id="microprocessors-notes-4-source-59"><a href="https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html">openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html</a></li><li id="microprocessors-notes-4-source-60"><a href="https://openlane2.readthedocs.io/en/latest/usage/timing_corners.html">openlane2.readthedocs.io/en/latest/usage/timing_corners.html</a></li><li id="microprocessors-notes-4-source-61"><a href="https://openlane2.readthedocs.io/en/latest/usage/pdn.html">openlane2.readthedocs.io/en/latest/usage/pdn.html</a></li><li id="microprocessors-notes-4-source-62"><a href="https://ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design">ansys.synopsys.com/blog/minimizing-ir-drop-in-integrated-circuit-design</a></li><li id="microprocessors-notes-4-source-63"><a href="https://search.isc.ac/inventory/49/262082.htm">search.isc.ac/inventory/49/262082.htm</a></li><li id="microprocessors-notes-4-source-64"><a href="https://www.realworldtech.com/steamroller-clocking/">realworldtech.com/steamroller-clocking</a></li><li id="microprocessors-notes-4-source-65"><a href="https://patents.google.com/patent/US11681324">Patent US11681324</a> <small>patents.google.com</small></li><li id="microprocessors-notes-4-source-66"><a href="https://semiengineering.com/knowledge_centers/test/scan-test-2/">Scan Test</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-4-source-67"><a href="https://docs.riscv.org/reference/debug/v1.0/dtm.html">docs.riscv.org/reference/debug/v1.0/dtm.html</a></li><li id="microprocessors-notes-4-source-68"><a href="https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon">newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon</a></li><li id="microprocessors-notes-4-source-69"><a href="https://intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones.html">intel.com/content/www/us/en/newsroom/news/intel-foundry-achieves-major-milestones…</a></li><li id="microprocessors-notes-4-source-70"><a href="https://ar5iv.labs.arxiv.org/html/1907.12901">A Communication-Centric Observability Selection for Post-Silicon System-on-Chip Integration Debug</a> <small>arXiv, as a web page</small></li><li id="microprocessors-notes-4-source-71"><a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study</a></li><li id="microprocessors-notes-4-source-72"><a href="https://www.intel.com/content/www/us/en/support/articles/000057218/processors.html">What Does Stepping of Intel® Processors Mean?</a> <small>intel.com</small></li><li id="microprocessors-notes-4-source-73"><a href="https://blogs.sw.siemens.com/aprisa/2022/04/26/a-cure-for-eco-headaches-aprisa-automates-metal-eco/">blogs.sw.siemens.com/aprisa/2022/04/26/a-cure-for-eco-headaches-aprisa-automates-metal-eco</a></li><li id="microprocessors-notes-4-source-74"><a href="https://docs.kernel.org/arch/arm64/silicon-errata.html">docs.kernel.org/arch/arm64/silicon-errata.html</a></li><li id="microprocessors-notes-4-source-75"><a href="https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processor-specification-update/errata-details/">edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-…</a></li><li id="microprocessors-notes-4-source-76"><a href="https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processor-specification-update/summary-tables-of-changes/">edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-…</a></li><li id="microprocessors-notes-4-source-77"><a href="https://www.pcgameshardware.de/CPU-CPU-154106/News/AMD-TLB-Fehler-Auch-bekannt-als-The-Layoff-Bug-1451316/">pcgameshardware.de/CPU-CPU-154106/News/AMD-TLB-Fehler-Auch-bekannt-als-The-Layoff-Bug-1451…</a></li><li id="microprocessors-notes-4-source-78"><a href="https://www.legitreviews.com/amd-phenom-tlb-patch-benchmarked-and-explained_618/2">legitreviews.com/amd-phenom-tlb-patch-benchmarked-and-explained_618/2</a></li><li id="microprocessors-notes-4-source-79"><a href="https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt">intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt</a></li><li id="microprocessors-notes-4-source-80"><a href="https://semiengineering.com/what-will-that-chip-cost">What Will That Chip Cost?</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-4-source-81"><a href="https://semiengineering.com/5-3nm-war">5/3nm Wars Begin</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-4-source-82"><a href="https://semiengineering.com/transistors-reach-tipping-point-at-3nm/">Transistors Reach Tipping Point At 3nm</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-4-source-83"><a href="https://www.sec.gov/Archives/edgar/data/1973239/000119312523228059/d393891df1a.htm">sec.gov/Archives/edgar/data/1973239/000119312523228059/d393891df1a.htm</a></li><li id="microprocessors-notes-4-source-84"><a href="https://semiengineering.com/5nm-vs-3nm/">5nm Vs. 3nm</a> <small>semiengineering.com</small></li><li id="microprocessors-notes-4-source-85"><a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor</a></li><li id="microprocessors-notes-4-source-86"><a href="https://ar5iv.labs.arxiv.org/html/2307.02666">Chiplet Cloud: Building AI Supercomputers for Serving Large Generative Language Models</a> <small>arXiv, as a web page</small></li><li id="microprocessors-notes-4-source-87"><a href="https://blogs.sw.siemens.com/verificationhorizons/2026/10/28/are-we-looking-beyond-the-numbers-in-the-2026-functional-verification-study/">blogs.sw.siemens.com/verificationhorizons/2026/10/28/are-we-looking-beyond-the-numbers-in-th…</a></li></ol></section>
+<div class="onward" data-pagefind-ignore><nav class="pair" aria-label="The two forms of this section"><a href="microprocessors-lesson-4.html">Interactive lesson</a><span aria-current="page">Full notes, 21 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="microprocessors-notes-3.html"><small>Previous full notes</small> <b>The science inside a chip</b></a><a rel="next" class="next" href="microprocessors-notes-5.html"><small>Next full notes</small> <b>Microcontroller architecture, from idea to working product</b></a></nav></div><nav class="ways end" data-pagefind-ignore aria-label="Ways back, at the end"><a class="up" href="microprocessors.html">Back to microprocessors</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/microprocessors-and-microcontrollers/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>

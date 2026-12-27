@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>First ideas: machines that change themselves | Shef OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="In 1943 two researchers showed that a net of on-off nerve cells can do logic. Their net was fixed: a person had to choose every connection.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="First ideas: machines that change themselves"><meta property="og:description" content="In 1943 two researchers showed that a net of on-off nerve cells can do logic. Their net was fixed: a person had to choose every connection."><meta property="og:url" content="https://savagegal.github.io/shef-os/ai-notes-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/ai-notes-1.html">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" aria-label="Ways back"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav><h1>First ideas: machines that change themselves</h1><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 18 min</span></nav><p class="facts">Source-linked full notes, about 18 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its logged claims with quotations from the sources and the text around them. It did not read whole papers. The agents run on models made by Anthropic, one of the companies in this story. <a href="ai.html#ai-checks">How this topic was checked</a></p></div></header>
-<div class="cols in"><aside><details open><summary>On this page</summary><ol><li><a href="#ai-notes-1-1943-a-nerve-cell-as-a-logic-gate">1943: a nerve cell as a logic gate</a></li><li><a href="#ai-notes-1-1950-turing-asks-for-a-child-not-an-adult">1950: Turing asks for a child, not an adult</a></li><li><a href="#ai-notes-1-1955-what-the-dartmouth-proposal-promised">1955: what the Dartmouth proposal promised</a></li><li><a href="#ai-notes-1-samuel-s-checkers-program-learning-as-tuning-a-for">Samuel's checkers program: learning as tuning a formula</a></li><li><a href="#ai-notes-1-the-perceptron-s-learning-rule-step-by-step">The perceptron's learning rule, step by step</a></li><li><a href="#ai-notes-1-the-mark-i-weights-turned-by-motors">The Mark I: weights turned by motors</a></li><li><a href="#ai-notes-1-what-was-claimed-and-what-was-shown">What was claimed, and what was shown</a></li><li><a href="#ai-notes-1-what-minsky-and-papert-proved-and-what-they-did-no">What Minsky and Papert proved, and what they did not</a></li></ol></details></aside><article><p><strong>In short:</strong> In 1943 two researchers showed that a net of on-off nerve cells can do logic.
+<meta property="og:type" content="article"><meta property="og:site_name" content="Shef OS"><meta property="og:title" content="First ideas: machines that change themselves"><meta property="og:description" content="In 1943 two researchers showed that a net of on-off nerve cells can do logic. Their net was fixed: a person had to choose every connection."><meta property="og:url" content="https://savagegal.github.io/shef-os/ai-notes-1.html"><meta property="og:image" content="https://savagegal.github.io/shef-os/img/share-ai.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shef OS: AI and its evolution"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://savagegal.github.io/shef-os/ai-notes-1.html">
+<meta data-pagefind-meta="title[content]" content="First ideas: machines that change themselves"><meta data-pagefind-filter="topic[content]" content="AI and its evolution"><meta data-pagefind-filter="kind[content]" content="Full notes">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body id="top"><header class="bar"><a class="mark" href="index.html">Shef OS</a><nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#crew">The crew</a><a href="index.html#about">About</a></nav></header><main class="paper"><header class="top"><div class="in"><nav class="ways" data-pagefind-ignore aria-label="Ways back"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav><h1>First ideas: machines that change themselves</h1><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 18 min</span></nav><p class="facts">Source-linked full notes, about 18 minutes. "Guess" marks the agents' own conclusion.</p><p class="made">AI agents wrote this page. A second agent compared its logged claims with quotations from the sources and the text around them. It did not read whole papers. The agents run on models made by Anthropic, one of the companies in this story. <a href="ai.html#ai-checks">How this topic was checked</a></p></div></header>
+<div class="cols in"><aside class="toc"><details open><summary>On this page</summary><ol><li><a href="#ai-notes-1-1943-a-nerve-cell-as-a-logic-gate">1943: a nerve cell as a logic gate</a></li><li><a href="#ai-notes-1-1950-turing-asks-for-a-child-not-an-adult">1950: Turing asks for a child, not an adult</a></li><li><a href="#ai-notes-1-1955-what-the-dartmouth-proposal-promised">1955: what the Dartmouth proposal promised</a></li><li><a href="#ai-notes-1-samuel-s-checkers-program-learning-as-tuning-a-for">Samuel's checkers program: learning as tuning a formula</a></li><li><a href="#ai-notes-1-the-perceptron-s-learning-rule-step-by-step">The perceptron's learning rule, step by step</a></li><li><a href="#ai-notes-1-the-mark-i-weights-turned-by-motors">The Mark I: weights turned by motors</a></li><li><a href="#ai-notes-1-what-was-claimed-and-what-was-shown">What was claimed, and what was shown</a></li><li><a href="#ai-notes-1-what-minsky-and-papert-proved-and-what-they-did-no">What Minsky and Papert proved, and what they did not</a></li><li><a href="#ai-notes-1-sources">Sources for this section</a></li></ol></details><a class="totop" href="#top">Top</a></aside><article data-pagefind-body><p><strong>In short:</strong> In 1943 two researchers showed that a net of on-off nerve cells can do logic.
 Their net was fixed: a person had to choose every connection. In the 1950s others let the machine
 adjust itself. Arthur Samuel's checkers program tuned the weights of its own scoring formula.
 Frank Rosenblatt's perceptron tuned weights after each mistake, and his Mark I kept those weights
@@ -13,10 +14,10 @@ proved that some easy-looking questions are out of reach for a perceptron whose 
 only part of the picture. They did not prove that every network has this limit.</p>
 <h2 id="ai-notes-1-1943-a-nerve-cell-as-a-logic-gate">1943: a nerve cell as a logic gate</h2>
 <p>Warren McCulloch and Walter Pitts reduced the nerve cell to
-<a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">an all-or-none element</a>.
-It fires when <a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">a set number of its inputs are active together</a>.
-An inhibitory input is a veto: <a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">while it is active, the cell stays silent</a>.
-The only delay that counts is <a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">the one at the synapse</a>,
+<span class="cite">an all-or-none element<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
+It fires when <span class="cite">a set number of its inputs are active together<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
+An inhibitory input is a veto: <span class="cite">while it is active, the cell stays silent<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
+The only delay that counts is <span class="cite">the one at the synapse<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>,
 the junction between two cells. To a hardware engineer this is clocked threshold logic.</p>
 <p><em>Worked example.</em> Give each input two synapses and set the threshold at 2. One active input
 is enough, so the cell is an OR gate. Give each input one synapse instead, and both must be active:
@@ -24,135 +25,135 @@ an AND gate. An excitatory input A with an inhibitory input B gives &quot;A and 
 an exclusive-or: one computes &quot;A and not B&quot;, one &quot;B and not A&quot;, and an OR cell joins them. The answer
 arrives two synaptic delays after the inputs.</p>
 <p>How much could such a net compute? Without feedback, every net can be described
-<a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">in the logic of propositions</a>;
-nets with loops need <a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">heavier logical tools</a>.
+<span class="cite">in the logic of propositions<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>;
+nets with loops need <span class="cite">heavier logical tools<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
 With a tape, scanners and a means of moving them, the authors said, a net reaches
-<a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">the numbers a Turing machine can compute, and no others</a>.
+<span class="cite">the numbers a Turing machine can compute, and no others<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
 A Turing machine is the standard paper model of a general computer. Without the tape, a net with loops
-manages <a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">only part of that range</a>.</p>
+manages <span class="cite">only part of that range<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.</p>
 <p><strong>Could it learn?</strong> Not by itself. One of the paper's working assumptions is that
-<a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">the wiring never changes</a>.
+<span class="cite">the wiring never changes<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
 The authors knew that learning seems to need
-<a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">lasting alterations in the net</a>.
+<span class="cite">lasting alterations in the net<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
 They proved that a synapse which changes can be swapped for
-<a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">a loop in a fixed net</a>,
+<span class="cite">a loop in a fixed net<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>,
 which remembers by circulating a pulse. They added that this was
-<a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">a formal match, not an explanation of real learning</a>.
+<span class="cite">a formal match, not an explanation of real learning<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-1" aria-label="Source 1: A Logical Calculus Of Ideas Immanent In Nervous Activity">[1]</a></span>.
 Rosenblatt later pointed out the weakness: under these assumptions, memory is lost
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">once all activity stops</a>. The net offers
+<span class="cite">once all activity stops<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>. The net offers
 circulating bits, but no non-volatile weight, and no rule that says what to change after a mistake.</p>
 <h2 id="ai-notes-1-1950-turing-asks-for-a-child-not-an-adult">1950: Turing asks for a child, not an adult</h2>
 <p>Alan Turing began with &quot;Can machines think?&quot; and set the question aside as
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">&quot;too meaningless to deserve discussion&quot;</a>.
+<span class="cite">&quot;too meaningless to deserve discussion&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.
 He put a game in its place. An interrogator in another room
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">exchanges typed messages</a>
+<span class="cite">exchanges typed messages<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>
 with two hidden players and must say which is which. In the version that matters here, one player is a machine.</p>
 <p>His forecast was precise. In about fifty years, a machine with
-<a href="https://arxiv.org/pdf/2310.20216v1">a store of about 10⁹</a> would play so well that an average interrogator
-would have <a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">at most a 70 per cent chance</a>
+<span class="cite">a store of about 10⁹<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-4" aria-label="Source 4: Does GPT-4 pass the Turing test?">[4]</a></span> would play so well that an average interrogator
+would have <span class="cite">at most a 70 per cent chance<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>
 of naming the players correctly after five minutes. He measured a store by
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">the base-two logarithm of its number of states</a>,
+<span class="cite">the base-two logarithm of its number of states<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>,
 which is to say in bits. The Manchester computer of his day held
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">about 165,000</a>.</p>
+<span class="cite">about 165,000<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.</p>
 <p><em>Worked example.</em> 10⁹ bits ÷ 8 = 125 million bytes, or 125 MB. 10⁹ ÷ 165,000 ≈ 6,000. He was asking for
 about six thousand Manchester stores, not for a faster processor: he thought the speed of the machines was
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">probably high enough already</a>.</p>
-<p>The hard part, in his view, was <a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">the program</a>. At his own pace, he reckoned,
+<span class="cite">probably high enough already<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.</p>
+<p>The hard part, in his view, was <span class="cite">the program<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>. At his own pace, he reckoned,
 some sixty people might write it in the fifty years, but only
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">if nothing they wrote had to be thrown away</a>. So he proposed a shortcut: program
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">the mind of a child</a>,
+<span class="cite">if nothing they wrote had to be thrown away<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>. So he proposed a shortcut: program
+<span class="cite">the mind of a child<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>,
 then educate it. Three of his remarks on learning machines stand out.</p>
 <ul>
 <li><strong>Reward and punishment.</strong> The machine should make an action
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">less likely after a punishment signal</a>
-and <a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">more likely after a reward</a>.
+<span class="cite">less likely after a punishment signal<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>
+and <span class="cite">more likely after a reward<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.
 He warned that such signals carry little information, and wanted
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">a second channel for orders in a language</a>.</li>
+<span class="cite">a second channel for orders in a language<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.</li>
 <li><strong>The teacher cannot see inside.</strong> Whoever trains the machine will often
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">not know what goes on in it</a>.</li>
+<span class="cite">not know what goes on in it<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.</li>
 <li><strong>No certainty.</strong> What has been learned
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">never gives a fully reliable result</a>.</li>
+<span class="cite">never gives a fully reliable result<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.</li>
 </ul>
 <p>He had tried one child-machine and
-<a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">did not count the experiment as a real success</a>.</p>
+<span class="cite">did not count the experiment as a real success<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-3" aria-label="Source 3: I.—COMPUTING MACHINERY AND INTELLIGENCE">[3]</a></span>.</p>
 <h2 id="ai-notes-1-1955-what-the-dartmouth-proposal-promised">1955: what the Dartmouth proposal promised</h2>
-<p>On 31 August 1955 <a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon</a>
-asked the Rockefeller Foundation for <a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">$13,500</a>.
-The plan was <a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">ten people for two months</a>
+<p>On 31 August 1955 <span class="cite">John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>
+asked the Rockefeller Foundation for <span class="cite">$13,500<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>.
+The plan was <span class="cite">ten people for two months<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>
 at Dartmouth College in the summer of 1956. According to IEEE Spectrum, the document
-<a href="https://spectrum.ieee.org/70-years-of-artificial-intelligence">introduced the term &quot;artificial intelligence&quot;</a>.</p>
+<span class="cite">introduced the term &quot;artificial intelligence&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-6" aria-label="Source 6: Commemorating 70 Years of Artificial Intelligence">[6]</a></span>.</p>
 <p>It rests on a guess that its authors called a conjecture: every feature of intelligence, learning included, can be
-<a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">described so exactly that a machine can imitate it</a>.
+<span class="cite">described so exactly that a machine can imitate it<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>.
 Four goals follow: machines that
-<a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">use language, form concepts, solve problems then left to people, and improve themselves</a>.
+<span class="cite">use language, form concepts, solve problems then left to people, and improve themselves<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>.
 The promise itself is narrower than it is often made to sound. A summer's work by a well-chosen group could
-<a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">move at least one of these problems well forward</a>. It did not promise a thinking machine by autumn.</p>
+<span class="cite">move at least one of these problems well forward<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>. It did not promise a thinking machine by autumn.</p>
 <p>The authors conceded that computers might be too slow and too small,
 but said the main obstacle was
-<a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">that nobody could write programs to use them fully</a>.
+<span class="cite">that nobody could write programs to use them fully<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>.
 And Minsky wrote that a machine trained by trial and error is
-<a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">not difficult to design</a>.
+<span class="cite">not difficult to design<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>.
 Without a way to form abstractions from what it senses, though, it would
-<a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">learn far too slowly to get far</a>
+<span class="cite">learn far too slowly to get far<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-5" aria-label="Source 5: archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">[5]</a></span>
 in a complicated world.</p>
 <h2 id="ai-notes-1-samuel-s-checkers-program-learning-as-tuning-a-for">Samuel's checkers program: learning as tuning a formula</h2>
 <p>Arthur Samuel wrote a checkers program in 1947, while he was
-<a href="https://archive.computerhistory.org/resources/access/text/2017/11/102655529-05-01-acc.pdf">teaching at the University of Illinois</a>.
-At IBM he reworked it for <a href="https://archive.computerhistory.org/resources/access/text/2017/11/102655529-05-01-acc.pdf">the new 701 computer</a>;
-Sutton and Barto's textbook dates that program to <a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">1952</a>. A version that learned was
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">ready in 1955 and shown on television in 1956</a>.
+<span class="cite">teaching at the University of Illinois<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-7" aria-label="Source 7: archive.computerhistory.org/resources/access/text/2017/11/102655529-05-01-acc.pdf">[7]</a></span>.
+At IBM he reworked it for <span class="cite">the new 701 computer<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-7" aria-label="Source 7: archive.computerhistory.org/resources/access/text/2017/11/102655529-05-01-acc.pdf">[7]</a></span>;
+Sutton and Barto's textbook dates that program to <span class="cite">1952<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>. A version that learned was
+<span class="cite">ready in 1955 and shown on television in 1956<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.
 The program behind his well-known paper of 1959 ran on
-<a href="https://cdn.aaai.org/Workshops/1996/WS-96-03/WS96-03-001.pdf">an IBM 704</a>.</p>
+<span class="cite">an IBM 704<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-9" aria-label="Source 9: cdn.aaai.org/Workshops/1996/WS-96-03/WS96-03-001.pdf">[9]</a></span>.</p>
 <p>The machine and its limit: IBM says that the 701, powerful for its time,
-<a href="https://www.ibm.com/history/early-games">lacked the memory to follow every line of play to the end</a>.
+<span class="cite">lacked the memory to follow every line of play to the end<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-10" aria-label="Source 10: ibm.com/history/early-games">[10]</a></span>.
 So the program looked a few moves ahead and
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">scored the positions where it stopped</a>.
+<span class="cite">scored the positions where it stopped<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.
 It then worked backwards, assuming that
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">each side picks its own best move</a>.
-The score was <a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">a weighted sum of features</a>
+<span class="cite">each side picks its own best move<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.
+The score was <span class="cite">a weighted sum of features<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>
 of the board. It improved in two ways, described here from the same textbook,
 because Samuel's paper could not be opened.</p>
 <p><strong>Rote learning.</strong> The program stored
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">each position it met, with the score that the search had returned</a>.
+<span class="cite">each position it met, with the score that the search had returned<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.
 If the position came up again at the edge of a later search, the stored score already contained the earlier look-ahead,
-so the new search <a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">reached deeper at no extra cost in moves examined</a>.
-Engineers would call it a cache. It helped <a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">mostly in openings and endgames</a>.</p>
+so the new search <span class="cite">reached deeper at no extra cost in moves examined<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.
+Engineers would call it a cache. It helped <span class="cite">mostly in openings and endgames<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.</p>
 <p><strong>Learning by generalisation.</strong> Samuel had
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">two versions of the program meet in game after game</a>.
+<span class="cite">two versions of the program meet in game after game<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.
 After each move it compared its score for a position with
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">the score that a search from its next position gave</a>.
+<span class="cite">the score that a search from its next position gave<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.
 The search had looked further, so its number was treated as the better one, and the weights moved towards it.</p>
 <p><em>Worked example, with invented numbers.</em> Score = 4 × (pieces ahead) + 1 × (free moves). With 1 piece ahead and 2 free moves
 the score is 4 × 1 + 1 × 2 = 6. One move by each side later, the search says 9. The error is +3. If the second weight
 goes from 1 to 2, the score becomes 4 × 1 + 2 × 2 = 8, which is closer to 9. That is only the principle:
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">the practical limits of computing made the real procedure more involved</a>.</p>
+<span class="cite">the practical limits of computing made the real procedure more involved<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>.</p>
 <p>There is a trap here. A formula that gives every position the same score agrees perfectly with itself and is useless.
-Samuel's safeguard was to <a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">fix the weight for being ahead in pieces</a>,
+Samuel's safeguard was to <span class="cite">fix the weight for being ahead in pieces<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>,
 so that this weight never learned. It was not a full cure: he saw long self-play make the program worse, and
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">reset its largest weight to zero by hand</a>
+<span class="cite">reset its largest weight to zero by hand<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>
 to get it moving again.</p>
 <p><strong>How good was it?</strong> Fairly good amateurs called the generalising version
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">&quot;tricky but beatable&quot;</a>. The version that he described in 1967 was clearly stronger, but
-<a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">did not play like a master</a>. IBM says that the program beat
-<a href="https://www.ibm.com/history/early-games">Robert Nealey, who called himself a checkers master, in 1962</a>,
-and that <a href="https://www.ibm.com/history/early-games">its record against people after that was mixed</a>.</p>
+<span class="cite">&quot;tricky but beatable&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>. The version that he described in 1967 was clearly stronger, but
+<span class="cite">did not play like a master<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-8" aria-label="Source 8: Reinforcement Learning: An Introduction">[8]</a></span>. IBM says that the program beat
+<span class="cite">Robert Nealey, who called himself a checkers master, in 1962<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-10" aria-label="Source 10: ibm.com/history/early-games">[10]</a></span>,
+and that <span class="cite">its record against people after that was mixed<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-10" aria-label="Source 10: ibm.com/history/early-games">[10]</a></span>.</p>
 <h2 id="ai-notes-1-the-perceptron-s-learning-rule-step-by-step">The perceptron's learning rule, step by step</h2>
-<p>Rosenblatt's elementary perceptron has <a href="https://patents.google.com/patent/US3287649A/en">three layers</a>.</p>
+<p>Rosenblatt's elementary perceptron has <span class="cite">three layers<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</p>
 <ol>
-<li><strong>S-units</strong> sense. Each passes on a signal if <a href="https://patents.google.com/patent/US3287649A/en">its input is above a threshold</a>.</li>
+<li><strong>S-units</strong> sense. Each passes on a signal if <span class="cite">its input is above a threshold<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</li>
 <li><strong>A-units</strong> associate. Each adds up the S-units wired to it and
-<a href="https://patents.google.com/patent/US3287649A/en">sends a pulse if the sum passes its threshold</a>. These connections are
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">fixed</a>, at <a href="https://patents.google.com/patent/US3287649A/en">+1 or −1</a>, and
-<a href="https://patents.google.com/patent/US3287649A/en">usually made at random</a>.</li>
+<span class="cite">sends a pulse if the sum passes its threshold<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>. These connections are
+<span class="cite">fixed<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, at <span class="cite">+1 or −1<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>, and
+<span class="cite">usually made at random<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</li>
 <li><strong>The R-unit</strong> responds. It adds the A-units' signals, each multiplied by a weight, and answers
-<a href="https://patents.google.com/patent/US3287649A/en">+1 or −1 according to the sign</a>.</li>
+<span class="cite">+1 or −1 according to the sign<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</li>
 </ol>
 <p>Only the last set of weights learns. The rule needs a teacher who knows the right answer:</p>
 <ul>
-<li>Right answer: <a href="https://patents.google.com/patent/US3287649A/en">change nothing</a>.</li>
-<li>Answer −1, should be +1: <a href="https://patents.google.com/patent/US3287649A/en">raise the weight of every active A-unit by a fixed step</a>.</li>
-<li>Answer +1, should be −1: <a href="https://patents.google.com/patent/US3287649A/en">lower those weights by the same step</a>.</li>
-<li>Show the next pattern, and <a href="https://patents.google.com/patent/US3287649A/en">keep every pattern coming back</a>.</li>
+<li>Right answer: <span class="cite">change nothing<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</li>
+<li>Answer −1, should be +1: <span class="cite">raise the weight of every active A-unit by a fixed step<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</li>
+<li>Answer +1, should be −1: <span class="cite">lower those weights by the same step<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</li>
+<li>Show the next pattern, and <span class="cite">keep every pattern coming back<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</li>
 </ul>
 <p><em>Worked example.</em> Three A-units, all weights 0, step 1. A sum of exactly 0 counts as a mistake. Pattern P switches on
 A-units 1 and 2 and should give +1. Q switches on 2 and 3 and should give −1. R switches on 1 and 3 and should give +1.</p>
@@ -227,23 +228,23 @@ A-units 1 and 2 and should give +1. Q switches on 2 and 3 and should give −1. 
 </table></div>
 <p>All three are now right, after four corrections. Nobody chose the weights 2, −1, −1.</p>
 <p>Will it always end? Yes, on one condition. If some set of weights solves the task, the rule finds a solution
-<a href="https://archive.org/stream/DTIC_AD0298258/DTIC_AD0298258_djvu.txt">after a finite number of corrections, whatever the starting weights</a>.
+<span class="cite">after a finite number of corrections, whatever the starting weights<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-12" aria-label="Source 12: DTIC AD0298258: ON CONVERGENCE PROOFS FOR PERCEPTRONS">[12]</a></span>.
 Rosenblatt published the theorem, and admitted that
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">his first proof was not rigorous</a>. Others repaired it, and
+<span class="cite">his first proof was not rigorous<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>. Others repaired it, and
 Albert Novikoff of the Stanford Research Institute gave
-<a href="https://archive.org/stream/DTIC_AD0298258/DTIC_AD0298258_djvu.txt">a very short proof</a> in
-<a href="https://archive.org/stream/DTIC_AD0298258/DTIC_AD0298258_djvu.txt">a talk in April 1962</a>, issued as a report in January 1963. The condition is the whole story:
-the theorem <a href="https://archive.org/stream/DTIC_AD0298258/DTIC_AD0298258_djvu.txt">promises nothing if the units cannot express the answer</a>.</p>
+<span class="cite">a very short proof<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-12" aria-label="Source 12: DTIC AD0298258: ON CONVERGENCE PROOFS FOR PERCEPTRONS">[12]</a></span> in
+<span class="cite">a talk in April 1962<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-12" aria-label="Source 12: DTIC AD0298258: ON CONVERGENCE PROOFS FOR PERCEPTRONS">[12]</a></span>, issued as a report in January 1963. The condition is the whole story:
+the theorem <span class="cite">promises nothing if the units cannot express the answer<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-12" aria-label="Source 12: DTIC AD0298258: ON CONVERGENCE PROOFS FOR PERCEPTRONS">[12]</a></span>.</p>
 <p><em>Worked example of an impossible task.</em> Let the A-units be A, B and one that is always on, with weights a, b and c.
 Exclusive-or asks for a + c &gt; 0 and b + c &gt; 0, so a + b + 2c &gt; 0. It also asks for c &lt; 0 and a + b + c &lt; 0, so
 a + b + 2c &lt; 0. Both cannot hold. Add one A-unit that fires only when A and B are both on, and the weights
 2, 2, −1 and −4 solve it.</p>
 <h2 id="ai-notes-1-the-mark-i-weights-turned-by-motors">The Mark I: weights turned by motors</h2>
-<p>The Mark I was built at <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">the Cornell Aeronautical Laboratory in Buffalo</a>,
-in a programme <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">paid for by the US Office of Naval Research</a>.
-The <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">Rome Air Development Center</a> helped with the machine's development.
-Charles Wightman and Francis Martin <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">did most of the engineering, and John Hay ran the experiments</a>.
-Its <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">operators' manual</a> is dated 1960.</p>
+<p>The Mark I was built at <span class="cite">the Cornell Aeronautical Laboratory in Buffalo<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>,
+in a programme <span class="cite">paid for by the US Office of Naval Research<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
+The <span class="cite">Rome Air Development Center<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span> helped with the machine's development.
+Charles Wightman and Francis Martin <span class="cite">did most of the engineering, and John Hay ran the experiments<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
+Its <span class="cite">operators' manual<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span> is dated 1960.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table"><table style="--c:2">
 <thead>
 <tr>
@@ -254,134 +255,135 @@ Its <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">
 <tbody>
 <tr>
 <td>Sensors</td>
-<td><a href="https://patents.google.com/patent/US3287649A/en">400 photocells, 20 × 20, in the focal plane of a camera</a></td>
+<td><span class="cite">400 photocells, 20 × 20, in the focal plane of a camera<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span></td>
 </tr>
 <tr>
 <td>Sensor wiring</td>
-<td><a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">A large patch panel</a>, with <a href="https://patents.google.com/patent/US3287649A/en">random connections</a></td>
+<td><span class="cite">A large patch panel<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, with <span class="cite">random connections<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span></td>
 </tr>
 <tr>
 <td>A-units</td>
-<td><a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">512</a></td>
+<td><span class="cite">512<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span></td>
 </tr>
 <tr>
 <td>Weights</td>
-<td><a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">Potentiometers driven by motors</a></td>
+<td><span class="cite">Potentiometers driven by motors<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span></td>
 </tr>
 <tr>
 <td>R-units</td>
-<td><a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">Eight, each with two states</a></td>
+<td><span class="cite">Eight, each with two states<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span></td>
 </tr>
 </tbody>
 </table></div>
-<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/01-lesson-mark-one.svg" alt="From left to right: a square of photocells with the letter E lit on it, a patch panel with tangled cords, four round A-units, four motors joined to four potentiometers, and an R-unit with two lamps. Below, a teacher judges the answer, and a line runs back to the motors." width="900" height="600" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Simplified: 4 of the 512 A-units and 1 of the 8 R-units, with invented wiring and lamps. Sources: <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">Rosenblatt's report</a>, <a href="https://patents.google.com/patent/US3287649A/en">his patent</a>.</figcaption></figure>
-<p>IEEE Spectrum speaks instead of <a href="https://spectrum.ieee.org/history-of-ai">about 1,000 &quot;neurons&quot;</a>.
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/01-lesson-mark-one.svg" alt="From left to right: a square of photocells with the letter E lit on it, a patch panel with tangled cords, four round A-units, four motors joined to four potentiometers, and an R-unit with two lamps. Below, a teacher judges the answer, and a line runs back to the motors." width="900" height="600" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>Simplified: 4 of the 512 A-units and 1 of the 8 R-units, with invented wiring and lamps. Sources: <span class="cite">Rosenblatt's report<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, <span class="cite">his patent<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.</figcaption></figure>
+<p>IEEE Spectrum speaks instead of <span class="cite">about 1,000 &quot;neurons&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-13" aria-label="Source 13: The Turbulent Past and Uncertain Future of Artificial Intelligence">[13]</a></span>.
 The table follows Rosenblatt's own report and patent. The patent does not name
 the Mark I, but its counts of A-units and R-units match the report's.</p>
 <p>Why a motor? The rule adds and subtracts equal steps, so a weight is
-<a href="https://patents.google.com/patent/US3287649A/en">the running total, over time, of the corrections it received</a>. The part must therefore be
+<span class="cite">the running total, over time, of the corrections it received<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>. The part must therefore be
 an integrator that can be read while it holds its value. A motor on a potentiometer does this: each correction turns the shaft a little.
 Guess, from how such parts behave: the position of the wiper is the weight, because it sets what share of the signal passes, and it stays put
 with the power off, which made the part a non-volatile analogue memory.</p>
 <p>The limit is just as plain. Rosenblatt called both the motor-driven potentiometers and the patch panel
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">&quot;intolerable solutions for very large systems&quot;</a>. He wanted
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">a cheap integrator fit for mass production, and cheap wiring</a>, and
-expected <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">microelectronics to supply them</a>.
-By 1961 two groups had already developed <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">magnetic integrators</a> for perceptrons whose active weights all change by the same amount. He saw them as
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">a possible stopgap</a>. A Mark II, built around
-<a href="https://archive.org/stream/cia-readingroom-document-cia-rdp78b04770a002300030029-4/cia-rdp78b04770a002300030029-4_djvu.txt">a magnetic drum</a>, was designed and
-<a href="https://archive.org/stream/cia-readingroom-document-cia-rdp78b04770a002300030029-4/cia-rdp78b04770a002300030029-4_djvu.txt">never built</a>.</p>
+<span class="cite">&quot;intolerable solutions for very large systems&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>. He wanted
+<span class="cite">a cheap integrator fit for mass production, and cheap wiring<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, and
+expected <span class="cite">microelectronics to supply them<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
+By 1961 two groups had already developed <span class="cite">magnetic integrators<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span> for perceptrons whose active weights all change by the same amount. He saw them as
+<span class="cite">a possible stopgap<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>. A Mark II, built around
+<span class="cite">a magnetic drum<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-14" aria-label="Source 14: CIA Reading Room cia-rdp78b04770a002300030029-4: REPORT ON PERCEPTRON ((Sanitized)AND CONFLEX(Sanitized)) CONCERNING AUTOMATED IMAGE RECOGNITION">[14]</a></span>, was designed and
+<span class="cite">never built<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-14" aria-label="Source 14: CIA Reading Room cia-rdp78b04770a002300030029-4: REPORT ON PERCEPTRON ((Sanitized)AND CONFLEX(Sanitized)) CONCERNING AUTOMATED IMAGE RECOGNITION">[14]</a></span>.</p>
 <h2 id="ai-notes-1-what-was-claimed-and-what-was-shown">What was claimed, and what was shown</h2>
-<p><strong>The press.</strong> After Rosenblatt and the Navy's research office <a href="https://arxiv.org/pdf/2102.05242">presented the project together in 1958</a>, the New York Times wrote that the Navy expected its machine to
-<a href="https://arxiv.org/pdf/2104.12871">&quot;walk, talk, see, write, reproduce itself, and be conscious of its existence&quot;</a>.
+<p><strong>The press.</strong> After Rosenblatt and the Navy's research office <span class="cite">presented the project together in 1958<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-15" aria-label="Source 15: Patterns, predictions, and actions: A story about machine learning">[15]</a></span>, the New York Times wrote that the Navy expected its machine to
+<span class="cite">&quot;walk, talk, see, write, reproduce itself, and be conscious of its existence&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-16" aria-label="Source 16: Why AI is Harder Than We Think">[16]</a></span>.
 The words reach this page through a later paper, because the newspaper's own page could not be opened. A paper in Tulsa preferred
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">&quot;Frankenstein Monster&quot;</a>.</p>
+<span class="cite">&quot;Frankenstein Monster&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.</p>
 <p><strong>Rosenblatt.</strong> He was not only a victim of headlines. The same New York paper, says IEEE Spectrum, quoted him as saying that this would be
-<a href="https://spectrum.ieee.org/history-of-ai">&quot;the first device to think as the human brain&quot;</a>. His patent, filed in 1963, forecasts that a perceptron with ears
-should recognise spoken digits <a href="https://patents.google.com/patent/US3287649A/en">about as reliably as a person</a>.
+<span class="cite">&quot;the first device to think as the human brain&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-13" aria-label="Source 13: The Turbulent Past and Uncertain Future of Artificial Intelligence">[13]</a></span>. His patent, filed in 1963, forecasts that a perceptron with ears
+should recognise spoken digits <span class="cite">about as reliably as a person<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>.
 In his technical report of 1961 he was more careful. He compared the reporters to
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">&quot;a pack of happy bloodhounds&quot;</a>, and called the perceptron
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">&quot;first and foremost a brain model&quot;</a>.</p>
+<span class="cite">&quot;a pack of happy bloodhounds&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, and called the perceptron
+<span class="cite">&quot;first and foremost a brain model&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.</p>
 <p><strong>What was shown,</strong> by his own account:</p>
 <ul>
 <li>The Mark I learned all 26 block letters in a fixed position, after seeing
-<a href="https://patents.google.com/patent/US3287649A/en">each one fifteen times</a>. This was
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">about as much as it could hold</a>.</li>
-<li>With two typefaces at once it failed: <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">about 85 per cent was the best result</a>.
-In a task that hard, moving a letter was <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">likely to destroy the answer</a>.</li>
-<li>Trained by <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">another rule</a>, it learned to tell E from X perfectly although
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">30 per cent of the teacher's labels were wrong</a>.
-That rule <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">changes the weights at every showing, whether or not the answer was wrong</a>.
+<span class="cite">each one fifteen times<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>. This was
+<span class="cite">about as much as it could hold<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.</li>
+<li>With two typefaces at once it failed: <span class="cite">about 85 per cent was the best result<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
+In a task that hard, moving a letter was <span class="cite">likely to destroy the answer<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.</li>
+<li>Trained by <span class="cite">another rule<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, it learned to tell E from X perfectly although
+<span class="cite">30 per cent of the teacher's labels were wrong<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
+That rule <span class="cite">changes the weights at every showing, whether or not the answer was wrong<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
 So the test does not show how the error-correction rule copes with wrong labels.</li>
 <li>Telling squares from triangles in any position was shown
-<a href="https://patents.google.com/patent/US3287649A/en">in a computer simulation</a>, not on the machine.</li>
+<span class="cite">in a computer simulation<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-11" aria-label="Source 11: Patent US3287649A">[11]</a></span>, not on the machine.</li>
 </ul>
 <p>He also listed what elementary perceptrons lack. They may need
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">too many units</a> and
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">too much training</a>. They generalise poorly: trained on shapes in the upper half of the
-picture, one <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">does not know similar shapes in the lower half</a>.
-And in a crowded scene they <a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">cannot attend to one object at a time</a>.
+<span class="cite">too many units<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span> and
+<span class="cite">too much training<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>. They generalise poorly: trained on shapes in the upper half of the
+picture, one <span class="cite">does not know similar shapes in the lower half<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
+And in a crowded scene they <span class="cite">cannot attend to one object at a time<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>.
 Much of the later criticism is already here, from the inventor, in 1961.</p>
 <h2 id="ai-notes-1-what-minsky-and-papert-proved-and-what-they-did-no">What Minsky and Papert proved, and what they did not</h2>
 <p>The book <em>Perceptrons</em> appeared in 1969. Its text could not be opened for this section, so this part uses
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">the authors' report of 1967</a>, which they presented as
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">most of their results so far, with the full book to follow</a>,
+<span class="cite">the authors' report of 1967<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>, which they presented as
+<span class="cite">most of their results so far, with the full book to follow<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>,
 and what later authors quote or say about the book.</p>
 <p>They asked a question that the learning theorem skips: how much of the picture must a single A-unit see?
 They called the largest number of points that any unit looks at
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">the order of the perceptron</a>. The order of a question is
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">the smallest order with which a perceptron can answer it</a>.</p>
+<span class="cite">the order of the perceptron<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>. The order of a question is
+<span class="cite">the smallest order with which a perceptron can answer it<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>.</p>
 <p><strong>Parity.</strong> Is the number of dark points odd? Some unit must see
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">the entire picture</a>. Exclusive-or is the smallest case, with
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">order 2</a>. If the units are simple AND gates, called masks,
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">every possible mask is needed</a>, and
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">the weights grow exponentially</a> with the number of points a mask covers.</p>
+<span class="cite">the entire picture<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>. Exclusive-or is the smallest case, with
+<span class="cite">order 2<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>. If the units are simple AND gates, called masks,
+<span class="cite">every possible mask is needed<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>, and
+<span class="cite">the weights grow exponentially<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span> with the number of points a mask covers.</p>
 <p><em>Worked example.</em> With 20 points there are 2²⁰ = 1,048,576 masks, counting the empty one, which is always on. In one solution that works, a mask on k points has a weight of size 2ᵏ, and
 the sign alternates: plus for odd k, minus for even k. Leaving out the empty mask, the sizes
 then run from 2 on one point to 1,048,576 on all twenty, a ratio of 2¹⁹ = 524,288. Guess: that is far finer than a potentiometer can be set. The authors
-judged it <a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">impractical to use masks for questions like parity</a>. For certain questions, they said,
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">no simple analogue store could hold the range of weights</a> once a picture has more than about 20 points.
-A serial machine does the job by scanning the points one by one. <a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">Besides its place in the scan</a>, it needs, in a sense, only
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">a single bit</a>. That is one flip-flop and, for 20 points, a five-bit counter.</p>
+judged it <span class="cite">impractical to use masks for questions like parity<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>. For certain questions, they said,
+<span class="cite">no simple analogue store could hold the range of weights<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span> once a picture has more than about 20 points.
+A serial machine does the job by scanning the points one by one. <span class="cite">Besides its place in the scan<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>, it needs, in a sense, only
+<span class="cite">a single bit<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>. That is one flip-flop and, for 20 points, a five-bit counter.</p>
 <p><strong>Connectedness.</strong> Is the figure in one piece? If each unit sees only a small patch, a perceptron
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">cannot tell</a>. If units may be wired to distant points, they still need very many: on a
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">100 × 100 grid whose edges wrap round, more than 800 points for some unit</a>.</p>
+<span class="cite">cannot tell<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>. If units may be wired to distant points, they still need very many: on a
+<span class="cite">100 × 100 grid whose edges wrap round, more than 800 points for some unit<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>.</p>
 <p><em>Worked example of the first proof.</em> Take a figure with two ends, so far apart that no unit sees both. Changing either end alone
 joins the figure up; changing both separates it again. Let a score above 0 mean &quot;connected&quot;, and let the
 unchanged, disconnected figure score −1. If one change must lift the score to +1, it adds 2. The other change also adds 2. Together they give
 −1 + 2 + 2 = +3, so the perceptron says &quot;connected&quot; and is wrong. The two effects simply add, because no unit can see that both happened.</p>
-<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/01-lesson-two-ends.svg" alt="Four panels show three bars joined at their ends, with a circle at each end for all that one unit can see. Unchanged: two pieces, score −1, right. Left end changed: one piece, +1, right. Right end changed: one piece, +1, right. Both changed: two pieces again, but the score is +3, which is wrong." width="800" height="530" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The worked example as a picture, with an invented figure and invented scores. Source of the proof: <a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">the authors' report of 1967</a>.</figcaption></figure>
+<figure class="wide"><div class="pan" tabindex="0" role="region" aria-label="Drawing"><img src="media/ai/01-lesson-two-ends.svg" alt="Four panels show three bars joined at their ends, with a circle at each end for all that one unit can see. Unchanged: two pieces, score −1, right. Left end changed: one piece, +1, right. Right end changed: one piece, +1, right. Both changed: two pieces again, but the score is +3, which is wrong." width="800" height="530" data-size="wide" loading="lazy"></div><small class="slide" aria-hidden="true">Slide the drawing sideways to see all of it.</small><figcaption>The worked example as a picture, with an invented figure and invented scores. Source of the proof: <span class="cite">the authors' report of 1967<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>.</figcaption></figure>
 <p><strong>What was not proved.</strong></p>
 <ul>
 <li><em>Not that perceptrons in general are weak.</em> With no limit on its A-units, a perceptron exists for
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">every way of sorting the pictures into two classes</a>, as Rosenblatt had proved. The price is size: his construction uses
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">one unit for each possible picture</a>. A paper of 2022 calls the usual story of the weak perceptron
-<a href="https://arxiv.org/pdf/2208.13778">a &quot;widespread myth&quot;</a>.</li>
+<span class="cite">every way of sorting the pictures into two classes<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, as Rosenblatt had proved. The price is size: his construction uses
+<span class="cite">one unit for each possible picture<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>. A paper of 2022 calls the usual story of the weak perceptron
+<span class="cite">a &quot;widespread myth&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-18" aria-label="Source 18: Rosenblatt&#39;s first theorem and frugality of deep learning">[18]</a></span>.</li>
 <li><em>Not that machines cannot learn.</em> The authors wrote that they were
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">in favour of learning machines</a>. Adjusting weights can work well, they said, when the units
-<a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">suit the task, as in Samuel's checkers player</a>.</li>
+<span class="cite">in favour of learning machines<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>. Adjusting weights can work well, they said, when the units
+<span class="cite">suit the task, as in Samuel's checkers player<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-17" aria-label="Source 17: DTIC ADA078863: Perceptrons and Pattern Recognition">[17]</a></span>.</li>
 <li><em>Not that networks with more trained layers must fail.</em> Here the book gave an opinion and asked for it to be tested. The authors' &quot;intuitive judgement&quot; was that the extension to many layers
-<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">&quot;is sterile&quot;</a>, but they called it
-<a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">&quot;an important research problem&quot;</a> to confirm or reject this. Rosenblatt had already tried
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">passing corrections back to an earlier layer</a>, by a rule that
-<a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">relied on chance</a>. Section 3 returns to this under &quot;Who had it first?&quot;.</li>
+<span class="cite">&quot;is sterile&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-19" aria-label="Source 19: DTIC ADA164453: Learning Internal Representations by Error Propagation">[19]</a></span>, but they called it
+<span class="cite">&quot;an important research problem&quot;<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-19" aria-label="Source 19: DTIC ADA164453: Learning Internal Representations by Error Propagation">[19]</a></span> to confirm or reject this. Rosenblatt had already tried
+<span class="cite">passing corrections back to an earlier layer<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>, by a rule that
+<span class="cite">relied on chance<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-2" aria-label="Source 2: DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS">[2]</a></span>. Section 3 returns to this under &quot;Who had it first?&quot;.</li>
 </ul>
 <p><strong>Did the book stop the research?</strong> Sources disagree. The usual account says that it
-<a href="https://arxiv.org/pdf/2102.05242">cooled interest in perceptrons and their deeper relatives</a>. In 1988 the authors replied that progress had
-<a href="https://arxiv.org/pdf/2102.05242">already almost stopped, for lack of theory</a>. Jürgen Schmidhuber, himself a researcher in the field, rejects the idea that work ceased, and says that research
-<a href="https://arxiv.org/pdf/2212.11279">went on through the 1960s and 1970s, above all outside the English-speaking world</a>.
+<span class="cite">cooled interest in perceptrons and their deeper relatives<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-15" aria-label="Source 15: Patterns, predictions, and actions: A story about machine learning">[15]</a></span>. In 1988 the authors replied that progress had
+<span class="cite">already almost stopped, for lack of theory<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-15" aria-label="Source 15: Patterns, predictions, and actions: A story about machine learning">[15]</a></span>. Jürgen Schmidhuber, himself a researcher in the field, rejects the idea that work ceased, and says that research
+<span class="cite">went on through the 1960s and 1970s, above all outside the English-speaking world<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-20" aria-label="Source 20: Annotated History of Modern AI and Deep Learning">[20]</a></span>.
 One document points to trouble before the book. A US government memo of April 1963, about using perceptrons to read aerial photographs, says that two Navy offices
-<a href="https://archive.org/stream/cia-readingroom-document-cia-rdp78b04770a002300030035-7/cia-rdp78b04770a002300030035-7_djvu.txt">could no longer support that work</a>, because no hardware was in sight.
+<span class="cite">could no longer support that work<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-21" aria-label="Source 21: CIA Reading Room cia-rdp78b04770a002300030035-7: STAFF STUDY - (Sanitized)PROPOSAL FOR EXTENSION OF PERCEPTRON APPLICABILITY TO AUTOMATIC PHOTOINTERPRETA">[21]</a></span>, because no hardware was in sight.
 The same memo says that specialists at both offices still thought it
-<a href="https://archive.org/stream/cia-readingroom-document-cia-rdp78b04770a002300030035-7/cia-rdp78b04770a002300030035-7_djvu.txt">the most promising line in its field</a>.</p>
+<span class="cite">the most promising line in its field<a class="ref" data-pagefind-ignore href="#ai-notes-1-source-21" aria-label="Source 21: CIA Reading Room cia-rdp78b04770a002300030035-7: STAFF STUDY - (Sanitized)PROPOSAL FOR EXTENSION OF PERCEPTRON APPLICABILITY TO AUTOMATIC PHOTOINTERPRETA">[21]</a></span>.</p>
 <p>Guess, from these sources: the ideas of 1969 lacked two things, a dependable way to train more than one layer, and hardware in which very many weights could be made and wired cheaply.</p>
 <hr>
 <p>Written with AI help. A second AI agent compared every logged claim that has a source with the quotation and the text around it, in a saved copy of the page. A program found every logged quotation in those copies.</p>
 <p>AI agents wrote and checked this. They run on models made by Anthropic, one of the companies in this story.</p>
 <p>Looked up 26 December 2026.</p>
 
-<section class="more"><h2>Told as a story</h2><p><a href="ai-read-1.html">Promise and proof: what the machines did when somebody checked</a>, a guided essay, 21 minutes</p><p><a href="ai-read-2.html">The life of a weight</a>, a guided essay, 20 minutes</p></section>
-<div class="onward"><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 18 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="ai-glance.html"><small>Previous</small> <b>Quick glance: AI and its evolution</b></a><a rel="next" class="next" href="ai-notes-2.html"><small>Next full notes</small> <b>Rules and winters</b></a></nav></div><nav class="ways end" aria-label="Ways back, at the end"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/ai-and-its-evolution/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
+<section class="more" data-pagefind-ignore><h2>Told as a story</h2><p><a href="ai-read-1.html">Promise and proof: what the machines did when somebody checked</a>, a guided essay, 21 minutes</p><p><a href="ai-read-2.html">The life of a weight</a>, a guided essay, 20 minutes</p></section>
+<section class="refs" data-pagefind-ignore><h2 id="ai-notes-1-sources">Sources for this section</h2><ol><li id="ai-notes-1-source-1"><a href="https://archive.org/stream/a-logical-calculus-of-ideas-immanent-in-nervous-activity/A%20Logical%20Calculus%20of%20Ideas%20Immanent%20in%20Nervous%20Activity_djvu.txt">A Logical Calculus Of Ideas Immanent In Nervous Activity</a> <small>archive.org</small></li><li id="ai-notes-1-source-2"><a href="https://archive.org/stream/DTIC_AD0256582/DTIC_AD0256582_djvu.txt">DTIC AD0256582: PRINCIPLES OF NEURODYNAMICS. PERCEPTRONS AND THE THEORY OF BRAIN MECHANISMS</a> <small>archive.org</small></li><li id="ai-notes-1-source-3"><a href="https://archive.org/stream/MIND--COMPUTING-MACHINERY-AND-INTELLIGENCE/MIND_djvu.txt">I.—COMPUTING MACHINERY AND INTELLIGENCE</a> <small>archive.org</small></li><li id="ai-notes-1-source-4"><a href="https://arxiv.org/pdf/2310.20216v1">Does GPT-4 pass the Turing test?</a> <small>arXiv</small></li><li id="ai-notes-1-source-5"><a href="https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf">archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf</a></li><li id="ai-notes-1-source-6"><a href="https://spectrum.ieee.org/70-years-of-artificial-intelligence">Commemorating 70 Years of Artificial Intelligence</a> <small>spectrum.ieee.org</small></li><li id="ai-notes-1-source-7"><a href="https://archive.computerhistory.org/resources/access/text/2017/11/102655529-05-01-acc.pdf">archive.computerhistory.org/resources/access/text/2017/11/102655529-05-01-acc.pdf</a></li><li id="ai-notes-1-source-8"><a href="https://archive.org/stream/rlbook2018/RLbook2018_djvu.txt">Reinforcement Learning: An Introduction</a> <small>archive.org</small></li><li id="ai-notes-1-source-9"><a href="https://cdn.aaai.org/Workshops/1996/WS-96-03/WS96-03-001.pdf">cdn.aaai.org/Workshops/1996/WS-96-03/WS96-03-001.pdf</a></li><li id="ai-notes-1-source-10"><a href="https://www.ibm.com/history/early-games">ibm.com/history/early-games</a></li><li id="ai-notes-1-source-11"><a href="https://patents.google.com/patent/US3287649A/en">Patent US3287649A</a> <small>patents.google.com</small></li><li id="ai-notes-1-source-12"><a href="https://archive.org/stream/DTIC_AD0298258/DTIC_AD0298258_djvu.txt">DTIC AD0298258: ON CONVERGENCE PROOFS FOR PERCEPTRONS</a> <small>archive.org</small></li><li id="ai-notes-1-source-13"><a href="https://spectrum.ieee.org/history-of-ai">The Turbulent Past and Uncertain Future of Artificial Intelligence</a> <small>spectrum.ieee.org</small></li><li id="ai-notes-1-source-14"><a href="https://archive.org/stream/cia-readingroom-document-cia-rdp78b04770a002300030029-4/cia-rdp78b04770a002300030029-4_djvu.txt">CIA Reading Room cia-rdp78b04770a002300030029-4: REPORT ON PERCEPTRON ((Sanitized)AND CONFLEX(Sanitized)) CONCERNING AUTOMATED IMAGE RECOGNITION</a> <small>archive.org</small></li><li id="ai-notes-1-source-15"><a href="https://arxiv.org/pdf/2102.05242">Patterns, predictions, and actions: A story about machine learning</a> <small>arXiv</small></li><li id="ai-notes-1-source-16"><a href="https://arxiv.org/pdf/2104.12871">Why AI is Harder Than We Think</a> <small>arXiv</small></li><li id="ai-notes-1-source-17"><a href="https://archive.org/stream/DTIC_ADA078863/DTIC_ADA078863_djvu.txt">DTIC ADA078863: Perceptrons and Pattern Recognition</a> <small>archive.org</small></li><li id="ai-notes-1-source-18"><a href="https://arxiv.org/pdf/2208.13778">Rosenblatt&#39;s first theorem and frugality of deep learning</a> <small>arXiv</small></li><li id="ai-notes-1-source-19"><a href="https://archive.org/stream/DTIC_ADA164453/DTIC_ADA164453_djvu.txt">DTIC ADA164453: Learning Internal Representations by Error Propagation</a> <small>archive.org</small></li><li id="ai-notes-1-source-20"><a href="https://arxiv.org/pdf/2212.11279">Annotated History of Modern AI and Deep Learning</a> <small>arXiv</small></li><li id="ai-notes-1-source-21"><a href="https://archive.org/stream/cia-readingroom-document-cia-rdp78b04770a002300030035-7/cia-rdp78b04770a002300030035-7_djvu.txt">CIA Reading Room cia-rdp78b04770a002300030035-7: STAFF STUDY - (Sanitized)PROPOSAL FOR EXTENSION OF PERCEPTRON APPLICABILITY TO AUTOMATIC PHOTOINTERPRETA</a> <small>archive.org</small></li></ol></section>
+<div class="onward" data-pagefind-ignore><nav class="pair" aria-label="The two forms of this section"><a href="ai-lesson-1.html">Interactive lesson</a><span aria-current="page">Full notes, 18 min</span></nav><nav class="steps" aria-label="Previous and next"><a rel="prev" class="prev" href="ai-glance.html"><small>Previous</small> <b>Quick glance: AI and its evolution</b></a><a rel="next" class="next" href="ai-notes-2.html"><small>Next full notes</small> <b>Rules and winters</b></a></nav></div><nav class="ways end" data-pagefind-ignore aria-label="Ways back, at the end"><a class="up" href="ai.html">Back to AI</a><a href="index.html">Home page</a></nav></article></div></main><footer class="foot"><div class="in"><a class="mark" href="index.html">Shef OS</a><p class="use">You may read and link to the research on this site. For anything more, please <a href="https://github.com/SavageGal/ai-and-its-evolution/issues">ask Shefalika first, on GitHub</a>.</p><details><summary>3D model credits</summary><p>The garage uses these models, resized, simplified, recoloured and rebranded.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, Khronos glTF Sample Assets, from a public domain model by Unity Fan. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Glam Velvet Sofa</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp">Anisotropy Barn Lamp</a> and <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone">Traffic Cone</a>, Khronos glTF Sample Assets. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Boom Box and Glass Vase Flowers, Khronos glTF Sample Assets. CC0.</p>
